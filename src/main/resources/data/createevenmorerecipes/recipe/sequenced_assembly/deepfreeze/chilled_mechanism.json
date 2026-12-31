@@ -1,0 +1,80 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "createevenmorerecipes:thermal_mechanism"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "createevenmorerecipes:chilled_mechanism"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_chilled_mechanism"
+        },
+        {
+          "item": "minecraft:packed_ice"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_chilled_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_chilled_mechanism"
+        },
+        {
+          "type": "neoforge:single",
+          "fluid": "createevenmorerecipes:coolant",
+          "amount": 100
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_chilled_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_chilled_mechanism"
+        },
+        {
+          "tag": "createevenmorerecipes:gated/bolts/steel"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_chilled_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_chilled_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_chilled_mechanism"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "createevenmorerecipes:incomplete_chilled_mechanism"
+  }
+}

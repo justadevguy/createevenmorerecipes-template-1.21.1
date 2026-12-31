@@ -1,0 +1,24 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rosin"
+    },
+    {
+      "item": "createevenmorerecipes:rosin"
+    },
+    {
+      "item": "createevenmorerecipes:rosin"
+    },
+    {
+      "item": "minecraft:charcoal"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pine_pitch",
+      "amount": 300
+    }
+  ],
+  "heat_requirement": "heated"
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "createevenmorerecipes:block/fluids4/noble_gas_adsorber_top",
+    "side": "createevenmorerecipes:block/fluids4/noble_gas_adsorber_side",
+    "particle": "createevenmorerecipes:block/fluids4/noble_gas_adsorber_side"
+  }
+}

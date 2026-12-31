@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PSP",
+    "FMF",
+    "PKP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "S": {
+      "item": "create:spout"
+    },
+    "F": {
+      "item": "create:fluid_pipe"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "K": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:drum_filling_line"
+  }
+}

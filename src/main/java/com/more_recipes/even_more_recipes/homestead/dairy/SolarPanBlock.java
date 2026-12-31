@@ -68,7 +68,8 @@ public class SolarPanBlock extends Block implements IBE<SolarPanBlockEntity> {
 
     @Override
     public BlockEntityType<? extends SolarPanBlockEntity> getBlockEntityType() {
-        return compressed ? HomesteadDairy.COMPRESSED_SOLAR_PAN_BE.get() : HomesteadDairy.SOLAR_PAN_BE.get();
+        return com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines.typeOf(this,
+            compressed ? HomesteadDairy.COMPRESSED_SOLAR_PAN_BE.get() : HomesteadDairy.SOLAR_PAN_BE.get());
     }
 
     @Override

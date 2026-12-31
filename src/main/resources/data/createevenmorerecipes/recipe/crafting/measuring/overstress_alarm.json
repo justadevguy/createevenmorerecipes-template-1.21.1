@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:stressometer"
+    },
+    {
+      "item": "create:andesite_casing"
+    },
+    {
+      "item": "createevenmorerecipes:andesite_mechanism"
+    },
+    {
+      "item": "minecraft:note_block"
+    },
+    {
+      "item": "minecraft:redstone_lamp"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:overstress_alarm"
+  }
+}

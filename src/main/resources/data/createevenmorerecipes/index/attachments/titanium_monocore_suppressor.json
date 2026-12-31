@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.titanium_monocore_suppressor.name",
+  "display": "createevenmorerecipes:titanium_monocore_suppressor_display",
+  "data": "createevenmorerecipes:titanium_monocore_suppressor_data",
+  "tooltip": "createevenmorerecipes.attachment.titanium_monocore_suppressor.desc",
+  "type": "muzzle",
+  "sort": 210
+}

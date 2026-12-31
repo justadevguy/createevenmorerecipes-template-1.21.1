@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:link_quota"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.logext.rationing.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.logext.rationing.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:logext/root",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:link_reserve",
+              "createevenmorerecipes:link_quota"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ]
+}

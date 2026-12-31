@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:baking",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:meringue_mix"
+    },
+    {
+      "item": "createevenmorerecipes:vanilla_extract"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:vanilla_macaron",
+      "count": 3
+    }
+  ]
+}

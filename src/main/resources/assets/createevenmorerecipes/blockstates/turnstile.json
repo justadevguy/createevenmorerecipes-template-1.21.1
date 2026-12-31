@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,open=false": {
+      "model": "createevenmorerecipes:block/turnstile/closed"
+    },
+    "facing=north,open=true": {
+      "model": "createevenmorerecipes:block/turnstile/open"
+    },
+    "facing=east,open=false": {
+      "model": "createevenmorerecipes:block/turnstile/closed",
+      "y": 90
+    },
+    "facing=east,open=true": {
+      "model": "createevenmorerecipes:block/turnstile/open",
+      "y": 90
+    },
+    "facing=south,open=false": {
+      "model": "createevenmorerecipes:block/turnstile/closed",
+      "y": 180
+    },
+    "facing=south,open=true": {
+      "model": "createevenmorerecipes:block/turnstile/open",
+      "y": 180
+    },
+    "facing=west,open=false": {
+      "model": "createevenmorerecipes:block/turnstile/closed",
+      "y": 270
+    },
+    "facing=west,open=true": {
+      "model": "createevenmorerecipes:block/turnstile/open",
+      "y": 270
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "PTP",
+    "ZTP",
     "GMG",
     "PCP"
   ],
@@ -20,6 +20,9 @@
     },
     "T": {
       "item": "createevenmorerecipes:steel_fluid_tank"
+    },
+    "Z": {
+      "item": "minecraft:copper_ingot"
     }
   },
   "result": {

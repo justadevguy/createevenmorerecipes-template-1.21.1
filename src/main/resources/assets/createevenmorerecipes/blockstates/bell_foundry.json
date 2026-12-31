@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/bell_foundry/block"
+    }
+  }
+}

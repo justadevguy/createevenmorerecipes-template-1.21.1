@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:broiling",
+  "heat_requirement": "heated",
+  "processing_time": 140,
+  "ingredients": [
+    {
+      "item": "minecraft:bread"
+    },
+    {
+      "item": "createevenmorerecipes:beef_patty"
+    },
+    {
+      "item": "createevenmorerecipes:cheese"
+    },
+    {
+      "item": "createevenmorerecipes:onion"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:patty_melt"
+    }
+  ]
+}

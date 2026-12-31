@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BD",
+    "DB"
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:ceramic_tile_block"
+    },
+    "D": {
+      "tag": "c:dyes/blue"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:checkered_ceramic_tiles"
+  }
+}

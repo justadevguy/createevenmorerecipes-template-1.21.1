@@ -66,7 +66,7 @@ public final class RetortTiers {
 
     private RetortTiers() {}
 
-    private static BlockBehaviour.Properties properties(boolean row) {
+    public static BlockBehaviour.Properties properties(boolean row) {
         BlockBehaviour.Properties props = BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(5f, 9f)
             .sound(SoundType.NETHERITE_BLOCK).noOcclusion()
             .lightLevel(state -> state.getValue(CinnabarRetortBlock.LIT) ? 12 : 0);

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,powered=false": {
+      "model": "createevenmorerecipes:block/plunger_detonator"
+    },
+    "facing=north,powered=true": {
+      "model": "createevenmorerecipes:block/plunger_detonator_down"
+    },
+    "facing=east,powered=false": {
+      "model": "createevenmorerecipes:block/plunger_detonator",
+      "y": 90
+    },
+    "facing=east,powered=true": {
+      "model": "createevenmorerecipes:block/plunger_detonator_down",
+      "y": 90
+    },
+    "facing=south,powered=false": {
+      "model": "createevenmorerecipes:block/plunger_detonator",
+      "y": 180
+    },
+    "facing=south,powered=true": {
+      "model": "createevenmorerecipes:block/plunger_detonator_down",
+      "y": 180
+    },
+    "facing=west,powered=false": {
+      "model": "createevenmorerecipes:block/plunger_detonator",
+      "y": 270
+    },
+    "facing=west,powered=true": {
+      "model": "createevenmorerecipes:block/plunger_detonator_down",
+      "y": 270
+    }
+  }
+}

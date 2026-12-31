@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:oil_burner"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.oil_burner.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.oil_burner.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "oil_burner": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:oil_burner"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "oil_burner"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/gas_burner"
+}

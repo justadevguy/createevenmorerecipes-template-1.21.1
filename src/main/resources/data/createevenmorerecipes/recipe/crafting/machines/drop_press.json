@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ATA",
+    "SPS",
+    "AKA"
+  ],
+  "key": {
+    "A": {
+      "tag": "createevenmorerecipes:gated/plates/armour_steel"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "P": {
+      "item": "create:mechanical_press"
+    },
+    "K": {
+      "item": "createevenmorerecipes:armour_steel_casing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:drop_press"
+  }
+}

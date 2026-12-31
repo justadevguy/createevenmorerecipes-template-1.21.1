@@ -1,0 +1,19 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {"tag": "createevenmorerecipes:gated/plates/calloy"},
+    {"tag": "createevenmorerecipes:gated/plates/calloy"},
+    {"tag": "createevenmorerecipes:gated/plates/calloy"},
+    {"tag": "createevenmorerecipes:gated/plates/calloy"},
+    {"tag": "createevenmorerecipes:gated/plates/calloy"},
+    {"tag": "createevenmorerecipes:gated/plates/calloy"},
+    {"tag": "createevenmorerecipes:gated/plates/calloy"},
+    {"tag": "createevenmorerecipes:gated/plates/calloy"},
+    {"tag": "createevenmorerecipes:gated/plates/calloy"}
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:calloy_sheet_block"
+    }
+  ]
+}

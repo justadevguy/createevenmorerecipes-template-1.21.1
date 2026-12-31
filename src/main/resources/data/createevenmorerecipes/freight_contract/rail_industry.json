@@ -1,0 +1,20 @@
+{
+  "level": 5,
+  "vouchers": 80,
+  "reputation": 150,
+  "freight": true,
+  "items": [
+    {
+      "item": "create:brass_casing",
+      "count": 128
+    },
+    {
+      "item": "create:iron_sheet",
+      "count": 256
+    },
+    {
+      "item": "minecraft:coal",
+      "count": 512
+    }
+  ]
+}

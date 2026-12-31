@@ -1,0 +1,38 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "minecraft:clay"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:fine_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:seagrass",
+      "chance": 0.13
+    },
+    {
+      "id": "minecraft:kelp",
+      "chance": 0.1
+    },
+    {
+      "id": "minecraft:lily_pad",
+      "chance": 0.06
+    },
+    {
+      "id": "minecraft:sugar_cane",
+      "chance": 0.06
+    },
+    {
+      "id": "minecraft:sea_pickle",
+      "chance": 0.03
+    },
+    {
+      "id": "createevenmorerecipes:clay_idol",
+      "chance": 0.003
+    }
+  ],
+  "processing_time": 56
+}

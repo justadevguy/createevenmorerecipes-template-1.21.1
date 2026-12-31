@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:iron_blind_rivet_keg"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:iron_blind_rivet",
+    "count": 9
+  }
+}

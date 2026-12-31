@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:simmering",
+  "heat_requirement": "heated",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "createevenmorerecipes:beef_strips"
+    },
+    {
+      "item": "minecraft:potato"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:bone_stock",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:beef_stew"
+    }
+  ]
+}

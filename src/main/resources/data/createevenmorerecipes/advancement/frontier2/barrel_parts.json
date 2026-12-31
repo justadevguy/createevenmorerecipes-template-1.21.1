@@ -1,0 +1,48 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:barrel_stave"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.barrel_parts.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.barrel_parts.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "barrel_stave": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:barrel_stave"
+          }
+        ]
+      }
+    },
+    "iron_hoop": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:iron_hoop"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "barrel_stave"
+    ],
+    [
+      "iron_hoop"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/coopers_bench"
+}

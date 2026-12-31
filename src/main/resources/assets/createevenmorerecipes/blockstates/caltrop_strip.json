@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "on=false": {
+      "model": "createevenmorerecipes:block/caltrop_strip"
+    },
+    "on=true": {
+      "model": "createevenmorerecipes:block/caltrop_strip"
+    }
+  }
+}

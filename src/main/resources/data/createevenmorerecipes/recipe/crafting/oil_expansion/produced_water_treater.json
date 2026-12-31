@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PSP",
+    "WMW",
+    "PTP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "W": {
+      "item": "minecraft:iron_bars"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:produced_water_treater"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "createevenmorerecipes:block/culinary/cake_stand"
+      }
+    },
+    {
+      "when": {
+        "domed": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/culinary/cake_stand_dome"
+      }
+    }
+  ]
+}

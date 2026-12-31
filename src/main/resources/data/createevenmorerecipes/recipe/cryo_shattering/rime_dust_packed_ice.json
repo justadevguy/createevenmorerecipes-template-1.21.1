@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:cryo_shattering",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "minecraft:packed_ice"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rime_dust",
+      "count": 2
+    }
+  ]
+}

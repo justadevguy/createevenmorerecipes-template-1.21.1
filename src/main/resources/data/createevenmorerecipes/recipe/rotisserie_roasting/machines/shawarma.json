@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:rotisserie_roasting",
+  "heat_requirement": "heated",
+  "processing_time": 240,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:marinated_chicken"
+    },
+    {
+      "item": "createevenmorerecipes:curry_powder"
+    },
+    {
+      "item": "createevenmorerecipes:flatbread"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:shawarma",
+      "count": 2
+    }
+  ]
+}

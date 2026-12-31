@@ -1,0 +1,22 @@
+{
+ "actor-unparsed": {
+  "src/main/java/com/more_recipes/even_more_recipes/tiered_fluids/FluidSet.java:tank.get()": 1,
+  "src/main/java/com/more_recipes/even_more_recipes/workshop/vacuum/ItemVacuums.java:machine(tier).block().get()": 1
+ },
+ "adv-coverage": {
+  "adv-cov-CreateEvenMoreRecipes.java": 1,
+  "adv-cov-fluids2": 1,
+  "adv-cov-logistics2": 1,
+  "adv-cov-millworks": 1,
+  "adv-cov-parallel": 1,
+  "adv-cov-supply": 1,
+  "adv-cov-travel": 1
+ },
+ "bal-cost-inversion": {
+  "compressed_bucket_elevator": 1,
+  "compressed_cryosteel_fluid_tank": 1,
+  "compressed_cryosteel_fluid_valve": 1,
+  "compressed_cryosteel_mechanical_pump": 1,
+  "compressed_cryosteel_steam_engine": 1
+ }
+}

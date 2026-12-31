@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "createevenmorerecipes:block/indlog/compressed_racking_bay_side",
+    "north": "createevenmorerecipes:block/indlog/compressed_racking_bay_side",
+    "south": "createevenmorerecipes:block/indlog/compressed_racking_bay_side",
+    "east": "createevenmorerecipes:block/indlog/compressed_racking_bay_side",
+    "west": "createevenmorerecipes:block/indlog/compressed_racking_bay_side",
+    "up": "createevenmorerecipes:block/indlog/compressed_racking_bay_top",
+    "down": "createevenmorerecipes:block/indlog/compressed_racking_bay_top"
+  }
+}

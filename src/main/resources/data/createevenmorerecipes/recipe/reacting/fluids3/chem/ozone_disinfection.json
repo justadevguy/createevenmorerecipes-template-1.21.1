@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:reacting",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:greywater",
+      "amount": 1000
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:ozone",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:potable_water",
+      "amount": 900
+    }
+  ]
+}

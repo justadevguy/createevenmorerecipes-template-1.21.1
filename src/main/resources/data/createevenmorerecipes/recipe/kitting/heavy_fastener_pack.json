@@ -1,0 +1,54 @@
+{
+  "type": "createevenmorerecipes:kitting",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/lock_washers/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/lock_washers/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/lock_washers/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/lock_washers/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/screws/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/screws/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/screws/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/screws/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/hex_nuts/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/hex_nuts/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/hex_nuts/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/hex_nuts/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/blind_rivets/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/blind_rivets/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:heavy_fastener_pack",
+      "count": 1
+    }
+  ]
+}

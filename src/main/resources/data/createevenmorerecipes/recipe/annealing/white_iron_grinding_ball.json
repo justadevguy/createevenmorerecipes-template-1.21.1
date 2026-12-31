@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:annealing",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/white_iron"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:white_iron_grinding_ball",
+      "count": 4
+    }
+  ],
+  "processing_time": 80
+}

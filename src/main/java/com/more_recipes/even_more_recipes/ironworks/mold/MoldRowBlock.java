@@ -4,6 +4,7 @@ import java.util.function.Supplier;
 
 import com.more_recipes.even_more_recipes.parallel.ParallelTier;
 import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachine;
+import com.more_recipes.even_more_recipes.util.Rotations;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlock;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
@@ -19,6 +20,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -50,6 +52,11 @@ public class MoldRowBlock extends WorkshopMachineBlock<MoldRowBlockEntity> {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder.add(HORIZONTAL_AXIS));
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, Rotation rotation) {
+        return Rotations.axis(state, HORIZONTAL_AXIS, rotation);
     }
 
     @Override

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/exposed_weathering_steel_sheeting_slab"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/exposed_weathering_steel_sheeting"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/exposed_weathering_steel_sheeting_slab_top"
+    }
+  }
+}

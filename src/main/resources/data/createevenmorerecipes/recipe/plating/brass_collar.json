@@ -1,0 +1,42 @@
+{
+  "type": "createevenmorerecipes:plating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "c:collars/brass"
+    },
+    {
+      "tag": "c:collars/brass"
+    },
+    {
+      "tag": "c:collars/brass"
+    },
+    {
+      "tag": "c:collars/brass"
+    },
+    {
+      "tag": "c:collars/brass"
+    },
+    {
+      "tag": "c:collars/brass"
+    },
+    {
+      "tag": "c:collars/brass"
+    },
+    {
+      "tag": "c:collars/brass"
+    },
+    {
+      "tag": "c:nuggets/zinc"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:brass_collar",
+      "count": 8,
+      "components": {
+        "createevenmorerecipes:plated": true
+      }
+    }
+  ]
+}

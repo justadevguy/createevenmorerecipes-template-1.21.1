@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CB",
+    "BC"
+  ],
+  "key": {
+    "C": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "B": {
+      "item": "minecraft:bricks"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:refractory_drum_casing",
+    "count": 4
+  }
+}

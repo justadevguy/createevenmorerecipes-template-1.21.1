@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:butchering",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:dried_kelp"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:sausage_casing",
+      "count": 2
+    }
+  ]
+}

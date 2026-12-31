@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:pressure_washer"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluid5.pressure_washer.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluid5.pressure_washer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fluid5/membrane_press",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:pressure_washer"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

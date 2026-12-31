@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lagged=false": {
+      "model": "createevenmorerecipes:block/fluid_industry/compressed_thermal_oil_heater"
+    },
+    "lagged=true": {
+      "model": "createevenmorerecipes:block/fluid_industry/compressed_thermal_oil_heater_lagged"
+    }
+  }
+}

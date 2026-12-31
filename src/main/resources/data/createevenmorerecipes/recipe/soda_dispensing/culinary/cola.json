@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:soda_dispensing",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:caramel"
+    },
+    {
+      "item": "createevenmorerecipes:vanilla_extract"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sparkling_water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cola",
+      "amount": 250
+    }
+  ]
+}

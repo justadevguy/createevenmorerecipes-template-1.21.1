@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:simmering",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:raw_ravioli"
+    },
+    {
+      "item": "createevenmorerecipes:tomato_sauce"
+    },
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ravioli"
+    }
+  ]
+}

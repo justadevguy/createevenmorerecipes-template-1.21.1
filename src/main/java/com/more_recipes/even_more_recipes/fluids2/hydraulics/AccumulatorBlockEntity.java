@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.fluids2.hydraulics;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.fluids2.Fluids2;
+import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -35,7 +36,7 @@ public class AccumulatorBlockEntity extends SmartBlockEntity implements IHaveGog
                 sendData();
         }
     };
-    private final IFluidHandler fluidHandler = new HydraulicFluids.FillOnly(tank);
+    private final IFluidHandler fluidHandler = OneTankFluidHandler.fillOnly(tank);
 
     public AccumulatorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);

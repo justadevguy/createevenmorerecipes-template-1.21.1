@@ -1,0 +1,73 @@
+{
+  "variants": {
+    "facing=north,status=idle": {
+      "model": "createevenmorerecipes:block/casing_expansion/titanium_packager_drive"
+    },
+    "facing=north,status=unlinked": {
+      "model": "createevenmorerecipes:block/casing_expansion/titanium_packager_drive"
+    },
+    "facing=north,status=linked": {
+      "model": "createevenmorerecipes:block/casing_expansion/titanium_packager_drive"
+    },
+    "facing=east,status=idle": {
+      "model": "createevenmorerecipes:block/casing_expansion/titanium_packager_drive",
+      "y": 90
+    },
+    "facing=east,status=unlinked": {
+      "model": "createevenmorerecipes:block/casing_expansion/titanium_packager_drive",
+      "y": 90
+    },
+    "facing=east,status=linked": {
+      "model": "createevenmorerecipes:block/casing_expansion/titanium_packager_drive",
+      "y": 90
+    },
+    "facing=south,status=idle": {
+      "model": "createevenmorerecipes:block/casing_expansion/titanium_packager_drive",
+      "y": 180
+    },
+    "facing=south,status=unlinked": {
+      "model": "createevenmorerecipes:block/casing_expansion/titanium_packager_drive",
+      "y": 180
+    },
+    "facing=south,status=linked": {
+      "model": "createevenmorerecipes:block/casing_expansion/titanium_packager_drive",
+      "y": 180
+    },
+    "facing=west,status=idle": {
+      "model": "createevenmorerecipes:block/casing_expansion/titanium_packager_drive",
+      "y": 270
+    },
+    "facing=west,status=unlinked": {
+      "model": "createevenmorerecipes:block/casing_expansion/titanium_packager_drive",
+      "y": 270
+    },
+    "facing=west,status=linked": {
+      "model": "createevenmorerecipes:block/casing_expansion/titanium_packager_drive",
+      "y": 270
+    },
+    "facing=up,status=idle": {
+      "model": "createevenmorerecipes:block/casing_expansion/titanium_packager_drive",
+      "x": -90
+    },
+    "facing=up,status=unlinked": {
+      "model": "createevenmorerecipes:block/casing_expansion/titanium_packager_drive",
+      "x": -90
+    },
+    "facing=up,status=linked": {
+      "model": "createevenmorerecipes:block/casing_expansion/titanium_packager_drive",
+      "x": -90
+    },
+    "facing=down,status=idle": {
+      "model": "createevenmorerecipes:block/casing_expansion/titanium_packager_drive",
+      "x": 90
+    },
+    "facing=down,status=unlinked": {
+      "model": "createevenmorerecipes:block/casing_expansion/titanium_packager_drive",
+      "x": 90
+    },
+    "facing=down,status=linked": {
+      "model": "createevenmorerecipes:block/casing_expansion/titanium_packager_drive",
+      "x": 90
+    }
+  }
+}

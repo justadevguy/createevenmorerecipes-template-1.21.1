@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PCP",
+    "SBS",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/piston_rings/steel"
+    },
+    "C": {
+      "tag": "createevenmorerecipes:gated/collars/steel"
+    },
+    "S": {
+      "item": "minecraft:slime_ball"
+    },
+    "B": {
+      "item": "createevenmorerecipes:steel_ball_bearing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:seal_kit"
+  }
+}

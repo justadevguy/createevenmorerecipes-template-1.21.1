@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,strength=1": {
+      "model": "createevenmorerecipes:block/angled_launch_pad"
+    },
+    "facing=north,strength=2": {
+      "model": "createevenmorerecipes:block/angled_launch_pad"
+    },
+    "facing=north,strength=3": {
+      "model": "createevenmorerecipes:block/angled_launch_pad"
+    },
+    "facing=east,strength=1": {
+      "model": "createevenmorerecipes:block/angled_launch_pad",
+      "y": 90
+    },
+    "facing=east,strength=2": {
+      "model": "createevenmorerecipes:block/angled_launch_pad",
+      "y": 90
+    },
+    "facing=east,strength=3": {
+      "model": "createevenmorerecipes:block/angled_launch_pad",
+      "y": 90
+    },
+    "facing=south,strength=1": {
+      "model": "createevenmorerecipes:block/angled_launch_pad",
+      "y": 180
+    },
+    "facing=south,strength=2": {
+      "model": "createevenmorerecipes:block/angled_launch_pad",
+      "y": 180
+    },
+    "facing=south,strength=3": {
+      "model": "createevenmorerecipes:block/angled_launch_pad",
+      "y": 180
+    },
+    "facing=west,strength=1": {
+      "model": "createevenmorerecipes:block/angled_launch_pad",
+      "y": 270
+    },
+    "facing=west,strength=2": {
+      "model": "createevenmorerecipes:block/angled_launch_pad",
+      "y": 270
+    },
+    "facing=west,strength=3": {
+      "model": "createevenmorerecipes:block/angled_launch_pad",
+      "y": 270
+    }
+  }
+}

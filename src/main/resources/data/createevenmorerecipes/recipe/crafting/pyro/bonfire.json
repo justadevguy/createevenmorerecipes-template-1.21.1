@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BLB",
+    "LPL",
+    "CCC"
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:pitch_brand"
+    },
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "P": {
+      "item": "createevenmorerecipes:fire_pit"
+    },
+    "C": {
+      "item": "minecraft:cobblestone"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:bonfire"
+  }
+}

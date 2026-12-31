@@ -1,0 +1,68 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:bread_basket"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.baker_decor.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.baker_decor.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "bread_basket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bread_basket"
+          }
+        ]
+      }
+    },
+    "bakers_rack": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bakers_rack"
+          }
+        ]
+      }
+    },
+    "flour_sack": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:flour_sack"
+          }
+        ]
+      }
+    },
+    "pastry_shelf": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pastry_shelf"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bread_basket",
+      "bakers_rack",
+      "flour_sack",
+      "pastry_shelf"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/dining_decor"
+}

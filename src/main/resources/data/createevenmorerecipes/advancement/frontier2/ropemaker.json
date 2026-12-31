@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:rope_coil"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.ropemaker.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.ropemaker.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "rope_coil": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:rope_coil",
+            "count": {
+              "min": 64
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "rope_coil"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/rope_goods"
+}

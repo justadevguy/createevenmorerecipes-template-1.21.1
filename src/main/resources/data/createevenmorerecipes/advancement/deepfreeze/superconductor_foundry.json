@@ -1,0 +1,32 @@
+{
+  "parent": "createevenmorerecipes:deepfreeze/superconducting_magnet",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:superconductor_foundry_controller"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.superconductor_foundry.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.superconductor_foundry.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:superconductor_foundry_controller"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

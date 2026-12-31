@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "createevenmorerecipes:block/multiblocks/superconductor_casing",
+    "front": "createevenmorerecipes:block/multiblocks/superconductor_foundry_controller_formed",
+    "side": "createevenmorerecipes:block/multiblocks/superconductor_casing"
+  }
+}

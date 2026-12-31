@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:sourdough",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:sourdough_dough"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bagel_dough"
+    }
+  ]
+}

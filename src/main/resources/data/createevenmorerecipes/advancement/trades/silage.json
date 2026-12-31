@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:silage"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.silage.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.silage.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "silage": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:silage"
+          }
+        ]
+      }
+    },
+    "silage_bale": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:silage_bale"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "silage",
+      "silage_bale"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/silage_clamp"
+}

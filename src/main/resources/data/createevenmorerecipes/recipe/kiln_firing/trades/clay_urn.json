@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:kiln_firing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:unfired_urn"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:clay_urn"
+    }
+  ],
+  "processing_time": 100
+}

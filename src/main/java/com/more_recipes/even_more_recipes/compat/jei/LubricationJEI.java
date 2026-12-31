@@ -44,6 +44,9 @@ public final class LubricationJEI {
         // Fluids have no bucket: the page is on the fluid itself.
         registration.addIngredientInfo(new FluidStack(LubricationFluids.SYNTHETIC_LUBRICANT.source().get(), 1000),
             NeoForgeTypes.FLUID_STACK, Component.translatable(KEY + "synthetic_lubricant"));
+        registration.addIngredientInfo(new FluidStack(
+            com.more_recipes.even_more_recipes.booster.BoosterFluids.PERFLUORO_OIL.source().get(), 1000),
+            NeoForgeTypes.FLUID_STACK, Component.translatable(KEY + "perfluoro_oil"));
         registration.addIngredientInfo(new FluidStack(LubricationFluids.SPENT_OIL.source().get(), 1000),
             NeoForgeTypes.FLUID_STACK, Component.translatable(KEY + "spent_oil"));
 

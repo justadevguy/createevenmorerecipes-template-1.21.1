@@ -43,8 +43,14 @@ public final class MachineUpgradeState {
     private final List<Entry> entries = new ArrayList<>(2);
     private float speedFactor = 1;
     private float stressFactor = 1;
+    /** Servo Kits: multiplier on the machine's minimum RPM; Governor Kits: speed (RPM) progress is capped at, 0 = none. */
+    private float minRpmFactor = 1;
+    private float speedCap;
+    private float yieldFactor = 1;
     /** Bit {@code 1 << effect.ordinal()} per {@link CrystalEffect} some fitted crystal gives (Prismatic counted); see {@link #recompute}. */
     private int effectMask;
+    /** A Seal Kit is fitted (see {@link #recompute}). */
+    private boolean sealed;
 
     // Flywheel (server, saved with the list): momentum left in ticks, ticks of continuous running since the last stop,
     // and the last speed (RPM, absolute value) the machine ran at. Never generates stress or rotation.
@@ -74,6 +80,21 @@ public final class MachineUpgradeState {
         return stressFactor;
     }
 
+    /** Multiplier on the machine's minimum RPM of all fitted Servo Kits (1 = none fitted). */
+    public float minRpmFactor() {
+        return minRpmFactor;
+    }
+
+    /** The speed in RPM a fitted Governor Kit caps progress at, 0 if none. */
+    public float speedCap() {
+        return speedCap;
+    }
+
+    /** Multiplier on the chance of by-products of all fitted upgrades (never used on a recipe that gives metal). */
+    public float yieldFactor() {
+        return yieldFactor;
+    }
+
     /** Slots for the non-crystal kinds. */
     public int capacity() {
         return machine.isCompressed() ? 2 : 1;
@@ -90,9 +111,11 @@ public final class MachineUpgradeState {
      */
     public @Nullable Refusal check(MachineUpgradeItem item) {
         boolean crystal = item.kind() == MachineUpgradeItem.Kind.CRYSTAL;
+        if (isAttachment(item.kind()))
+            return has(item.kind()) ? Refusal.DUPLICATE : null;
         int used = 0;
         for (Entry entry : entries) {
-            if ((entry.item.kind() == MachineUpgradeItem.Kind.CRYSTAL) != crystal)
+            if ((entry.item.kind() == MachineUpgradeItem.Kind.CRYSTAL) != crystal || isAttachment(entry.item.kind()))
                 continue;
             used++;
             if (crystal ? entry.item == item : entry.item.kind() == item.kind())
@@ -101,6 +124,18 @@ public final class MachineUpgradeState {
         if (used >= (crystal ? crystalCapacity() : capacity()))
             return Refusal.FULL;
         return null;
+    }
+
+    /** Sifter attachments sit beside the other upgrades: one of each, on top of the capacity. */
+    private static boolean isAttachment(MachineUpgradeItem.Kind kind) {
+        return kind == MachineUpgradeItem.Kind.OILER || kind == MachineUpgradeItem.Kind.MENDER;
+    }
+
+    public boolean has(MachineUpgradeItem.Kind kind) {
+        for (Entry entry : entries)
+            if (entry.item.kind() == kind)
+                return true;
+        return false;
     }
 
     /**
@@ -162,11 +197,17 @@ public final class MachineUpgradeState {
     }
 
     private void recompute() {
-        float speed = 1, stress = 1;
+        float speed = 1, stress = 1, minRpm = 1, cap = 0, yield = 1;
         int mask = 0;
+        boolean seal = false;
         for (Entry entry : entries) {
+            seal |= entry.item.kind() == MachineUpgradeItem.Kind.SEAL;
             speed *= entry.item.speedFactor();
             stress *= entry.item.stressFactor();
+            minRpm *= entry.item.minRpmFactor();
+            yield *= entry.item.yieldFactor();
+            if (entry.item.speedCap() > 0)
+                cap = cap == 0 ? entry.item.speedCap() : Math.min(cap, entry.item.speedCap());
             if (entry.item instanceof TuningCrystalItem crystal)
                 for (CrystalEffect effect : CrystalEffect.values())
                     if (crystal.effect().provides(effect))
@@ -174,7 +215,16 @@ public final class MachineUpgradeState {
         }
         speedFactor = speed;
         stressFactor = stress;
+        minRpmFactor = minRpm;
+        yieldFactor = yield;
+        speedCap = cap;
         effectMask = mask;
+        sealed = seal;
+    }
+
+    /** Whether a Seal Kit is fitted: the machine draws no stress while it has nothing to do. */
+    public boolean hasSeal() {
+        return sealed;
     }
 
     // ---- Flywheel -----------------------------------------------------------------------------------------------
@@ -354,17 +404,32 @@ public final class MachineUpgradeState {
             Component effect = switch (item.kind()) {
                 case BEARING -> Component.translatable("createevenmorerecipes.upgrade.goggles.bearing",
                     percent(item.stressFactor()));
-                case GEARSET -> Component.translatable("createevenmorerecipes.upgrade.goggles.gearset",
+                case SPECIAL -> item.minRpmFactor() == 1 ? Component.translatable("createevenmorerecipes.upgrade.goggles.gearset",
+                    percent(item.speedFactor()), percent(item.stressFactor())) : Component.translatable("createevenmorerecipes.upgrade.goggles.motor",
+                    percent(item.speedFactor()), percent(item.stressFactor()), Math.round(item.minRpmFactor() * 100));
+                case GEARSET, LENS -> Component.translatable("createevenmorerecipes.upgrade.goggles.gearset",
                     percent(item.speedFactor()), percent(item.stressFactor()));
                 case LOADER -> Component.translatable(item.pulls() ? "createevenmorerecipes.upgrade.goggles.loader_pull"
                     : "createevenmorerecipes.upgrade.goggles.loader", item.pushPerPulse(), MachineUpgradeItem.PULL_PER_PULSE,
                     entry.face.getName());
                 case FLYWHEEL -> Component.translatable("createevenmorerecipes.upgrade.goggles.flywheel", flywheelPercent());
+                case SEAL -> Component.translatable("createevenmorerecipes.upgrade.goggles.seal");
                 case CRYSTAL -> Component.translatable("createevenmorerecipes.upgrade.goggles.crystal", item.getDescription());
+                case SERVO -> Component.translatable("createevenmorerecipes.upgrade.goggles.servo",
+                    Math.round(item.minRpmFactor() * 100), percent(item.stressFactor()));
+                case MOTOR -> Component.translatable("createevenmorerecipes.upgrade.goggles.motor",
+                    percent(item.speedFactor()), percent(item.stressFactor()), Math.round(item.minRpmFactor() * 100));
+                case OILER -> Component.translatable("createevenmorerecipes.upgrade.goggles.oiler");
+                case MENDER -> Component.translatable("createevenmorerecipes.upgrade.goggles.mender");
+                case GOVERNOR -> Component.translatable("createevenmorerecipes.upgrade.goggles.governor",
+                    Math.round(item.speedCap()), percent(item.stressFactor()));
             };
             tooltip.add(Component.literal("    ").append(item.getDescription().copy().withStyle(ChatFormatting.AQUA))
                 .append(Component.literal(": ").withStyle(ChatFormatting.DARK_GRAY))
                 .append(effect.copy().withStyle(ChatFormatting.GRAY)));
+            if (item.yieldFactor() != 1)
+                tooltip.add(Component.literal("      ").append(Component.translatable("createevenmorerecipes.upgrade.goggles.yield",
+                    percent(item.yieldFactor())).withStyle(ChatFormatting.GRAY)));
         }
     }
 

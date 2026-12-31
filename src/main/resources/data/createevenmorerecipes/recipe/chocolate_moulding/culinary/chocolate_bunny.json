@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:chocolate_moulding",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:sculpture_mould"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:tempered_milk_chocolate",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:chocolate_bunny"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:steel_fluid_valve"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/stainless_steel"
+    },
+    {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/stainless_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/stainless_steel"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:stainless_steel_fluid_valve"
+  }
+}

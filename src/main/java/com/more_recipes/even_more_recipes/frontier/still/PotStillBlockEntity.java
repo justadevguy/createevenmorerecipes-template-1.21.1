@@ -1,11 +1,15 @@
 package com.more_recipes.even_more_recipes.frontier.still;
 
+import com.more_recipes.even_more_recipes.util.OutputOnlyItemHandler;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import java.util.ArrayList;
 import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.frontier.FrontierTier;
 import com.more_recipes.even_more_recipes.frontier.FrontierAdvancements;
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander;
 import com.more_recipes.even_more_recipes.ore_processing.ProcessingOutputs;
@@ -30,6 +34,7 @@ import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import com.more_recipes.even_more_recipes.util.ThreeTankFluidHandler;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
@@ -68,13 +73,14 @@ public class PotStillBlockEntity extends SmartBlockEntity implements CompressedM
     public enum State { IDLE, RUNNING, STALLED, NEEDS_HEAT }
 
     // Assigned after super(): nothing here may be needed by Create's constructor.
-    private final boolean compressed;
+    private final FrontierTier tier;
+    private final CompressionTier compressionTier;
     public final FluidTank input;
     public final FluidTank outputA;
     public final FluidTank outputB;
     public final ItemStackHandler outputInv;
-    private final IFluidHandler fluidHandler = new StillFluidHandler();
-    private final IItemHandler itemHandler = new StillItems();
+    private final IFluidHandler fluidHandler;
+    private final IItemHandler itemHandler;
 
     private float progress;
     private int recipeTime;
@@ -88,20 +94,32 @@ public class PotStillBlockEntity extends SmartBlockEntity implements CompressedM
     private boolean recheck = true;
     private @Nullable PotDistillingRecipe lastRecipe;
 
-    public PotStillBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
+    public PotStillBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, FrontierTier tier) {
         super(type, pos, state);
-        this.compressed = compressed;
+        this.tier = tier;
+        this.compressionTier = WorkshopMachines.tierOf(tier.isCompressed(), state);
         setLazyTickRate(10);
-        int capacity = compressed ? COMPRESSED_TANK_CAPACITY : TANK_CAPACITY;
+        int capacity = switch (tier) {
+            case BASE -> TANK_CAPACITY;
+            case CALLOY -> TANK_CAPACITY * 4;
+            case COMPRESSED -> COMPRESSED_TANK_CAPACITY * (compressionTier == CompressionTier.SUPER ? CompressionTier.SUPER_TANK_FACTOR : 1);
+        };
         input = tank(capacity, true);
         outputA = tank(capacity, false);
         outputB = tank(capacity, false);
-        outputInv = new ItemStackHandler(compressed ? COMPRESSED_OUTPUT_SLOTS : OUTPUT_SLOTS) {
+        fluidHandler = new ThreeTankFluidHandler(input, outputA, outputB, this::isRecipeFluid);
+        int outSlots = switch (tier) {
+            case BASE -> OUTPUT_SLOTS;
+            case CALLOY -> 12;
+            case COMPRESSED -> COMPRESSED_OUTPUT_SLOTS * (compressionTier == CompressionTier.SUPER ? CompressionTier.SUPER_SLOT_FACTOR : 1);
+        };
+        outputInv = new ItemStackHandler(outSlots) {
             @Override
             protected void onContentsChanged(int slot) {
                 markDirty();
             }
         };
+        itemHandler = new OutputOnlyItemHandler(outputInv);
     }
 
     private FluidTank tank(int capacity, boolean isInput) {
@@ -120,7 +138,12 @@ public class PotStillBlockEntity extends SmartBlockEntity implements CompressedM
 
     @Override
     public boolean isCompressed() {
-        return compressed;
+        return tier.isCompressed();
+    }
+
+    @Override
+    public CompressionTier compressionTier() {
+        return compressionTier;
     }
 
     public IFluidHandler fluidHandler() {
@@ -209,9 +232,15 @@ public class PotStillBlockEntity extends SmartBlockEntity implements CompressedM
         }
 
         int time = recipe.time();
-        if (progress < time)
-            progress = Math.min(time, progress + (compressed ? SPEED_MULTIPLIER : 1)
+        if (progress < time) {
+            float speed = switch (tier) {
+                case BASE -> 1f;
+                case CALLOY -> 1.5f;
+                case COMPRESSED -> compressionTier.speedFactor();
+            };
+            progress = Math.min(time, progress + speed
                 * com.more_recipes.even_more_recipes.fluids.coil.CondensingCoils.speed(level, worldPosition));
+        }
         if (progress < time) {
             setFlags(false, false, true);
             return;
@@ -314,7 +343,11 @@ public class PotStillBlockEntity extends SmartBlockEntity implements CompressedM
     /** Runs the recipe as often as the input and the output room allow (once, or up to 16 times compressed). */
     private int complete(PotDistillingRecipe recipe) {
         int runs = 0;
-        int max = compressed ? COMPRESSED_RUNS : 1;
+        int max = switch (tier) {
+            case BASE -> 1;
+            case CALLOY -> 4;
+            case COMPRESSED -> COMPRESSED_RUNS * (compressionTier == CompressionTier.SUPER ? CompressionTier.SUPER_BATCH_FACTOR : 1);
+        };
         while (runs < max && recipe.matchesFluid(input.getFluid())) {
             List<ItemStack> items = new ArrayList<>(recipe.rollResults(level.random));
             FluidStack[] fluids = ProcessingOutputs.routeFluids(outputA, outputB,
@@ -390,6 +423,7 @@ public class PotStillBlockEntity extends SmartBlockEntity implements CompressedM
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
+        compressionTier.addGoggleLine(tooltip);
         tooltip.add(line(Component.translatable("createevenmorerecipes.pot_still.state",
             Component.translatable("createevenmorerecipes.pot_still.state." + state().name().toLowerCase())
                 .withStyle(stateColour())), ChatFormatting.GRAY));
@@ -426,102 +460,4 @@ public class PotStillBlockEntity extends SmartBlockEntity implements CompressedM
     }
 
     // ---- Capabilities -------------------------------------------------------------------------------------------
-
-    /** Three tanks: [0] input, [1] and [2] outputs. */
-    private class StillFluidHandler implements IFluidHandler {
-
-        private boolean accepts(FluidStack stack) {
-            if (stack.isEmpty())
-                return false;
-            if (!input.isEmpty())
-                return FluidStack.isSameFluidSameComponents(input.getFluid(), stack);
-            return isRecipeFluid(stack);
-        }
-
-        /** Input the Still can't use (no recipe takes it, e.g. after a reload) can be drained so it never jams. */
-        private boolean inputStuck() {
-            return !input.isEmpty() && !isRecipeFluid(input.getFluid());
-        }
-
-        @Override
-        public int getTanks() {
-            return 3;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int tank) {
-            return tank == 0 ? input.getFluid() : tank == 1 ? outputA.getFluid() : outputB.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int tank) {
-            return input.getCapacity();
-        }
-
-        @Override
-        public boolean isFluidValid(int tank, FluidStack stack) {
-            return tank == 0 && accepts(stack);
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return accepts(resource) ? input.fill(resource, action) : 0;
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            if (resource.isEmpty())
-                return FluidStack.EMPTY;
-            for (FluidTank tank : new FluidTank[] {outputA, outputB}) {
-                FluidStack drained = tank.drain(resource, action);
-                if (!drained.isEmpty())
-                    return drained;
-            }
-            return inputStuck() ? input.drain(resource, action) : FluidStack.EMPTY;
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            for (FluidTank tank : new FluidTank[] {outputA, outputB}) {
-                FluidStack drained = tank.drain(maxDrain, action);
-                if (!drained.isEmpty())
-                    return drained;
-            }
-            return inputStuck() ? input.drain(maxDrain, action) : FluidStack.EMPTY;
-        }
-    }
-
-    /** The output buffer: extract only. */
-    private class StillItems implements IItemHandler {
-
-        @Override
-        public int getSlots() {
-            return outputInv.getSlots();
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return outputInv.getStackInSlot(slot);
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return stack;
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return outputInv.extractItem(slot, amount, simulate);
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return outputInv.getSlotLimit(slot);
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return false;
-        }
-    }
 }

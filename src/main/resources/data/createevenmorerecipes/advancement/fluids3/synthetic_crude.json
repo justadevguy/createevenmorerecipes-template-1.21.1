@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:synthetic_crude_bucket"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids3.synthetic_crude.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids3.synthetic_crude.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "synthetic_crude_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:synthetic_crude_bucket"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "synthetic_crude_bucket"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids3/gasifier"
+}

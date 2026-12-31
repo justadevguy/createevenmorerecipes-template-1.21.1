@@ -1,0 +1,18 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "minecraft:copper_block"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_beeswax",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:waxed_copper_block"
+    }
+  ]
+}

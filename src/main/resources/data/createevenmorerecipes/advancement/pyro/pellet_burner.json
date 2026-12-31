@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:pellet_burner"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.pellet_burner.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.pellet_burner.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "pellet_burner": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:pellet_burner"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pellet_burner"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/fire_mechanism"
+}

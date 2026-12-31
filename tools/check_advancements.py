@@ -164,6 +164,10 @@ def run(ctx):
                     if bid not in covered:
                         be_by_pkg.setdefault(pkg, set()).add(bid)
 
+    for bid, path in ctx.kit_blocks().items():
+        if bid not in covered:
+            be_by_pkg.setdefault(path.split("even_more_recipes/", 1)[-1].split("/", 1)[0], set()).add(bid)
+
     for pkg, bids in sorted(be_by_pkg.items()):
         sample = ", ".join(sorted(bids)[:5])
         ctx.warn("adv-coverage", "%s: %d BE block(s) not referenced by any advancement (e.g. %s)"

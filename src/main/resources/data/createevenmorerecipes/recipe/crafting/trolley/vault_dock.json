@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:titanium_loading_station"
+    },
+    {
+      "item": "create:item_vault"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:vault_dock"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CCC",
+    "CRC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:cobblestone"
+    },
+    "R": {
+      "item": "createevenmorerecipes:rime_dust"
+    }
+  },
+  "result": {
+    "count": 8,
+    "id": "createevenmorerecipes:frosted_cobble"
+  }
+}

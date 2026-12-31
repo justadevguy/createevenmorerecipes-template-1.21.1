@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:iron_shim_keg"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:iron_shim",
+    "count": 9
+  }
+}

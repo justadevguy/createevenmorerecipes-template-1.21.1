@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ESE",
+    "STS",
+    "ESE"
+  ],
+  "key": {
+    "E": {
+      "item": "createevenmorerecipes:composite_end_fitting"
+    },
+    "S": {
+      "item": "createevenmorerecipes:composite_tank_shell"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:composite_tank"
+  }
+}

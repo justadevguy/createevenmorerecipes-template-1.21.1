@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:wax_press"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.wax_press.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.wax_press.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "wax_press": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:wax_press"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "wax_press"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

@@ -13,6 +13,10 @@
       "id": "create:copper_nugget",
       "count": 2,
       "chance": 0.75
+    },
+    {
+      "id": "createevenmorerecipes:gravel_tailings",
+      "chance": 0.2
     }
   ],
   "processing_time": 48

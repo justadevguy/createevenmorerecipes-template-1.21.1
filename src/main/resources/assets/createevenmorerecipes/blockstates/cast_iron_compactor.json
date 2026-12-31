@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_compactor"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_compactor",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_compactor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_compactor",
+      "y": 270
+    }
+  }
+}

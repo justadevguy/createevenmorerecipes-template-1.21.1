@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#c:sprockets/iron",
+    "#c:sprockets/brass",
+    "#c:sprockets/bronze",
+    "#c:sprockets/cast_iron",
+    "#c:sprockets/steel",
+    "#c:sprockets/stainless_steel",
+    "#c:sprockets/titanium",
+    "#c:sprockets/carbon_steel",
+    "#c:sprockets/cryosteel"
+  ]
+}

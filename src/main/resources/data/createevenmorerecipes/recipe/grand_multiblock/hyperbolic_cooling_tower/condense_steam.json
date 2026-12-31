@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "hyperbolic_cooling_tower",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:geothermal_steam",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "processing_time": 80,
+  "heat_requirement": "none"
+}

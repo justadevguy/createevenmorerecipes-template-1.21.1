@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "createevenmorerecipes:block/multiblocks/fractionation_shell",
+    "front": "createevenmorerecipes:block/multiblocks/fractionation_column_controller_active",
+    "side": "createevenmorerecipes:block/multiblocks/fractionation_shell"
+  }
+}

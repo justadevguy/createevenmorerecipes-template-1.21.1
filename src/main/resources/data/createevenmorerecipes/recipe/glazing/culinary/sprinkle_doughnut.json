@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:glazing",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:doughnut"
+    },
+    {
+      "item": "createevenmorerecipes:sprinkles"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sugar_glaze",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:sprinkle_doughnut"
+    }
+  ]
+}

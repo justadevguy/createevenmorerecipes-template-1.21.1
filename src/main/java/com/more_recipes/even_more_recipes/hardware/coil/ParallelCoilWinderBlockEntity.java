@@ -11,7 +11,7 @@ import com.more_recipes.even_more_recipes.parallel.ParallelTier;
 import com.more_recipes.even_more_recipes.parallel.routing.LaneRoute;
 import com.more_recipes.even_more_recipes.parallel.routing.LaneRoutes;
 import com.more_recipes.even_more_recipes.parallel.routing.PackageProcessing;
-import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachine;
+import com.more_recipes.even_more_recipes.parallel.routing.MasterRoutedMachine;
 import com.simibubi.create.content.logistics.box.PackageItem;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipeParams;
 
@@ -39,7 +39,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * ({@link PackageProcessing#stroke}), and the repacked package(s), addressed by the route, land in the output buffer.
  * Like every winder it stalls, keeping its progress, while the output buffer has no room.
  */
-public class ParallelCoilWinderBlockEntity extends CoilWinderBlockEntity implements RoutedMachine {
+public class ParallelCoilWinderBlockEntity extends CoilWinderBlockEntity implements MasterRoutedMachine<ParallelCoilWinderBlockEntity> {
 
     private static CoilingRecipe job;
     private static RecipeHolder<CoilingRecipe> jobHolder;
@@ -70,7 +70,8 @@ public class ParallelCoilWinderBlockEntity extends CoilWinderBlockEntity impleme
     }
 
     /** The master's block entity (this one for the master), or null while it isn't there. */
-    private @Nullable ParallelCoilWinderBlockEntity master() {
+    @Override
+    public @Nullable ParallelCoilWinderBlockEntity master() {
         if (!isLane())
             return this;
         return level != null && level.getBlockEntity(masterPos()) instanceof ParallelCoilWinderBlockEntity m ? m : null;
@@ -324,7 +325,8 @@ public class ParallelCoilWinderBlockEntity extends CoilWinderBlockEntity impleme
     // ---- Routes ---------------------------------------------------------------------------------------------------
 
     /** Created lazily: Create calls into this before subclass fields are initialised. */
-    private LaneRoutes routes() {
+    @Override
+    public LaneRoutes routes() {
         if (routes == null)
             routes = new LaneRoutes(LaneBasins.LANES);
         return routes;
@@ -338,21 +340,6 @@ public class ParallelCoilWinderBlockEntity extends CoilWinderBlockEntity impleme
     @Override
     public int routeCount() {
         return LaneBasins.LANES;
-    }
-
-    @Override
-    public LaneRoute route(int index) {
-        ParallelCoilWinderBlockEntity master = master();
-        return master == null ? LaneRoute.EMPTY : master.routes().get(index);
-    }
-
-    @Override
-    public void setRoute(int index, LaneRoute route) {
-        ParallelCoilWinderBlockEntity master = master();
-        if (master == null)
-            return;
-        master.routes().set(index, route);
-        master.notifyUpdate();
     }
 
     @Override

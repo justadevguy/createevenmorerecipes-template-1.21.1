@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BCB",
+    "CMC",
+    "BCB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bricks"
+    },
+    "C": {
+      "tag": "c:plates/copper"
+    },
+    "M": {
+      "item": "createevenmorerecipes:fire_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:heat_conduit",
+    "count": 8
+  }
+}

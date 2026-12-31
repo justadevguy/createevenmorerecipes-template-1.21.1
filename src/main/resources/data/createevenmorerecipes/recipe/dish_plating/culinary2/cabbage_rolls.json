@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:dish_plating",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dinner_plate"
+    },
+    {
+      "item": "createevenmorerecipes:cabbage"
+    },
+    {
+      "item": "createevenmorerecipes:cabbage"
+    },
+    {
+      "item": "createevenmorerecipes:cooked_rice"
+    },
+    {
+      "item": "createevenmorerecipes:tomato_sauce"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cabbage_rolls"
+    }
+  ]
+}

@@ -10,6 +10,14 @@
   },
   "results": [
     {
+      "id": "createevenmorerecipes:earthworm",
+      "chance": 0.03
+    },
+    {
+      "id": "createevenmorerecipes:grub",
+      "chance": 0.03
+    },
+    {
       "id": "minecraft:spruce_sapling",
       "chance": 0.03
     },

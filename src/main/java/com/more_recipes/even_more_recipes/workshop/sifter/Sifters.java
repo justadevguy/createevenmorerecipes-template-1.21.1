@@ -22,10 +22,12 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import java.util.ArrayList;
 
 /**
  * Registration of the Kinetic Sifter and the Compressed Kinetic Sifter, their recipe type ({@code sifting}) and the four
- * six meshes (String, Netting, Iron, Bronze, Steel, Blazesteel: durability is the number of runs they last).
+ * meshes (nine ladder rungs from String to Cryosteel plus the Coarse, Fine, Magnetic and Silk side-grades: durability is the
+ * number of runs they last).
  */
 public final class Sifters {
 
@@ -43,7 +45,9 @@ public final class Sifters {
 
     /** Uses of each mesh: one per sifted item. */
     public static final int STRING_USES = 64, NETTING_USES = 192, IRON_USES = 768, BRONZE_USES = 2048,
-        CAST_IRON_USES = 4096, STEEL_USES = 6144, BLAZESTEEL_USES = 16384;
+        CAST_IRON_USES = 4096, STEEL_USES = 6144, TITANIUM_USES = 10240, BLAZESTEEL_USES = 16384, CRYOSTEEL_USES = 24576;
+    /** Uses of the specialty side-grade meshes. */
+    public static final int COARSE_USES = 1024, FINE_USES = 512, MAGNETIC_USES = 1536, SILK_USES = 384;
 
     public static final DeferredItem<Item> STRING_MESH = mesh("string_mesh", STRING_USES);
     public static final DeferredItem<Item> NETTING_MESH = mesh("netting_mesh", NETTING_USES);
@@ -53,6 +57,12 @@ public final class Sifters {
     public static final DeferredItem<Item> STEEL_MESH = mesh("steel_mesh", STEEL_USES);
     public static final DeferredItem<Item> BLAZESTEEL_MESH = CreateEvenMoreRecipes.ITEMS.registerItem("blazesteel_mesh",
         MeshItem::new, new Item.Properties().durability(BLAZESTEEL_USES).fireResistant());
+    public static final DeferredItem<Item> TITANIUM_MESH = mesh("titanium_mesh", TITANIUM_USES);
+    public static final DeferredItem<Item> CRYOSTEEL_MESH = mesh("cryosteel_mesh", CRYOSTEEL_USES);
+    public static final DeferredItem<Item> COARSE_MESH = mesh("coarse_mesh", COARSE_USES);
+    public static final DeferredItem<Item> FINE_MESH = mesh("fine_mesh", FINE_USES);
+    public static final DeferredItem<Item> MAGNETIC_MESH = mesh("magnetic_mesh", MAGNETIC_USES);
+    public static final DeferredItem<Item> SILK_MESH = mesh("silk_mesh", SILK_USES);
 
     /** Every mesh (also for other mods' meshes: add them here). */
     public static final TagKey<Item> MESHES = TagKey.create(Registries.ITEM,
@@ -83,7 +93,9 @@ public final class Sifters {
     }
 
     /** Called from {@code Workshop.init()}: loading the class registers everything above. */
-    public static void init() {}
+    public static void init() {
+        GeneratedMeshes.init();
+    }
 
     /** From {@code Workshop.register}: the advancement triggers. */
     public static void register(IEventBus modEventBus) {
@@ -102,7 +114,11 @@ public final class Sifters {
     }
 
     public static List<ItemStack> tabItems() {
-        return List.of(SIFTER.stack(), COMPRESSED_SIFTER.stack(), STRING_MESH.toStack(), NETTING_MESH.toStack(),
-            IRON_MESH.toStack(), BRONZE_MESH.toStack(), CAST_IRON_MESH.toStack(), STEEL_MESH.toStack(), BLAZESTEEL_MESH.toStack());
+        List<ItemStack> items = new ArrayList<>(List.of(SIFTER.stack(), COMPRESSED_SIFTER.stack(), STRING_MESH.toStack(), NETTING_MESH.toStack(),
+            IRON_MESH.toStack(), BRONZE_MESH.toStack(), CAST_IRON_MESH.toStack(), STEEL_MESH.toStack(), TITANIUM_MESH.toStack(),
+            BLAZESTEEL_MESH.toStack(), CRYOSTEEL_MESH.toStack(), COARSE_MESH.toStack(), FINE_MESH.toStack(), MAGNETIC_MESH.toStack(),
+            SILK_MESH.toStack()));
+        GeneratedMeshes.ITEMS.forEach(mesh -> items.add(mesh.toStack()));
+        return items;
     }
 }

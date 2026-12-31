@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BB",
+    "BB"
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:ptfe_sheet_block"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:ptfe_tiles"
+  }
+}

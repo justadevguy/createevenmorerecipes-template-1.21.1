@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ST",
+    "TS"
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "T": {
+      "item": "minecraft:orange_terracotta"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:polymer_reactor_casing",
+    "count": 4
+  }
+}

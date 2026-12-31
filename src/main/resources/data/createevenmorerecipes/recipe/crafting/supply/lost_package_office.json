@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:brass_casing"
+    },
+    {
+      "item": "minecraft:barrel"
+    },
+    {
+      "item": "create:package_frogport"
+    },
+    {
+      "item": "createevenmorerecipes:logistics_mechanism"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:lost_package_office"
+  }
+}

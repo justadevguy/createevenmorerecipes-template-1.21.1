@@ -1,0 +1,16 @@
+{
+  "values": [
+    "#c:storage_blocks/iron",
+    "createevenmorerecipes:iron_sheet_block",
+    "createevenmorerecipes:steel_sheet_block",
+    "createevenmorerecipes:steel_casing",
+    "createevenmorerecipes:cast_iron_sheet_block",
+    "createevenmorerecipes:cast_iron_casing",
+    "minecraft:iron_bars",
+    "minecraft:iron_door",
+    "minecraft:iron_trapdoor",
+    "#minecraft:anvil",
+    "create:industrial_iron_block",
+    "create:metal_girder"
+  ]
+}

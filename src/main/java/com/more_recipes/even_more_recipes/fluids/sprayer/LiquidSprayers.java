@@ -35,6 +35,11 @@ public final class LiquidSprayers {
 
     public static void commonSetup() {
         MovementBehaviour.REGISTRY.register(LIQUID_SPRAYER.get(), new LiquidSprayerMovementBehaviour());
+        // Bitumen and Varnish work on solid blocks: a block touching the nozzle must not be pulled in by a piston pushing along it.
+        com.simibubi.create.api.contraption.BlockMovementChecks.registerNotSupportiveCheck((state, direction) ->
+            state.is(LIQUID_SPRAYER.get()) && state.getValue(LiquidSprayerBlock.FACING) == direction
+                ? com.simibubi.create.api.contraption.BlockMovementChecks.CheckResult.SUCCESS
+                : com.simibubi.create.api.contraption.BlockMovementChecks.CheckResult.PASS);
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {

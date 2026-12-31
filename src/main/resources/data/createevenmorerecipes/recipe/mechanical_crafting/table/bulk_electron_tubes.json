@@ -1,0 +1,24 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    "QQQQ",
+    "NNNN",
+    "QQQQ",
+    "NNNN"
+  ],
+  "key": {
+    "Q": {
+      "item": "create:polished_rose_quartz"
+    },
+    "N": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "result": {
+    "count": 10,
+    "id": "create:electron_tube"
+  },
+  "accept_mirrored": false,
+  "show_notification": false
+}

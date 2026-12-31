@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CMC",
+    " H "
+  ],
+  "key": {
+    "C": {
+      "item": "createevenmorerecipes:superconducting_coil"
+    },
+    "M": {
+      "item": "createevenmorerecipes:cryo_mechanism"
+    },
+    "H": {
+      "item": "createevenmorerecipes:cryosteel_gearset"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:superconducting_gearset"
+  }
+}

@@ -1,0 +1,142 @@
+{
+ "trunk_station": {
+  "hash": "610520f8b977",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/links/trunk_station_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/links/trunk_station_drum.png",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/links/trunk_station.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/trunk_station.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/links/trunk_pipe.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/trunk_pipe.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/trunk_station/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/trunk_station.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/trunk_station.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/links/trunk_pipe.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:trunk_station"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.trunk_station",
+   "item.createevenmorerecipes.trunk_pipe",
+   "block.createevenmorerecipes.trunk_station.tooltip.summary",
+   "block.createevenmorerecipes.trunk_station.tooltip.condition1",
+   "block.createevenmorerecipes.trunk_station.tooltip.behaviour1",
+   "block.createevenmorerecipes.trunk_station.tooltip.condition2",
+   "block.createevenmorerecipes.trunk_station.tooltip.behaviour2",
+   "item.createevenmorerecipes.trunk_pipe.tooltip.summary",
+   "item.createevenmorerecipes.trunk_pipe.tooltip.condition1",
+   "item.createevenmorerecipes.trunk_pipe.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.trunk_station",
+   "createevenmorerecipes.info.item.trunk_pipe"
+  ]
+ },
+ "braided_coupling": {
+  "hash": "a70b1f178f7f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/links/braided_coupling_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/links/braided_coupling_drum.png",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/links/braided_coupling.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/braided_coupling.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/links/braided_hose.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/braided_hose.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/braided_coupling/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/braided_coupling.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/braided_coupling.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/links/braided_hose.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:braided_coupling"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.braided_coupling",
+   "item.createevenmorerecipes.braided_hose",
+   "block.createevenmorerecipes.braided_coupling.tooltip.summary",
+   "block.createevenmorerecipes.braided_coupling.tooltip.condition1",
+   "block.createevenmorerecipes.braided_coupling.tooltip.behaviour1",
+   "block.createevenmorerecipes.braided_coupling.tooltip.condition2",
+   "block.createevenmorerecipes.braided_coupling.tooltip.behaviour2",
+   "item.createevenmorerecipes.braided_hose.tooltip.summary",
+   "item.createevenmorerecipes.braided_hose.tooltip.condition1",
+   "item.createevenmorerecipes.braided_hose.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.braided_coupling",
+   "createevenmorerecipes.info.item.braided_hose"
+  ]
+ },
+ "reinforced_coupling": {
+  "hash": "469153e71372",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/links/reinforced_coupling_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/links/reinforced_coupling_drum.png",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/links/reinforced_coupling.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/reinforced_coupling.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/links/reinforced_hose.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/reinforced_hose.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/reinforced_coupling/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/reinforced_coupling.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/reinforced_coupling.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/links/reinforced_hose.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:reinforced_coupling"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.reinforced_coupling",
+   "item.createevenmorerecipes.reinforced_hose",
+   "block.createevenmorerecipes.reinforced_coupling.tooltip.summary",
+   "block.createevenmorerecipes.reinforced_coupling.tooltip.condition1",
+   "block.createevenmorerecipes.reinforced_coupling.tooltip.behaviour1",
+   "block.createevenmorerecipes.reinforced_coupling.tooltip.condition2",
+   "block.createevenmorerecipes.reinforced_coupling.tooltip.behaviour2",
+   "item.createevenmorerecipes.reinforced_hose.tooltip.summary",
+   "item.createevenmorerecipes.reinforced_hose.tooltip.condition1",
+   "item.createevenmorerecipes.reinforced_hose.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.reinforced_coupling",
+   "createevenmorerecipes.info.item.reinforced_hose"
+  ]
+ },
+ "quick_coupling": {
+  "hash": "c6d25d66328c",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/links/quick_coupling_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/links/quick_coupling_drum.png",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/links/quick_coupling.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/quick_coupling.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/links/quick_hose.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/quick_hose.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/quick_coupling/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/quick_coupling.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/quick_coupling.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/links/quick_hose.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:quick_coupling"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.quick_coupling",
+   "item.createevenmorerecipes.quick_hose",
+   "block.createevenmorerecipes.quick_coupling.tooltip.summary",
+   "block.createevenmorerecipes.quick_coupling.tooltip.condition1",
+   "block.createevenmorerecipes.quick_coupling.tooltip.behaviour1",
+   "block.createevenmorerecipes.quick_coupling.tooltip.condition2",
+   "block.createevenmorerecipes.quick_coupling.tooltip.behaviour2",
+   "item.createevenmorerecipes.quick_hose.tooltip.summary",
+   "item.createevenmorerecipes.quick_hose.tooltip.condition1",
+   "item.createevenmorerecipes.quick_hose.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.quick_coupling",
+   "createevenmorerecipes.info.item.quick_hose"
+  ]
+ }
+}

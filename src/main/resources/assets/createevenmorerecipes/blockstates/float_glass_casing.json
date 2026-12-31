@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/multiblocks/float_glass_casing"
+    }
+  }
+}

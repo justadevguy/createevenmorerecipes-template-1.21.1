@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "T T",
+    " T "
+  ],
+  "key": {
+    "T": {
+      "item": "createevenmorerecipes:ceramic_tile"
+    }
+  },
+  "result": {
+    "id": "minecraft:flower_pot",
+    "count": 2
+  }
+}

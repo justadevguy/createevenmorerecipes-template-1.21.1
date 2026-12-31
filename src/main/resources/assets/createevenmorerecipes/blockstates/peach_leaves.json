@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "ripe=false": {
+      "model": "createevenmorerecipes:block/culinary/peach_leaves"
+    },
+    "ripe=true": {
+      "model": "createevenmorerecipes:block/culinary/peach_leaves_ripe"
+    }
+  }
+}

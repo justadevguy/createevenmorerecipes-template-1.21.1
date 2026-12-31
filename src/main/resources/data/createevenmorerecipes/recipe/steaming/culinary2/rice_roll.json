@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:steaming",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:raw_rice_noodles"
+    },
+    {
+      "item": "createevenmorerecipes:chicken_strips"
+    },
+    {
+      "item": "createevenmorerecipes:spinach"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rice_roll",
+      "count": 2
+    }
+  ]
+}

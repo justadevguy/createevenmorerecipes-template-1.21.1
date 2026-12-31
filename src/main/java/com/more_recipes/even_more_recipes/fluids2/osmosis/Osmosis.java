@@ -76,7 +76,7 @@ public final class Osmosis {
     }
 
     public static List<BlockEntityType<? extends KettleBlockEntity>> shaftTypes() {
-        return List.of(UNIT_BE.get(), COMPRESSED_UNIT_BE.get());
+        return List.of(UNIT_BE.get(), COMPRESSED_UNIT_BE.get(), com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.REVERSE_OSMOSIS_UNIT.type().get());
     }
 
     public static List<ItemStack> tabItems() {

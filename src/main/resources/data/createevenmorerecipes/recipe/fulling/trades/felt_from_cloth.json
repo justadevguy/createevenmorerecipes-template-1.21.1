@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:fulling",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:wool_cloth"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:felt",
+      "count": 2
+    }
+  ],
+  "processing_time": 80
+}

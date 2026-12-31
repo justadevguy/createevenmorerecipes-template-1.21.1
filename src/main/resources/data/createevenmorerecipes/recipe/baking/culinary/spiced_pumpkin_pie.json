@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:baking",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:pie_crust"
+    },
+    {
+      "item": "minecraft:pumpkin"
+    },
+    {
+      "item": "createevenmorerecipes:cinnamon_sugar"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:spiced_pumpkin_pie"
+    }
+  ]
+}

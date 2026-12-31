@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:wet_etch_bench_controller"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry.frame_wet_etch_bench.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry.frame_wet_etch_bench.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:industry/root",
+  "criteria": {
+    "placed": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:wet_etch_bench_controller"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "placed"
+    ]
+  ]
+}

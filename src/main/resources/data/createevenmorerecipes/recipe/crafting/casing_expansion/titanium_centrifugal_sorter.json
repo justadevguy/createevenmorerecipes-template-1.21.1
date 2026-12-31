@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PMP",
+    "CSC",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    "M": {
+      "item": "createevenmorerecipes:aero_mechanism"
+    },
+    "C": {
+      "item": "createevenmorerecipes:titanium_casing"
+    },
+    "S": {
+      "item": "create:smart_chute"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:titanium_centrifugal_sorter",
+    "count": 1
+  }
+}

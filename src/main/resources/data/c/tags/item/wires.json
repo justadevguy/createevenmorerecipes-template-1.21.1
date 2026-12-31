@@ -18,6 +18,15 @@
     "#c:wires/titanium_carbide",
     "#c:wires/ductile_iron",
     "#c:wires/gunmetal",
-    "#c:wires/stainless_steel"
+    "#c:wires/stainless_steel",
+    "#c:wires/carbon_steel",
+    "#c:wires/fortified_steel",
+    "#c:wires/cryosteel",
+    "#c:wires/electrical_steel",
+    "#c:wires/weathering_steel",
+    "#c:wires/armour_steel",
+    "#c:wires/white_iron",
+    "#c:wires/silal",
+    "#c:wires/dreadite"
   ]
 }

@@ -1,0 +1,35 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "cryo_forge",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cryosteel_blend"
+    },
+    {
+      "item": "createevenmorerecipes:cryosteel_blend"
+    },
+    {
+      "item": "createevenmorerecipes:cryosteel_blend"
+    },
+    {
+      "item": "createevenmorerecipes:cryosteel_blend"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:liquid_nitrogen",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cryosteel_sheet",
+      "count": 16
+    },
+    {
+      "id": "createevenmorerecipes:nitrogen",
+      "amount": 2000
+    }
+  ],
+  "processing_time": 320,
+  "heat_requirement": "none"
+}

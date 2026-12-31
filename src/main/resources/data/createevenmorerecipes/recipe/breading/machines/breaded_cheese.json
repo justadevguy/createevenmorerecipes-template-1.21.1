@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:breading",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cheese"
+    },
+    {
+      "item": "createevenmorerecipes:breadcrumbs"
+    },
+    {
+      "tag": "c:eggs"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:breaded_cheese",
+      "count": 2
+    }
+  ]
+}

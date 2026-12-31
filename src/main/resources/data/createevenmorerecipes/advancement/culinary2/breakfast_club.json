@@ -1,0 +1,74 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:fried_eggs"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.breakfast_club.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.breakfast_club.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fried_eggs": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fried_eggs"
+          }
+        ]
+      }
+    },
+    "scrambled_eggs": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:scrambled_eggs"
+          }
+        ]
+      }
+    },
+    "omelette": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:omelette"
+          }
+        ]
+      }
+    },
+    "hash_browns": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hash_browns"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fried_eggs"
+    ],
+    [
+      "scrambled_eggs"
+    ],
+    [
+      "omelette"
+    ],
+    [
+      "hash_browns"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/griddle"
+}

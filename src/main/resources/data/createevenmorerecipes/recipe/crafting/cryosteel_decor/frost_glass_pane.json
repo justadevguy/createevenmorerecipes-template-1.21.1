@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:frost_glass"
+    }
+  },
+  "result": {
+    "count": 16,
+    "id": "createevenmorerecipes:frost_glass_pane"
+  }
+}

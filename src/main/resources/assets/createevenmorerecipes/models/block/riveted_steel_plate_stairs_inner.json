@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/industry5/riveted_steel",
+    "side": "createevenmorerecipes:block/industry5/riveted_steel",
+    "top": "createevenmorerecipes:block/industry5/riveted_steel"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "createevenmorerecipes:item/white_hot_silal_heat_brick"
+  }
+}

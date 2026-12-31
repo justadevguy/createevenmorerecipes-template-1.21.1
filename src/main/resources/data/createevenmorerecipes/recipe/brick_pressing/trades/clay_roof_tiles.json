@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:brick_pressing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:roof_tile"
+    },
+    {
+      "item": "createevenmorerecipes:roof_tile"
+    },
+    {
+      "item": "createevenmorerecipes:roof_tile"
+    },
+    {
+      "item": "createevenmorerecipes:roof_tile"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:clay_roof_tiles",
+      "count": 2
+    }
+  ],
+  "processing_time": 60
+}

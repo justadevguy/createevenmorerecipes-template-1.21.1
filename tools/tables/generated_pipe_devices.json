@@ -1,0 +1,131 @@
+{
+ "chlorinator": {
+  "hash": "9cc60824c764",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/pipe_devices/chlorinator.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/pipe_devices/compressed_chlorinator.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/pipe_devices/chlorinator_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/pipe_devices/chlorinator_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/pipe_devices/chlorinator_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/chlorinator/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/chlorinator.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/chlorinator.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/chlorinator.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/pipe_devices/compressed_chlorinator_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/pipe_devices/compressed_chlorinator_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/pipe_devices/compressed_chlorinator_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_chlorinator/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_chlorinator.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_chlorinator.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_chlorinator.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:chlorinator"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_chlorinator"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.chlorinator",
+   "block.createevenmorerecipes.chlorinator.tooltip.summary",
+   "block.createevenmorerecipes.chlorinator.tooltip.condition1",
+   "block.createevenmorerecipes.chlorinator.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.chlorinator",
+   "block.createevenmorerecipes.compressed_chlorinator",
+   "block.createevenmorerecipes.compressed_chlorinator.tooltip.summary",
+   "block.createevenmorerecipes.compressed_chlorinator.tooltip.condition1",
+   "block.createevenmorerecipes.compressed_chlorinator.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.compressed_chlorinator"
+  ]
+ },
+ "uv_steriliser": {
+  "hash": "ea1d9511d7d0",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/pipe_devices/uv_steriliser.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/pipe_devices/compressed_uv_steriliser.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/pipe_devices/uv_steriliser_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/pipe_devices/uv_steriliser_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/pipe_devices/uv_steriliser_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/uv_steriliser/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/uv_steriliser.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/uv_steriliser.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/uv_steriliser.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/pipe_devices/compressed_uv_steriliser_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/pipe_devices/compressed_uv_steriliser_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/pipe_devices/compressed_uv_steriliser_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_uv_steriliser/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_uv_steriliser.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_uv_steriliser.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_uv_steriliser.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:uv_steriliser"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_uv_steriliser"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.uv_steriliser",
+   "block.createevenmorerecipes.uv_steriliser.tooltip.summary",
+   "block.createevenmorerecipes.uv_steriliser.tooltip.condition1",
+   "block.createevenmorerecipes.uv_steriliser.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.uv_steriliser",
+   "block.createevenmorerecipes.compressed_uv_steriliser",
+   "block.createevenmorerecipes.compressed_uv_steriliser.tooltip.summary",
+   "block.createevenmorerecipes.compressed_uv_steriliser.tooltip.condition1",
+   "block.createevenmorerecipes.compressed_uv_steriliser.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.compressed_uv_steriliser"
+  ]
+ },
+ "dosing_valve": {
+  "hash": "cb36b6e6f1f5",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/pipe_devices/dosing_valve.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/pipe_devices/compressed_dosing_valve.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/pipe_devices/dosing_valve_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/pipe_devices/dosing_valve_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/pipe_devices/dosing_valve_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/dosing_valve/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/dosing_valve.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dosing_valve.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dosing_valve.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/pipe_devices/compressed_dosing_valve_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/pipe_devices/compressed_dosing_valve_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/pipe_devices/compressed_dosing_valve_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_dosing_valve/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_dosing_valve.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_dosing_valve.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_dosing_valve.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:dosing_valve"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_dosing_valve"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.dosing_valve",
+   "block.createevenmorerecipes.dosing_valve.tooltip.summary",
+   "block.createevenmorerecipes.dosing_valve.tooltip.condition1",
+   "block.createevenmorerecipes.dosing_valve.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.dosing_valve",
+   "block.createevenmorerecipes.compressed_dosing_valve",
+   "block.createevenmorerecipes.compressed_dosing_valve.tooltip.summary",
+   "block.createevenmorerecipes.compressed_dosing_valve.tooltip.condition1",
+   "block.createevenmorerecipes.compressed_dosing_valve.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.compressed_dosing_valve"
+  ]
+ }
+}

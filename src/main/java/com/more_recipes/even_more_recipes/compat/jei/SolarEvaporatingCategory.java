@@ -31,6 +31,7 @@ public class SolarEvaporatingCategory extends CreateRecipeCategory<SolarEvaporat
             .addTypedRecipes(HomesteadDairy.SOLAR_EVAPORATING)
             .catalyst(HomesteadDairy.SOLAR_PAN::get)
             .catalyst(HomesteadDairy.COMPRESSED_SOLAR_PAN::get)
+            .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.SOLAR_PAN.block()::get)
             .itemIcon(HomesteadDairy.SOLAR_PAN.get())
             .emptyBackground(178, 72)
             .build(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "solar_evaporating"), SolarEvaporatingCategory::new);

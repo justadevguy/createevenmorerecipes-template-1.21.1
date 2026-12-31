@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:sky_lance"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.pikes.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.pikes.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:war_ruins/air_salvage",
+  "criteria": {
+    "sky_lance": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:sky_lance"
+            ]
+          }
+        ]
+      }
+    },
+    "boarding_axe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:boarding_axe"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "sky_lance"
+    ],
+    [
+      "boarding_axe"
+    ]
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cip_washer"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.cip_washer.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.cip_washer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:steel_variants/hygienic_mixer",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:cip_washer"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

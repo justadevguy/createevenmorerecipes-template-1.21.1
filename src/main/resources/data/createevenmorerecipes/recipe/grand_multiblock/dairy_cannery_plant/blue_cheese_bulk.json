@@ -1,0 +1,41 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "dairy_cannery_plant",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cheese"
+    },
+    {
+      "item": "createevenmorerecipes:cheese"
+    },
+    {
+      "item": "createevenmorerecipes:cheese"
+    },
+    {
+      "item": "minecraft:brown_mushroom"
+    },
+    {
+      "item": "minecraft:brown_mushroom"
+    },
+    {
+      "item": "minecraft:brown_mushroom"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:blue_cheese",
+      "count": 3
+    }
+  ],
+  "processing_time": 600,
+  "heat_requirement": "none"
+}

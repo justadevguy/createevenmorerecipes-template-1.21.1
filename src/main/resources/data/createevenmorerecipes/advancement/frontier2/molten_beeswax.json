@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:molten_beeswax_bucket"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.molten_beeswax.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.molten_beeswax.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "molten_beeswax_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:molten_beeswax_bucket"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "molten_beeswax_bucket"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/linseed_oil"
+}

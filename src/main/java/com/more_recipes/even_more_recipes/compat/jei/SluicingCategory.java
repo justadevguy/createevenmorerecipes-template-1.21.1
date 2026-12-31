@@ -31,6 +31,7 @@ public class SluicingCategory extends CreateRecipeCategory<SluicingRecipe> {
             .addTypedRecipes(HomesteadProspecting.SLUICING)
             .catalyst(HomesteadProspecting.SLUICE_BOX.block()::get)
             .catalyst(HomesteadProspecting.COMPRESSED_SLUICE_BOX.block()::get)
+            .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines.SLUICE_BOX.block()::get)
             .itemIcon(HomesteadProspecting.SLUICE_BOX.block().get())
             .emptyBackground(178, 72)
             .build(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "sluicing"), SluicingCategory::new);

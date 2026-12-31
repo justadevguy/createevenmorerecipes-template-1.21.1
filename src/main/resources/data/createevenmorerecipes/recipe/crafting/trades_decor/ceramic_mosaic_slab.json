@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "createevenmorerecipes:ceramic_mosaic"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:ceramic_mosaic_slab"
+  }
+}

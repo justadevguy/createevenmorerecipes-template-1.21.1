@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/decor/station_tile",
+    "side": "createevenmorerecipes:block/decor/station_tile",
+    "top": "createevenmorerecipes:block/decor/station_tile"
+  }
+}

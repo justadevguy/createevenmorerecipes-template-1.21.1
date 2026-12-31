@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RTR",
+    "SXS",
+    "RHR"
+  ],
+  "key": {
+    "R": {
+      "item": "createevenmorerecipes:riveted_tank_plate"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "S": {
+      "item": "createevenmorerecipes:steel_sheet_block"
+    },
+    "X": {
+      "item": "createevenmorerecipes:bearing_assembler"
+    },
+    "H": {
+      "item": "createevenmorerecipes:heavy_bearing_pack"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:compressed_bearing_assembler",
+    "count": 1
+  }
+}

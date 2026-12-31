@@ -1,0 +1,31 @@
+{
+  "parent": "createevenmorerecipes:multiblocks/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:superconductor_foundry_controller"
+    },
+    "title": {
+      "translate": "advancement.createevenmorerecipes.multiblocks.cryosteel"
+    },
+    "description": {
+      "translate": "advancement.createevenmorerecipes.multiblocks.cryosteel.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_any": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:superconductor_foundry_controller"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

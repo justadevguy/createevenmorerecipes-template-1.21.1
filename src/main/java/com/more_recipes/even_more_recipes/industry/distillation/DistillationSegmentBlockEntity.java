@@ -2,6 +2,8 @@ package com.more_recipes.even_more_recipes.industry.distillation;
 
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
+
 import org.jetbrains.annotations.Nullable;
 
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
@@ -16,7 +18,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
@@ -33,7 +34,7 @@ public class DistillationSegmentBlockEntity extends SmartBlockEntity implements 
     public static final int CAPACITY = 4000;
 
     private final FluidTank tank;
-    private final IFluidHandler fluidHandler = new DrainOnly();
+    private final IFluidHandler fluidHandler;
     private boolean dirty;
     /** Cached position of the base under this segment (a hint: {@link #base()} validates it). */
     private @Nullable BlockPos basePos;
@@ -54,6 +55,7 @@ public class DistillationSegmentBlockEntity extends SmartBlockEntity implements 
                     level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
             }
         };
+        fluidHandler = OneTankFluidHandler.drainOnly(tank);
     }
 
     @Override
@@ -159,43 +161,5 @@ public class DistillationSegmentBlockEntity extends SmartBlockEntity implements 
             .withStyle(ChatFormatting.RED));
         containedFluidTooltip(tooltip, isPlayerSneaking, fluidHandler);
         return true;
-    }
-
-    /** Pipes take the fluid out; nothing goes in from outside. */
-    private class DrainOnly implements IFluidHandler {
-        @Override
-        public int getTanks() {
-            return 1;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int t) {
-            return tank.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int t) {
-            return tank.getCapacity();
-        }
-
-        @Override
-        public boolean isFluidValid(int t, FluidStack stack) {
-            return false;
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return 0;
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            return tank.drain(resource, action);
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            return tank.drain(maxDrain, action);
-        }
     }
 }

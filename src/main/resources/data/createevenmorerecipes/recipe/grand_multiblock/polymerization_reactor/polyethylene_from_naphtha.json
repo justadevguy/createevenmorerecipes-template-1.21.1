@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "polymerization_reactor",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:naphtha",
+      "amount": 10000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:polyethylene_pellets",
+      "count": 16
+    }
+  ],
+  "processing_time": 280,
+  "heat_requirement": "heated"
+}

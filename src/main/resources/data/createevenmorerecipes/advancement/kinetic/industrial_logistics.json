@@ -1,0 +1,90 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:line_feeder"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.industrial_logistics.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.industrial_logistics.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/cargo_network",
+  "criteria": {
+    "line_feeder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:line_feeder"
+          }
+        ]
+      }
+    },
+    "fluid_production_port": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fluid_production_port"
+          }
+        ]
+      }
+    },
+    "production_planner": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:production_planner"
+          }
+        ]
+      }
+    },
+    "line_efficiency_meter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:line_efficiency_meter"
+          }
+        ]
+      }
+    },
+    "andon_tower": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:andon_tower"
+          }
+        ]
+      }
+    },
+    "shift_timer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:shift_timer"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "line_feeder",
+      "fluid_production_port",
+      "production_planner",
+      "line_efficiency_meter",
+      "andon_tower",
+      "shift_timer"
+    ]
+  ]
+}

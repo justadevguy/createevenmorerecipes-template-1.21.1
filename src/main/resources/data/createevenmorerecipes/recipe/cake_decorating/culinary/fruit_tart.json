@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:cake_decorating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:pie_crust"
+    },
+    {
+      "item": "createevenmorerecipes:pie_crust"
+    },
+    {
+      "item": "createevenmorerecipes:candied_berry"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sugar_glaze",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fruit_tart",
+      "count": 2
+    }
+  ]
+}

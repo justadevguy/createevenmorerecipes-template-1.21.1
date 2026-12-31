@@ -20,20 +20,28 @@ import net.neoforged.neoforge.fluids.FluidUtil;
 /** Compressed Drip Oiler: a full block that oils every machine touching it, with 8x the tanks. */
 public class CompressedDripOilerBlock extends Block implements EntityBlock {
 
+    private final java.util.function.Supplier<BlockEntityType<DripOilerBlockEntity>> type;
+
     public CompressedDripOilerBlock(Properties properties) {
+        this(properties, () -> DripOilers.COMPRESSED_BE.get());
+    }
+
+    /** The Supercompressed oiler passes its own block entity type. */
+    public CompressedDripOilerBlock(Properties properties, java.util.function.Supplier<BlockEntityType<DripOilerBlockEntity>> type) {
         super(properties);
+        this.type = type;
     }
 
     @Nullable
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return DripOilers.COMPRESSED_BE.get().create(pos, state);
+        return type.get().create(pos, state);
     }
 
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return DripOilers.ticker(level, type, DripOilers.COMPRESSED_BE.get());
+        return DripOilers.ticker(level, type, this.type.get());
     }
 
     @Override

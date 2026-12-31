@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:horn_working",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:bone_button"
+    },
+    {
+      "item": "createevenmorerecipes:bone_button"
+    },
+    {
+      "item": "createevenmorerecipes:bone_button"
+    },
+    {
+      "item": "createevenmorerecipes:bone_button"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bone_inlay",
+      "count": 2
+    }
+  ],
+  "processing_time": 80
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PSP",
+    "PNP",
+    "PEP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/blazesteel"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "N": {
+      "item": "createevenmorerecipes:network_mechanism"
+    },
+    "E": {
+      "item": "createevenmorerecipes:bucket_elevator"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:freight_lift"
+  }
+}

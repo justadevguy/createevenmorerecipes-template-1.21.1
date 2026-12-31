@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:carbon_steel_casing"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry4.carbon_decor.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry4.carbon_decor.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:carbon_steel_casing",
+              "createevenmorerecipes:carbon_steel_plating",
+              "createevenmorerecipes:carbon_steel_grating",
+              "createevenmorerecipes:carbon_steel_catwalk",
+              "createevenmorerecipes:carbon_steel_bars",
+              "createevenmorerecipes:carbon_steel_door",
+              "createevenmorerecipes:carbon_steel_lamp"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:industry4/carbon_steel"
+}

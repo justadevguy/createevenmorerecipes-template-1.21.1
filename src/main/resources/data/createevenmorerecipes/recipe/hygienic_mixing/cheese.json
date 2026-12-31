@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:hygienic_mixing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:pasteurised_milk",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cheese",
+      "count": 3
+    }
+  ],
+  "processing_time": 120
+}

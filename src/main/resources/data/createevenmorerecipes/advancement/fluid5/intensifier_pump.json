@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:intensifier_pump"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluid5.intensifier_pump.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluid5.intensifier_pump.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fluid5/membrane_press",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:intensifier_pump"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

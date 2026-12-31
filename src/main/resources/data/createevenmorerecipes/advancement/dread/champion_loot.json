@@ -1,0 +1,75 @@
+{
+  "display": {
+    "icon": {
+      "id": "tacz:attachment",
+      "components": {
+        "minecraft:custom_data": "{AttachmentId:\"createevenmorerecipes:reaver_bayonet\"}"
+      }
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.dread.champion_loot.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.dread.champion_loot.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:dread/key",
+  "criteria": {
+    "reaver_bayonet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:attachment"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AttachmentId:\"createevenmorerecipes:reaver_bayonet\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hexer_laser": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:attachment"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AttachmentId:\"createevenmorerecipes:hexer_laser\"}"
+            }
+          }
+        ]
+      }
+    },
+    "gaolers_muzzle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:attachment"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AttachmentId:\"createevenmorerecipes:gaolers_muzzle\"}"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "reaver_bayonet",
+      "hexer_laser",
+      "gaolers_muzzle"
+    ]
+  ]
+}

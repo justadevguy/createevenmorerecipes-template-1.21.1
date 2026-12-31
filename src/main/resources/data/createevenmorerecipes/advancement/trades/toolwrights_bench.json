@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:toolwrights_bench"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.toolwrights_bench.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.toolwrights_bench.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "toolwrights_bench": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:toolwrights_bench"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "toolwrights_bench"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

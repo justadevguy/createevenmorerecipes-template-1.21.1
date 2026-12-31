@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:chocolate_moulding",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:gummy_worm_mould"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:berry_juice",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:gummy_worms",
+      "count": 3
+    }
+  ]
+}

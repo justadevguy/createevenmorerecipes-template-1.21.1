@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:precision_assembly",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:silicon_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:gold_wire"
+    },
+    {
+      "item": "createevenmorerecipes:gold_wire"
+    },
+    {
+      "item": "createevenmorerecipes:rubber"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:transistor",
+      "count": 4
+    }
+  ]
+}

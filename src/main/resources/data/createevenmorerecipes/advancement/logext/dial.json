@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:gauge_dial"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.logext.dial.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.logext.dial.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:logext/root",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:gauge_dial",
+              "createevenmorerecipes:gauge_output"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ]
+}

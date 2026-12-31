@@ -1,0 +1,2455 @@
+{
+ "steel_variants_cip_washer": {
+  "hash": "d9102d4ad4a2",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/cip_washer.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.steel_variants.cip_washer.title",
+   "advancements.createevenmorerecipes.steel_variants.cip_washer.description"
+  ]
+ },
+ "steel_variants_pickling_bath": {
+  "hash": "6173fcf7119b",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/pickling_bath.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.steel_variants.pickling_bath.title",
+   "advancements.createevenmorerecipes.steel_variants.pickling_bath.description"
+  ]
+ },
+ "steel_variants_billet_heater": {
+  "hash": "2d1775470f9f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/billet_heater.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.steel_variants.billet_heater.title",
+   "advancements.createevenmorerecipes.steel_variants.billet_heater.description"
+  ]
+ },
+ "steel_variants_jaw_crusher": {
+  "hash": "c260be8ff427",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/jaw_crusher.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.steel_variants.jaw_crusher.title",
+   "advancements.createevenmorerecipes.steel_variants.jaw_crusher.description"
+  ]
+ },
+ "steel_variants_alloy_tools": {
+  "hash": "dd9a7205f09e",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/alloy_tools.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.steel_variants.alloy_tools.title",
+   "advancements.createevenmorerecipes.steel_variants.alloy_tools.description"
+  ]
+ },
+ "steel_variants_armoured_crate": {
+  "hash": "a24ea5f1a2ec",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/armoured_crate.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.steel_variants.armoured_crate.title",
+   "advancements.createevenmorerecipes.steel_variants.armoured_crate.description"
+  ]
+ },
+ "steel_variants_full_armour": {
+  "hash": "3ca2b6896390",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/full_armour.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.steel_variants.full_armour.title",
+   "advancements.createevenmorerecipes.steel_variants.full_armour.description"
+  ]
+ },
+ "fluid5_braided_coupling": {
+  "hash": "943d147d4c7f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/braided_coupling.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.fluid5.braided_coupling.title",
+   "advancements.createevenmorerecipes.fluid5.braided_coupling.description"
+  ]
+ },
+ "fluid5_reinforced_coupling": {
+  "hash": "a23216ffc623",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/reinforced_coupling.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.fluid5.reinforced_coupling.title",
+   "advancements.createevenmorerecipes.fluid5.reinforced_coupling.description"
+  ]
+ },
+ "fluid5_water_main": {
+  "hash": "d129e57dbd31",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/water_main.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.fluid5.water_main.title",
+   "advancements.createevenmorerecipes.fluid5.water_main.description"
+  ]
+ },
+ "fluid5_dosing_valve": {
+  "hash": "f69205d65812",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/dosing_valve.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.fluid5.dosing_valve.title",
+   "advancements.createevenmorerecipes.fluid5.dosing_valve.description"
+  ]
+ },
+ "fluid5_gas_holder": {
+  "hash": "a5bf003af6b6",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/gas_holder.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.fluid5.gas_holder.title",
+   "advancements.createevenmorerecipes.fluid5.gas_holder.description"
+  ]
+ },
+ "culinary3_spit_and_skewer": {
+  "hash": "c22ac99fe457",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/culinary3/spit_and_skewer.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.culinary3.spit_and_skewer.title",
+   "advancements.createevenmorerecipes.culinary3.spit_and_skewer.description"
+  ]
+ },
+ "culinary3_world_tour": {
+  "hash": "2e79562ed7dd",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/culinary3/world_tour.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.culinary3.world_tour.title",
+   "advancements.createevenmorerecipes.culinary3.world_tour.description"
+  ]
+ },
+ "fluid5_intensifier_pump": {
+  "hash": "b9ec17c663c5",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/intensifier_pump.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.fluid5.intensifier_pump.title",
+   "advancements.createevenmorerecipes.fluid5.intensifier_pump.description"
+  ]
+ },
+ "fluid5_hydraulic_jack": {
+  "hash": "af4a6de74311",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/hydraulic_jack.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.fluid5.hydraulic_jack.title",
+   "advancements.createevenmorerecipes.fluid5.hydraulic_jack.description"
+  ]
+ },
+ "fluid5_water_monitor": {
+  "hash": "cbde77fa92c5",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/water_monitor.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.fluid5.water_monitor.title",
+   "advancements.createevenmorerecipes.fluid5.water_monitor.description"
+  ]
+ },
+ "fluid5_pressure_washer": {
+  "hash": "08c124daba69",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/pressure_washer.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.fluid5.pressure_washer.title",
+   "advancements.createevenmorerecipes.fluid5.pressure_washer.description"
+  ]
+ },
+ "culinary3_full_house": {
+  "hash": "19bb108e2cd5",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/culinary3/full_house.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.culinary3.full_house.title",
+   "advancements.createevenmorerecipes.culinary3.full_house.description"
+  ]
+ },
+ "culinary3_grand_feast": {
+  "hash": "4bb7fd745294",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/culinary3/grand_feast.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.culinary3.grand_feast.title",
+   "advancements.createevenmorerecipes.culinary3.grand_feast.description"
+  ]
+ },
+ "fluid5_diving": {
+  "hash": "92be644fd047",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/diving.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.fluid5.diving.title",
+   "advancements.createevenmorerecipes.fluid5.diving.description"
+  ]
+ },
+ "fluid5_air_pump": {
+  "hash": "36b95c145784",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/air_pump.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.fluid5.air_pump.title",
+   "advancements.createevenmorerecipes.fluid5.air_pump.description"
+  ]
+ },
+ "fluid5_item_flume": {
+  "hash": "26c10e892874",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/item_flume.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.fluid5.item_flume.title",
+   "advancements.createevenmorerecipes.fluid5.item_flume.description"
+  ]
+ },
+ "fluid5_district_radiator": {
+  "hash": "7925e15d3901",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/district_radiator.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.fluid5.district_radiator.title",
+   "advancements.createevenmorerecipes.fluid5.district_radiator.description"
+  ]
+ },
+ "fluid5_snow_gun": {
+  "hash": "0a5cae22c7a2",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/snow_gun.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.fluid5.snow_gun.title",
+   "advancements.createevenmorerecipes.fluid5.snow_gun.description"
+  ]
+ },
+ "small_parts_moving_parts": {
+  "hash": "b3d0c0095bc2",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/small_parts/moving_parts.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.small_parts.moving_parts.title",
+   "advancements.createevenmorerecipes.small_parts.moving_parts.description"
+  ]
+ },
+ "dread_root": {
+  "hash": "ba5237c8bbf9",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/root.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.root.title",
+   "advancements.createevenmorerecipes.dread.root.description"
+  ]
+ },
+ "dread_omen": {
+  "hash": "43ab5b4fc8a9",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/omen.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.omen.title",
+   "advancements.createevenmorerecipes.dread.omen.description"
+  ]
+ },
+ "dread_key": {
+  "hash": "6730f471cfd4",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/key.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.key.title",
+   "advancements.createevenmorerecipes.dread.key.description"
+  ]
+ },
+ "dread_chart": {
+  "hash": "5f385ea4dbd7",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/chart.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.chart.title",
+   "advancements.createevenmorerecipes.dread.chart.description"
+  ]
+ },
+ "dread_guardian": {
+  "hash": "38be5a4a0aa9",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/guardian.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.guardian.title",
+   "advancements.createevenmorerecipes.dread.guardian.description"
+  ]
+ },
+ "dread_dreadite": {
+  "hash": "174e110b4942",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/dreadite.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.dreadite.title",
+   "advancements.createevenmorerecipes.dread.dreadite.description"
+  ]
+ },
+ "dread_ward": {
+  "hash": "94a1cae5c382",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/ward.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.ward.title",
+   "advancements.createevenmorerecipes.dread.ward.description"
+  ]
+ },
+ "dread_trophies": {
+  "hash": "ae489fba4ca6",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/trophies.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.trophies.title",
+   "advancements.createevenmorerecipes.dread.trophies.description"
+  ]
+ },
+ "war_ruins_legion_sweep": {
+  "hash": "6c066129346f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/legion_sweep.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.legion_sweep.title",
+   "advancements.createevenmorerecipes.war_ruins.legion_sweep.description"
+  ]
+ },
+ "war_ruins_siege_walker": {
+  "hash": "543d86e2457b",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/siege_walker.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.siege_walker.title",
+   "advancements.createevenmorerecipes.war_ruins.siege_walker.description"
+  ]
+ },
+ "war_ruins_warlord": {
+  "hash": "1bd2d4dff898",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/warlord.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.warlord.title",
+   "advancements.createevenmorerecipes.war_ruins.warlord.description"
+  ]
+ },
+ "war_ruins_call_to_arms": {
+  "hash": "aa7c1959dc5b",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/call_to_arms.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.call_to_arms.title",
+   "advancements.createevenmorerecipes.war_ruins.call_to_arms.description"
+  ]
+ },
+ "war_ruins_skirmish_held": {
+  "hash": "e4e9479d2356",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/skirmish_held.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.skirmish_held.title",
+   "advancements.createevenmorerecipes.war_ruins.skirmish_held.description"
+  ]
+ },
+ "war_ruins_siege_held": {
+  "hash": "87632bd4be75",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/siege_held.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.siege_held.title",
+   "advancements.createevenmorerecipes.war_ruins.siege_held.description"
+  ]
+ },
+ "war_ruins_great_siege_held": {
+  "hash": "b2799d319125",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/great_siege_held.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.great_siege_held.title",
+   "advancements.createevenmorerecipes.war_ruins.great_siege_held.description"
+  ]
+ },
+ "war_ruins_war_sentry": {
+  "hash": "b9d3d4aae43f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/war_sentry.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.war_sentry.title",
+   "advancements.createevenmorerecipes.war_ruins.war_sentry.description"
+  ]
+ },
+ "trial_rooms_root": {
+  "hash": "7bd8b2036a2d",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/root.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.root.title",
+   "advancements.createevenmorerecipes.trial_rooms.root.description"
+  ]
+ },
+ "trial_rooms_key": {
+  "hash": "40a3b60f32a3",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/key.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.key.title",
+   "advancements.createevenmorerecipes.trial_rooms.key.description"
+  ]
+ },
+ "trial_rooms_inhabitants": {
+  "hash": "6bd0a0b0e5dc",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/inhabitants.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.inhabitants.title",
+   "advancements.createevenmorerecipes.trial_rooms.inhabitants.description"
+  ]
+ },
+ "trial_rooms_overseer": {
+  "hash": "af81201bf00a",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/overseer.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.overseer.title",
+   "advancements.createevenmorerecipes.trial_rooms.overseer.description"
+  ]
+ },
+ "trial_rooms_gale_hammer": {
+  "hash": "7fabe47c6639",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/gale_hammer.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.gale_hammer.title",
+   "advancements.createevenmorerecipes.trial_rooms.gale_hammer.description"
+  ]
+ },
+ "trial_rooms_shard": {
+  "hash": "7bdd5f5bd9a1",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/shard.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.shard.title",
+   "advancements.createevenmorerecipes.trial_rooms.shard.description"
+  ]
+ },
+ "trial_rooms_rime_key": {
+  "hash": "f3035a570b21",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/rime_key.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.rime_key.title",
+   "advancements.createevenmorerecipes.trial_rooms.rime_key.description"
+  ]
+ },
+ "trial_rooms_frozen_folk": {
+  "hash": "35c7006c4d2d",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/frozen_folk.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.frozen_folk.title",
+   "advancements.createevenmorerecipes.trial_rooms.frozen_folk.description"
+  ]
+ },
+ "trial_rooms_rimebound": {
+  "hash": "114f840c0ed8",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/rimebound.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.rimebound.title",
+   "advancements.createevenmorerecipes.trial_rooms.rimebound.description"
+  ]
+ },
+ "trial_rooms_rimewarden": {
+  "hash": "6cad729ca139",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/rimewarden.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.rimewarden.title",
+   "advancements.createevenmorerecipes.trial_rooms.rimewarden.description"
+  ]
+ },
+ "trial_rooms_deep_key": {
+  "hash": "4928bdfb81ca",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/deep_key.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.deep_key.title",
+   "advancements.createevenmorerecipes.trial_rooms.deep_key.description"
+  ]
+ },
+ "trial_rooms_hoarfrost_engine": {
+  "hash": "23a95a3b0430",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/hoarfrost_engine.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.hoarfrost_engine.title",
+   "advancements.createevenmorerecipes.trial_rooms.hoarfrost_engine.description"
+  ]
+ },
+ "trial_rooms_hoarfrost_cannon": {
+  "hash": "3249534e27c9",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/hoarfrost_cannon.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.hoarfrost_cannon.title",
+   "advancements.createevenmorerecipes.trial_rooms.hoarfrost_cannon.description"
+  ]
+ },
+ "trial_rooms_tide_shard": {
+  "hash": "01653ef6bdca",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/tide_shard.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.tide_shard.title",
+   "advancements.createevenmorerecipes.trial_rooms.tide_shard.description"
+  ]
+ },
+ "trial_rooms_tide_key": {
+  "hash": "9a56ad76129f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/tide_key.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.tide_key.title",
+   "advancements.createevenmorerecipes.trial_rooms.tide_key.description"
+  ]
+ },
+ "trial_rooms_drowned_folk": {
+  "hash": "6ef1859cfbbe",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/drowned_folk.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.drowned_folk.title",
+   "advancements.createevenmorerecipes.trial_rooms.drowned_folk.description"
+  ]
+ },
+ "trial_rooms_sluice_champion": {
+  "hash": "e8e237c4de8d",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/sluice_champion.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.sluice_champion.title",
+   "advancements.createevenmorerecipes.trial_rooms.sluice_champion.description"
+  ]
+ },
+ "trial_rooms_harbourmaster": {
+  "hash": "b1fda5a67858",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/harbourmaster.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.harbourmaster.title",
+   "advancements.createevenmorerecipes.trial_rooms.harbourmaster.description"
+  ]
+ },
+ "trial_rooms_abyssal_key": {
+  "hash": "e313a8f2ab74",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/abyssal_key.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.abyssal_key.title",
+   "advancements.createevenmorerecipes.trial_rooms.abyssal_key.description"
+  ]
+ },
+ "trial_rooms_leviathan": {
+  "hash": "dafbf56b9b02",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/leviathan.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.leviathan.title",
+   "advancements.createevenmorerecipes.trial_rooms.leviathan.description"
+  ]
+ },
+ "trial_rooms_harpoon": {
+  "hash": "5e53d011d65c",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/harpoon.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.harpoon.title",
+   "advancements.createevenmorerecipes.trial_rooms.harpoon.description"
+  ]
+ },
+ "trial_rooms_pearl": {
+  "hash": "a92f04c69702",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/pearl.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.pearl.title",
+   "advancements.createevenmorerecipes.trial_rooms.pearl.description"
+  ]
+ },
+ "trial_rooms_anchor": {
+  "hash": "f7b01a4c4993",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/anchor.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.anchor.title",
+   "advancements.createevenmorerecipes.trial_rooms.anchor.description"
+  ]
+ },
+ "trial_rooms_tidewrought": {
+  "hash": "28da517c4b74",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/tidewrought.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.tidewrought.title",
+   "advancements.createevenmorerecipes.trial_rooms.tidewrought.description"
+  ]
+ },
+ "trial_rooms_ballast": {
+  "hash": "b5a078535a68",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/ballast.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.ballast.title",
+   "advancements.createevenmorerecipes.trial_rooms.ballast.description"
+  ]
+ },
+ "trial_rooms_breath": {
+  "hash": "1e1863b47ceb",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/breath.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.breath.title",
+   "advancements.createevenmorerecipes.trial_rooms.breath.description"
+  ]
+ },
+ "trial_rooms_archivist": {
+  "hash": "6ee74af71eea",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/archivist.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.archivist.title",
+   "advancements.createevenmorerecipes.trial_rooms.archivist.description"
+  ]
+ },
+ "trial_rooms_broodkeeper": {
+  "hash": "cbce54348089",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/broodkeeper.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.broodkeeper.title",
+   "advancements.createevenmorerecipes.trial_rooms.broodkeeper.description"
+  ]
+ },
+ "trial_rooms_forgehand": {
+  "hash": "451bc3878c7f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/forgehand.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.forgehand.title",
+   "advancements.createevenmorerecipes.trial_rooms.forgehand.description"
+  ]
+ },
+ "trial_rooms_curator": {
+  "hash": "4a491fcc787a",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/curator.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.curator.title",
+   "advancements.createevenmorerecipes.trial_rooms.curator.description"
+  ]
+ },
+ "omen_root": {
+  "hash": "e713700c25c8",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/omen/root.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.omen.root.title",
+   "advancements.createevenmorerecipes.omen.root.description"
+  ]
+ },
+ "omen_pulp": {
+  "hash": "9e5d97fbf9ec",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/omen/pulp.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.omen.pulp.title",
+   "advancements.createevenmorerecipes.omen.pulp.description"
+  ]
+ },
+ "omen_extract": {
+  "hash": "8e3a8eeddf14",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/omen/extract.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.omen.extract.title",
+   "advancements.createevenmorerecipes.omen.extract.description"
+  ]
+ },
+ "omen_bottle": {
+  "hash": "eee33b5e8f70",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/omen/bottle.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.omen.bottle.title",
+   "advancements.createevenmorerecipes.omen.bottle.description"
+  ]
+ },
+ "omen_dire": {
+  "hash": "3715f9ea3cc7",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/omen/dire.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.omen.dire.title",
+   "advancements.createevenmorerecipes.omen.dire.description"
+  ]
+ },
+ "omen_collector": {
+  "hash": "ef581484b5b4",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/omen/collector.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.omen.collector.title",
+   "advancements.createevenmorerecipes.omen.collector.description"
+  ]
+ },
+ "omen_essence": {
+  "hash": "271e7e0fc419",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/omen/essence.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.omen.essence.title",
+   "advancements.createevenmorerecipes.omen.essence.description"
+  ]
+ },
+ "omen_censer": {
+  "hash": "1d649d9b197c",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/omen/censer.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.omen.censer.title",
+   "advancements.createevenmorerecipes.omen.censer.description"
+  ]
+ },
+ "omen_sensor": {
+  "hash": "8b22e4a9c5d5",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/omen/sensor.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.omen.sensor.title",
+   "advancements.createevenmorerecipes.omen.sensor.description"
+  ]
+ },
+ "omen_siren": {
+  "hash": "da031093e334",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/omen/siren.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.omen.siren.title",
+   "advancements.createevenmorerecipes.omen.siren.description"
+  ]
+ },
+ "omen_flask": {
+  "hash": "b38b152f94ab",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/omen/flask.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.omen.flask.title",
+   "advancements.createevenmorerecipes.omen.flask.description"
+  ]
+ },
+ "omen_antidote": {
+  "hash": "824305191d62",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/omen/antidote.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.omen.antidote.title",
+   "advancements.createevenmorerecipes.omen.antidote.description"
+  ]
+ },
+ "omen_marked": {
+  "hash": "607bf2e87b64",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/omen/marked.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.omen.marked.title",
+   "advancements.createevenmorerecipes.omen.marked.description"
+  ]
+ },
+ "omen_shrine": {
+  "hash": "85f543d902cb",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/omen/shrine.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.omen.shrine.title",
+   "advancements.createevenmorerecipes.omen.shrine.description"
+  ]
+ },
+ "trial_rooms_everfrost": {
+  "hash": "07acbb6be785",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/everfrost.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.everfrost.title",
+   "advancements.createevenmorerecipes.trial_rooms.everfrost.description"
+  ]
+ },
+ "trial_rooms_rimebreaker": {
+  "hash": "a29564c15702",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/rimebreaker.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.rimebreaker.title",
+   "advancements.createevenmorerecipes.trial_rooms.rimebreaker.description"
+  ]
+ },
+ "trial_rooms_rimeweave": {
+  "hash": "4c81e5b5eec1",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/rimeweave.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.rimeweave.title",
+   "advancements.createevenmorerecipes.trial_rooms.rimeweave.description"
+  ]
+ },
+ "trial_rooms_flask": {
+  "hash": "3df0ab5ed59f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/flask.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.flask.title",
+   "advancements.createevenmorerecipes.trial_rooms.flask.description"
+  ]
+ },
+ "trial_rooms_tablet": {
+  "hash": "28e0e49bea3f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/tablet.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.tablet.title",
+   "advancements.createevenmorerecipes.trial_rooms.tablet.description"
+  ]
+ },
+ "tacz_mods_root": {
+  "hash": "5fc2d41dcf4c",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/tacz_mods/root.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.tacz_mods.root.title",
+   "advancements.createevenmorerecipes.tacz_mods.root.description"
+  ]
+ },
+ "tacz_mods_dot": {
+  "hash": "4e0a83bb208f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/tacz_mods/dot.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.tacz_mods.dot.title",
+   "advancements.createevenmorerecipes.tacz_mods.dot.description"
+  ]
+ },
+ "tacz_mods_eagle_eye": {
+  "hash": "8f23dc55e969",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/tacz_mods/eagle_eye.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.tacz_mods.eagle_eye.title",
+   "advancements.createevenmorerecipes.tacz_mods.eagle_eye.description"
+  ]
+ },
+ "tacz_mods_light_show": {
+  "hash": "c77ef9eb3a76",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/tacz_mods/light_show.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.tacz_mods.light_show.title",
+   "advancements.createevenmorerecipes.tacz_mods.light_show.description"
+  ]
+ },
+ "tacz_mods_rare_find": {
+  "hash": "9d72b28dd914",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/tacz_mods/rare_find.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.tacz_mods.rare_find.title",
+   "advancements.createevenmorerecipes.tacz_mods.rare_find.description"
+  ]
+ },
+ "tacz_mods_rack": {
+  "hash": "451c82366f4d",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/tacz_mods/rack.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.tacz_mods.rack.title",
+   "advancements.createevenmorerecipes.tacz_mods.rack.description"
+  ]
+ },
+ "war_ruins_salvage": {
+  "hash": "64f15b5cd6b6",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/salvage.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.salvage.title",
+   "advancements.createevenmorerecipes.war_ruins.salvage.description"
+  ]
+ },
+ "war_ruins_field_gun": {
+  "hash": "621137831273",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/field_gun.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.field_gun.title",
+   "advancements.createevenmorerecipes.war_ruins.field_gun.description"
+  ]
+ },
+ "war_ruins_war_machine": {
+  "hash": "e0daf7ae4259",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/war_machine.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.war_machine.title",
+   "advancements.createevenmorerecipes.war_ruins.war_machine.description"
+  ]
+ },
+ "war_ruins_scout": {
+  "hash": "984ae0724083",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/scout.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.scout.title",
+   "advancements.createevenmorerecipes.war_ruins.scout.description"
+  ]
+ },
+ "court_root": {
+  "hash": "23bce9461add",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/court/root.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.court.root.title",
+   "advancements.createevenmorerecipes.court.root.description"
+  ]
+ },
+ "court_sweep": {
+  "hash": "3c5665714f3a",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/court/sweep.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.court.sweep.title",
+   "advancements.createevenmorerecipes.court.sweep.description"
+  ]
+ },
+ "court_writ": {
+  "hash": "f7303536d328",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/court/writ.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.court.writ.title",
+   "advancements.createevenmorerecipes.court.writ.description"
+  ]
+ },
+ "court_magister": {
+  "hash": "94dcabcf3249",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/court/magister.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.court.magister.title",
+   "advancements.createevenmorerecipes.court.magister.description"
+  ]
+ },
+ "court_relic": {
+  "hash": "3db28fdda752",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/court/relic.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.court.relic.title",
+   "advancements.createevenmorerecipes.court.relic.description"
+  ]
+ },
+ "court_ledger": {
+  "hash": "9cf0dcacc6db",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/court/ledger.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.court.ledger.title",
+   "advancements.createevenmorerecipes.court.ledger.description"
+  ]
+ },
+ "court_key": {
+  "hash": "a90fb2f82089",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/court/key.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.court.key.title",
+   "advancements.createevenmorerecipes.court.key.description"
+  ]
+ },
+ "war_ruins_colossus": {
+  "hash": "a447eda5361c",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/colossus.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.colossus.title",
+   "advancements.createevenmorerecipes.war_ruins.colossus.description"
+  ]
+ },
+ "war_ruins_assault": {
+  "hash": "019b3329ed61",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/assault.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.assault.title",
+   "advancements.createevenmorerecipes.war_ruins.assault.description"
+  ]
+ },
+ "war_ruins_exosuit": {
+  "hash": "605cc654bd22",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/exosuit.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.exosuit.title",
+   "advancements.createevenmorerecipes.war_ruins.exosuit.description"
+  ]
+ },
+ "war_ruins_arc": {
+  "hash": "b2bc6091de98",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/arc.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.arc.title",
+   "advancements.createevenmorerecipes.war_ruins.arc.description"
+  ]
+ },
+ "court_herald": {
+  "hash": "e701ea82b721",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/court/herald.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.court.herald.title",
+   "advancements.createevenmorerecipes.court.herald.description"
+  ]
+ },
+ "court_arch": {
+  "hash": "33248ca0477f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/court/arch.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.court.arch.title",
+   "advancements.createevenmorerecipes.court.arch.description"
+  ]
+ },
+ "court_staff": {
+  "hash": "386643049c2b",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/court/staff.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.court.staff.title",
+   "advancements.createevenmorerecipes.court.staff.description"
+  ]
+ },
+ "court_hexbane": {
+  "hash": "57165f71b2a7",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/court/hexbane.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.court.hexbane.title",
+   "advancements.createevenmorerecipes.court.hexbane.description"
+  ]
+ },
+ "court_robes": {
+  "hash": "a87df70d1ee9",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/court/robes.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.court.robes.title",
+   "advancements.createevenmorerecipes.court.robes.description"
+  ]
+ },
+ "court_totem": {
+  "hash": "42c97918c61f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/court/totem.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.court.totem.title",
+   "advancements.createevenmorerecipes.court.totem.description"
+  ]
+ },
+ "court_lantern": {
+  "hash": "ea7286d150f9",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/court/lantern.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.court.lantern.title",
+   "advancements.createevenmorerecipes.court.lantern.description"
+  ]
+ },
+ "court_vex": {
+  "hash": "4c9192e58ec6",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/court/vex.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.court.vex.title",
+   "advancements.createevenmorerecipes.court.vex.description"
+  ]
+ },
+ "court_trophy": {
+  "hash": "f395b9d5c764",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/court/trophy.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.court.trophy.title",
+   "advancements.createevenmorerecipes.court.trophy.description"
+  ]
+ },
+ "war_ruins_tunnel_salvage": {
+  "hash": "70320bdef490",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/tunnel_salvage.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.tunnel_salvage.title",
+   "advancements.createevenmorerecipes.war_ruins.tunnel_salvage.description"
+  ]
+ },
+ "war_ruins_listener": {
+  "hash": "c8b21d52ba6e",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/listener.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.listener.title",
+   "advancements.createevenmorerecipes.war_ruins.listener.description"
+  ]
+ },
+ "war_ruins_pick": {
+  "hash": "1c2e91fd133c",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/pick.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.pick.title",
+   "advancements.createevenmorerecipes.war_ruins.pick.description"
+  ]
+ },
+ "war_ruins_tunnel_sentry": {
+  "hash": "1593ab505e47",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/tunnel_sentry.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.tunnel_sentry.title",
+   "advancements.createevenmorerecipes.war_ruins.tunnel_sentry.description"
+  ]
+ },
+ "war_ruins_foreman": {
+  "hash": "cb204eb08eaa",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/foreman.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.foreman.title",
+   "advancements.createevenmorerecipes.war_ruins.foreman.description"
+  ]
+ },
+ "war_ruins_diggers": {
+  "hash": "50d2c4823119",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/diggers.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.diggers.title",
+   "advancements.createevenmorerecipes.war_ruins.diggers.description"
+  ]
+ },
+ "war_ruins_command_map": {
+  "hash": "31ca4f73487e",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/command_map.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.command_map.title",
+   "advancements.createevenmorerecipes.war_ruins.command_map.description"
+  ]
+ },
+ "war_ruins_deep_charge": {
+  "hash": "e121e8b45523",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/deep_charge.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.deep_charge.title",
+   "advancements.createevenmorerecipes.war_ruins.deep_charge.description"
+  ]
+ },
+ "war_ruins_borer": {
+  "hash": "9c9c83904519",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/borer.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.borer.title",
+   "advancements.createevenmorerecipes.war_ruins.borer.description"
+  ]
+ },
+ "war_ruins_borer_drill": {
+  "hash": "f48a4ec3c3b8",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/borer_drill.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.borer_drill.title",
+   "advancements.createevenmorerecipes.war_ruins.borer_drill.description"
+  ]
+ },
+ "war_ruins_deepguard": {
+  "hash": "aa49f1ce80c0",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/deepguard.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.deepguard.title",
+   "advancements.createevenmorerecipes.war_ruins.deepguard.description"
+  ]
+ },
+ "dread_omen3": {
+  "hash": "91c084ef0f4f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/omen3.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.omen3.title",
+   "advancements.createevenmorerecipes.dread.omen3.description"
+  ]
+ },
+ "dread_sigil": {
+  "hash": "1882abd1ce06",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/sigil.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.sigil.title",
+   "advancements.createevenmorerecipes.dread.sigil.description"
+  ]
+ },
+ "village_siege_root": {
+  "hash": "ab777643846e",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/root.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.root.title",
+   "advancements.createevenmorerecipes.village_siege.root.description"
+  ]
+ },
+ "village_siege_bell": {
+  "hash": "ed2d219806c6",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/bell.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.bell.title",
+   "advancements.createevenmorerecipes.village_siege.bell.description"
+  ]
+ },
+ "village_siege_held": {
+  "hash": "ce16eedb686b",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/held.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.held.title",
+   "advancements.createevenmorerecipes.village_siege.held.description"
+  ]
+ },
+ "village_siege_sweep": {
+  "hash": "9a5df264428b",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/sweep.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.sweep.title",
+   "advancements.createevenmorerecipes.village_siege.sweep.description"
+  ]
+ },
+ "dread_spire_chart": {
+  "hash": "6cf88ac0b66d",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/spire_chart.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.spire_chart.title",
+   "advancements.createevenmorerecipes.dread.spire_chart.description"
+  ]
+ },
+ "dread_warden": {
+  "hash": "c4c27a97f6f4",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/warden.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.warden.title",
+   "advancements.createevenmorerecipes.dread.warden.description"
+  ]
+ },
+ "dread_sovereign": {
+  "hash": "7c77fd52019f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/sovereign.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.sovereign.title",
+   "advancements.createevenmorerecipes.dread.sovereign.description"
+  ]
+ },
+ "dread_gauntlet": {
+  "hash": "12df2adf3f00",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/gauntlet.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.gauntlet.title",
+   "advancements.createevenmorerecipes.dread.gauntlet.description"
+  ]
+ },
+ "dread_monitor": {
+  "hash": "8a80e122fac4",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/monitor.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.monitor.title",
+   "advancements.createevenmorerecipes.dread.monitor.description"
+  ]
+ },
+ "village_siege_captain": {
+  "hash": "c6fb8a2ef4d7",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/captain.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.captain.title",
+   "advancements.createevenmorerecipes.village_siege.captain.description"
+  ]
+ },
+ "village_siege_banner": {
+  "hash": "68b14b6f5447",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/banner.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.banner.title",
+   "advancements.createevenmorerecipes.village_siege.banner.description"
+  ]
+ },
+ "village_siege_camps": {
+  "hash": "e43135ef9c40",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/camps.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.camps.title",
+   "advancements.createevenmorerecipes.village_siege.camps.description"
+  ]
+ },
+ "village_siege_guard": {
+  "hash": "36f41eb2a494",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/guard.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.guard.title",
+   "advancements.createevenmorerecipes.village_siege.guard.description"
+  ]
+ },
+ "village_siege_walls": {
+  "hash": "284fa17128f5",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/walls.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.walls.title",
+   "advancements.createevenmorerecipes.village_siege.walls.description"
+  ]
+ },
+ "village_siege_kitchen": {
+  "hash": "1c7f43e81839",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/kitchen.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.kitchen.title",
+   "advancements.createevenmorerecipes.village_siege.kitchen.description"
+  ]
+ },
+ "village_siege_watch": {
+  "hash": "ea6f0b954eea",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/watch.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.watch.title",
+   "advancements.createevenmorerecipes.village_siege.watch.description"
+  ]
+ },
+ "dread_rift_chart": {
+  "hash": "a060d35601ce",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/rift_chart.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.rift_chart.title",
+   "advancements.createevenmorerecipes.dread.rift_chart.description"
+  ]
+ },
+ "dread_gatehouse_chart": {
+  "hash": "2b44f08b14ff",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/gatehouse_chart.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.gatehouse_chart.title",
+   "advancements.createevenmorerecipes.dread.gatehouse_chart.description"
+  ]
+ },
+ "dread_dread_siege_horn": {
+  "hash": "df610a4c1c47",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/dread_siege_horn.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.dread_siege_horn.title",
+   "advancements.createevenmorerecipes.dread.dread_siege_horn.description"
+  ]
+ },
+ "dread_warded_hound": {
+  "hash": "88fd39c546eb",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/warded_hound.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.warded_hound.title",
+   "advancements.createevenmorerecipes.dread.warded_hound.description"
+  ]
+ },
+ "dread_rift_heart": {
+  "hash": "e207cab0f089",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/rift_heart.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.rift_heart.title",
+   "advancements.createevenmorerecipes.dread.rift_heart.description"
+  ]
+ },
+ "dread_ascended": {
+  "hash": "ac2553e70882",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/ascended.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.ascended.title",
+   "advancements.createevenmorerecipes.dread.ascended.description"
+  ]
+ },
+ "dread_echo": {
+  "hash": "76d83ce386fd",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/echo.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.echo.title",
+   "advancements.createevenmorerecipes.dread.echo.description"
+  ]
+ },
+ "dread_relic": {
+  "hash": "c5a94c483def",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/relic.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.relic.title",
+   "advancements.createevenmorerecipes.dread.relic.description"
+  ]
+ },
+ "dread_arsenal": {
+  "hash": "54e320c5bca9",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/arsenal.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.arsenal.title",
+   "advancements.createevenmorerecipes.dread.arsenal.description"
+  ]
+ },
+ "dread_company": {
+  "hash": "0195e4ef2422",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/company.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.company.title",
+   "advancements.createevenmorerecipes.dread.company.description"
+  ]
+ },
+ "dread_wings": {
+  "hash": "543cb2c4d3ee",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/wings.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.wings.title",
+   "advancements.createevenmorerecipes.dread.wings.description"
+  ]
+ },
+ "dread_champion_loot": {
+  "hash": "eea21e6514de",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/champion_loot.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.champion_loot.title",
+   "advancements.createevenmorerecipes.dread.champion_loot.description"
+  ]
+ },
+ "dread_wards": {
+  "hash": "d551a65d180e",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/wards.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.wards.title",
+   "advancements.createevenmorerecipes.dread.wards.description"
+  ]
+ },
+ "dread_crown": {
+  "hash": "318a0904e6e6",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/crown.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.crown.title",
+   "advancements.createevenmorerecipes.dread.crown.description"
+  ]
+ },
+ "dread_hall": {
+  "hash": "775e63315d6c",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/hall.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.hall.title",
+   "advancements.createevenmorerecipes.dread.hall.description"
+  ]
+ },
+ "village_siege_engines": {
+  "hash": "fa91a44ad95f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/engines.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.engines.title",
+   "advancements.createevenmorerecipes.village_siege.engines.description"
+  ]
+ },
+ "village_siege_great": {
+  "hash": "ae41204c0f95",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/great.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.great.title",
+   "advancements.createevenmorerecipes.village_siege.great.description"
+  ]
+ },
+ "village_siege_warlord": {
+  "hash": "7325f0215245",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/warlord.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.warlord.title",
+   "advancements.createevenmorerecipes.village_siege.warlord.description"
+  ]
+ },
+ "village_siege_protection": {
+  "hash": "651734036817",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/protection.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.protection.title",
+   "advancements.createevenmorerecipes.village_siege.protection.description"
+  ]
+ },
+ "dread_waygate": {
+  "hash": "34a10318a8c8",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/waygate.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.waygate.title",
+   "advancements.createevenmorerecipes.dread.waygate.description"
+  ]
+ },
+ "dread_tear": {
+  "hash": "3e359ff184ed",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/tear.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.tear.title",
+   "advancements.createevenmorerecipes.dread.tear.description"
+  ]
+ },
+ "dread_beacon": {
+  "hash": "16e389c40422",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/beacon.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.beacon.title",
+   "advancements.createevenmorerecipes.dread.beacon.description"
+  ]
+ },
+ "dread_marshal": {
+  "hash": "813c84ccda6c",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/marshal.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.marshal.title",
+   "advancements.createevenmorerecipes.dread.marshal.description"
+  ]
+ },
+ "dread_tear_caller": {
+  "hash": "21f055a5dd2c",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/tear_caller.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.tear_caller.title",
+   "advancements.createevenmorerecipes.dread.tear_caller.description"
+  ]
+ },
+ "dread_siege_brute": {
+  "hash": "21ebd4281ec3",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/siege_brute.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.siege_brute.title",
+   "advancements.createevenmorerecipes.dread.siege_brute.description"
+  ]
+ },
+ "dread_garrison": {
+  "hash": "90ff90311db1",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/garrison.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.garrison.title",
+   "advancements.createevenmorerecipes.dread.garrison.description"
+  ]
+ },
+ "dread_duskforge": {
+  "hash": "77c06e01199e",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/duskforge.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.duskforge.title",
+   "advancements.createevenmorerecipes.dread.duskforge.description"
+  ]
+ },
+ "dread_nightveil": {
+  "hash": "218fb1a9c5de",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/nightveil.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.nightveil.title",
+   "advancements.createevenmorerecipes.dread.nightveil.description"
+  ]
+ },
+ "village_siege_hamlet_freed": {
+  "hash": "72290a09d216",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/hamlet_freed.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.hamlet_freed.title",
+   "advancements.createevenmorerecipes.village_siege.hamlet_freed.description"
+  ]
+ },
+ "village_siege_safe_passage": {
+  "hash": "08cf282e6bde",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/safe_passage.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.safe_passage.title",
+   "advancements.createevenmorerecipes.village_siege.safe_passage.description"
+  ]
+ },
+ "trial_rooms_ember_shard": {
+  "hash": "c88c18cda685",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/ember_shard.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.ember_shard.title",
+   "advancements.createevenmorerecipes.trial_rooms.ember_shard.description"
+  ]
+ },
+ "trial_rooms_ember_key": {
+  "hash": "40e577483223",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/ember_key.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.ember_key.title",
+   "advancements.createevenmorerecipes.trial_rooms.ember_key.description"
+  ]
+ },
+ "trial_rooms_ember_folk": {
+  "hash": "b51abcac528f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/ember_folk.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.ember_folk.title",
+   "advancements.createevenmorerecipes.trial_rooms.ember_folk.description"
+  ]
+ },
+ "trial_rooms_overheat": {
+  "hash": "1e5db41d1b34",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/overheat.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.overheat.title",
+   "advancements.createevenmorerecipes.trial_rooms.overheat.description"
+  ]
+ },
+ "trial_rooms_forgemaster": {
+  "hash": "cae13c8cca15",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/forgemaster.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.forgemaster.title",
+   "advancements.createevenmorerecipes.trial_rooms.forgemaster.description"
+  ]
+ },
+ "trial_rooms_forge_ember": {
+  "hash": "7aa83cfcd9e6",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/forge_ember.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.forge_ember.title",
+   "advancements.createevenmorerecipes.trial_rooms.forge_ember.description"
+  ]
+ },
+ "trial_rooms_slag_maul": {
+  "hash": "c1a9b0e3c155",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/slag_maul.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.slag_maul.title",
+   "advancements.createevenmorerecipes.trial_rooms.slag_maul.description"
+  ]
+ },
+ "trial_rooms_foundry_armor": {
+  "hash": "f63df2380f94",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/foundry_armor.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.foundry_armor.title",
+   "advancements.createevenmorerecipes.trial_rooms.foundry_armor.description"
+  ]
+ },
+ "trial_rooms_forge_tongs": {
+  "hash": "8f572239439b",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/forge_tongs.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.forge_tongs.title",
+   "advancements.createevenmorerecipes.trial_rooms.forge_tongs.description"
+  ]
+ },
+ "trial_rooms_quench": {
+  "hash": "2a3f5851a442",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/quench.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.quench.title",
+   "advancements.createevenmorerecipes.trial_rooms.quench.description"
+  ]
+ },
+ "village_siege_quartermaster": {
+  "hash": "7f5cb3dd5119",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/quartermaster.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.quartermaster.title",
+   "advancements.createevenmorerecipes.village_siege.quartermaster.description"
+  ]
+ },
+ "village_siege_beastmaster": {
+  "hash": "8c18f3cd9d80",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/beastmaster.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.beastmaster.title",
+   "advancements.createevenmorerecipes.village_siege.beastmaster.description"
+  ]
+ },
+ "village_siege_pit_cleared": {
+  "hash": "cad9dc2fb9e7",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/pit_cleared.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.pit_cleared.title",
+   "advancements.createevenmorerecipes.village_siege.pit_cleared.description"
+  ]
+ },
+ "village_siege_writ": {
+  "hash": "e6c6184be3c3",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/writ.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.writ.title",
+   "advancements.createevenmorerecipes.village_siege.writ.description"
+  ]
+ },
+ "trial_rooms_ember_idol": {
+  "hash": "790a018dcee4",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/ember_idol.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.ember_idol.title",
+   "advancements.createevenmorerecipes.trial_rooms.ember_idol.description"
+  ]
+ },
+ "trial_rooms_stoker_medal": {
+  "hash": "0492f977d397",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/stoker_medal.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.stoker_medal.title",
+   "advancements.createevenmorerecipes.trial_rooms.stoker_medal.description"
+  ]
+ },
+ "trial_rooms_crucible_key": {
+  "hash": "71f63d9f71c7",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/crucible_key.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.crucible_key.title",
+   "advancements.createevenmorerecipes.trial_rooms.crucible_key.description"
+  ]
+ },
+ "trial_rooms_crucible_engine": {
+  "hash": "8dcfec9ae8ed",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/crucible_engine.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.crucible_engine.title",
+   "advancements.createevenmorerecipes.trial_rooms.crucible_engine.description"
+  ]
+ },
+ "trial_rooms_slag_launcher": {
+  "hash": "e80949e49ebc",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/slag_launcher.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.slag_launcher.title",
+   "advancements.createevenmorerecipes.trial_rooms.slag_launcher.description"
+  ]
+ },
+ "war_ruins_air_salvage": {
+  "hash": "6568548c272a",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/air_salvage.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.air_salvage.title",
+   "advancements.createevenmorerecipes.war_ruins.air_salvage.description"
+  ]
+ },
+ "war_ruins_flak": {
+  "hash": "d9ec29a63a99",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/flak.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.flak.title",
+   "advancements.createevenmorerecipes.war_ruins.flak.description"
+  ]
+ },
+ "war_ruins_harpoon": {
+  "hash": "f033cb6d922a",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/harpoon.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.harpoon.title",
+   "advancements.createevenmorerecipes.war_ruins.harpoon.description"
+  ]
+ },
+ "war_ruins_searchlight": {
+  "hash": "7cb61cb570a4",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/searchlight.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.searchlight.title",
+   "advancements.createevenmorerecipes.war_ruins.searchlight.description"
+  ]
+ },
+ "war_ruins_early_warning": {
+  "hash": "483a820739d6",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/early_warning.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.early_warning.title",
+   "advancements.createevenmorerecipes.war_ruins.early_warning.description"
+  ]
+ },
+ "war_ruins_air_force": {
+  "hash": "cb25d8071523",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/air_force.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.air_force.title",
+   "advancements.createevenmorerecipes.war_ruins.air_force.description"
+  ]
+ },
+ "war_ruins_air_marshal": {
+  "hash": "64de07042972",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/air_marshal.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.air_marshal.title",
+   "advancements.createevenmorerecipes.war_ruins.air_marshal.description"
+  ]
+ },
+ "village_siege_militia": {
+  "hash": "9470de7050d5",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/militia.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.militia.title",
+   "advancements.createevenmorerecipes.village_siege.militia.description"
+  ]
+ },
+ "village_siege_counter": {
+  "hash": "0b5043e88fb6",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/counter.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.counter.title",
+   "advancements.createevenmorerecipes.village_siege.counter.description"
+  ]
+ },
+ "village_siege_liberator_kit": {
+  "hash": "344725b68bf1",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/liberator_kit.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.liberator_kit.title",
+   "advancements.createevenmorerecipes.village_siege.liberator_kit.description"
+  ]
+ },
+ "village_siege_wagon": {
+  "hash": "7a5951b7b4d5",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/wagon.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.wagon.title",
+   "advancements.createevenmorerecipes.village_siege.wagon.description"
+  ]
+ },
+ "village_siege_usurper": {
+  "hash": "89c643f4944b",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/usurper.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.usurper.title",
+   "advancements.createevenmorerecipes.village_siege.usurper.description"
+  ]
+ },
+ "village_siege_peace": {
+  "hash": "980dfe3da792",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/peace.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.peace.title",
+   "advancements.createevenmorerecipes.village_siege.peace.description"
+  ]
+ },
+ "village_siege_blade": {
+  "hash": "6712f81d9b05",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/blade.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.blade.title",
+   "advancements.createevenmorerecipes.village_siege.blade.description"
+  ]
+ },
+ "dread_bastion_chart": {
+  "hash": "1dd5e092b10d",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/bastion_chart.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.bastion_chart.title",
+   "advancements.createevenmorerecipes.dread.bastion_chart.description"
+  ]
+ },
+ "dread_steward": {
+  "hash": "65bbe1a06c96",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/steward.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.steward.title",
+   "advancements.createevenmorerecipes.dread.steward.description"
+  ]
+ },
+ "dread_executioner": {
+  "hash": "b51c2c572b7c",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/executioner.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.executioner.title",
+   "advancements.createevenmorerecipes.dread.executioner.description"
+  ]
+ },
+ "dread_hollow_key": {
+  "hash": "85f99ca49e45",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/hollow_key.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.hollow_key.title",
+   "advancements.createevenmorerecipes.dread.hollow_key.description"
+  ]
+ },
+ "dread_hollow_king": {
+  "hash": "78b123a3354b",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/hollow_king.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.hollow_king.title",
+   "advancements.createevenmorerecipes.dread.hollow_king.description"
+  ]
+ },
+ "war_ruins_raid_held": {
+  "hash": "d26022ff4d9a",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/raid_held.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.raid_held.title",
+   "advancements.createevenmorerecipes.war_ruins.raid_held.description"
+  ]
+ },
+ "war_ruins_signal_held": {
+  "hash": "3d6411a2a5fe",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/signal_held.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.signal_held.title",
+   "advancements.createevenmorerecipes.war_ruins.signal_held.description"
+  ]
+ },
+ "war_ruins_flight_map": {
+  "hash": "0f873ef07032",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/flight_map.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.flight_map.title",
+   "advancements.createevenmorerecipes.war_ruins.flight_map.description"
+  ]
+ },
+ "war_ruins_aviator": {
+  "hash": "bb37b3b029fe",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/aviator.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.aviator.title",
+   "advancements.createevenmorerecipes.war_ruins.aviator.description"
+  ]
+ },
+ "war_ruins_pikes": {
+  "hash": "695967a66449",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/pikes.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.pikes.title",
+   "advancements.createevenmorerecipes.war_ruins.pikes.description"
+  ]
+ }
+}

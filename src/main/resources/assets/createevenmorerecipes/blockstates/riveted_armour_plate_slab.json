@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/riveted_armour_plate_slab"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/riveted_armour_plate_slab_double"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/riveted_armour_plate_slab_top"
+    }
+  }
+}

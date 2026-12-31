@@ -1,0 +1,31 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "fountain_works",
+  "ingredients": [
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_bronze",
+      "amount": 720
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bronze_sleeve",
+      "count": 4
+    }
+  ],
+  "processing_time": 100,
+  "heat_requirement": "none"
+}

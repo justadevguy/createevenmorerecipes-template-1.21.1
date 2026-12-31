@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/soft_serve_machine/block"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/soft_serve_machine/block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/soft_serve_machine/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/soft_serve_machine/block",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "water_treatment_tower",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:carbonic_water",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:soft_water",
+      "amount": 800
+    },
+    {
+      "id": "createevenmorerecipes:carbon_dioxide",
+      "amount": 300
+    }
+  ]
+}

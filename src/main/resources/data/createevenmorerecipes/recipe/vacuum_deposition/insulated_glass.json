@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:vacuum_deposition",
+  "processing_time": 400,
+  "ingredients": [
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "createevenmorerecipes:rime_crystal"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:insulated_glass",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:flash_freezing",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "create:dough"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:frozen_dough"
+    }
+  ]
+}

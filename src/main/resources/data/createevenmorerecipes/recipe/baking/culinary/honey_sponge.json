@@ -1,0 +1,16 @@
+{
+  "type": "createevenmorerecipes:baking",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:honey_batter"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:honey_sponge",
+      "count": 2
+    }
+  ]
+}

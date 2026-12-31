@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:mesh_weaving",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "items": "createevenmorerecipes:mesh_frame",
+      "components": {
+        "createevenmorerecipes:frame_of": "blazesteel"
+      },
+      "strict": false
+    },
+    {
+      "item": "createevenmorerecipes:steel_wire"
+    },
+    {
+      "item": "createevenmorerecipes:steel_wire"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:blazesteel_mesh"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:signal_block"
+    },
+    {
+      "item": "createevenmorerecipes:rail_switch"
+    },
+    {
+      "item": "createevenmorerecipes:andesite_mechanism"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:merge_gate"
+  }
+}

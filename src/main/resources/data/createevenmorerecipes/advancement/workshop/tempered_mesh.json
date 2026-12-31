@@ -1,0 +1,206 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:bronze_mesh"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.workshop.tempered_mesh.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.workshop.tempered_mesh.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:workshop/mesh_loom",
+  "criteria": {
+    "string": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:string_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_tempered": true
+            }
+          }
+        ]
+      }
+    },
+    "netting": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:netting_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_tempered": true
+            }
+          }
+        ]
+      }
+    },
+    "iron": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:iron_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_tempered": true
+            }
+          }
+        ]
+      }
+    },
+    "bronze": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bronze_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_tempered": true
+            }
+          }
+        ]
+      }
+    },
+    "cast_iron": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cast_iron_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_tempered": true
+            }
+          }
+        ]
+      }
+    },
+    "steel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:steel_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_tempered": true
+            }
+          }
+        ]
+      }
+    },
+    "titanium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:titanium_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_tempered": true
+            }
+          }
+        ]
+      }
+    },
+    "blazesteel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:blazesteel_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_tempered": true
+            }
+          }
+        ]
+      }
+    },
+    "cryosteel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cryosteel_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_tempered": true
+            }
+          }
+        ]
+      }
+    },
+    "coarse": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:coarse_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_tempered": true
+            }
+          }
+        ]
+      }
+    },
+    "fine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fine_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_tempered": true
+            }
+          }
+        ]
+      }
+    },
+    "magnetic": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:magnetic_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_tempered": true
+            }
+          }
+        ]
+      }
+    },
+    "silk": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:silk_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_tempered": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "string",
+      "netting",
+      "iron",
+      "bronze",
+      "cast_iron",
+      "steel",
+      "titanium",
+      "blazesteel",
+      "cryosteel",
+      "coarse",
+      "fine",
+      "magnetic",
+      "silk"
+    ]
+  ]
+}

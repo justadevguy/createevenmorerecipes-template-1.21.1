@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BKB",
+    "SCM",
+    "PPP"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bricks"
+    },
+    "K": {
+      "item": "minecraft:piston"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    },
+    "M": {
+      "item": "createevenmorerecipes:fire_mechanism"
+    },
+    "P": {
+      "tag": "c:plates/brass"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:stirling_engine"
+  }
+}

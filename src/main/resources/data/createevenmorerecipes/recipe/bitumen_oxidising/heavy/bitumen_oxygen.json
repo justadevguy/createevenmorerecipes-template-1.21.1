@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:bitumen_oxidising",
+  "heat_requirement": "heated",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:bitumen",
+      "amount": 1000
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:oxygen",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:blown_bitumen",
+      "amount": 1000
+    }
+  ]
+}

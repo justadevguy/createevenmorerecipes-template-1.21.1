@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PMP",
+    "PGP",
+    "P P"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "G": {
+      "item": "createevenmorerecipes:canvas_glider"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:steel_glider"
+  }
+}

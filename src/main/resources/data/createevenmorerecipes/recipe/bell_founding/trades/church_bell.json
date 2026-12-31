@@ -1,0 +1,32 @@
+{
+  "type": "createevenmorerecipes:bell_founding",
+  "ingredients": [
+    {
+      "item": "minecraft:bell"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/bronze"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/bronze"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/bronze"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/bronze"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:church_bell"
+    }
+  ],
+  "processing_time": 200
+}

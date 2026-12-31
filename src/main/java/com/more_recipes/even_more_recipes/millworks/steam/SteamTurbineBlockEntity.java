@@ -12,6 +12,8 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import com.more_recipes.even_more_recipes.industry5.RotorHost;
+import com.more_recipes.even_more_recipes.industry5.RotorSlot;
 
 /**
  * The Steam Turbine's generator. While the boiler it sits on gives steam power ({@link SteamConsumers#boilerPower}) it
@@ -20,7 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * 256 RPM). The Compressed one needs power {@value #COMPRESSED_MIN_POWER} or more. Power is re-read every
  * {@value #REFRESH} ticks.
  */
-public class SteamTurbineBlockEntity extends GeneratingKineticBlockEntity implements SteamConsumerInfo {
+public class SteamTurbineBlockEntity extends GeneratingKineticBlockEntity implements SteamConsumerInfo, RotorHost {
 
     public static final int RPM = 128;
     public static final int COMPRESSED_RPM = 256;
@@ -35,6 +37,7 @@ public class SteamTurbineBlockEntity extends GeneratingKineticBlockEntity implem
     private final boolean compressed;
     private float power;
     private boolean reversed;
+    private final RotorSlot rotor = new RotorSlot();
 
     public SteamTurbineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
         super(type, pos, state);
@@ -56,7 +59,7 @@ public class SteamTurbineBlockEntity extends GeneratingKineticBlockEntity implem
 
     @Override
     public int output() {
-        return Math.round(CAPACITY_PER_POWER * power * rpm());
+        return Math.round(CAPACITY_PER_POWER * power * rotor.factor() * rpm());
     }
 
     @Override
@@ -83,7 +86,7 @@ public class SteamTurbineBlockEntity extends GeneratingKineticBlockEntity implem
 
     @Override
     public float calculateAddedStressCapacity() {
-        float capacity = CAPACITY_PER_POWER * power;
+        float capacity = CAPACITY_PER_POWER * power * rotor.factor();
         lastCapacityProvided = capacity;
         return capacity;
     }
@@ -100,6 +103,10 @@ public class SteamTurbineBlockEntity extends GeneratingKineticBlockEntity implem
         super.tick();
         if (level == null || level.isClientSide)
             return;
+        if (power > 0 && rotor.wear(level, worldPosition)) {
+            updateGeneratedRotation();
+            sendData();
+        }
         if ((level.getGameTime() + worldPosition.hashCode()) % REFRESH != 0)
             return;
         float now = SteamConsumers.boilerPower(level, worldPosition, getBlockState());
@@ -113,9 +120,28 @@ public class SteamTurbineBlockEntity extends GeneratingKineticBlockEntity implem
     }
 
     @Override
+    public RotorSlot rotor() {
+        return rotor;
+    }
+
+    @Override
+    public void rotorChanged() {
+        updateGeneratedRotation();
+        setChanged();
+        sendData();
+    }
+
+    @Override
+    public void destroy() {
+        super.destroy();
+        rotor.drop(level, worldPosition);
+    }
+
+    @Override
     protected void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         compound.putFloat("Power", power);
         compound.putBoolean("Reversed", reversed);
+        rotor.write(compound, registries);
         super.write(compound, registries, clientPacket);
     }
 
@@ -123,6 +149,7 @@ public class SteamTurbineBlockEntity extends GeneratingKineticBlockEntity implem
     protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         power = compound.getFloat("Power");
         reversed = compound.getBoolean("Reversed");
+        rotor.read(compound, registries);
         super.read(compound, registries, clientPacket);
     }
 
@@ -142,6 +169,7 @@ public class SteamTurbineBlockEntity extends GeneratingKineticBlockEntity implem
         }
         if (reversed)
             tooltip.add(Component.literal("    ").append(Component.translatable(key + "reversed")).withStyle(ChatFormatting.GRAY));
+        rotor.addGoggleLine(tooltip);
         super.addToGoggleTooltip(tooltip, isPlayerSneaking);
         return true;
     }

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " L ",
+    "MCM"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:lily_pad"
+    },
+    "M": {
+      "item": "minecraft:mud_bricks"
+    },
+    "C": {
+      "item": "minecraft:cauldron"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:frog_pond"
+  }
+}

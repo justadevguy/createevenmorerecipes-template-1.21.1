@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/armour_steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:armour_steel_sheet"
+    }
+  ]
+}

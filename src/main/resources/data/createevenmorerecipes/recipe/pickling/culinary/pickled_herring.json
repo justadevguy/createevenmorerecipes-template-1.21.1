@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:pickling",
+  "processing_time": 400,
+  "ingredients": [
+    {
+      "item": "minecraft:cod"
+    },
+    {
+      "item": "minecraft:cod"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pickled_herring",
+      "count": 2
+    }
+  ]
+}

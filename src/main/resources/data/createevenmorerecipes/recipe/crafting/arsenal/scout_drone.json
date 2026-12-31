@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "D D",
+    " M ",
+    " S "
+  ],
+  "key": {
+    "D": {
+      "item": "createevenmorerecipes:war_drive"
+    },
+    "M": {
+      "item": "createevenmorerecipes:combustion_mechanism"
+    },
+    "S": {
+      "item": "createevenmorerecipes:war_sight"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:scout_drone"
+  }
+}

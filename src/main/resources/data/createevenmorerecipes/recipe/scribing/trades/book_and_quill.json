@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:scribing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:parchment"
+    },
+    {
+      "item": "createevenmorerecipes:parchment"
+    },
+    {
+      "item": "createevenmorerecipes:parchment"
+    },
+    {
+      "item": "createevenmorerecipes:quill"
+    },
+    {
+      "item": "createevenmorerecipes:ink_pot"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:writable_book"
+    }
+  ],
+  "processing_time": 140
+}

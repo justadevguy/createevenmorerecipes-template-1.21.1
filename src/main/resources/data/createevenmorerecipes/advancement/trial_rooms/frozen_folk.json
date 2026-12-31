@@ -1,0 +1,90 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:rime_husk_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trial_rooms.frozen_folk.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trial_rooms.frozen_folk.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:trial_rooms/shard",
+  "criteria": {
+    "rime_husk": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:rime_husk"
+            }
+          }
+        ]
+      }
+    },
+    "icebound_sentry": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:icebound_sentry"
+            }
+          }
+        ]
+      }
+    },
+    "frost_weaver": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:frost_weaver"
+            }
+          }
+        ]
+      }
+    },
+    "sleet_breeze": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:sleet_breeze"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "rime_husk"
+    ],
+    [
+      "icebound_sentry"
+    ],
+    [
+      "frost_weaver"
+    ],
+    [
+      "sleet_breeze"
+    ]
+  ]
+}

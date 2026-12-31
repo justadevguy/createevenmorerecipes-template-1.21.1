@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CTC",
+    "PMP",
+    "CKC"
+  ],
+  "key": {
+    "C": {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    "T": {
+      "item": "create:andesite_casing"
+    },
+    "P": {
+      "item": "create:brass_hand"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "K": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:soil_grader"
+  }
+}

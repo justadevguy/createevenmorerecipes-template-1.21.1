@@ -36,7 +36,7 @@ public class TreadwheelBlockEntity extends GeneratingKineticBlockEntity {
     public static final int RPM = 16;
     public static final int GRACE_TICKS = 10;
     /** Total stress capacity (SU) at {@link #RPM}, by size class 1 to 3 (index 0 is unused). */
-    public static final int[] CAPACITY = {0, 64, 256, 512};
+    public static final int[] CAPACITY = {0, 512, 2048, 4096};
     /** A player must cover this much ground per tick to count as walking. */
     private static final double PLAYER_MOVE = 0.01;
 

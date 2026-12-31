@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:knitting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:wool_yarn"
+    },
+    {
+      "item": "createevenmorerecipes:wool_yarn"
+    },
+    {
+      "item": "createevenmorerecipes:wool_yarn"
+    },
+    {
+      "item": "createevenmorerecipes:wool_yarn"
+    },
+    {
+      "item": "minecraft:string"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:scarf"
+    }
+  ],
+  "processing_time": 100
+}

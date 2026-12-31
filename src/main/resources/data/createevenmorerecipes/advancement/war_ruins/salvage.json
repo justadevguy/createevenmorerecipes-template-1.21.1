@@ -1,0 +1,63 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:salvaged_gearbox"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.salvage.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.salvage.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:war_ruins/root",
+  "criteria": {
+    "salvaged_gearbox": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:salvaged_gearbox"
+            ]
+          }
+        ]
+      }
+    },
+    "salvaged_gun_tube": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:salvaged_gun_tube"
+            ]
+          }
+        ]
+      }
+    },
+    "salvaged_optic": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:salvaged_optic"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "salvaged_gearbox",
+      "salvaged_gun_tube",
+      "salvaged_optic"
+    ]
+  ]
+}

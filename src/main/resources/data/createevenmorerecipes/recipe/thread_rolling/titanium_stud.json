@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:thread_rolling",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/titanium"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:titanium_stud",
+      "count": 18
+    }
+  ]
+}

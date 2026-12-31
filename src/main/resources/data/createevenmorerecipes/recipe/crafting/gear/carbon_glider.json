@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TST",
+    "S S",
+    "T T"
+  ],
+  "key": {
+    "T": {
+      "item": "createevenmorerecipes:composite_tube"
+    },
+    "S": {
+      "item": "createevenmorerecipes:carbon_composite_sheet"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:carbon_glider"
+  }
+}

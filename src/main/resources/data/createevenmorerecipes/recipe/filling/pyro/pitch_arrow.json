@@ -1,0 +1,18 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "minecraft:arrow"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:pine_pitch",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pitch_arrow"
+    }
+  ]
+}

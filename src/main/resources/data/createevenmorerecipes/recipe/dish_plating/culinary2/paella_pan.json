@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:dish_plating",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dinner_plate"
+    },
+    {
+      "item": "createevenmorerecipes:cooked_rice"
+    },
+    {
+      "item": "minecraft:cooked_chicken"
+    },
+    {
+      "item": "createevenmorerecipes:smoked_sausage"
+    },
+    {
+      "item": "createevenmorerecipes:bell_pepper"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:paella_pan"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "NMN"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:charcoal"
+    },
+    "N": {
+      "item": "minecraft:nether_bricks"
+    },
+    "M": {
+      "item": "createevenmorerecipes:fire_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:ember_bed",
+    "count": 4
+  }
+}

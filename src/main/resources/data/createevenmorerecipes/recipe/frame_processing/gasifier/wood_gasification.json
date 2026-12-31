@@ -1,0 +1,48 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "gasifier",
+  "processing_time": 400,
+  "heat_requirement": "heated",
+  "min_weight": 2,
+  "ingredients": [
+    {
+      "tag": "minecraft:logs"
+    },
+    {
+      "tag": "minecraft:logs"
+    },
+    {
+      "tag": "minecraft:logs"
+    },
+    {
+      "tag": "minecraft:logs"
+    },
+    {
+      "tag": "minecraft:logs"
+    },
+    {
+      "tag": "minecraft:logs"
+    },
+    {
+      "tag": "minecraft:logs"
+    },
+    {
+      "tag": "minecraft:logs"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:syngas",
+      "amount": 1200
+    },
+    {
+      "id": "createevenmorerecipes:tar",
+      "amount": 100
+    }
+  ]
+}

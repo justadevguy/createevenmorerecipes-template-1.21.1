@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:aquifer_well"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids3.aquifer_well.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids3.aquifer_well.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "aquifer_well": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:aquifer_well"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "aquifer_well"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids3/root"
+}

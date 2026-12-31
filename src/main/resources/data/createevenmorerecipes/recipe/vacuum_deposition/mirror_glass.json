@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:vacuum_deposition",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "tag": "c:nuggets/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:mirror_glass",
+      "count": 2
+    }
+  ]
+}

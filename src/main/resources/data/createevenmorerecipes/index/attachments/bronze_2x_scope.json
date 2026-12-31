@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.bronze_2x_scope.name",
+  "display": "createevenmorerecipes:bronze_2x_scope_display",
+  "data": "createevenmorerecipes:bronze_2x_scope_data",
+  "tooltip": "createevenmorerecipes.attachment.bronze_2x_scope.desc",
+  "type": "scope",
+  "sort": 241
+}

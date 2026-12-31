@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "on=false": {
+      "model": "createevenmorerecipes:block/tide_valve"
+    },
+    "on=true": {
+      "model": "createevenmorerecipes:block/tide_valve"
+    }
+  }
+}

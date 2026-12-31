@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ASA",
+    "ICI",
+    "W W"
+  ],
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "I": {
+      "item": "create:iron_sheet"
+    },
+    "C": {
+      "item": "minecraft:barrel"
+    },
+    "W": {
+      "item": "create:cogwheel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:trolley"
+  }
+}

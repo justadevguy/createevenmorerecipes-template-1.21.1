@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:glaze_celadon"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.special_glaze.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.special_glaze.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "glaze_celadon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:glaze_celadon"
+          }
+        ]
+      }
+    },
+    "glaze_cobalt": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:glaze_cobalt"
+          }
+        ]
+      }
+    },
+    "glaze_ash": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:glaze_ash"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "glaze_celadon",
+      "glaze_cobalt",
+      "glaze_ash"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/glaze_mill"
+}

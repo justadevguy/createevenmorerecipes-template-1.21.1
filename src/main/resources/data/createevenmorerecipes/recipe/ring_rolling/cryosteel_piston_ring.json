@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:ring_rolling",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/cryosteel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cryosteel_piston_ring",
+      "count": 20
+    }
+  ]
+}

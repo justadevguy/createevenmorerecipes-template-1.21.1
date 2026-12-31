@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:bulk_roasting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:flax_seeds"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:roasted_seeds"
+    }
+  ]
+}

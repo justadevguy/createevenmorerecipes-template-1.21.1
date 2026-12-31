@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/ashlar_slab"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/ashlar"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/ashlar_slab_top"
+    }
+  }
+}

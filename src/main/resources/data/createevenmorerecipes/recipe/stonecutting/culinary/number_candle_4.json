@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "minecraft:candles"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:number_candle_4"
+  }
+}

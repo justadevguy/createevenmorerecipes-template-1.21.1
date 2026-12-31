@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:cryo_treating",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:carbide_end_mill"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:liquid_helium",
+      "amount": 25
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cryo_treated_end_mill"
+    }
+  ]
+}

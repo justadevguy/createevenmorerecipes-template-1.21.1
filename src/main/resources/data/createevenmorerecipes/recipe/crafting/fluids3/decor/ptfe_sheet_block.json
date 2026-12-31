@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PP",
+    "PP"
+  ],
+  "key": {
+    "P": {
+      "item": "createevenmorerecipes:ptfe_sheet"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:ptfe_sheet_block"
+  }
+}

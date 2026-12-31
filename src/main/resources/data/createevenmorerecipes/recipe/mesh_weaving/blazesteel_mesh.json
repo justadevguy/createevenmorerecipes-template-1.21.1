@@ -1,0 +1,32 @@
+{
+  "type": "createevenmorerecipes:mesh_weaving",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/rods/blazesteel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/rods/blazesteel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/rods/blazesteel"
+    },
+    {
+      "item": "createevenmorerecipes:steel_wire"
+    },
+    {
+      "item": "createevenmorerecipes:steel_wire"
+    },
+    {
+      "item": "createevenmorerecipes:steel_wire"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:blazesteel_mesh"
+    }
+  ]
+}

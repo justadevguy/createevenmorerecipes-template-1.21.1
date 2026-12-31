@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:curing",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:carbon_prepreg"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_prepreg"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:carbon_composite_sheet"
+    }
+  ]
+}

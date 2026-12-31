@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ZTC",
+    "PMP",
+    "CKC"
+  ],
+  "key": {
+    "C": {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    "T": {
+      "item": "create:mechanical_press"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "K": {
+      "item": "create:shaft"
+    },
+    "Z": {
+      "item": "minecraft:dried_kelp"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:membrane_press"
+  }
+}

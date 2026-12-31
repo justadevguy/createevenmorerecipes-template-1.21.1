@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:logistics_mechanism"
+    },
+    {
+      "item": "create:brass_sheet"
+    },
+    {
+      "item": "create:clipboard"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:extension_copier",
+    "count": 1
+  }
+}

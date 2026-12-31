@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "fill=0": {
+      "model": "createevenmorerecipes:block/culinary/cupcake_tower_0"
+    },
+    "fill=1": {
+      "model": "createevenmorerecipes:block/culinary/cupcake_tower_1"
+    },
+    "fill=2": {
+      "model": "createevenmorerecipes:block/culinary/cupcake_tower_2"
+    },
+    "fill=3": {
+      "model": "createevenmorerecipes:block/culinary/cupcake_tower_3"
+    }
+  }
+}

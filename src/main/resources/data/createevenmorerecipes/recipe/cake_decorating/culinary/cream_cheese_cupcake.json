@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:cake_decorating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:vanilla_cupcake"
+    },
+    {
+      "item": "createevenmorerecipes:vanilla_cupcake"
+    },
+    {
+      "item": "createevenmorerecipes:vanilla_cupcake"
+    },
+    {
+      "item": "createevenmorerecipes:cinnamon_sugar"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:cream_cheese_frosting",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cream_cheese_cupcake",
+      "count": 3
+    }
+  ]
+}

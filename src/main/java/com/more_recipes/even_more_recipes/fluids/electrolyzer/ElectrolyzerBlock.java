@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.fluids.electrolyzer;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlock;
 
 import net.minecraft.core.BlockPos;
@@ -42,6 +43,6 @@ public class ElectrolyzerBlock extends WorkshopMachineBlock<ElectrolyzerBlockEnt
 
     @Override
     public BlockEntityType<? extends ElectrolyzerBlockEntity> getBlockEntityType() {
-        return isCompressed() ? Electrolyzers.COMPRESSED_ELECTROLYZER.type().get() : Electrolyzers.ELECTROLYZER.type().get();
+        return WorkshopMachines.typeOf(this, isCompressed() ? Electrolyzers.COMPRESSED_ELECTROLYZER.type().get() : Electrolyzers.ELECTROLYZER.type().get());
     }
 }

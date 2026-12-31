@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/shaker_table/block"
+    }
+  }
+}

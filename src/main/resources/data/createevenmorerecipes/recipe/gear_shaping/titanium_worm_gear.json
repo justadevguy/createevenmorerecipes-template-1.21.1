@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:gear_shaping",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/titanium"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:titanium_worm_gear",
+      "count": 7
+    }
+  ]
+}

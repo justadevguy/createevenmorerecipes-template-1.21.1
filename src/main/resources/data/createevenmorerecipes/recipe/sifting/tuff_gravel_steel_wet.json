@@ -20,6 +20,10 @@
       "chance": 0.78
     },
     {
+      "id": "createevenmorerecipes:fern_fossil",
+      "chance": 0.007
+    },
+    {
       "id": "minecraft:iron_nugget",
       "chance": 0.125
     },
@@ -34,6 +38,10 @@
     {
       "id": "minecraft:gold_nugget",
       "chance": 0.12
+    },
+    {
+      "id": "createevenmorerecipes:gravel_tailings",
+      "chance": 0.2
     }
   ],
   "tag_results": [

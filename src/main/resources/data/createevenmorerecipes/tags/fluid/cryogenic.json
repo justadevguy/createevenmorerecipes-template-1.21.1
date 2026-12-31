@@ -15,6 +15,14 @@
     "createevenmorerecipes:liquid_methane",
     "createevenmorerecipes:flowing_liquid_methane",
     "createevenmorerecipes:liquid_helium",
-    "createevenmorerecipes:flowing_liquid_helium"
+    "createevenmorerecipes:flowing_liquid_helium",
+    "createevenmorerecipes:liquid_argon",
+    "createevenmorerecipes:flowing_liquid_argon",
+    "createevenmorerecipes:liquid_neon",
+    "createevenmorerecipes:flowing_liquid_neon",
+    "createevenmorerecipes:liquid_krypton",
+    "createevenmorerecipes:flowing_liquid_krypton",
+    "createevenmorerecipes:liquid_xenon",
+    "createevenmorerecipes:flowing_liquid_xenon"
   ]
 }

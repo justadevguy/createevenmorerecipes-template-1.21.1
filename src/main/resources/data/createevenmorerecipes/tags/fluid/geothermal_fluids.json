@@ -1,0 +1,10 @@
+{
+  "values": [
+    "createevenmorerecipes:geothermal_brine",
+    "createevenmorerecipes:flowing_geothermal_brine",
+    "createevenmorerecipes:geothermal_steam",
+    "createevenmorerecipes:flowing_geothermal_steam",
+    "createevenmorerecipes:fumarole_gas",
+    "createevenmorerecipes:flowing_fumarole_gas"
+  ]
+}

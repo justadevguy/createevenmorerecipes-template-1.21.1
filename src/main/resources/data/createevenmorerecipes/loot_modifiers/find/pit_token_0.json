@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:find",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "createevenmorerecipes:entities/warband_shield_bearer"
+    },
+    {
+      "condition": "minecraft:killed_by_player"
+    },
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.2
+    }
+  ],
+  "item": "createevenmorerecipes:pit_token",
+  "max": 2,
+  "replace": false
+}

@@ -6,6 +6,7 @@ import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
 import com.more_recipes.even_more_recipes.traps.TrapBlockHelper;
 import com.more_recipes.even_more_recipes.traps.TrapDamageHelper;
 import com.more_recipes.even_more_recipes.traps.TrapTier;
+import com.more_recipes.even_more_recipes.util.Rotations;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 
 import net.minecraft.core.BlockPos;
@@ -28,6 +29,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -58,6 +61,16 @@ public class FluidSprayerTrapBlock extends Block implements EntityBlock, IWrench
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(HorizontalDirectionalBlock.FACING, POWERED);
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, Rotation rotation) {
+        return Rotations.facing(state, HorizontalDirectionalBlock.FACING, rotation);
+    }
+
+    @Override
+    public BlockState mirror(BlockState state, Mirror mirror) {
+        return Rotations.facing(state, HorizontalDirectionalBlock.FACING, mirror);
     }
 
     @Override

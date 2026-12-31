@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:compressed_hydroponics_hall_special"
+    },
+    {
+      "item": "createevenmorerecipes:impact_bonded_armor_plate"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/carbon_steel"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:carbon_steel_hydroponics_hall_special",
+    "count": 1
+  }
+}

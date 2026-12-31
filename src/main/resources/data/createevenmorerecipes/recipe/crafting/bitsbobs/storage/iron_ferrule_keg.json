@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "c:ferrules/iron"
+    },
+    {
+      "tag": "c:ferrules/iron"
+    },
+    {
+      "tag": "c:ferrules/iron"
+    },
+    {
+      "tag": "c:ferrules/iron"
+    },
+    {
+      "tag": "c:ferrules/iron"
+    },
+    {
+      "tag": "c:ferrules/iron"
+    },
+    {
+      "tag": "c:ferrules/iron"
+    },
+    {
+      "tag": "c:ferrules/iron"
+    },
+    {
+      "tag": "c:ferrules/iron"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:iron_ferrule_keg",
+    "count": 1
+  }
+}

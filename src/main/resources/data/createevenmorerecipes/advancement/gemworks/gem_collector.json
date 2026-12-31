@@ -1,0 +1,97 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:opal"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.gemworks.gem_collector.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.gemworks.gem_collector.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:gemworks/lab_opal",
+  "criteria": {
+    "ruby": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:ruby"
+            ]
+          }
+        ]
+      }
+    },
+    "sapphire": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:sapphire"
+            ]
+          }
+        ]
+      }
+    },
+    "topaz": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:topaz"
+            ]
+          }
+        ]
+      }
+    },
+    "peridot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:peridot"
+            ]
+          }
+        ]
+      }
+    },
+    "opal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:opal"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ruby"
+    ],
+    [
+      "sapphire"
+    ],
+    [
+      "topaz"
+    ],
+    [
+      "peridot"
+    ],
+    [
+      "opal"
+    ]
+  ]
+}

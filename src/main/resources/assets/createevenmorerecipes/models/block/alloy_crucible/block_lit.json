@@ -1,0 +1,484 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "createevenmorerecipes:block/alloy_crucible/body"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        3,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            13,
+            15,
+            16
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/lining"
+        },
+        "east": {
+          "uv": [
+            1,
+            13,
+            15,
+            16
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/lining"
+        },
+        "south": {
+          "uv": [
+            1,
+            13,
+            15,
+            16
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/lining"
+        },
+        "west": {
+          "uv": [
+            1,
+            13,
+            15,
+            16
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/lining"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/lining"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/lining"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        3,
+        1
+      ],
+      "to": [
+        15,
+        14,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            2,
+            15,
+            13
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/body"
+        },
+        "east": {
+          "uv": [
+            13,
+            2,
+            15,
+            13
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/body"
+        },
+        "south": {
+          "uv": [
+            1,
+            2,
+            15,
+            13
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/body"
+        },
+        "west": {
+          "uv": [
+            1,
+            2,
+            3,
+            13
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/body"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            3
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/body"
+        },
+        "down": {
+          "uv": [
+            1,
+            13,
+            15,
+            15
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/body"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        3,
+        13
+      ],
+      "to": [
+        15,
+        14,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            2,
+            15,
+            13
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/body"
+        },
+        "east": {
+          "uv": [
+            1,
+            2,
+            3,
+            13
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/body"
+        },
+        "south": {
+          "uv": [
+            1,
+            2,
+            15,
+            13
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/body"
+        },
+        "west": {
+          "uv": [
+            13,
+            2,
+            15,
+            13
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/body"
+        },
+        "up": {
+          "uv": [
+            1,
+            13,
+            15,
+            15
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/body"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            3
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/body"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        3,
+        3
+      ],
+      "to": [
+        3,
+        14,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            2,
+            15,
+            13
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/body"
+        },
+        "east": {
+          "uv": [
+            3,
+            2,
+            13,
+            13
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/body"
+        },
+        "south": {
+          "uv": [
+            1,
+            2,
+            3,
+            13
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/body"
+        },
+        "west": {
+          "uv": [
+            3,
+            2,
+            13,
+            13
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/body"
+        },
+        "up": {
+          "uv": [
+            1,
+            3,
+            3,
+            13
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/body"
+        },
+        "down": {
+          "uv": [
+            1,
+            3,
+            3,
+            13
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/body"
+        }
+      }
+    },
+    {
+      "from": [
+        13,
+        3,
+        3
+      ],
+      "to": [
+        15,
+        14,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            2,
+            3,
+            13
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/body"
+        },
+        "east": {
+          "uv": [
+            3,
+            2,
+            13,
+            13
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/body"
+        },
+        "south": {
+          "uv": [
+            13,
+            2,
+            15,
+            13
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/body"
+        },
+        "west": {
+          "uv": [
+            3,
+            2,
+            13,
+            13
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/body"
+        },
+        "up": {
+          "uv": [
+            13,
+            3,
+            15,
+            13
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/body"
+        },
+        "down": {
+          "uv": [
+            13,
+            3,
+            15,
+            13
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/body"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        4,
+        13
+      ],
+      "to": [
+        12,
+        12,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "createevenmorerecipes:block/galvanized_casing"
+        },
+        "east": {
+          "uv": [
+            0,
+            4,
+            3,
+            12
+          ],
+          "texture": "createevenmorerecipes:block/galvanized_casing"
+        },
+        "south": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "createevenmorerecipes:block/galvanized_casing"
+        },
+        "west": {
+          "uv": [
+            13,
+            4,
+            16,
+            12
+          ],
+          "texture": "createevenmorerecipes:block/galvanized_casing"
+        },
+        "up": {
+          "uv": [
+            4,
+            13,
+            12,
+            16
+          ],
+          "texture": "createevenmorerecipes:block/galvanized_casing"
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            12,
+            3
+          ],
+          "texture": "createevenmorerecipes:block/galvanized_casing"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        3,
+        3
+      ],
+      "to": [
+        13,
+        11,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            5,
+            13,
+            13
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/bath_lit"
+        },
+        "east": {
+          "uv": [
+            3,
+            5,
+            13,
+            13
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/bath_lit"
+        },
+        "south": {
+          "uv": [
+            3,
+            5,
+            13,
+            13
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/bath_lit"
+        },
+        "west": {
+          "uv": [
+            3,
+            5,
+            13,
+            13
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/bath_lit"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/bath_lit"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "createevenmorerecipes:block/alloy_crucible/bath_lit"
+        }
+      }
+    }
+  ]
+}

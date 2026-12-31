@@ -1,0 +1,156 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:straw_bale_stairs"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.decor_sets.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.decor_sets.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "createevenmorerecipes:straw_bale_stairs": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:straw_bale_stairs"
+          }
+        ]
+      }
+    },
+    "createevenmorerecipes:fodder_bale_stairs": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fodder_bale_stairs"
+          }
+        ]
+      }
+    },
+    "createevenmorerecipes:cob_stairs": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cob_stairs"
+          }
+        ]
+      }
+    },
+    "createevenmorerecipes:wattle_and_daub_stairs": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:wattle_and_daub_stairs"
+          }
+        ]
+      }
+    },
+    "createevenmorerecipes:terracotta_mosaic_stairs": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:terracotta_mosaic_stairs"
+          }
+        ]
+      }
+    },
+    "createevenmorerecipes:ceramic_mosaic_stairs": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ceramic_mosaic_stairs"
+          }
+        ]
+      }
+    },
+    "createevenmorerecipes:smalti_mosaic_stairs": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:smalti_mosaic_stairs"
+          }
+        ]
+      }
+    },
+    "createevenmorerecipes:harlequin_mosaic_stairs": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:harlequin_mosaic_stairs"
+          }
+        ]
+      }
+    },
+    "createevenmorerecipes:mortared_bricks_stairs": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mortared_bricks_stairs"
+          }
+        ]
+      }
+    },
+    "createevenmorerecipes:mortared_stone_stairs": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mortared_stone_stairs"
+          }
+        ]
+      }
+    },
+    "createevenmorerecipes:riveted_plate_stairs": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:riveted_plate_stairs"
+          }
+        ]
+      }
+    },
+    "createevenmorerecipes:boiler_plate_stairs": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:boiler_plate_stairs"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "createevenmorerecipes:straw_bale_stairs",
+      "createevenmorerecipes:fodder_bale_stairs",
+      "createevenmorerecipes:cob_stairs",
+      "createevenmorerecipes:wattle_and_daub_stairs",
+      "createevenmorerecipes:terracotta_mosaic_stairs",
+      "createevenmorerecipes:ceramic_mosaic_stairs",
+      "createevenmorerecipes:smalti_mosaic_stairs",
+      "createevenmorerecipes:harlequin_mosaic_stairs",
+      "createevenmorerecipes:mortared_bricks_stairs",
+      "createevenmorerecipes:mortared_stone_stairs",
+      "createevenmorerecipes:riveted_plate_stairs",
+      "createevenmorerecipes:boiler_plate_stairs"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

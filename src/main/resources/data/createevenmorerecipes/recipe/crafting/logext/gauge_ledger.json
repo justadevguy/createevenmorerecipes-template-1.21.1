@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:logistics_mechanism"
+    },
+    {
+      "item": "create:brass_casing"
+    },
+    {
+      "item": "minecraft:comparator"
+    },
+    {
+      "item": "minecraft:book"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:gauge_ledger",
+    "count": 1
+  }
+}

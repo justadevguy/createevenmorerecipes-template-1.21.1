@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "createevenmorerecipes:block/multiblocks/cleanroom_panel",
+    "front": "createevenmorerecipes:block/multiblocks/cleanroom_fab_controller_formed",
+    "side": "createevenmorerecipes:block/multiblocks/cleanroom_panel"
+  }
+}

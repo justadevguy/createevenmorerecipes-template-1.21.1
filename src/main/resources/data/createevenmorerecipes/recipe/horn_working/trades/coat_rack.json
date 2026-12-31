@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:horn_working",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:bone_hook"
+    },
+    {
+      "item": "createevenmorerecipes:bone_hook"
+    },
+    {
+      "item": "createevenmorerecipes:bone_comb"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:coat_rack"
+    }
+  ],
+  "processing_time": 100
+}

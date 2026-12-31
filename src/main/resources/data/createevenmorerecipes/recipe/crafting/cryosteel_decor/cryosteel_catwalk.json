@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "createevenmorerecipes:gated/plates/cryosteel"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:cryosteel_catwalk"
+  }
+}

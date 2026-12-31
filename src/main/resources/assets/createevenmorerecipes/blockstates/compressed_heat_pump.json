@@ -1,0 +1,79 @@
+{
+  "variants": {
+    "facing=north,blaze=none": {
+      "model": "createevenmorerecipes:block/fluids3/compressed_heat_pump"
+    },
+    "facing=north,blaze=smouldering": {
+      "model": "createevenmorerecipes:block/fluids3/compressed_heat_pump"
+    },
+    "facing=north,blaze=fading": {
+      "model": "createevenmorerecipes:block/fluids3/compressed_heat_pump"
+    },
+    "facing=north,blaze=kindled": {
+      "model": "createevenmorerecipes:block/fluids3/compressed_heat_pump_hot"
+    },
+    "facing=north,blaze=seething": {
+      "model": "createevenmorerecipes:block/fluids3/compressed_heat_pump_hot"
+    },
+    "facing=east,blaze=none": {
+      "model": "createevenmorerecipes:block/fluids3/compressed_heat_pump",
+      "y": 90
+    },
+    "facing=east,blaze=smouldering": {
+      "model": "createevenmorerecipes:block/fluids3/compressed_heat_pump",
+      "y": 90
+    },
+    "facing=east,blaze=fading": {
+      "model": "createevenmorerecipes:block/fluids3/compressed_heat_pump",
+      "y": 90
+    },
+    "facing=east,blaze=kindled": {
+      "model": "createevenmorerecipes:block/fluids3/compressed_heat_pump_hot",
+      "y": 90
+    },
+    "facing=east,blaze=seething": {
+      "model": "createevenmorerecipes:block/fluids3/compressed_heat_pump_hot",
+      "y": 90
+    },
+    "facing=south,blaze=none": {
+      "model": "createevenmorerecipes:block/fluids3/compressed_heat_pump",
+      "y": 180
+    },
+    "facing=south,blaze=smouldering": {
+      "model": "createevenmorerecipes:block/fluids3/compressed_heat_pump",
+      "y": 180
+    },
+    "facing=south,blaze=fading": {
+      "model": "createevenmorerecipes:block/fluids3/compressed_heat_pump",
+      "y": 180
+    },
+    "facing=south,blaze=kindled": {
+      "model": "createevenmorerecipes:block/fluids3/compressed_heat_pump_hot",
+      "y": 180
+    },
+    "facing=south,blaze=seething": {
+      "model": "createevenmorerecipes:block/fluids3/compressed_heat_pump_hot",
+      "y": 180
+    },
+    "facing=west,blaze=none": {
+      "model": "createevenmorerecipes:block/fluids3/compressed_heat_pump",
+      "y": 270
+    },
+    "facing=west,blaze=smouldering": {
+      "model": "createevenmorerecipes:block/fluids3/compressed_heat_pump",
+      "y": 270
+    },
+    "facing=west,blaze=fading": {
+      "model": "createevenmorerecipes:block/fluids3/compressed_heat_pump",
+      "y": 270
+    },
+    "facing=west,blaze=kindled": {
+      "model": "createevenmorerecipes:block/fluids3/compressed_heat_pump_hot",
+      "y": 270
+    },
+    "facing=west,blaze=seething": {
+      "model": "createevenmorerecipes:block/fluids3/compressed_heat_pump_hot",
+      "y": 270
+    }
+  }
+}

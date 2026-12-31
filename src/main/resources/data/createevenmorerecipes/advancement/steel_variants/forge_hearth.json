@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:forge_hearth"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.forge_hearth.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.forge_hearth.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:forge_hearth"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "parent": "createevenmorerecipes:steel_variants/silal"
+}

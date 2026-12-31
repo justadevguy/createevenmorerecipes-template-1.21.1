@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:cryo_treating",
+  "processing_time": 400,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:carbide_end_mill"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:liquid_nitrogen",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cryo_treated_end_mill"
+    }
+  ]
+}

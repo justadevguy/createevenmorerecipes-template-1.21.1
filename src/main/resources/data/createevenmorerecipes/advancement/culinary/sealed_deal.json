@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:sealed_milk_tea"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.sealed_deal.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.sealed_deal.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "sealed_milk_tea": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:sealed_milk_tea"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "sealed_milk_tea"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/cup_sealer"
+}

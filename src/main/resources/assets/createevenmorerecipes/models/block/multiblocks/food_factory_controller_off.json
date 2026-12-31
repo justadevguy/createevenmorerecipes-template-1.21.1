@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "createevenmorerecipes:block/multiblocks/food_factory_casing",
+    "front": "createevenmorerecipes:block/multiblocks/food_factory_controller_off",
+    "side": "createevenmorerecipes:block/multiblocks/food_factory_casing"
+  }
+}

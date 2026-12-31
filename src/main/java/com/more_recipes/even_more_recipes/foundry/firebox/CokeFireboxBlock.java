@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.foundry.firebox;
 
+import com.more_recipes.even_more_recipes.util.HorizontalFacingBlock;
 import com.mojang.serialization.MapCodec;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
@@ -16,16 +17,11 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Mirror;
-import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
@@ -35,10 +31,9 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * is only ever NONE (no fuel), KINDLED (Heated) or SEETHING (Superheated, with a hot blast). {@code facing} is the
  * side the door is on.
  */
-public class CokeFireboxBlock extends Block implements IBE<CokeFireboxBlockEntity> {
+public class CokeFireboxBlock extends HorizontalFacingBlock implements IBE<CokeFireboxBlockEntity> {
 
     public static final MapCodec<CokeFireboxBlock> CODEC = simpleCodec(CokeFireboxBlock::new);
-    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 
     public CokeFireboxBlock(Properties properties) {
         super(properties);
@@ -53,22 +48,8 @@ public class CokeFireboxBlock extends Block implements IBE<CokeFireboxBlockEntit
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        super.createBlockStateDefinition(builder.add(FACING, BlazeBurnerBlock.HEAT_LEVEL));
-    }
-
-    @Override
-    public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
-    }
-
-    @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
-        return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
-    }
-
-    @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
-        return state.rotate(mirror.getRotation(state.getValue(FACING)));
+        super.createBlockStateDefinition(builder);
+        builder.add(BlazeBurnerBlock.HEAT_LEVEL);
     }
 
     public static boolean isLit(BlockState state) {

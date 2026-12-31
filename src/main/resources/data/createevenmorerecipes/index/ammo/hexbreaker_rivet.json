@@ -1,0 +1,7 @@
+{
+  "name": "createevenmorerecipes.ammo.hexbreaker_rivet.name",
+  "display": "createevenmorerecipes:hexbreaker_rivet_display",
+  "stack_size": 60,
+  "tooltip": "createevenmorerecipes.ammo.round.hexbreaker.desc",
+  "sort": 543
+}

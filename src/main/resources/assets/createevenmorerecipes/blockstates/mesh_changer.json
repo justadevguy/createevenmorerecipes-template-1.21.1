@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/mesh_changer/block"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/mesh_changer/block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/mesh_changer/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/mesh_changer/block",
+      "y": 270
+    }
+  }
+}

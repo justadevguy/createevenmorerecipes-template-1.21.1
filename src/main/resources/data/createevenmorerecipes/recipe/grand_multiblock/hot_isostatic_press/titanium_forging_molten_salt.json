@@ -1,0 +1,31 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "hot_isostatic_press",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/titanium"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_salt",
+      "amount": 400
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:titanium_forging",
+      "count": 4
+    }
+  ],
+  "processing_time": 160,
+  "heat_requirement": "superheated"
+}

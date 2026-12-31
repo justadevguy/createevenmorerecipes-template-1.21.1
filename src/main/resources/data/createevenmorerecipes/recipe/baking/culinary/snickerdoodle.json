@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:baking",
+  "heat_requirement": "heated",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cookie_dough"
+    },
+    {
+      "item": "createevenmorerecipes:cinnamon_sugar"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:snickerdoodle",
+      "count": 4
+    }
+  ]
+}

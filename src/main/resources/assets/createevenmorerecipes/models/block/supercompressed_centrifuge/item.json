@@ -1,0 +1,10 @@
+{
+  "parent": "createevenmorerecipes:block/centrifuge/item",
+  "textures": {
+    "base": "createevenmorerecipes:block/supercompressed/blazesteel/compressed_centrifuge_base",
+    "casing": "createevenmorerecipes:block/supercompressed/blazesteel/compressed_centrifuge_casing",
+    "drum": "createevenmorerecipes:block/supercompressed/blazesteel/compressed_centrifuge_drum",
+    "drum_top": "createevenmorerecipes:block/supercompressed/blazesteel/compressed_centrifuge_drum_top",
+    "particle": "createevenmorerecipes:block/supercompressed/blazesteel/compressed_centrifuge_casing"
+  }
+}

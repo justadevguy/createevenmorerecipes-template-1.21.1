@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:thermoforming",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:plastic_sheet"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:acrylic_tray",
+      "count": 4
+    }
+  ]
+}

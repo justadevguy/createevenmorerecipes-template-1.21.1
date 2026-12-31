@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:gelato_freezing",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:sugar_cookie"
+    },
+    {
+      "item": "createevenmorerecipes:sugar_cookie"
+    },
+    {
+      "item": "createevenmorerecipes:vanilla_ice_cream"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:vanilla_ice_cream_sandwich"
+    }
+  ]
+}

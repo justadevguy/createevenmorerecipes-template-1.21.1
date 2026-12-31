@@ -13,7 +13,9 @@ package com.more_recipes.even_more_recipes.kinetic.storage;
 public enum AccumulatorKind {
     ACCUMULATOR(3_072_000L, 512, 1024, false),
     COMPRESSED(30_720_000L, 4096, 8192, false),
-    SPRING(384_000L, 64, 128, true);
+    SPRING(384_000L, 64, 128, true),
+    /** Pumped Storage: the reservoir above sets how much of this it holds, and only 70% of the charge comes back. */
+    PUMPED(6_144_000L, 1024, 1024, false);
 
     /** The RPM the item tooltips quote capacity at (a nominal value: the accumulator runs at any speed). */
     public static final int NOMINAL_RPM = 32;
@@ -29,6 +31,11 @@ public enum AccumulatorKind {
         this.maxCharge = maxCharge;
         this.maxDischarge = maxDischarge;
         this.manual = manual;
+    }
+
+    /** The share of the charge drawn that is stored. */
+    public float efficiency() {
+        return this == PUMPED ? 0.7f : 1f;
     }
 
     /** The smallest step a charge or discharge rate moves in (keeps network updates from churning on tiny changes). */

@@ -1,0 +1,43 @@
+{
+  "type": "createevenmorerecipes:filament_winding",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:carbon_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:boiler_shell"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:epoxy_resin",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:wet_tank_winding"
+    }
+  ]
+}

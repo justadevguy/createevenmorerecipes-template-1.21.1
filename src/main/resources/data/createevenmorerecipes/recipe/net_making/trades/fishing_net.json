@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:net_making",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:netting"
+    },
+    {
+      "item": "createevenmorerecipes:netting"
+    },
+    {
+      "item": "createevenmorerecipes:netting"
+    },
+    {
+      "item": "createevenmorerecipes:netting"
+    },
+    {
+      "item": "createevenmorerecipes:rope"
+    },
+    {
+      "item": "createevenmorerecipes:rope"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fishing_net"
+    }
+  ],
+  "processing_time": 100
+}

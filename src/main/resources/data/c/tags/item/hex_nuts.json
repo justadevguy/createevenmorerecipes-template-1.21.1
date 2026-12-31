@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#c:hex_nuts/iron",
+    "#c:hex_nuts/brass",
+    "#c:hex_nuts/bronze",
+    "#c:hex_nuts/cast_iron",
+    "#c:hex_nuts/steel",
+    "#c:hex_nuts/stainless_steel",
+    "#c:hex_nuts/titanium",
+    "#c:hex_nuts/carbon_steel",
+    "#c:hex_nuts/cryosteel"
+  ]
+}

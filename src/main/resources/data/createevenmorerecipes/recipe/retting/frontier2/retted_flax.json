@@ -1,0 +1,33 @@
+{
+  "type": "createevenmorerecipes:retting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:flax"
+    },
+    {
+      "item": "createevenmorerecipes:flax"
+    },
+    {
+      "item": "createevenmorerecipes:flax"
+    },
+    {
+      "item": "createevenmorerecipes:flax"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:retted_flax",
+      "count": 4
+    },
+    {
+      "id": "createevenmorerecipes:retting_liquor",
+      "amount": 100
+    }
+  ],
+  "processing_time": 400
+}

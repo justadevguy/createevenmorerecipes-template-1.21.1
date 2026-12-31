@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "T T",
+    "SSS"
+  ],
+  "key": {
+    "T": {
+      "item": "createevenmorerecipes:tarred_rope"
+    },
+    "S": {
+      "item": "createevenmorerecipes:sailcloth"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:hammock"
+  }
+}

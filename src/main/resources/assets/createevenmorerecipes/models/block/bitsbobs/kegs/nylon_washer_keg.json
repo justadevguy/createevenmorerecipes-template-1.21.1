@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "createevenmorerecipes:block/bitsbobs/kegs/nylon_washer_keg",
+    "top": "createevenmorerecipes:block/bitsbobs/kegs/top_soft",
+    "bottom": "createevenmorerecipes:block/bitsbobs/kegs/top_soft",
+    "particle": "createevenmorerecipes:block/bitsbobs/kegs/nylon_washer_keg"
+  }
+}

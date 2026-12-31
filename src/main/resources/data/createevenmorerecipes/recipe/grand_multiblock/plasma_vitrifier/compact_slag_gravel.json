@@ -1,0 +1,38 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "plasma_vitrifier",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:slag"
+    },
+    {
+      "item": "createevenmorerecipes:slag"
+    },
+    {
+      "item": "createevenmorerecipes:slag"
+    },
+    {
+      "item": "createevenmorerecipes:slag"
+    },
+    {
+      "item": "createevenmorerecipes:slag"
+    },
+    {
+      "item": "createevenmorerecipes:slag"
+    },
+    {
+      "item": "createevenmorerecipes:slag"
+    },
+    {
+      "item": "createevenmorerecipes:slag"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:slag_gravel",
+      "count": 2
+    }
+  ],
+  "processing_time": 160,
+  "heat_requirement": "heated"
+}

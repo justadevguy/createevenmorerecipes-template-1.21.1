@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/culinary/decor/refrigerator"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/culinary/decor/refrigerator",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/culinary/decor/refrigerator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/culinary/decor/refrigerator",
+      "y": 270
+    }
+  }
+}

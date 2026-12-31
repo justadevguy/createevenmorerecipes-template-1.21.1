@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "SPS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/stainless_steel"
+    },
+    "P": {
+      "item": "create:packager"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:hygienic_crate_packager"
+  }
+}

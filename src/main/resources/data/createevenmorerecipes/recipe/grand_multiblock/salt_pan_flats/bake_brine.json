@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "salt_pan_flats",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:brine",
+      "amount": 4000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:salt",
+      "count": 16
+    }
+  ],
+  "processing_time": 1200,
+  "heat_requirement": "none"
+}

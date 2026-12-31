@@ -1,0 +1,18 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "minecraft:piston"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:hide_glue",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:sticky_piston"
+    }
+  ]
+}

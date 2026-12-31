@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:component_assembly",
+  "processing_time": 40,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:glass_tube"
+    },
+    {
+      "item": "createevenmorerecipes:copper_wire"
+    },
+    {
+      "item": "createevenmorerecipes:copper_wire"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fuse",
+      "count": 4
+    }
+  ]
+}

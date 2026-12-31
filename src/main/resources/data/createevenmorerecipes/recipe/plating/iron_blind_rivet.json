@@ -1,0 +1,42 @@
+{
+  "type": "createevenmorerecipes:plating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "c:blind_rivets/iron"
+    },
+    {
+      "tag": "c:blind_rivets/iron"
+    },
+    {
+      "tag": "c:blind_rivets/iron"
+    },
+    {
+      "tag": "c:blind_rivets/iron"
+    },
+    {
+      "tag": "c:blind_rivets/iron"
+    },
+    {
+      "tag": "c:blind_rivets/iron"
+    },
+    {
+      "tag": "c:blind_rivets/iron"
+    },
+    {
+      "tag": "c:blind_rivets/iron"
+    },
+    {
+      "tag": "c:nuggets/zinc"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:iron_blind_rivet",
+      "count": 8,
+      "components": {
+        "createevenmorerecipes:plated": true
+      }
+    }
+  ]
+}

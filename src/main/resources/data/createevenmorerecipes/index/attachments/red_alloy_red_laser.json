@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.red_alloy_red_laser.name",
+  "display": "createevenmorerecipes:red_alloy_red_laser_display",
+  "data": "createevenmorerecipes:red_alloy_red_laser_data",
+  "tooltip": "createevenmorerecipes.attachment.red_alloy_red_laser.desc",
+  "type": "laser",
+  "sort": 248
+}

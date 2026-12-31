@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:silicon_wafer"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids4.electronics.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids4.electronics.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "silicon_wafer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:silicon_wafer"
+          }
+        ]
+      }
+    },
+    "polysilicon_rod": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:polysilicon_rod"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "silicon_wafer",
+      "polysilicon_rod"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids4/root"
+}

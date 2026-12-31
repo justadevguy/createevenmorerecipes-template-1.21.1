@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:cobbling",
+  "ingredients": [
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "createevenmorerecipes:leather_strap"
+    },
+    {
+      "item": "createevenmorerecipes:leather_belt"
+    },
+    {
+      "item": "createevenmorerecipes:wool_cloth"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:quiver"
+    }
+  ],
+  "processing_time": 160
+}

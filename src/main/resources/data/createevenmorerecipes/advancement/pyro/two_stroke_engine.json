@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:two_stroke_engine"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.two_stroke_engine.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.two_stroke_engine.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "two_stroke_engine": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:two_stroke_engine"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "two_stroke_engine"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/stirling_engine"
+}

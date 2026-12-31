@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:halite_block"
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:halite_block_slab"
+  }
+}

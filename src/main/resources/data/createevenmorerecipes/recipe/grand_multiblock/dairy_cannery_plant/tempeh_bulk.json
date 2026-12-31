@@ -1,0 +1,41 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "dairy_cannery_plant",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:soybeans"
+    },
+    {
+      "item": "createevenmorerecipes:soybeans"
+    },
+    {
+      "item": "createevenmorerecipes:soybeans"
+    },
+    {
+      "item": "createevenmorerecipes:soybeans"
+    },
+    {
+      "item": "createevenmorerecipes:soybeans"
+    },
+    {
+      "item": "createevenmorerecipes:soybeans"
+    },
+    {
+      "item": "createevenmorerecipes:rice_vinegar"
+    },
+    {
+      "item": "createevenmorerecipes:rice_vinegar"
+    },
+    {
+      "item": "createevenmorerecipes:rice_vinegar"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:tempeh",
+      "count": 6
+    }
+  ],
+  "processing_time": 300,
+  "heat_requirement": "none"
+}

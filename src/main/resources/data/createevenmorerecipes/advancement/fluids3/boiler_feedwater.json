@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:boiler_feedwater_bucket"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids3.boiler_feedwater.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids3.boiler_feedwater.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "boiler_feedwater_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:boiler_feedwater_bucket"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "boiler_feedwater_bucket"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids3/water_treatment_tower"
+}

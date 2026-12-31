@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/infrastructure/white_iron_plating",
+    "top": "createevenmorerecipes:block/infrastructure/white_iron_plating",
+    "side": "createevenmorerecipes:block/infrastructure/white_iron_plating",
+    "particle": "createevenmorerecipes:block/infrastructure/white_iron_plating"
+  }
+}

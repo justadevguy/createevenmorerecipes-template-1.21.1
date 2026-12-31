@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GMG",
+    "SXS",
+    "BSB"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:carbon_steel_sheet_block"
+    },
+    "X": {
+      "item": "createevenmorerecipes:spring_coiler"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/carbon_steel"
+    },
+    "B": {
+      "item": "createevenmorerecipes:heavy_coil_spring"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_spring_coiler"
+  }
+}

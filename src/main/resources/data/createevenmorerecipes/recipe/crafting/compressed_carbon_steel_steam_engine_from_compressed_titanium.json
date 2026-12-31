@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:compressed_titanium_steam_engine"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_steel_sheet_block"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/carbon_steel"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_carbon_steel_steam_engine"
+  }
+}

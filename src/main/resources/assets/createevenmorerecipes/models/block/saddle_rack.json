@@ -1,0 +1,494 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "wood": "minecraft:block/spruce_planks",
+    "log": "minecraft:block/stripped_spruce_log",
+    "leather": "minecraft:block/brown_wool",
+    "particle": "minecraft:block/spruce_planks"
+  },
+  "elements": [
+    {
+      "name": "post_a",
+      "from": [
+        1,
+        0,
+        6
+      ],
+      "to": [
+        3,
+        12,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            4,
+            15,
+            16
+          ],
+          "texture": "#wood"
+        },
+        "east": {
+          "uv": [
+            6,
+            4,
+            10,
+            16
+          ],
+          "texture": "#wood"
+        },
+        "south": {
+          "uv": [
+            1,
+            4,
+            3,
+            16
+          ],
+          "texture": "#wood"
+        },
+        "west": {
+          "uv": [
+            6,
+            4,
+            10,
+            16
+          ],
+          "texture": "#wood"
+        },
+        "up": {
+          "uv": [
+            1,
+            6,
+            3,
+            10
+          ],
+          "texture": "#wood"
+        },
+        "down": {
+          "uv": [
+            1,
+            6,
+            3,
+            10
+          ],
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "post_b",
+      "from": [
+        13,
+        0,
+        6
+      ],
+      "to": [
+        15,
+        12,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            4,
+            3,
+            16
+          ],
+          "texture": "#wood"
+        },
+        "east": {
+          "uv": [
+            6,
+            4,
+            10,
+            16
+          ],
+          "texture": "#wood"
+        },
+        "south": {
+          "uv": [
+            13,
+            4,
+            15,
+            16
+          ],
+          "texture": "#wood"
+        },
+        "west": {
+          "uv": [
+            6,
+            4,
+            10,
+            16
+          ],
+          "texture": "#wood"
+        },
+        "up": {
+          "uv": [
+            13,
+            6,
+            15,
+            10
+          ],
+          "texture": "#wood"
+        },
+        "down": {
+          "uv": [
+            13,
+            6,
+            15,
+            10
+          ],
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "bar",
+      "from": [
+        1,
+        10,
+        6.5
+      ],
+      "to": [
+        15,
+        12,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            4,
+            15,
+            6
+          ],
+          "texture": "#log"
+        },
+        "east": {
+          "uv": [
+            6.5,
+            4,
+            9.5,
+            6
+          ],
+          "texture": "#log"
+        },
+        "south": {
+          "uv": [
+            1,
+            4,
+            15,
+            6
+          ],
+          "texture": "#log"
+        },
+        "west": {
+          "uv": [
+            6.5,
+            4,
+            9.5,
+            6
+          ],
+          "texture": "#log"
+        },
+        "up": {
+          "uv": [
+            1,
+            6.5,
+            15,
+            9.5
+          ],
+          "texture": "#log"
+        },
+        "down": {
+          "uv": [
+            1,
+            6.5,
+            15,
+            9.5
+          ],
+          "texture": "#log"
+        }
+      }
+    },
+    {
+      "name": "seat",
+      "from": [
+        3,
+        12,
+        4.5
+      ],
+      "to": [
+        13,
+        14,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            2,
+            13,
+            4
+          ],
+          "texture": "#leather"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            2,
+            11.5,
+            4
+          ],
+          "texture": "#leather"
+        },
+        "south": {
+          "uv": [
+            3,
+            2,
+            13,
+            4
+          ],
+          "texture": "#leather"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            2,
+            11.5,
+            4
+          ],
+          "texture": "#leather"
+        },
+        "up": {
+          "uv": [
+            3,
+            4.5,
+            13,
+            11.5
+          ],
+          "texture": "#leather"
+        },
+        "down": {
+          "uv": [
+            3,
+            4.5,
+            13,
+            11.5
+          ],
+          "texture": "#leather"
+        }
+      }
+    },
+    {
+      "name": "flap_a",
+      "from": [
+        3,
+        8,
+        4.5
+      ],
+      "to": [
+        4.5,
+        12,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.5,
+            4,
+            13,
+            8
+          ],
+          "texture": "#leather"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            4,
+            11.5,
+            8
+          ],
+          "texture": "#leather"
+        },
+        "south": {
+          "uv": [
+            3,
+            4,
+            4.5,
+            8
+          ],
+          "texture": "#leather"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            4,
+            11.5,
+            8
+          ],
+          "texture": "#leather"
+        },
+        "up": {
+          "uv": [
+            3,
+            4.5,
+            4.5,
+            11.5
+          ],
+          "texture": "#leather"
+        },
+        "down": {
+          "uv": [
+            3,
+            4.5,
+            4.5,
+            11.5
+          ],
+          "texture": "#leather"
+        }
+      }
+    },
+    {
+      "name": "flap_b",
+      "from": [
+        11.5,
+        8,
+        4.5
+      ],
+      "to": [
+        13,
+        12,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            4,
+            4.5,
+            8
+          ],
+          "texture": "#leather"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            4,
+            11.5,
+            8
+          ],
+          "texture": "#leather"
+        },
+        "south": {
+          "uv": [
+            11.5,
+            4,
+            13,
+            8
+          ],
+          "texture": "#leather"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            4,
+            11.5,
+            8
+          ],
+          "texture": "#leather"
+        },
+        "up": {
+          "uv": [
+            11.5,
+            4.5,
+            13,
+            11.5
+          ],
+          "texture": "#leather"
+        },
+        "down": {
+          "uv": [
+            11.5,
+            4.5,
+            13,
+            11.5
+          ],
+          "texture": "#leather"
+        }
+      }
+    },
+    {
+      "name": "pommel",
+      "from": [
+        3,
+        14,
+        6.5
+      ],
+      "to": [
+        5,
+        16,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            0,
+            13,
+            2
+          ],
+          "texture": "#leather"
+        },
+        "east": {
+          "uv": [
+            6.5,
+            0,
+            9.5,
+            2
+          ],
+          "texture": "#leather"
+        },
+        "south": {
+          "uv": [
+            3,
+            0,
+            5,
+            2
+          ],
+          "texture": "#leather"
+        },
+        "west": {
+          "uv": [
+            6.5,
+            0,
+            9.5,
+            2
+          ],
+          "texture": "#leather"
+        },
+        "up": {
+          "uv": [
+            3,
+            6.5,
+            5,
+            9.5
+          ],
+          "texture": "#leather"
+        },
+        "down": {
+          "uv": [
+            3,
+            6.5,
+            5,
+            9.5
+          ],
+          "texture": "#leather"
+        }
+      }
+    }
+  ]
+}

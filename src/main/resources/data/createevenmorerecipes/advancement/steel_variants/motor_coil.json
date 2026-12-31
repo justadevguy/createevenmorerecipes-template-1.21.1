@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:electrical_steel_motor_coil"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.motor_coil.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.motor_coil.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:electrical_steel_motor_coil"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "parent": "createevenmorerecipes:steel_variants/electrical_steel"
+}

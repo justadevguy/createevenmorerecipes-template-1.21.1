@@ -46,7 +46,8 @@ public final class ArmoryScenes {
     public static void register(PonderSceneRegistrationHelper<ResourceLocation> helper) {
         helper.forComponents(id("rifling_bench"), id("compressed_rifling_bench"), id("receiver_mill"), id("compressed_receiver_mill"),
                 id("steel_rifling_die"), id("tool_steel_rifling_die"), id("carbide_rifling_die"),
-                id("steel_end_mill"), id("tool_steel_end_mill"), id("carbide_end_mill"))
+                id("steel_end_mill"), id("tool_steel_end_mill"), id("carbide_end_mill"),
+                id("cryo_treated_rifling_die"), id("cryo_treated_end_mill"))
             .addStoryBoard("armory/rifling_bench", ArmoryScenes::riflingBench, AllCreatePonderTags.KINETIC_APPLIANCES, ARMORY);
         helper.forComponents(id("forge_fold_anvil"), id("compressed_forge_fold_anvil"))
             .addStoryBoard("armory/forge_fold_anvil", ArmoryScenes::forgeFoldAnvil, ARMORY);
@@ -95,7 +96,7 @@ public final class ArmoryScenes {
             .attachKeyFrame()
             .placeNearTarget()
             .pointAt(util.vector().topOf(benchPos))
-            .text("It cuts nothing without a Rifling Die (the Mill needs an End Mill). Dies are not ingredients: each run wears the tool by 1. Steel lasts 512 runs, Tool Steel 1536 and Carbide 4096.");
+            .text("It cuts nothing without a Rifling Die (the Mill needs an End Mill). Dies are not ingredients: each run wears the tool by 1. Steel lasts 512 runs, Tool Steel 1536, Carbide 4096 and Cryo-Treated 8192.");
         scene.idle(120);
 
         input(scene, benchPos, 0, ours("steel_rod", 2));

@@ -1,0 +1,32 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "hydroponics_hall",
+  "processing_time": 300,
+  "min_weight": 3,
+  "special": 1,
+  "ingredients": [
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:growth_hormone",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:sweet_berries",
+      "count": 16
+    }
+  ]
+}

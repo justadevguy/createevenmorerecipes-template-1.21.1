@@ -28,6 +28,10 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "foundry"))
 import gen_material_textures as gm  # noqa: E402
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 ROOT = Path(__file__).resolve().parent.parent.parent
 RES = ROOT / "src/main/resources"
 ASSETS = RES / "assets/createevenmorerecipes"

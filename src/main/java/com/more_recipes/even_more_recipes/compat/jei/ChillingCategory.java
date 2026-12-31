@@ -34,6 +34,7 @@ public class ChillingCategory extends CreateRecipeCategory<ChillingRecipe> {
             .addTypedRecipes(Chillers.CHILLING)
             .catalyst(Chillers.CHILLER.block()::get)
             .catalyst(com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.COMPRESSED_CHILLER.block()::get)
+            .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines.CRYO_CHILLER.block()::get)
             .catalyst(com.more_recipes.even_more_recipes.fluids.cold.ColdPlates.COLD_PLATE::get)
             .itemIcon(Chillers.CHILLER.block().get())
             .emptyBackground(178, 72)

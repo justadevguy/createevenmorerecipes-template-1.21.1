@@ -1,0 +1,7 @@
+{
+  "name": "createevenmorerecipes.ammo.dread_45acp.name",
+  "display": "createevenmorerecipes:dread_45acp_display",
+  "stack_size": 60,
+  "tooltip": "createevenmorerecipes.ammo.dread_45acp.desc",
+  "sort": 202
+}

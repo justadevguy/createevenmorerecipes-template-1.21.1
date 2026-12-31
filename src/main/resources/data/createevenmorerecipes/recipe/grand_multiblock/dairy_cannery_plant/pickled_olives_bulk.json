@@ -1,0 +1,46 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "dairy_cannery_plant",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:olives"
+    },
+    {
+      "item": "createevenmorerecipes:olives"
+    },
+    {
+      "item": "createevenmorerecipes:olives"
+    },
+    {
+      "item": "createevenmorerecipes:olives"
+    },
+    {
+      "item": "createevenmorerecipes:olives"
+    },
+    {
+      "item": "createevenmorerecipes:olives"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 750
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pickled_olives",
+      "count": 6
+    }
+  ],
+  "processing_time": 400,
+  "heat_requirement": "none"
+}

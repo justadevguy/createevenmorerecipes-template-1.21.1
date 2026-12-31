@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "createevenmorerecipes:fodder_bale"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:fodder_bale_slab"
+  }
+}

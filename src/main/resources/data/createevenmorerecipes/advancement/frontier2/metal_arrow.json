@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:copper_arrow"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.metal_arrow.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.metal_arrow.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "copper_arrow": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:copper_arrow"
+          }
+        ]
+      }
+    },
+    "galvanized_arrow": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:galvanized_arrow"
+          }
+        ]
+      }
+    },
+    "calloy_arrow": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:calloy_arrow"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "copper_arrow",
+      "galvanized_arrow",
+      "calloy_arrow"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/fletchers_bench"
+}

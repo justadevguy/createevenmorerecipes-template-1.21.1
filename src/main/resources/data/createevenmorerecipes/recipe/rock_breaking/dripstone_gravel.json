@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:rock_breaking",
+  "processing_time": 150,
+  "ingredients": [
+    {
+      "item": "minecraft:dripstone_block"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:dripstone_gravel"
+    },
+    {
+      "id": "minecraft:flint",
+      "chance": 0.1
+    }
+  ]
+}

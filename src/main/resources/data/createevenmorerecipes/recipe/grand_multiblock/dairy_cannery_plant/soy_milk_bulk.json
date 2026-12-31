@@ -1,0 +1,46 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "dairy_cannery_plant",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:soybeans"
+    },
+    {
+      "item": "createevenmorerecipes:soybeans"
+    },
+    {
+      "item": "createevenmorerecipes:soybeans"
+    },
+    {
+      "item": "createevenmorerecipes:soybeans"
+    },
+    {
+      "item": "createevenmorerecipes:soybeans"
+    },
+    {
+      "item": "createevenmorerecipes:soybeans"
+    },
+    {
+      "item": "createevenmorerecipes:soybeans"
+    },
+    {
+      "item": "createevenmorerecipes:soybeans"
+    },
+    {
+      "item": "createevenmorerecipes:soybeans"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 750
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:soy_milk",
+      "amount": 750
+    }
+  ],
+  "processing_time": 120,
+  "heat_requirement": "none"
+}

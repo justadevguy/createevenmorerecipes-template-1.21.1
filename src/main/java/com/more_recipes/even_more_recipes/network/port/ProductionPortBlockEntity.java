@@ -66,18 +66,27 @@ public class ProductionPortBlockEntity extends CompressedPackagerBlockEntity imp
     public static final int SEND_INTERVAL = 10;
     public static final int PROMISE_EXPIRY = 20 * 60 * 5;
     public static final int MAX_BATCHES = 16;
+    /** An output package waiting this long for the Frogport counts as blocked (Andon Tower, meters). */
+    public static final int BLOCKED_AFTER = 200;
+    /** Status time is kept as a decaying window: counters are halved once they add up to this many ticks. */
+    private static final long WINDOW = 24000;
 
     // Set in addBehaviours, which runs inside the super constructor: no initialisers.
     private FilteringBehaviour product;
     private ScrollValueBehaviour batches;
     private ScrollValueBehaviour recipeChoice;
 
-    private UUID network;
-    private RequestPromiseQueue promises;
+    protected UUID network;
+    protected RequestPromiseQueue promises;
     private List<ProductionRecipes.Candidate> candidates;
     private int timer;
     private Status status;
-    private ItemStack missing;
+    protected ItemStack missing;
+    /** Ticks spent in each status (a decaying window), updated when the status changes: events, never scans. */
+    private final long[] dwell = new long[Status.values().length];
+    private long statusSince = -1;
+    private int cycles;
+    private long heldSince = -1;
     private int promisedTotal;
     /** Set by a Dispatch Core: crafts to keep stocked, valid until {@link #dispatchUntil}. Not managed when expired. */
     private int dispatchDemand;
@@ -85,7 +94,7 @@ public class ProductionPortBlockEntity extends CompressedPackagerBlockEntity imp
     /** Items sent per send, with the game time: the last minute's are kept for the Network Monitor. */
     private final java.util.ArrayDeque<long[]> sent = new java.util.ArrayDeque<>();
 
-    public enum Status { NO_MACHINE, NO_PRODUCT, NO_RECIPE, NO_FROGPORT, MISSING, STOCKED, REQUESTED, PAUSED }
+    public enum Status { NO_MACHINE, NO_PRODUCT, NO_RECIPE, NO_FROGPORT, MISSING, STOCKED, REQUESTED, PAUSED, OUTPUT_ONLY }
 
     /** How long a Dispatch Core's say over this port lasts without being renewed (the core renews every 100 ticks). */
     public static final int DISPATCH_HOLD = 250;
@@ -99,7 +108,7 @@ public class ProductionPortBlockEntity extends CompressedPackagerBlockEntity imp
         missing = ItemStack.EMPTY;
     }
 
-    public static void registerPortCapabilities(RegisterCapabilitiesEvent event, BlockEntityType<ProductionPortBlockEntity> type) {
+    public static <T extends ProductionPortBlockEntity> void registerPortCapabilities(RegisterCapabilitiesEvent event, BlockEntityType<T> type) {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type, (be, side) -> be.inventory);
     }
 
@@ -116,7 +125,7 @@ public class ProductionPortBlockEntity extends CompressedPackagerBlockEntity imp
 
         behaviours.add(batches = new ScrollValueBehaviour(
             Component.translatable("createevenmorerecipes.production_port.batches"), this, new FrontSlot(4, 4, 0.4f))
-            .between(1, MAX_BATCHES));
+            .between(1, maxBatches()));
         batches.setValue(2);
 
         behaviours.add(recipeChoice = new ScrollValueBehaviour(
@@ -124,6 +133,30 @@ public class ProductionPortBlockEntity extends CompressedPackagerBlockEntity imp
             .between(1, MAX_BATCHES)
             .withFormatter(value -> candidates.isEmpty() ? "-" : String.valueOf(1 + (value - 1) % candidates.size())));
         recipeChoice.setValue(1);
+    }
+
+    /** Ticks between two orders of ingredients (a Compressed Line Feeder is faster). */
+    protected int requestInterval() {
+        return REQUEST_INTERVAL;
+    }
+
+    /** The most crafts' worth {@code Batches} can be set to (read while the behaviours are built: a constant). */
+    protected int maxBatches() {
+        return MAX_BATCHES;
+    }
+
+    /** Whether the port also reads Frame controllers and Grand Multiblock hatches (the Line Feeder). */
+    protected boolean extendedResolve() {
+        return false;
+    }
+
+    protected ProductionRecipes.Resolved resolved() {
+        return ProductionRecipes.resolve(level, machinePos(), extendedResolve());
+    }
+
+    /** What the port packs from the machine: by default the recipe's outputs only. */
+    protected IItemHandler outputsView(IItemHandler machine) {
+        return new OutputOnlyHandler(machine, this::isOutput);
     }
 
     // --- the machine and its recipe ---
@@ -199,7 +232,8 @@ public class ProductionPortBlockEntity extends CompressedPackagerBlockEntity imp
     private void refreshCandidates() {
         if (level == null)
             return;
-        candidates = ProductionRecipes.candidates(level, ProductionRecipes.typesFor(level, machinePos()), product.getFilter());
+        ProductionRecipes.Resolved resolved = resolved();
+        candidates = ProductionRecipes.candidates(level, resolved.types(), resolved.filter(), product.getFilter());
     }
 
     boolean isOutput(ItemStack stack) {
@@ -209,7 +243,7 @@ public class ProductionPortBlockEntity extends CompressedPackagerBlockEntity imp
 
     /** The machine's own inventory, inputs included. */
     @Nullable
-    private IItemHandler machine() {
+    protected IItemHandler machine() {
         return ((MachineInventory) targetInventory).machine();
     }
 
@@ -253,7 +287,7 @@ public class ProductionPortBlockEntity extends CompressedPackagerBlockEntity imp
         timer++;
         if (timer % SEND_INTERVAL == 0)
             sendOutputs();
-        if (timer % REQUEST_INTERVAL == 0)
+        if (timer % requestInterval() == 0)
             requestIngredients();
     }
 
@@ -261,7 +295,11 @@ public class ProductionPortBlockEntity extends CompressedPackagerBlockEntity imp
     @Override
     public void activate() {}
 
-    private void sendOutputs() {
+    protected void sendOutputs() {
+        if (heldBox.isEmpty())
+            heldSince = -1;
+        else if (heldSince < 0)
+            heldSince = level.getGameTime();
         if (!heldBox.isEmpty() || animationTicks != 0 || !queuedExitingPackages.isEmpty())
             return;
         IItemHandler outputs = targetInventory.getInventory();
@@ -272,8 +310,10 @@ public class ProductionPortBlockEntity extends CompressedPackagerBlockEntity imp
         attemptToSend(null);
         IItemHandler after = targetInventory.getInventory();
         int packed = before - (after == null ? 0 : count(after));
-        if (packed > 0)
+        if (packed > 0) {
             sent.addLast(new long[] {level.getGameTime(), packed});
+            cycles++;
+        }
     }
 
     private static int count(IItemHandler handler) {
@@ -281,6 +321,52 @@ public class ProductionPortBlockEntity extends CompressedPackagerBlockEntity imp
         for (int slot = 0; slot < handler.getSlots(); slot++)
             total += handler.getStackInSlot(slot).getCount();
         return total;
+    }
+
+    /** Output packages sent since placed: an event counter. */
+    public int cycles() {
+        return cycles;
+    }
+
+    /** An output package has waited for the Frogport for over {@link #BLOCKED_AFTER} ticks. */
+    public boolean isOutputBlocked() {
+        return level != null && heldSince >= 0 && level.getGameTime() - heldSince > BLOCKED_AFTER;
+    }
+
+    /**
+     * Share of the time in the decaying window, in percent: {@code [supplied, starved, idle]}. Supplied is Stocked,
+     * Requested and Output only; Starved is Missing (waiting for stock); everything else (no machine, no recipe,
+     * paused) is idle. 100 / 0 / 0 before any time has been counted.
+     */
+    public int[] timePercents() {
+        long now = level == null ? 0 : level.getGameTime();
+        long supplied = 0, starved = 0, idle = 0;
+        for (Status each : Status.values()) {
+            long ticks = dwell[each.ordinal()] + (each == status && statusSince >= 0 ? Math.max(0, now - statusSince) : 0);
+            switch (each) {
+                case STOCKED, REQUESTED, OUTPUT_ONLY -> supplied += ticks;
+                case MISSING -> starved += ticks;
+                default -> idle += ticks;
+            }
+        }
+        long total = supplied + starved + idle;
+        if (total <= 0)
+            return new int[] {100, 0, 0};
+        int s = (int) (supplied * 100 / total), m = (int) (starved * 100 / total);
+        return new int[] {s, m, 100 - s - m};
+    }
+
+    private void recordStatus(Status old, Status now) {
+        long time = level.getGameTime();
+        if (statusSince >= 0)
+            dwell[old.ordinal()] += Math.max(0, time - statusSince);
+        statusSince = time;
+        long total = 0;
+        for (long ticks : dwell)
+            total += ticks;
+        if (total > WINDOW)
+            for (int i = 0; i < dwell.length; i++)
+                dwell[i] /= 2;
     }
 
     /** Items this port packed and sent in the last minute (server side). */
@@ -306,6 +392,10 @@ public class ProductionPortBlockEntity extends CompressedPackagerBlockEntity imp
         Status before = status;
         ItemStack missingBefore = missing;
         status = computeRequest();
+        if (statusSince < 0)
+            statusSince = level.getGameTime();
+        else if (before != status)
+            recordStatus(before, status);
         if (status != Status.MISSING)
             missing = ItemStack.EMPTY;
         int promised = 0;
@@ -317,15 +407,18 @@ public class ProductionPortBlockEntity extends CompressedPackagerBlockEntity imp
         }
     }
 
-    private Status computeRequest() {
+    protected Status computeRequest() {
         IItemHandler machine = machine();
-        if (machine == null || ProductionRecipes.typesFor(level, machinePos()).isEmpty())
+        ProductionRecipes.Resolved resolved = resolved();
+        if (machine == null || resolved.types().isEmpty())
             return Status.NO_MACHINE;
         if (product.getFilter().isEmpty())
             return Status.NO_PRODUCT;
         ProductionRecipes.Candidate recipe = recipe();
         if (recipe == null)
             return Status.NO_RECIPE;
+        if (!resolved.takesInput())
+            return Status.OUTPUT_ONLY;
         String address = receiveAddress();
         if (address == null)
             return Status.NO_FROGPORT;
@@ -347,7 +440,8 @@ public class ProductionPortBlockEntity extends CompressedPackagerBlockEntity imp
         if (covered >= wanted)
             return Status.STOCKED;
 
-        InventorySummary stock = LogisticsManager.getSummaryOfNetwork(network, true);
+        InventorySummary stock = com.more_recipes.even_more_recipes.supply.control.Reservations.unreserved(network,
+            LogisticsManager.getSummaryOfNetwork(network, true));
         List<BigItemStack> order = new ArrayList<>();
         for (int i = 0; i < needs.size(); i++) {
             ProductionRecipes.Need need = needs.get(i);
@@ -428,6 +522,8 @@ public class ProductionPortBlockEntity extends CompressedPackagerBlockEntity imp
         tag.putInt("Promised", promisedTotal);
         if (!clientPacket) {
             tag.put("Promises", promises.write(registries));
+            tag.putLongArray("Dwell", dwell);
+            tag.putInt("Cycles", cycles);
             if (dispatchUntil >= 0) {
                 tag.putInt("DispatchDemand", dispatchDemand);
                 tag.putLong("DispatchUntil", dispatchUntil);
@@ -450,6 +546,11 @@ public class ProductionPortBlockEntity extends CompressedPackagerBlockEntity imp
         if (!clientPacket && tag.contains("Promises"))
             promises = RequestPromiseQueue.read(tag.getCompound("Promises"), registries, this::setChanged);
         if (!clientPacket) {
+            long[] saved = tag.getLongArray("Dwell");
+            for (int i = 0; i < dwell.length && i < saved.length; i++)
+                dwell[i] = saved[i];
+            cycles = tag.getInt("Cycles");
+            statusSince = -1;
             dispatchDemand = tag.getInt("DispatchDemand");
             dispatchUntil = tag.contains("DispatchUntil") ? tag.getLong("DispatchUntil") : -1;
         }
@@ -459,7 +560,7 @@ public class ProductionPortBlockEntity extends CompressedPackagerBlockEntity imp
 
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-        tooltip.add(Component.literal("    ").append(Component.translatable("block.createevenmorerecipes.production_port")));
+        tooltip.add(Component.literal("    ").append(Component.translatable(getBlockState().getBlock().getDescriptionId())));
         ItemStack target = product.getFilter();
         if (!target.isEmpty())
             tooltip.add(line("product", target.getHoverName().copy().withStyle(ChatFormatting.WHITE)));
@@ -487,7 +588,7 @@ public class ProductionPortBlockEntity extends CompressedPackagerBlockEntity imp
             statusText.append(": ").append(missing.getHoverName());
         tooltip.add(Component.literal("    ").append(statusText.withStyle(switch (status) {
             case STOCKED, REQUESTED -> ChatFormatting.GREEN;
-            case PAUSED -> ChatFormatting.GRAY;
+            case PAUSED, OUTPUT_ONLY -> ChatFormatting.GRAY;
             case MISSING -> ChatFormatting.GOLD;
             default -> ChatFormatting.RED;
         })));
@@ -520,7 +621,7 @@ public class ProductionPortBlockEntity extends CompressedPackagerBlockEntity imp
         @Override
         public IItemHandler getInventory() {
             IItemHandler machine = super.getInventory();
-            return machine == null ? null : new OutputOnlyHandler(machine, port::isOutput);
+            return machine == null ? null : port.outputsView(machine);
         }
     }
 

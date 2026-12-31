@@ -1,0 +1,42 @@
+{
+  "linux-4cpu": {
+    "cpu": {
+      "actors": 0.14,
+      "advancements": 1.71,
+      "assembly_routes": 0.01,
+      "assets": 1.4,
+      "balance": 0.53,
+      "bus": 4.09,
+      "filter_items": 0.04,
+      "food": 0.76,
+      "food2": 0.11,
+      "frontier2": 0.0,
+      "gated_tags": 0.77,
+      "gates": 1.37,
+      "generated": 90.12,
+      "guide": 0.13,
+      "jei": 2.75,
+      "jei_text": 0.0,
+      "json": 0.02,
+      "lang": 0.17,
+      "limits": 0.54,
+      "loot": 0.1,
+      "mixins": 0.48,
+      "numbers": 0.99,
+      "occlusion": 0.23,
+      "perf": 1.24,
+      "ponder": 0.08,
+      "progression": 2.09,
+      "recipe_conflicts": 0.16,
+      "recipes": 1.07,
+      "registry": 3.72,
+      "supercompressed": 0.03,
+      "tabs": 0.76,
+      "tags": 0.06,
+      "textures": 0.79,
+      "unused": 1.35,
+      "version": 0.58
+    },
+    "wall": 32.7
+  }
+}

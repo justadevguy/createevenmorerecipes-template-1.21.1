@@ -1,0 +1,87 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:retted_flax"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.field_to_thread.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.field_to_thread.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "retted_flax": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:retted_flax"
+          }
+        ]
+      }
+    },
+    "retted_hemp": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:retted_hemp"
+          }
+        ]
+      }
+    },
+    "linen_thread": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:linen_thread"
+          }
+        ]
+      }
+    },
+    "hemp_twine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hemp_twine"
+          }
+        ]
+      }
+    },
+    "wool_yarn": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:wool_yarn"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "retted_flax"
+    ],
+    [
+      "retted_hemp"
+    ],
+    [
+      "linen_thread"
+    ],
+    [
+      "hemp_twine"
+    ],
+    [
+      "wool_yarn"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/thread"
+}

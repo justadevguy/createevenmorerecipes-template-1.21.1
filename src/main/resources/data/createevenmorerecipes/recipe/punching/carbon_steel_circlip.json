@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:punching",
+  "processing_time": 40,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/carbon_steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:carbon_steel_circlip",
+      "count": 18
+    }
+  ]
+}

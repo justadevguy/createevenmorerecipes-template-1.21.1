@@ -8,6 +8,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.more_recipes.even_more_recipes.fluids.cold.ColdLevel;
+import com.more_recipes.even_more_recipes.gasworks.pressure.PressureLevel;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipeParams;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -26,19 +27,23 @@ import net.minecraft.network.codec.StreamCodec;
  * level beside the column (default none). A recipe needs heat or cold, never both.</li>
  * <li>{@code "vacuum"}: the recipe only runs while the tower contains an active Vacuum Segment (Oil Works; default
  * false). It combines with heat.</li>
+ * <li>{@code "pressure"}: {@code pressurised}, {@code high} or {@code extreme}: the recipe needs a Pressure Booster of
+ * that level beside the column (default none). It combines with heat or cold.</li>
  * </ul>
  */
 public class DistillingParams extends ProcessingRecipeParams {
 
     /** The three extra fields as one map codec, so they pair up with Create's own. */
-    private record Extras(List<Integer> levels, List<Integer> itemLevels, boolean ultra, ColdLevel cold, boolean vacuum) {
+    private record Extras(List<Integer> levels, List<Integer> itemLevels, boolean ultra, ColdLevel cold, boolean vacuum,
+                          PressureLevel pressure) {
 
         static final MapCodec<Extras> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             Codec.INT.listOf().optionalFieldOf("levels", List.of()).forGetter(Extras::levels),
             Codec.INT.listOf().optionalFieldOf("item_levels", List.of()).forGetter(Extras::itemLevels),
             Codec.BOOL.optionalFieldOf("ultra", false).forGetter(Extras::ultra),
             ColdLevel.CODEC.optionalFieldOf("cold", ColdLevel.NONE).forGetter(Extras::cold),
-            Codec.BOOL.optionalFieldOf("vacuum", false).forGetter(Extras::vacuum)
+            Codec.BOOL.optionalFieldOf("vacuum", false).forGetter(Extras::vacuum),
+            PressureLevel.CODEC.optionalFieldOf("pressure", PressureLevel.NONE).forGetter(Extras::pressure)
         ).apply(i, Extras::new));
     }
 
@@ -52,8 +57,10 @@ public class DistillingParams extends ProcessingRecipeParams {
             params.ultra = pair.getSecond().ultra();
             params.cold = pair.getSecond().cold();
             params.vacuum = pair.getSecond().vacuum();
+            params.pressure = pair.getSecond().pressure();
             return params;
-        }, params -> Pair.of(params, new Extras(params.levels, params.itemLevels, params.ultra, params.cold, params.vacuum)));
+        }, params -> Pair.of(params, new Extras(params.levels, params.itemLevels, params.ultra, params.cold, params.vacuum,
+            params.pressure)));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, DistillingParams> STREAM_CODEC =
         ProcessingRecipeParams.streamCodec(DistillingParams::new);
@@ -68,6 +75,8 @@ public class DistillingParams extends ProcessingRecipeParams {
     public ColdLevel cold = ColdLevel.NONE;
     /** True if the recipe only runs while the tower holds an active Vacuum Segment (Oil Works). */
     public boolean vacuum;
+    /** The pressure the recipe needs from a booster beside the column. */
+    public PressureLevel pressure = PressureLevel.NONE;
 
     @Override
     protected void encode(RegistryFriendlyByteBuf buffer) {
@@ -77,6 +86,7 @@ public class DistillingParams extends ProcessingRecipeParams {
         buffer.writeBoolean(ultra);
         buffer.writeVarInt(cold.ordinal());
         buffer.writeBoolean(vacuum);
+        buffer.writeVarInt(pressure.ordinal());
     }
 
     @Override
@@ -87,6 +97,7 @@ public class DistillingParams extends ProcessingRecipeParams {
         ultra = buffer.readBoolean();
         cold = ColdLevel.byOrdinal(buffer.readVarInt());
         vacuum = buffer.readBoolean();
+        pressure = PressureLevel.byOrdinal(buffer.readVarInt());
     }
 
     private static void writeInts(RegistryFriendlyByteBuf buffer, List<Integer> values) {

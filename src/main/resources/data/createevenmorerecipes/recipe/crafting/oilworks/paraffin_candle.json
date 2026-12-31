@@ -3,7 +3,8 @@
   "category": "misc",
   "pattern": [
     "S",
-    "W"
+    "W",
+    "Z"
   ],
   "key": {
     "S": {
@@ -11,6 +12,9 @@
     },
     "W": {
       "item": "createevenmorerecipes:paraffin_wax"
+    },
+    "Z": {
+      "item": "minecraft:stick"
     }
   },
   "result": {

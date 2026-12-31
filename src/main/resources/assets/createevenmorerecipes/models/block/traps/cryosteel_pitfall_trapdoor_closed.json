@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_trapdoor_top",
+  "textures": {
+    "texture": "createevenmorerecipes:block/traps/cryosteel_pitfall_trapdoor"
+  }
+}

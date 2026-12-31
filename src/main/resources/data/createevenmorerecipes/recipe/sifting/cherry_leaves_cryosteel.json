@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "minecraft:cherry_leaves"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:cryosteel_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:stick",
+      "count": 2,
+      "chance": 0.56
+    },
+    {
+      "id": "minecraft:cherry_sapling",
+      "chance": 0.22
+    },
+    {
+      "id": "minecraft:pink_petals",
+      "chance": 0.13
+    }
+  ],
+  "processing_time": 6
+}

@@ -1,0 +1,288 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "wood": "minecraft:block/dark_oak_planks",
+    "iron": "minecraft:block/iron_block",
+    "red": "minecraft:block/red_concrete",
+    "box": "minecraft:block/blast_furnace_top",
+    "particle": "minecraft:block/dark_oak_planks"
+  },
+  "elements": [
+    {
+      "name": "base",
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        3,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            13,
+            15,
+            16
+          ],
+          "texture": "#wood"
+        },
+        "east": {
+          "uv": [
+            1,
+            13,
+            15,
+            16
+          ],
+          "texture": "#wood"
+        },
+        "south": {
+          "uv": [
+            1,
+            13,
+            15,
+            16
+          ],
+          "texture": "#wood"
+        },
+        "west": {
+          "uv": [
+            1,
+            13,
+            15,
+            16
+          ],
+          "texture": "#wood"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#wood"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "box",
+      "from": [
+        3,
+        3,
+        3
+      ],
+      "to": [
+        13,
+        5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            11,
+            13,
+            13
+          ],
+          "texture": "#box"
+        },
+        "east": {
+          "uv": [
+            3,
+            11,
+            13,
+            13
+          ],
+          "texture": "#box"
+        },
+        "south": {
+          "uv": [
+            3,
+            11,
+            13,
+            13
+          ],
+          "texture": "#box"
+        },
+        "west": {
+          "uv": [
+            3,
+            11,
+            13,
+            13
+          ],
+          "texture": "#box"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#box"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#box"
+        }
+      }
+    },
+    {
+      "name": "shaft",
+      "from": [
+        7,
+        5,
+        7
+      ],
+      "to": [
+        9,
+        5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            11,
+            9,
+            11
+          ],
+          "texture": "#iron"
+        },
+        "east": {
+          "uv": [
+            7,
+            11,
+            9,
+            11
+          ],
+          "texture": "#iron"
+        },
+        "south": {
+          "uv": [
+            7,
+            11,
+            9,
+            11
+          ],
+          "texture": "#iron"
+        },
+        "west": {
+          "uv": [
+            7,
+            11,
+            9,
+            11
+          ],
+          "texture": "#iron"
+        },
+        "up": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#iron"
+        },
+        "down": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "handle",
+      "from": [
+        4,
+        5,
+        6
+      ],
+      "to": [
+        12,
+        7,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            9,
+            12,
+            11
+          ],
+          "texture": "#red"
+        },
+        "east": {
+          "uv": [
+            6,
+            9,
+            10,
+            11
+          ],
+          "texture": "#red"
+        },
+        "south": {
+          "uv": [
+            4,
+            9,
+            12,
+            11
+          ],
+          "texture": "#red"
+        },
+        "west": {
+          "uv": [
+            6,
+            9,
+            10,
+            11
+          ],
+          "texture": "#red"
+        },
+        "up": {
+          "uv": [
+            4,
+            6,
+            12,
+            10
+          ],
+          "texture": "#red"
+        },
+        "down": {
+          "uv": [
+            4,
+            6,
+            12,
+            10
+          ],
+          "texture": "#red"
+        }
+      }
+    }
+  ]
+}

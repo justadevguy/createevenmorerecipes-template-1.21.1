@@ -32,6 +32,8 @@ public class JawCrushingCategory extends CreateRecipeCategory<JawCrushingRecipe>
             .addTypedRecipes(JawCrushers.JAW_CRUSHING)
             .catalyst(JawCrushers.CRUSHER.block()::get)
             .catalyst(JawCrushers.COMPRESSED_CRUSHER.block()::get)
+            .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines.JAW_CRUSHER.block()::get)
+            .catalyst(com.more_recipes.even_more_recipes.steelvariants.WhiteIron.JAW_CRUSHER.block()::get)
             .itemIcon(JawCrushers.CRUSHER.block().get())
             .emptyBackground(178, 72)
             .build(ResourceLocation.fromNamespaceAndPath("createevenmorerecipes", "jaw_crushing"), JawCrushingCategory::new);

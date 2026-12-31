@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:toolwrighting",
+  "ingredients": [
+    {
+      "tag": "c:ingots/copper"
+    },
+    {
+      "tag": "c:ingots/copper"
+    },
+    {
+      "tag": "c:ingots/copper"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "createevenmorerecipes:rope"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pitchfork"
+    }
+  ],
+  "processing_time": 100
+}

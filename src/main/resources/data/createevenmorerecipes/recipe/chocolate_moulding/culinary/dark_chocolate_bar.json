@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:chocolate_moulding",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:chocolate_bar_mould"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:tempered_dark_chocolate",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:dark_chocolate_bar"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:injector_rack_casing"
+    },
+    {
+      "item": "minecraft:glowstone_dust"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:injector_rack_lamp",
+    "count": 1
+  }
+}

@@ -4,8 +4,11 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander;
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveHeat;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
@@ -49,6 +52,11 @@ public abstract class ChemMachineBlockEntity extends SmartBlockEntity implements
     @Override
     public ChemCore core() {
         return core;
+    }
+
+    /** Compressed or Supercompressed (by the block), NONE for the plain machine. */
+    public CompressionTier compressionTier() {
+        return WorkshopMachines.tierOf(CompressedMachine.isCompressed(this), getBlockState());
     }
 
     /** Progress per tick (1 = the recipe time in ticks); a Compressed machine runs faster. */
@@ -126,7 +134,7 @@ public abstract class ChemMachineBlockEntity extends SmartBlockEntity implements
                 }
             }
         }
-        core.tick(level, rate(), heat, itemScale(), forcedState());
+        core.tick(level, rate() * com.more_recipes.even_more_recipes.maintenance.MachineBuffs.speedFactor(this), heat, itemScale(), forcedState());
         if (dirty && level.getGameTime() % 5 == 0) {
             dirty = false;
             sendData();
@@ -167,6 +175,7 @@ public abstract class ChemMachineBlockEntity extends SmartBlockEntity implements
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
+        compressionTier().addGoggleLine(tooltip);
         core.goggles(tooltip);
         if (heated)
             tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.chem.heat",

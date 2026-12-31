@@ -22,7 +22,7 @@ public final class Frontline {
         for (FrontlineMeleeItem.Kind kind : FrontlineMeleeItem.Kind.values())
             MELEE.put(kind, CreateEvenMoreRecipes.ITEMS.registerItem(kind.id, p -> new FrontlineMeleeItem(kind, p)));
         for (GrenadeKind kind : GrenadeKind.values()) {
-            if (kind.ordinal() < GrenadeKind.MOLOTOV.ordinal())
+            if (kind.ordinal() < GrenadeKind.MOLOTOV.ordinal() || kind.ordinal() > GrenadeKind.CALTROPS.ordinal())
                 continue;
             THROWABLES.put(kind, CreateEvenMoreRecipes.ITEMS.registerItem(kind.id, p -> new GrenadeItem(kind, p)));
         }

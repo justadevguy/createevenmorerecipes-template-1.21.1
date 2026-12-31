@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.quartz.growth.client;
 
+import com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.more_recipes.even_more_recipes.quartz.growth.GrowthChamberBlockEntity;
@@ -35,6 +36,7 @@ public final class GrowthChamberClient {
 
     public static final PartialModel STUB = SpinningPartRenderer.partial("crystal_growth_chamber/stub");
     public static final PartialModel COMPRESSED_STUB = SpinningPartRenderer.partial("compressed_crystal_growth_chamber/stub");
+    public static final PartialModel SUPER_STUB = SpinningPartRenderer.partial("supercompressed_crystal_growth_chamber/stub");
     public static final PartialModel PARALLEL_STUB = SpinningPartRenderer.partial("parallel_crystal_growth_chamber/stub");
 
     /** The vessel's inside, in blocks: the fluid fills it from the floor, the seed floats in its middle. */
@@ -53,6 +55,7 @@ public final class GrowthChamberClient {
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         register(event, GrowthChambers.CHAMBER.type().get(), STUB);
         register(event, GrowthChambers.COMPRESSED_CHAMBER.type().get(), COMPRESSED_STUB);
+        register(event, SupercompressedMachines.CRYSTAL_GROWTH_CHAMBER.type().get(), SUPER_STUB);
         register(event, GrowthChambers.PARALLEL_CHAMBER.type().get(), PARALLEL_STUB);
         register(event, GrowthChambers.PARALLEL_LANE.type().get(), PARALLEL_STUB);
     }
@@ -60,6 +63,7 @@ public final class GrowthChamberClient {
     private static void registerVisuals(FMLClientSetupEvent event) {
         visual(GrowthChambers.CHAMBER.type().get(), STUB);
         visual(GrowthChambers.COMPRESSED_CHAMBER.type().get(), COMPRESSED_STUB);
+        visual(SupercompressedMachines.CRYSTAL_GROWTH_CHAMBER.type().get(), SUPER_STUB);
         visual(GrowthChambers.PARALLEL_CHAMBER.type().get(), PARALLEL_STUB);
         visual(GrowthChambers.PARALLEL_LANE.type().get(), PARALLEL_STUB);
     }

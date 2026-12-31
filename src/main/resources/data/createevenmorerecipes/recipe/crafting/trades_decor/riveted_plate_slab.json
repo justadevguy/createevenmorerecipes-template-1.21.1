@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "createevenmorerecipes:riveted_plate"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:riveted_plate_slab"
+  }
+}

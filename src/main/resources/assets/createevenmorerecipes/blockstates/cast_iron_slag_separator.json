@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_slag_separator"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_slag_separator",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_slag_separator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_slag_separator",
+      "y": 270
+    }
+  }
+}

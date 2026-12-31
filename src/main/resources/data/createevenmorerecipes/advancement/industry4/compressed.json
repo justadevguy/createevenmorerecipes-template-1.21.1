@@ -1,0 +1,71 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compressed_cementation_furnace"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry4.compressed.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry4.compressed.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:compressed_vacuum_arc_remelter",
+              "createevenmorerecipes:compressed_cementation_furnace",
+              "createevenmorerecipes:compressed_quench_temper_line",
+              "createevenmorerecipes:compressed_rail_mill",
+              "createevenmorerecipes:compressed_rebar_mill",
+              "createevenmorerecipes:compressed_spring_coiler",
+              "createevenmorerecipes:compressed_edge_grinder",
+              "createevenmorerecipes:compressed_wire_rope_walk",
+              "createevenmorerecipes:compressed_case_hardening_bath",
+              "createevenmorerecipes:compressed_gun_barrel_drill",
+              "createevenmorerecipes:compressed_core_oven",
+              "createevenmorerecipes:compressed_sand_reclaimer",
+              "createevenmorerecipes:compressed_pattern_shop_bench",
+              "createevenmorerecipes:compressed_casting_conveyor",
+              "createevenmorerecipes:compressed_belt_grinder",
+              "createevenmorerecipes:compressed_drill_press",
+              "createevenmorerecipes:compressed_wire_drawing_bench",
+              "createevenmorerecipes:compressed_shot_peening_cabinet",
+              "createevenmorerecipes:compressed_tube_mill",
+              "createevenmorerecipes:compressed_ultrasonic_flaw_detector",
+              "createevenmorerecipes:compressed_isothermal_forge",
+              "createevenmorerecipes:compressed_anodizing_bath",
+              "createevenmorerecipes:compressed_plate_heat_exchanger",
+              "createevenmorerecipes:compressed_electrical_discharge_machine",
+              "createevenmorerecipes:compressed_radiant_heat_wall",
+              "createevenmorerecipes:compressed_soaking_pit",
+              "createevenmorerecipes:compressed_drop_forge",
+              "createevenmorerecipes:compressed_plasma_arc_furnace",
+              "createevenmorerecipes:compressed_casting_pit",
+              "createevenmorerecipes:compressed_mass_driver",
+              "createevenmorerecipes:compressed_cryogenic_treater",
+              "createevenmorerecipes:compressed_superconductor_winder",
+              "createevenmorerecipes:compressed_freeze_dryer",
+              "createevenmorerecipes:compressed_cryo_shatter_mill",
+              "createevenmorerecipes:compressed_flash_freezer",
+              "createevenmorerecipes:compressed_cryo_crystallizer",
+              "createevenmorerecipes:compressed_vacuum_deposition_chamber",
+              "createevenmorerecipes:compressed_lost_wax_bench",
+              "createevenmorerecipes:compressed_bell_casting_pit",
+              "createevenmorerecipes:compressed_centrifugal_caster"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:industry4/carbon_steel"
+}

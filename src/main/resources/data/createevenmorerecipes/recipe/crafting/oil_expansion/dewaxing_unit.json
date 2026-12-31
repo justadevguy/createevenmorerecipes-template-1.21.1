@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CMC",
+    "PTP",
+    "CKC"
+  ],
+  "key": {
+    "C": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "T": {
+      "item": "createevenmorerecipes:cast_iron_fluid_tank"
+    },
+    "P": {
+      "item": "createevenmorerecipes:cast_iron_fluid_pipe"
+    },
+    "K": {
+      "item": "create:cogwheel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:dewaxing_unit"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:fluid_detector"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_fluid_watch.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_fluid_watch.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/rail_tiers",
+  "criteria": {
+    "fluid_detector": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fluid_detector"
+          }
+        ]
+      }
+    },
+    "compressed_overhead_rail": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_overhead_rail"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fluid_detector",
+      "compressed_overhead_rail"
+    ]
+  ]
+}

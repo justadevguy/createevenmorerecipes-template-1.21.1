@@ -7,6 +7,9 @@ import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
 import com.more_recipes.even_more_recipes.frontier.FrontierAdvancements;
+import com.more_recipes.even_more_recipes.frontier.FrontierTier;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 
 import net.minecraft.ChatFormatting;
@@ -56,6 +59,9 @@ import net.minecraft.world.phys.Vec3;
 public class HorseGinBlockEntity extends GeneratingKineticBlockEntity {
 
     public static final int RPM = 8;
+    /** The Supercompressed Horse Gin: RPM bonus (Compressed +8) and capacity multiplier (Compressed 2.5). */
+    public static final int SUPER_RPM_BONUS = 12;
+    public static final float SUPER_CAPACITY_MULT = 5f;
     public static final int GOLD_RPM = 12;
     /** SU per RPM by size class 1 to 3 (index 0 unused). */
     public static final int[] CAPACITY = {0, 16, 64, 128};
@@ -90,8 +96,13 @@ public class HorseGinBlockEntity extends GeneratingKineticBlockEntity {
     private boolean hasLast;
     private boolean removing;
 
-    public HorseGinBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+    private final FrontierTier tier;
+    private final CompressionTier compressionTier;
+
+    public HorseGinBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, FrontierTier tier) {
         super(type, pos, state);
+        this.tier = tier;
+        this.compressionTier = WorkshopMachines.tierOf(tier.isCompressed(), state);
     }
 
     // ---- Harness items and animals ----------------------------------------------------------------------------------
@@ -144,13 +155,25 @@ public class HorseGinBlockEntity extends GeneratingKineticBlockEntity {
 
     @Override
     public float getGeneratedSpeed() {
-        return walking ? currentHarness().rpm() : 0;
+        if (!walking)
+            return 0;
+        int bonus = switch (tier) {
+            case BASE -> 0;
+            case CALLOY -> 4;
+            case COMPRESSED -> compressionTier == CompressionTier.SUPER ? SUPER_RPM_BONUS : 8;
+        };
+        return currentHarness().rpm() + bonus;
     }
 
-    /** SU per RPM: the size class's capacity times the harness multiplier. */
+    /** SU per RPM: the size class's capacity times the harness multiplier and tier multiplier. */
     @Override
     public float calculateAddedStressCapacity() {
-        float capacity = walking ? CAPACITY[Mth.clamp(size, 1, 3)] * currentHarness().multiplier() : 0;
+        float tierMult = switch (tier) {
+            case BASE -> 1f;
+            case CALLOY -> 1.5f;
+            case COMPRESSED -> compressionTier == CompressionTier.SUPER ? SUPER_CAPACITY_MULT : 2.5f;
+        };
+        float capacity = walking ? CAPACITY[Mth.clamp(size, 1, 3)] * currentHarness().multiplier() * tierMult : 0;
         lastCapacityProvided = capacity;
         return capacity;
     }
@@ -394,6 +417,7 @@ public class HorseGinBlockEntity extends GeneratingKineticBlockEntity {
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
+        compressionTier.addGoggleLine(tooltip);
         Component animal;
         if (mob == null || mobType == null) {
             animal = Component.translatable("createevenmorerecipes.horse_gin.nobody").withStyle(ChatFormatting.DARK_GRAY);

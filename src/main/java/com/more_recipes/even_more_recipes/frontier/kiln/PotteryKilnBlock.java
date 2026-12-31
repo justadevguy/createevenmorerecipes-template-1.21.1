@@ -1,7 +1,11 @@
 package com.more_recipes.even_more_recipes.frontier.kiln;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.mojang.serialization.MapCodec;
+import com.more_recipes.even_more_recipes.frontier.FrontierTier;
 import com.simibubi.create.foundation.block.IBE;
+
+import com.more_recipes.even_more_recipes.util.ItemStackLists;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -29,7 +33,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
  * The Pottery Kiln and the Compressed Pottery Kiln (see {@link PotteryKilnBlockEntity}). {@code facing} is the
@@ -39,14 +42,14 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  */
 public class PotteryKilnBlock extends HorizontalDirectionalBlock implements IBE<PotteryKilnBlockEntity> {
 
-    public static final MapCodec<PotteryKilnBlock> CODEC = simpleCodec(p -> new PotteryKilnBlock(p, false));
+    public static final MapCodec<PotteryKilnBlock> CODEC = simpleCodec(p -> new PotteryKilnBlock(p, FrontierTier.BASE));
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
-    private final boolean compressed;
+    private final FrontierTier tier;
 
-    public PotteryKilnBlock(Properties properties, boolean compressed) {
+    public PotteryKilnBlock(Properties properties, FrontierTier tier) {
         super(properties);
-        this.compressed = compressed;
+        this.tier = tier;
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(LIT, false));
     }
 
@@ -56,7 +59,7 @@ public class PotteryKilnBlock extends HorizontalDirectionalBlock implements IBE<
     }
 
     public boolean isCompressed() {
-        return compressed;
+        return tier.isCompressed();
     }
 
     @Override
@@ -107,24 +110,11 @@ public class PotteryKilnBlock extends HorizontalDirectionalBlock implements IBE<
         if (level.isClientSide)
             return InteractionResult.SUCCESS;
         withBlockEntityDo(level, pos, kiln -> {
-            if (!takeAll(kiln.outputInv, player) && !takeAll(kiln.inputInv, player))
-                takeAll(kiln.fuelInv, player);
+            if (!ItemStackLists.takeAll(kiln.outputInv, player) && !ItemStackLists.takeAll(kiln.inputInv, player))
+                ItemStackLists.takeAll(kiln.fuelInv, player);
             kiln.notifyUpdate();
         });
         return InteractionResult.SUCCESS;
-    }
-
-    private static boolean takeAll(ItemStackHandler inv, Player player) {
-        boolean any = false;
-        for (int slot = 0; slot < inv.getSlots(); slot++) {
-            ItemStack inSlot = inv.getStackInSlot(slot);
-            if (inSlot.isEmpty())
-                continue;
-            any = true;
-            player.getInventory().placeItemBackInInventory(inSlot.copy());
-            inv.setStackInSlot(slot, ItemStack.EMPTY);
-        }
-        return any;
     }
 
     /** Items dropped onto the kiln go in through its item handler. */
@@ -171,6 +161,10 @@ public class PotteryKilnBlock extends HorizontalDirectionalBlock implements IBE<
 
     @Override
     public BlockEntityType<? extends PotteryKilnBlockEntity> getBlockEntityType() {
-        return (compressed ? PotteryKilns.COMPRESSED_KILN : PotteryKilns.KILN).type().get();
+        return WorkshopMachines.typeOf(this, switch (tier) {
+            case BASE -> PotteryKilns.KILN.type().get();
+            case CALLOY -> PotteryKilns.CALLOY_KILN.type().get();
+            case COMPRESSED -> PotteryKilns.COMPRESSED_KILN.type().get();
+        });
     }
 }

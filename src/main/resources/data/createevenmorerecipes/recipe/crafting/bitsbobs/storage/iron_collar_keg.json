@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "c:collars/iron"
+    },
+    {
+      "tag": "c:collars/iron"
+    },
+    {
+      "tag": "c:collars/iron"
+    },
+    {
+      "tag": "c:collars/iron"
+    },
+    {
+      "tag": "c:collars/iron"
+    },
+    {
+      "tag": "c:collars/iron"
+    },
+    {
+      "tag": "c:collars/iron"
+    },
+    {
+      "tag": "c:collars/iron"
+    },
+    {
+      "tag": "c:collars/iron"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:iron_collar_keg",
+    "count": 1
+  }
+}

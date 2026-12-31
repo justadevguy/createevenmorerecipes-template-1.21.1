@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:briquetting",
+  "ingredients": [
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "item": "createevenmorerecipes:soot"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:coal_brick"
+    }
+  ],
+  "processing_time": 100
+}

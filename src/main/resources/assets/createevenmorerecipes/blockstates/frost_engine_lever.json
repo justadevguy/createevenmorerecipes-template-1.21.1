@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "pulled=false": {
+      "model": "createevenmorerecipes:block/frost_engine_lever"
+    },
+    "pulled=true": {
+      "model": "createevenmorerecipes:block/frost_engine_lever_pulled"
+    }
+  }
+}

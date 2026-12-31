@@ -3,6 +3,8 @@ package com.more_recipes.even_more_recipes.frontier.galvanizing;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
 
+import com.more_recipes.even_more_recipes.util.ItemStackLists;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -21,7 +23,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
  * The Galvanizing Vat (see {@link GalvanizingVatBlockEntity}): an open iron tub on a short andesite frame, heated from
@@ -72,16 +73,7 @@ public class GalvanizingVatBlock extends Block implements IBE<GalvanizingVatBloc
                                                BlockHitResult hitResult) {
         if (level.isClientSide)
             return InteractionResult.SUCCESS;
-        withBlockEntityDo(level, pos, vat -> {
-            ItemStackHandler inv = vat.outputInv;
-            for (int slot = 0; slot < inv.getSlots(); slot++) {
-                ItemStack inSlot = inv.getStackInSlot(slot);
-                if (inSlot.isEmpty())
-                    continue;
-                player.getInventory().placeItemBackInInventory(inSlot.copy());
-                inv.setStackInSlot(slot, ItemStack.EMPTY);
-            }
-        });
+        withBlockEntityDo(level, pos, vat -> ItemStackLists.takeAll(vat.outputInv, player));
         return InteractionResult.SUCCESS;
     }
 

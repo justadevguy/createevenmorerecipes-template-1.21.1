@@ -1,7 +1,11 @@
 package com.more_recipes.even_more_recipes.frontier.still;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
+import com.more_recipes.even_more_recipes.frontier.FrontierTier;
 import com.simibubi.create.foundation.block.IBE;
+
+import com.more_recipes.even_more_recipes.util.ItemStackLists;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -21,7 +25,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
  * Pot Still and Compressed Pot Still: a copper pot on a casing base with a swan-neck pipe that points the way it
@@ -32,16 +35,16 @@ public class PotStillBlock extends Block implements IBE<PotStillBlockEntity>, IW
 
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 
-    private final boolean compressed;
+    private final FrontierTier tier;
 
-    public PotStillBlock(Properties properties, boolean compressed) {
+    public PotStillBlock(Properties properties, FrontierTier tier) {
         super(properties);
-        this.compressed = compressed;
+        this.tier = tier;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
     public boolean isCompressed() {
-        return compressed;
+        return tier.isCompressed();
     }
 
     @Override
@@ -71,16 +74,7 @@ public class PotStillBlock extends Block implements IBE<PotStillBlockEntity>, IW
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide)
             return ItemInteractionResult.SUCCESS;
-        withBlockEntityDo(level, pos, still -> {
-            ItemStackHandler inv = still.outputInv;
-            for (int slot = 0; slot < inv.getSlots(); slot++) {
-                ItemStack inSlot = inv.getStackInSlot(slot);
-                if (inSlot.isEmpty())
-                    continue;
-                player.getInventory().placeItemBackInInventory(inSlot.copy());
-                inv.setStackInSlot(slot, ItemStack.EMPTY);
-            }
-        });
+        withBlockEntityDo(level, pos, still -> ItemStackLists.takeAll(still.outputInv, player));
         return ItemInteractionResult.SUCCESS;
     }
 
@@ -104,7 +98,11 @@ public class PotStillBlock extends Block implements IBE<PotStillBlockEntity>, IW
 
     @Override
     public BlockEntityType<? extends PotStillBlockEntity> getBlockEntityType() {
-        return compressed ? PotStills.COMPRESSED_STILL.type().get() : PotStills.STILL.type().get();
+        return WorkshopMachines.typeOf(this, switch (tier) {
+            case BASE -> PotStills.STILL.type().get();
+            case CALLOY -> PotStills.CALLOY_STILL.type().get();
+            case COMPRESSED -> PotStills.COMPRESSED_STILL.type().get();
+        });
     }
 
     @Override

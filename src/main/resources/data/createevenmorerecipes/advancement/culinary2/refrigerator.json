@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:refrigerator"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.refrigerator.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.refrigerator.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "refrigerator": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:refrigerator"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "refrigerator"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/root"
+}

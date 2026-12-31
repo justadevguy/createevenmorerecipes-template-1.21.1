@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:cold_pressing",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:toasted_sesame"
+    },
+    {
+      "item": "createevenmorerecipes:toasted_sesame"
+    },
+    {
+      "item": "createevenmorerecipes:toasted_sesame"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:sesame_oil",
+      "amount": 250
+    }
+  ]
+}

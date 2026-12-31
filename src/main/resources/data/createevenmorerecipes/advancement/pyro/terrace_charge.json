@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:terrace_charge"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.terrace_charge.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.terrace_charge.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "terrace_charge": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:terrace_charge"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "terrace_charge"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/trench_charge"
+}

@@ -85,7 +85,7 @@ public final class CokeOvens {
 
     private CokeOvens() {}
 
-    private static BlockBehaviour.Properties shellProperties(boolean compressed) {
+    public static BlockBehaviour.Properties shellProperties(boolean compressed) {
         return compressed
             ? BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(4.5f, 9f).sound(SoundType.DEEPSLATE_BRICKS)
             : BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(3f, 6f).sound(SoundType.STONE);

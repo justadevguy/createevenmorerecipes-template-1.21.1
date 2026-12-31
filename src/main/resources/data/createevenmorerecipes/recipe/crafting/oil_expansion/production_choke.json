@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " W ",
+    "HVH",
+    "PMP"
+  ],
+  "key": {
+    "W": {
+      "item": "create:copper_valve_handle"
+    },
+    "H": {
+      "tag": "createevenmorerecipes:gated/plates/hardened_steel"
+    },
+    "V": {
+      "item": "create:fluid_valve"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:production_choke"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:rice_cooking",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cooked_rice"
+    },
+    {
+      "item": "createevenmorerecipes:marinated_beef"
+    },
+    {
+      "tag": "c:eggs"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:donburi"
+    }
+  ]
+}

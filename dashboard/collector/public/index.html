@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent dashboard</title>
+<style>
+  :root { color-scheme: light dark; --line: #8884; --dim: #888; }
+  body { font: 14px/1.45 system-ui, sans-serif; margin: 0 auto; max-width: 1100px; padding: 16px 24px; }
+  header { display: flex; gap: 16px; align-items: baseline; }
+  h1 { font-size: 18px; margin: 0; }
+  .dim { color: var(--dim); }
+  .session { border: 1px solid var(--line); border-radius: 8px; margin-top: 12px; padding: 10px 14px; }
+  .session.ended { opacity: .55; }
+  .head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .head b { font-size: 15px; }
+  .head .right { margin-left: auto; }
+  ul { list-style: none; margin: 6px 0 0; padding: 0; }
+  ul ul { margin: 0 0 0 9px; padding-left: 14px; border-left: 1px solid var(--line); }
+  .agent { display: grid; grid-template-columns: 240px 100px 60px 1fr; gap: 10px; padding: 2px 0; }
+  ul ul .agent { grid-template-columns: 216px 100px 60px 1fr; }
+  .agent span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .badge { border-radius: 4px; text-align: center; font-size: 12px; background: #8883; }
+  .badge.tool { background: #2a7de14d; }
+  .badge.thinking { background: #8a5cf04d; }
+  .badge.waiting { background: #e8a10066; font-weight: 600; }
+  .badge.error { background: #d6333a66; }
+  .badge.done { background: #2e9e5b40; }
+  form { margin-top: 24px; }
+  input { font: inherit; padding: 4px 8px; width: 340px; }
+</style>
+</head>
+<body>
+<header><h1>Agent dashboard</h1><span id="link" class="dim"></span></header>
+<form id="login" hidden>
+  <p>Enter the view token.</p>
+  <input id="token" type="password" autocomplete="current-password"> <button>Connect</button>
+</form>
+<div id="list"></div>
+<script>
+"use strict";
+const sessions = new Map();
+let skew = 0, socket, retry = 1000;
+const $ = (id) => document.getElementById(id);
+
+// Everything from the collector is set with textContent, never as HTML.
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function elapsed(since) {
+  const s = Math.max(0, Math.floor((Date.now() + skew - since) / 1000));
+  if (s < 60) return s + "s";
+  if (s < 3600) return Math.floor(s / 60) + "m " + (s % 60) + "s";
+  return Math.floor(s / 3600) + "h " + Math.floor((s % 3600) / 60) + "m";
+}
+
+const LABEL = { tool: "working", thinking: "thinking", waiting: "waiting for you", idle: "idle", done: "done", error: "error" };
+
+function doing(agent, session) {
+  const tools = Object.values(agent.tools).sort((a, b) => a.since - b.since);
+  if (agent.status === "waiting") return "needs an answer: " + agent.waitingFor;
+  if (agent.status === "error") return agent.waitingFor;
+  if (tools.length) {
+    const t = tools[tools.length - 1];
+    return t.tool + (t.summary ? ": " + t.summary : "") + (tools.length > 1 ? "  (+" + (tools.length - 1) + " more)" : "");
+  }
+  if (agent.id === "main" && agent.status === "idle" && session.background) return session.background + " background task(s) running";
+  const last = agent.last;
+  return last ? "last: " + last.tool + (last.summary ? ": " + last.summary : "") : "";
+}
+
+function row(agent, session) {
+  const div = el("div", "agent");
+  const name = agent.id === "main" ? "main agent" : agent.type + (agent.description ? " – " + agent.description : "");
+  const what = doing(agent, session);
+  const cells = [
+    el("span", "", name),
+    el("span", "badge " + agent.status, LABEL[agent.status] || agent.status),
+    el("span", "dim", session.ended || agent.status === "done" ? "" : elapsed(agent.since)),
+    el("span", "", what),
+  ];
+  cells[0].title = name;
+  cells[3].title = what;
+  div.append(...cells);
+  return div;
+}
+
+const needsYou = (s) => !s.ended && Object.values(s.agents).some((a) => a.status === "waiting");
+
+function render() {
+  const list = [...sessions.values()].sort((a, b) =>
+    a.ended - b.ended || needsYou(b) - needsYou(a) || b.startedAt - a.startedAt);
+  const nodes = list.map((session) => {
+    const box = el("div", "session" + (session.ended ? " ended" : ""));
+    const head = el("div", "head");
+    head.append(el("b", "", session.title || session.repo || "session"));
+    head.append(el("span", "dim", [session.title ? session.repo : "", session.host, session.id.slice(0, 8)].filter(Boolean).join(" · ")));
+    if (session.link && session.link.startsWith("https://claude.ai/code/")) {
+      const a = el("a", "", "open");
+      a.href = session.link; a.target = "_blank"; a.rel = "noopener noreferrer";
+      head.append(a);
+    }
+    head.append(el("span", "dim right", (session.ended ? "ended, " : "") + "last event " + elapsed(session.lastAt) + " ago"));
+    const main = session.agents.main;
+    const tree = el("ul"), root = el("li"), children = el("ul");
+    root.append(row(main, session));
+    Object.values(session.agents).filter((a) => a.id !== "main").sort((a, b) => a.startedAt - b.startedAt).forEach((a) => {
+      const li = el("li"); li.append(row(a, session)); children.append(li);
+    });
+    root.append(children);
+    tree.append(root);
+    box.append(head, tree);
+    return box;
+  });
+  if (!nodes.length && $("login").hidden) nodes.push(el("p", "dim", "No sessions in the last 24 hours."));
+  $("list").replaceChildren(...nodes);
+  const waiting = list.filter(needsYou).length;
+  document.title = (waiting ? "(" + waiting + " waiting) " : "") + "Agent dashboard";
+}
+
+function connect() {
+  const token = localStorage.getItem("agentDashboardToken");
+  if (!token) { $("login").hidden = false; return; }
+  $("login").hidden = true;
+  $("link").textContent = "connecting…";
+  let opened = false;
+  socket = new WebSocket((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws", ["agentdash", token]);
+  socket.onopen = () => { opened = true; retry = 1000; $("link").textContent = "live"; };
+  socket.onmessage = (message) => {
+    const data = JSON.parse(message.data);
+    skew = data.now - Date.now();
+    if (data.sessions) { sessions.clear(); data.sessions.forEach((s) => sessions.set(s.id, s)); }
+    if (data.session) sessions.set(data.session.id, data.session);
+    render();
+  };
+  socket.onclose = () => {
+    $("link").textContent = "disconnected, retrying";
+    if (!opened) $("login").hidden = false; // wrong token or collector down
+    setTimeout(connect, retry);
+    retry = Math.min(retry * 2, 30000);
+  };
+}
+
+$("login").onsubmit = (event) => {
+  event.preventDefault();
+  localStorage.setItem("agentDashboardToken", $("token").value.trim());
+  if (socket) { socket.onclose = null; socket.close(); }
+  connect();
+};
+setInterval(render, 1000);
+connect();
+</script>
+</body>
+</html>

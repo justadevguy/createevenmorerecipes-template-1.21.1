@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "wobble=0": {
+      "model": "createevenmorerecipes:block/dessert/panna_cotta"
+    },
+    "wobble=1": {
+      "model": "createevenmorerecipes:block/dessert/panna_cotta_1"
+    },
+    "wobble=2": {
+      "model": "createevenmorerecipes:block/dessert/panna_cotta_2"
+    },
+    "wobble=3": {
+      "model": "createevenmorerecipes:block/dessert/panna_cotta_3"
+    },
+    "wobble=4": {
+      "model": "createevenmorerecipes:block/dessert/panna_cotta_4"
+    },
+    "wobble=5": {
+      "model": "createevenmorerecipes:block/dessert/panna_cotta_5"
+    }
+  }
+}

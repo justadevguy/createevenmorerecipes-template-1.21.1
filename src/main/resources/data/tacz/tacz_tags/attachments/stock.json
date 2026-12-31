@@ -10,5 +10,9 @@
   "tacz:stock_ripstock",
   "tacz:stock_heavy_ctr",
   "createevenmorerecipes:furniture_stock",
-  "createevenmorerecipes:red_alloy_heavy_stock"
+  "createevenmorerecipes:red_alloy_heavy_stock",
+  "createevenmorerecipes:titanium_skeleton_stock",
+  "createevenmorerecipes:cast_iron_bulwark_stock",
+  "createevenmorerecipes:tool_steel_marksman_stock",
+  "createevenmorerecipes:overseers_stock"
 ]

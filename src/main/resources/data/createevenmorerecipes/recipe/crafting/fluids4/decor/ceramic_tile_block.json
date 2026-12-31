@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "TT",
+    "TT"
+  ],
+  "key": {
+    "T": {
+      "item": "createevenmorerecipes:ceramic_tile"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:ceramic_tile_block"
+  }
+}

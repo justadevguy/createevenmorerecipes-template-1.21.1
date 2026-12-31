@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "BTB",
+    " S "
+  ],
+  "key": {
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "B": {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "S": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:mesh_oiler"
+  }
+}

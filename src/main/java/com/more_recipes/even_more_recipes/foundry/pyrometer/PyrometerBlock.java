@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.foundry.pyrometer;
 
 import com.mojang.serialization.MapCodec;
 import com.more_recipes.even_more_recipes.foundry.heat.TemperatureSource;
+import com.more_recipes.even_more_recipes.util.Rotations;
 import com.simibubi.create.foundation.block.IBE;
 
 import net.createmod.catnip.math.VoxelShaper;
@@ -15,6 +16,8 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DirectionalBlock;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -51,6 +54,16 @@ public class PyrometerBlock extends DirectionalBlock implements IBE<PyrometerBlo
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder.add(FACING, BAND));
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, Rotation rotation) {
+        return Rotations.facing(state, FACING, rotation);
+    }
+
+    @Override
+    public BlockState mirror(BlockState state, Mirror mirror) {
+        return Rotations.facing(state, FACING, mirror);
     }
 
     /** The face that was clicked if a source is behind it, else any side of this spot that has a source. */

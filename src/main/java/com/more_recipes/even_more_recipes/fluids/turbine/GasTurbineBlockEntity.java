@@ -21,12 +21,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import com.more_recipes.even_more_recipes.industry5.RotorHost;
+import com.more_recipes.even_more_recipes.industry5.RotorSlot;
 
 /**
  * Gas Turbine (and Compressed Gas Turbine): burns fuel gases (and, since Oil Works, Natural Gas, LPG, Kerosene and Jet Fuel) to generate {@value #RPM} RPM at {@value #CAPACITY} SU/RPM
  * (8192 SU base, 8x when compressed). Supplying Oxygen to the secondary tank grants x{@value #OXYGEN_BOOST} capacity.
  */
-public class GasTurbineBlockEntity extends GeneratingKineticBlockEntity implements CompressedMachine {
+public class GasTurbineBlockEntity extends GeneratingKineticBlockEntity implements CompressedMachine, RotorHost {
 
     public static final int RPM = 64;
     public static final double CAPACITY = 128;
@@ -58,6 +60,7 @@ public class GasTurbineBlockEntity extends GeneratingKineticBlockEntity implemen
     private boolean boosted;
     private int oxygenTimer;
     private boolean dirty;
+    private final RotorSlot rotor = new RotorSlot();
 
     public GasTurbineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
         super(type, pos, state);
@@ -103,8 +106,14 @@ public class GasTurbineBlockEntity extends GeneratingKineticBlockEntity implemen
             return LPG_TICKS;
         if (f == ExpansionFluids.NATURAL_GAS.source().get() || f == ExpansionFluids.NATURAL_GAS.flowing().get())
             return NATURAL_GAS_TICKS;
+        int light = com.more_recipes.even_more_recipes.gasworks.GasFuels.turbineTicks(f);
+        if (light > 0)
+            return light;
         int agro = com.more_recipes.even_more_recipes.fluids2.agro.AgroFuels.turbineTicks(f); // X4: Biogas, Butanol, Bio Jet Fuel
-        return agro > 0 ? agro : com.more_recipes.even_more_recipes.fluids2.fuels.Fe2Fuels.turbineTicks(f); // X7
+        if (agro > 0)
+            return agro;
+        int fe2 = com.more_recipes.even_more_recipes.fluids2.fuels.Fe2Fuels.turbineTicks(f); // X7
+        return fe2 > 0 ? fe2 : com.more_recipes.even_more_recipes.fluids3.chem.ChemFuels.turbineTicks(f); // FE3: Syngas, CO
     }
 
     public static boolean isFuelGas(FluidStack stack) {
@@ -151,8 +160,9 @@ public class GasTurbineBlockEntity extends GeneratingKineticBlockEntity implemen
     @Override
     public float calculateAddedStressCapacity() {
         float capacity = super.calculateAddedStressCapacity();
-        if (boosted) {
-            capacity *= OXYGEN_BOOST;
+        float total = rotor.factor() * (boosted ? OXYGEN_BOOST : 1f);
+        if (total != 1f) {
+            capacity *= total;
             lastCapacityProvided = capacity;
         }
         return capacity;
@@ -192,6 +202,11 @@ public class GasTurbineBlockEntity extends GeneratingKineticBlockEntity implemen
             oxygenTimer = 0;
             oxygenTank.drain(OXYGEN_USE * (compressed ? COMPRESSED_BURN_RATE : 1), IFluidHandler.FluidAction.EXECUTE);
         }
+        if (running && rotor.wear(level, worldPosition)) {
+            dirty = true;
+            changed = true;
+        }
+
         boolean nowBoosted = running && !oxygenTank.isEmpty();
         if (nowBoosted != boosted) {
             boosted = nowBoosted;
@@ -225,6 +240,24 @@ public class GasTurbineBlockEntity extends GeneratingKineticBlockEntity implemen
     }
 
     @Override
+    public RotorSlot rotor() {
+        return rotor;
+    }
+
+    @Override
+    public void rotorChanged() {
+        updateGeneratedRotation();
+        setChanged();
+        sendData();
+    }
+
+    @Override
+    public void destroy() {
+        super.destroy();
+        rotor.drop(level, worldPosition);
+    }
+
+    @Override
     public void invalidate() {
         super.invalidate();
         invalidateCapabilities();
@@ -239,6 +272,7 @@ public class GasTurbineBlockEntity extends GeneratingKineticBlockEntity implemen
         compound.putBoolean("Powered", powered);
         compound.putBoolean("Boosted", boosted);
         compound.putInt("OxygenTimer", oxygenTimer);
+        rotor.write(compound, registries);
     }
 
     @Override
@@ -250,6 +284,7 @@ public class GasTurbineBlockEntity extends GeneratingKineticBlockEntity implemen
         powered = compound.getBoolean("Powered");
         boosted = compound.getBoolean("Boosted");
         oxygenTimer = compound.getInt("OxygenTimer");
+        rotor.read(compound, registries);
     }
 
     @Override
@@ -264,6 +299,7 @@ public class GasTurbineBlockEntity extends GeneratingKineticBlockEntity implemen
             tooltip.add(Component.literal("    ").append(Component.translatable(key + "idle").withStyle(ChatFormatting.GRAY)));
         if (boosted)
             tooltip.add(Component.literal("    ").append(Component.translatable(key + "oxygen_boost").withStyle(ChatFormatting.AQUA)));
+        rotor.addGoggleLine(tooltip);
         containedFluidTooltip(tooltip, isPlayerSneaking, fluidHandler);
         return true;
     }

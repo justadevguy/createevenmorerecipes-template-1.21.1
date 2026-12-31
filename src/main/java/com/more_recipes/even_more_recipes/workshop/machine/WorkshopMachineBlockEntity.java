@@ -1,10 +1,17 @@
 package com.more_recipes.even_more_recipes.workshop.machine;
 
+import com.more_recipes.even_more_recipes.fitting.Fittings;
+import com.more_recipes.even_more_recipes.fitting.FittingState;
+import com.more_recipes.even_more_recipes.fitting.Fittable;
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -12,6 +19,7 @@ import com.more_recipes.even_more_recipes.lubrication.LubricatedMachine;
 import com.more_recipes.even_more_recipes.lubrication.Lubrications;
 import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.hardware.upgrade.CrystalEffect;
 import com.more_recipes.even_more_recipes.hardware.upgrade.MachineUpgradeState;
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveHeat;
@@ -38,6 +46,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -57,7 +66,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * buffer, an item output buffer, optional fluid tanks and its own Create processing recipe type.
  * <p>
  * <b>Sizes</b> come from a {@link MachineLayout} given to the constructor (one per tier). <b>Speed</b>: progress per
- * tick is |RPM| / {@value #REFERENCE_RPM} (x{@value CompressedMachine#SPEED_MULTIPLIER} when compressed), so a
+ * tick is |RPM| / {@value #REFERENCE_RPM} (x{@value CompressedMachine#SPEED_MULTIPLIER} when compressed, x3 Supercompressed), so a
  * recipe's {@code processing_time} is its length in ticks at 16 RPM (the Millstone's scale); no progress below
  * {@link MachineLayout#minRpm()}. <b>Stall rule</b> (as the Centrifuge): a finished cycle completes a run only if ALL
  * its results fit (items and crafting remainders in the output buffer, fluids in the output tanks, each fluid going to
@@ -79,7 +88,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * {@link #speedMultiplier}, {@link #onRunsCompleted}.
  */
 public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<SingleRecipeInput, ?>> extends KineticBlockEntity
-    implements CompressedMachine, LubricatedMachine {
+    implements CompressedMachine, LubricatedMachine, Fittable {
 
     /** The speed at which a recipe's {@code processing_time} is its length in ticks. */
     public static final float REFERENCE_RPM = 16;
@@ -87,6 +96,13 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
     public static final int DEFAULT_TIME = 100;
 
     /** What the machine is doing (goggles, Display Sources). Synced to the client. */
+    public final FittingState fittings = new FittingState(this);
+
+    @Override
+    public FittingState fittings() {
+        return fittings;
+    }
+
     public enum State { IDLE, RUNNING, STALLED, TOO_SLOW, NO_POWER, NEEDS_HEAT, PAUSED }
 
     /** Heat-Hold Tuning Crystal: ticks a lost heat level still counts, from the scan that saw it drop. */
@@ -101,11 +117,17 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "no_chance_boost"));
 
     // Assigned after super(): see the class comment.
+    private static final Map<RecipeManager, Map<RecipeType<?>, List<? extends RecipeHolder<?>>>> SORTED = new WeakHashMap<>();
+
     protected final boolean compressed;
+    /** NONE, COMPRESSED, or SUPER for a block registered by {@link WorkshopMachines#registerSuper}. */
+    protected final CompressionTier compressionTier;
     protected final MachineLayout layout;
     public final ItemStackHandler inputInv;
     public final ItemStackHandler outputInv;
     public final @Nullable FluidTank inputTank;
+    /** For recipes with two fluids ({@link MachineLayout#withSecondTank}). */
+    public final @Nullable FluidTank secondTank;
     public final List<FluidTank> outputTanks;
     private final IItemHandler itemHandler;
     private final @Nullable IFluidHandler fluidHandler;
@@ -125,14 +147,32 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
     // heat seen, whether it is still what the heater gives, and when a drop was noticed.
     private boolean signalPaused;
     private int lastComparator;
+    /** Seal Kit: the machine is idle (no recipe), so the network counts none of its stress ({@link #isSealedIdle}). */
+    private boolean sealedIdle;
     private AutoclaveHeat heldHeat = AutoclaveHeat.NONE;
     private boolean heldLive;
     private long heldSince;
 
     protected WorkshopMachineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed,
-                                         MachineLayout layout) {
+                                         MachineLayout compressedLayout) {
         super(type, pos, state);
-        this.compressed = compressed;
+        // A Supercompressed block builds its Compressed class with the Compressed flag and layout; the layout grows here.
+        // A tier twin (WorkshopMachines.registerTwin) builds the PLAIN class with the flag false and the plain layout:
+        // the tier then comes from its block and the layout grows through the matching steps.
+        this.compressionTier = WorkshopMachines.tierOf(compressed, state);
+        this.compressed = compressed || compressionTier.isCompressed();
+        MachineLayout layout = compressedLayout;
+        if (compressed) {
+            if (compressionTier == CompressionTier.SUPER)
+                layout = layout.supercompressed();
+        } else {
+            switch (compressionTier) {
+                case CALLOY -> layout = layout.calloy();
+                case COMPRESSED -> layout = layout.compressed();
+                case SUPER -> layout = layout.compressed().supercompressed();
+                default -> { }
+            }
+        }
         this.layout = layout;
         inputInv = new ItemStackHandler(layout.inputSlots()) {
             @Override
@@ -152,13 +192,8 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
                 markDirty();
             }
         };
-        inputTank = layout.inputTankCapacity() > 0 ? new FluidTank(layout.inputTankCapacity()) {
-            @Override
-            protected void onContentsChanged() {
-                inputsChanged = true;
-                markDirty();
-            }
-        } : null;
+        inputTank = inputTank(layout.inputTankCapacity());
+        secondTank = inputTank(layout.secondTankCapacity());
         List<FluidTank> outputs = new ArrayList<>();
         for (int i = 0; i < layout.outputTanks(); i++)
             outputs.add(new FluidTank(layout.outputTankCapacity()) {
@@ -184,7 +219,25 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         List<SizedFluidIngredient> fluids = recipe.getFluidIngredients();
         if (fluids.isEmpty())
             return true;
-        return inputTank != null && fluids.size() == 1 && fluids.get(0).test(inputTank.getFluid());
+        if (secondTank == null)
+            return inputTank != null && fluids.size() == 1 && fluids.get(0).test(inputTank.getFluid());
+        return fluidsFit(fluids, inputTank, secondTank) || fluidsFit(fluids, secondTank, inputTank);
+    }
+
+    /** Whether the first fluid is in {@code first} and the second one, if any, in {@code second}. */
+    private static boolean fluidsFit(List<SizedFluidIngredient> fluids, FluidTank first, FluidTank second) {
+        return fluids.size() <= 2 && fluids.get(0).test(first.getFluid())
+            && (fluids.size() == 1 || fluids.get(1).test(second.getFluid()));
+    }
+
+    private @Nullable FluidTank inputTank(int capacity) {
+        return capacity <= 0 ? null : new FluidTank(capacity) {
+            @Override
+            protected void onContentsChanged() {
+                inputsChanged = true;
+                markDirty();
+            }
+        };
     }
 
     /**
@@ -204,8 +257,12 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
                 inputInv.extractItem(slot, used[slot], false);
             }
         List<SizedFluidIngredient> fluids = recipe.getFluidIngredients();
-        if (!fluids.isEmpty() && inputTank != null)
-            inputTank.drain(fluids.get(0).amount(), IFluidHandler.FluidAction.EXECUTE);
+        if (!fluids.isEmpty() && inputTank != null) {
+            boolean swapped = secondTank != null && !fluidsFit(fluids, inputTank, secondTank);
+            (swapped ? secondTank : inputTank).drain(fluids.get(0).amount(), IFluidHandler.FluidAction.EXECUTE);
+            if (fluids.size() > 1 && secondTank != null)
+                (swapped ? inputTank : secondTank).drain(fluids.get(1).amount(), IFluidHandler.FluidAction.EXECUTE);
+        }
         return remainders;
     }
 
@@ -226,13 +283,18 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
 
     /** The item results of one run (chances rolled). */
     protected List<ItemStack> rollItemResults(R recipe) {
-        // Verdant Tuning Crystal (organic machines) and Byproduct Recovery multiply, capped together at x1.5;
-        // neither ever touches a recipe with a metal output.
-        float factor = (organic() && upgrades.hasEffect(CrystalEffect.VERDANT) ? VERDANT_FACTOR : 1)
-            * MachineBuffs.chanceFactor(this);
+        float factor = chanceFactor();
         if (factor > 1 && !hasMetalOutput(recipe))
             return recipe.rollResults(MachineBuffs.boostChances(recipe.getRollableResults(), factor), level.random);
         return recipe.rollResults(level.random);
+    }
+
+    /** How much likelier by-products are, for recipes without a metal output. */
+    protected final float chanceFactor() {
+        // Verdant Tuning Crystal (organic machines), yield upgrades and Byproduct Recovery multiply, capped together at x1.5;
+        // neither ever touches a recipe with a metal output.
+        return Math.min(1.5f, (organic() && upgrades.hasEffect(CrystalEffect.VERDANT) ? VERDANT_FACTOR : 1)
+            * upgrades.yieldFactor() * fittings.yieldFactor() * MachineBuffs.chanceFactor(this));
     }
 
     /** True if {@code stack} is an ingot, nugget, raw material, dust or plate (Verdant / Byproduct Recovery rule). */
@@ -288,7 +350,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
 
     /** Progress multiplier on top of |RPM| / 16. Default: x{@value CompressedMachine#SPEED_MULTIPLIER} when compressed. */
     protected float speedMultiplier() {
-        return compressed ? SPEED_MULTIPLIER : 1;
+        return compressionTier.speedFactor();
     }
 
     /**
@@ -336,11 +398,12 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
             case RUNNING -> Component.translatable("createevenmorerecipes.workshop.status.running", progressPercent())
                 .withStyle(ChatFormatting.GREEN);
             case STALLED -> Component.translatable("createevenmorerecipes.workshop.status.stalled").withStyle(ChatFormatting.RED);
-            case TOO_SLOW -> Component.translatable("createevenmorerecipes.workshop.status.too_slow", (int) requiredRpm())
+            case TOO_SLOW -> Component.translatable("createevenmorerecipes.workshop.status.too_slow", (int) effectiveRequiredRpm())
                 .withStyle(ChatFormatting.GOLD);
             case NO_POWER -> Component.translatable("createevenmorerecipes.workshop.status.no_power").withStyle(ChatFormatting.GOLD);
             case NEEDS_HEAT -> needsHeatText().withStyle(ChatFormatting.RED);
-            case PAUSED -> Component.translatable("createevenmorerecipes.workshop.status.paused").withStyle(ChatFormatting.AQUA);
+            case PAUSED -> fittings.missing() != null ? Fittings.needs(fittings.missing()).withStyle(ChatFormatting.RED)
+                : Component.translatable("createevenmorerecipes.workshop.status.paused").withStyle(ChatFormatting.AQUA);
         };
     }
 
@@ -349,6 +412,11 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
     @Override
     public boolean isCompressed() {
         return compressed;
+    }
+
+    @Override
+    public CompressionTier compressionTier() {
+        return compressionTier;
     }
 
     public MachineLayout layout() {
@@ -440,6 +508,11 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         return layout.minRpm();
     }
 
+    /** {@link #requiredRpm} after the fitted Servo Kits (Small Items): what the shaft must reach. */
+    public final float effectiveRequiredRpm() {
+        return requiredRpm() * upgrades.minRpmFactor();
+    }
+
     /** The shaft's speed, or the Flywheel Upgrade's coasting speed while the shaft is at 0 (never rotation or stress). */
     protected float workingSpeed() {
         float speed = Math.abs(getSpeed());
@@ -459,12 +532,12 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
             return State.STALLED;
         if (currentRecipe == null)
             return State.IDLE;
-        if (signalPaused)
+        if (signalPaused || fittings.missing() != null)
             return State.PAUSED;
         float speed = workingSpeed();
         if (speed == 0)
             return State.NO_POWER;
-        return speed < requiredRpm() ? State.TOO_SLOW : State.RUNNING;
+        return speed < effectiveRequiredRpm() ? State.TOO_SLOW : State.RUNNING;
     }
 
     public State clientState() {
@@ -517,8 +590,24 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
             markDirty();
         }
         processTick();
+        sealTick();
         if (lastComparator != 0 || upgrades.hasEffect(CrystalEffect.SIGNAL))
             updateComparator();
+    }
+
+    /** Server: a fitted Seal Kit makes the idle machine (no recipe) draw no stress; the network re-counts when that flips. */
+    private void sealTick() {
+        boolean now = upgrades.hasSeal() && currentRecipe == null;
+        if (now == sealedIdle)
+            return;
+        sealedIdle = now;
+        if (hasNetwork())
+            getOrCreateNetwork().updateStress();
+    }
+
+    /** Whether the network counts none of this machine's stress (Seal Kit fitted and nothing to do); read by the stress mixin. */
+    public boolean isSealedIdle() {
+        return sealedIdle;
     }
 
     /** Tells neighbouring comparators when {@link #comparatorSignal} changed (and once more when the crystal is removed). */
@@ -530,6 +619,18 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
     }
 
+    /** Runs of the recipe per tick at the present speed if inputs never run short; 0 while the shaft is too slow. */
+    @SuppressWarnings("unchecked")
+    public double maxRunsPerTick(ProcessingRecipe<?, ?> recipe) {
+        float speed = workingSpeed();
+        if (speed == 0 || speed < effectiveRequiredRpm())
+            return 0;
+        if (upgrades.speedCap() > 0)
+            speed = Math.min(speed, upgrades.speedCap());
+        return speed / REFERENCE_RPM * speedMultiplier() * upgrades.speedFactor() * Lubrications.speedFactor(this)
+            / processingTime((R) recipe) * Math.max(1, layout.maxRuns());
+    }
+
     private void processTick() {
         R recipe = activeRecipe();
         if (recipe == null) {
@@ -537,15 +638,18 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
             setStalled(false);
             return;
         }
-        if (signalPaused)
+        if (signalPaused || fittings.missing() != null)
             return;
         float speed = workingSpeed();
-        if (speed == 0 || speed < requiredRpm())
+        if (speed == 0 || speed < effectiveRequiredRpm())
             return;
+        // A fitted Governor Kit caps the speed progress is made at (Small Items).
+        if (upgrades.speedCap() > 0)
+            speed = Math.min(speed, upgrades.speedCap());
 
         int time = processingTime(recipe);
         if (progress < time) {
-            progress = Math.min(time, progress + speed / REFERENCE_RPM * speedMultiplier() * upgrades.speedFactor()
+            progress = Math.min(time, progress + speed / REFERENCE_RPM * speedMultiplier() * upgrades.speedFactor() * fittings.speedFactor()
                 * Lubrications.speedFactor(this));
             // Keep the goggles' percentage roughly current.
             if (level.getGameTime() % 10 == 0)
@@ -559,6 +663,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
             progress = 0;
             setStalled(false);
             onRunsCompleted(recipe, runs);
+            fittings.used(runs);
         } else {
             // Output is full: keep the progress and try again next tick.
             setStalled(true);
@@ -586,8 +691,32 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         return found;
     }
 
+    /**
+     * The recipes this machine looks through; it takes the first that matches. More ingredients come first, then the id: a recipe
+     * that needs {@code opal + 2 grit} is tried before one that needs {@code opal + grit}, whatever the load order. Sorted once per
+     * recipe type and recipe manager (a reload makes a new manager).
+     */
     protected List<RecipeHolder<R>> recipes() {
-        return level.getRecipeManager().getAllRecipesFor(recipeType());
+        RecipeManager manager = level.getRecipeManager();
+        RecipeType<R> type = recipeType();
+        // The client keeps one manager and swaps its recipes on /reload, so nothing is cached there.
+        if (level.isClientSide)
+            return mostSpecificFirst(manager.getAllRecipesFor(type));
+        synchronized (SORTED) {
+            @SuppressWarnings("unchecked")
+            List<RecipeHolder<R>> sorted = (List<RecipeHolder<R>>) (List<?>) SORTED
+                .computeIfAbsent(manager, m -> new HashMap<>())
+                .computeIfAbsent(type, t -> mostSpecificFirst(manager.getAllRecipesFor(type)));
+            return sorted;
+        }
+    }
+
+    private static <T extends ProcessingRecipe<SingleRecipeInput, ?>> List<RecipeHolder<T>> mostSpecificFirst(List<RecipeHolder<T>> recipes) {
+        List<RecipeHolder<T>> sorted = new ArrayList<>(recipes);
+        sorted.sort(Comparator
+            .comparingInt((RecipeHolder<T> holder) -> -(holder.value().getIngredients().size() + holder.value().getFluidIngredients().size()))
+            .thenComparing(holder -> holder.id().toString()));
+        return List.copyOf(sorted);
     }
 
     /** Completes as many runs as the inputs, the output room and {@link MachineLayout#maxRuns()} allow. */
@@ -710,6 +839,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
     @Override
     public void destroy() {
         super.destroy();
+        fittings.drop();
         for (ItemStack upgrade : upgrades.drops())
             net.minecraft.world.Containers.dropItemStack(level, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5,
                 worldPosition.getZ() + 0.5, upgrade);
@@ -724,8 +854,11 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         compound.put("Inputs", inputInv.serializeNBT(registries));
         compound.put("Outputs", outputInv.serializeNBT(registries));
         upgrades.write(compound, registries);
+        fittings.write(compound, registries);
         if (inputTank != null)
             compound.put("InputTank", inputTank.writeToNBT(registries, new CompoundTag()));
+        if (secondTank != null)
+            compound.put("SecondTank", secondTank.writeToNBT(registries, new CompoundTag()));
         for (int i = 0; i < outputTanks.size(); i++)
             compound.put("OutputTank" + i, outputTanks.get(i).writeToNBT(registries, new CompoundTag()));
         if (clientPacket) {
@@ -742,8 +875,11 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         readInventory(inputInv, compound.getCompound("Inputs"), registries);
         readInventory(outputInv, compound.getCompound("Outputs"), registries);
         upgrades.read(compound, registries);
+        fittings.read(compound, registries);
         if (inputTank != null)
             inputTank.readFromNBT(registries, compound.getCompound("InputTank"));
+        if (secondTank != null)
+            secondTank.readFromNBT(registries, compound.getCompound("SecondTank"));
         for (int i = 0; i < outputTanks.size(); i++)
             outputTanks.get(i).readFromNBT(registries, compound.getCompound("OutputTank" + i));
         if (clientPacket) {
@@ -771,12 +907,14 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         State state = state();
         Component status = statusText(state);
         tooltip.add(Component.literal("    ").append(status));
+        compressionTier.addGoggleLine(tooltip);
         if (compressed && layout.maxRuns() > 1)
             tooltip.add(Component.literal("    ").append(Component.translatable(
                 "createevenmorerecipes.workshop.batch", layout.maxRuns())).withStyle(ChatFormatting.DARK_GRAY));
         if (fluidHandler != null)
             containedFluidTooltip(tooltip, isPlayerSneaking, fluidHandler);
         upgrades.addGoggleLines(tooltip);
+        fittings.goggles(tooltip);
         super.addToGoggleTooltip(tooltip, isPlayerSneaking);
         return true;
     }
@@ -829,6 +967,18 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         }
     }
 
+    private boolean usedTogether(FluidStack a, FluidStack b) {
+        if (level == null)
+            return false;
+        for (RecipeHolder<R> holder : recipes()) {
+            List<SizedFluidIngredient> fluids = holder.value().getFluidIngredients();
+            if (fluids.size() == 2 && (fluids.get(0).ingredient().test(a) && fluids.get(1).ingredient().test(b)
+                || fluids.get(0).ingredient().test(b) && fluids.get(1).ingredient().test(a)))
+                return true;
+        }
+        return false;
+    }
+
     /** Tanks: [input] (if any), then the output tanks. */
     private class MachineFluids implements IFluidHandler {
 
@@ -836,11 +986,35 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
             List<FluidTank> all = new ArrayList<>(outputTanks.size() + 1);
             if (inputTank != null)
                 all.add(inputTank);
+            if (secondTank != null)
+                all.add(secondTank);
             all.addAll(outputTanks);
             return all;
         }
 
+        /**
+         * With two input tanks: the one already holding this fluid, else an empty one, but next to another fluid only when
+         * some recipe uses both (so a wrong fluid cannot block the second tank).
+         */
+        private @Nullable FluidTank tankFor(FluidStack stack) {
+            if (inputTank == null || secondTank == null || stack.isEmpty())
+                return null;
+            if (FluidStack.isSameFluidSameComponents(inputTank.getFluid(), stack))
+                return inputTank;
+            if (FluidStack.isSameFluidSameComponents(secondTank.getFluid(), stack))
+                return secondTank;
+            if (inputTank.isEmpty())
+                return (secondTank.isEmpty() ? acceptsFluid(stack) : usedTogether(stack, secondTank.getFluid())) ? inputTank : null;
+            return secondTank.isEmpty() && usedTogether(stack, inputTank.getFluid()) ? secondTank : null;
+        }
+
+        private boolean secondStuck() {
+            return secondTank != null && !secondTank.isEmpty() && !acceptsFluid(secondTank.getFluid());
+        }
+
         private boolean accepts(FluidStack stack) {
+            if (secondTank != null)
+                return tankFor(stack) != null;
             if (inputTank == null || stack.isEmpty())
                 return false;
             if (!inputTank.isEmpty())
@@ -855,7 +1029,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
 
         @Override
         public int getTanks() {
-            return (inputTank != null ? 1 : 0) + outputTanks.size();
+            return (inputTank != null ? 1 : 0) + (secondTank != null ? 1 : 0) + outputTanks.size();
         }
 
         @Override
@@ -870,11 +1044,15 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
 
         @Override
         public boolean isFluidValid(int tank, FluidStack stack) {
-            return inputTank != null && tank == 0 && accepts(stack);
+            return inputTank != null && tank < (secondTank != null ? 2 : 1) && accepts(stack);
         }
 
         @Override
         public int fill(FluidStack resource, FluidAction action) {
+            if (secondTank != null) {
+                FluidTank target = tankFor(resource);
+                return target == null ? 0 : target.fill(resource, action);
+            }
             return accepts(resource) ? inputTank.fill(resource, action) : 0;
         }
 
@@ -887,7 +1065,8 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
                 if (!drained.isEmpty())
                     return drained;
             }
-            return inputStuck() ? inputTank.drain(resource, action) : FluidStack.EMPTY;
+            FluidStack stuck = inputStuck() ? inputTank.drain(resource, action) : FluidStack.EMPTY;
+            return stuck.isEmpty() && secondStuck() ? secondTank.drain(resource, action) : stuck;
         }
 
         @Override
@@ -897,7 +1076,8 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
                 if (!drained.isEmpty())
                     return drained;
             }
-            return inputStuck() ? inputTank.drain(maxDrain, action) : FluidStack.EMPTY;
+            FluidStack stuck = inputStuck() ? inputTank.drain(maxDrain, action) : FluidStack.EMPTY;
+            return stuck.isEmpty() && secondStuck() ? secondTank.drain(maxDrain, action) : stuck;
         }
     }
 }

@@ -52,6 +52,10 @@ class Float(float):
     pass
 
 
+class Double(float):
+    pass
+
+
 def _name(s):
     b = s.encode("utf-8")
     return struct.pack(">H", len(b)) + b
@@ -64,6 +68,8 @@ def _tag_id(v):
         return 3
     if isinstance(v, bool):
         return 1
+    if isinstance(v, Double):
+        return 6
     if isinstance(v, (Float, float)):
         return 5
     if isinstance(v, str):
@@ -83,6 +89,8 @@ def _payload(v):
         return struct.pack(">i", int(v))
     if t == 5:
         return struct.pack(">f", float(v))
+    if t == 6:
+        return struct.pack(">d", float(v))
     if t == 8:
         return _name(v)
     if t == 9:
@@ -558,7 +566,28 @@ def pressure_forge():
     return s
 
 
-STRUCTURES = [engine, treadwheel, sails, gearbox, governor, breaker, accumulator, spring, lubricator, monitor, heater,
+def measuring_instrument():
+    """The shared stage of the kinetic instrument scenes (measuring/ponder): a shaft line and a lamp beside it."""
+    s = Structure("measuring/instrument", 5, 2, 5)
+    motor(s, 4, 1, 2, "west")
+    shaft(s, 3, 1, 2)
+    s.put(2, 1, 2, ours("tachometer"), axis="x", lit=False)
+    shaft(s, 1, 1, 2)
+    shaft(s, 0, 1, 2)
+    s.put(2, 1, 1, "minecraft:redstone_lamp", lit=False)
+    return s
+
+
+def measuring_panel():
+    """The stage of the wall panel scenes: a casing wall; the scenes place the panels on its front."""
+    s = Structure("measuring/panel", 5, 3, 5)
+    for x in range(5):
+        for y in (1, 2):
+            s.put(x, y, 3, "create:andesite_casing")
+    return s
+
+
+STRUCTURES = [measuring_instrument, measuring_panel, engine, treadwheel, sails, gearbox, governor, breaker, accumulator, spring, lubricator, monitor, heater,
               bearings, drills, harvester, plough, casing, wireless, steel_piston, steel_pulley, steel_gantry,
               goggles, saws, steel_crucible, distillation_column, hardened_steel, salvager, pressure_forge]
 

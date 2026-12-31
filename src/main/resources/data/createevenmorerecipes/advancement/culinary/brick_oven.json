@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:brick_oven"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.brick_oven.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.brick_oven.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "brick_oven": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:brick_oven"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "brick_oven"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/proofing_cabinet"
+}

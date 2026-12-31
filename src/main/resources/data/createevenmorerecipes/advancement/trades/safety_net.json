@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:safety_net"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.safety_net.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.safety_net.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "safety_net": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:safety_net"
+          }
+        ]
+      }
+    },
+    "cargo_net": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cargo_net"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "safety_net",
+      "cargo_net"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/net_maker"
+}

@@ -24,6 +24,12 @@ TEX = ASSETS / "textures/block/millworks"
 TEXREF = MOD + ":block/millworks/"
 
 
+def shaft_uv(length):
+    """UVs of a shaft stub along Z: only x 6..10 of Create's axis texture is drawn, the rest is see-through."""
+    return {"east": [6, 0, 6 + min(length, 4), 4], "west": [6, 0, 6 + min(length, 4), 4], "up": [6, 0, 10, length], "down": [6, 0, 10, length],
+            "north": [6, 0, 10, 4], "south": [6, 0, 10, 4]}
+
+
 def hexc(h):
     return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
 
@@ -196,7 +202,7 @@ def pitcher_pump_model():
         box([6, 5, 0], [10, 7, 5], "#metal"),
         box([7, 9, 6], [9, 11, 8], "#handle"),
         box([7, 11, 2], [9, 13, 12], "#handle"),
-        box([6, 6, 11], [10, 10, 16], "#shaft"),
+        box([6, 6, 11], [10, 10, 16], "#shaft", uv=shaft_uv(5)),
     ]
     write_model("block/millworks/pitcher_pump", {
         "textures": {"metal": TEXREF + "pitcher_pump", "handle": TEXREF + "pitcher_pump_handle",
@@ -223,7 +229,7 @@ def bilge_pump_model():
         box([3, 3, 3], [13, 13, 13], "#metal"),
         box([2, 2, 5], [14, 14, 7], "#metal"),
         box([5, 5, 0], [11, 11, 3], "#grate"),
-        box([6, 6, 13], [10, 10, 16], "#shaft"),
+        box([6, 6, 13], [10, 10, 16], "#shaft", uv=shaft_uv(3)),
     ]
     write_model("block/millworks/bilge_pump", {
         "textures": {"metal": TEXREF + "bilge_pump", "grate": TEXREF + "bilge_pump_grate",

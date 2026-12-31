@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:threshing",
+  "ingredients": [
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:wheat"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:straw",
+      "count": 3
+    },
+    {
+      "id": "minecraft:wheat_seeds"
+    }
+  ],
+  "processing_time": 60
+}

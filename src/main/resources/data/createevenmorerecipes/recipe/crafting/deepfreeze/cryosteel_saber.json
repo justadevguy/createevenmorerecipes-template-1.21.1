@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " P ",
+    "PMP",
+    " R "
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/cryosteel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:frozen_mechanism"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/cryosteel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:cryosteel_saber"
+  }
+}

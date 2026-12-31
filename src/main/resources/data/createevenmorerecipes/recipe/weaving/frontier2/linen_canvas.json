@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:weaving",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:linen_thread"
+    },
+    {
+      "item": "createevenmorerecipes:linen_thread"
+    },
+    {
+      "item": "createevenmorerecipes:linen_thread"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:canvas"
+    }
+  ],
+  "processing_time": 80
+}

@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.revolution.steel;
 
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.util.SyncedItemHandler;
 import com.more_recipes.even_more_recipes.industry.IndustryFluids;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -95,13 +96,7 @@ public class ContinuousCasterBlockEntity extends KineticBlockEntity {
             return FluidStack.EMPTY;
         }
     };
-    private final ItemStackHandler output = new ItemStackHandler(4) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-            sendData();
-        }
-    };
+    private final ItemStackHandler output = new SyncedItemHandler(4, this);
 
     private ScrollValueBehaviour mode;
     private float progress;

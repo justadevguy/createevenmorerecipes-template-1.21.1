@@ -1,5 +1,8 @@
 package com.more_recipes.even_more_recipes.kinetic.combustion;
 
+import com.more_recipes.even_more_recipes.fluids.power.EngineSumpBlockEntity;
+import com.more_recipes.even_more_recipes.pyro.upgrades.PyroUpgrades;
+import net.minecraft.core.Direction;
 import com.more_recipes.even_more_recipes.maintenance.BuffHeater;
 import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import java.util.List;
@@ -9,6 +12,7 @@ import com.more_recipes.even_more_recipes.industry.distillation.Distillation;
 import com.more_recipes.even_more_recipes.industry.fuels.IndustryFuels;
 import com.more_recipes.even_more_recipes.kinetic.KineticTier;
 import com.more_recipes.even_more_recipes.oilworks.fuel.JerrycanItem;
+import com.more_recipes.even_more_recipes.util.InsertOnlyItemHandler;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 import com.simibubi.create.foundation.item.ItemHelper;
 
@@ -84,6 +88,10 @@ public class CombustionEngineBlockEntity extends GeneratingKineticBlockEntity im
     private final FluidTank coolant;
     private final IItemHandler itemHandler;
     private final IFluidHandler fluidHandler;
+    private static final int SUMP_INTERVAL = 20;
+    public static final float TURBO_BOOST = 1.5f;
+    private boolean oiled;
+    private boolean turbo;
 
     /** Burn ticks left in the current unit (in engine ticks: the Compressed engine uses up 6 per tick). */
     private int burnTime;
@@ -131,7 +139,7 @@ public class CombustionEngineBlockEntity extends GeneratingKineticBlockEntity im
                 setChanged();
             }
         };
-        itemHandler = new InsertOnlyItems();
+        itemHandler = new InsertOnlyItemHandler(fuelSlot);
         fluidHandler = new FillOnlyTank();
     }
 
@@ -258,6 +266,10 @@ public class CombustionEngineBlockEntity extends GeneratingKineticBlockEntity im
             capacity *= COOLANT_BOOST;
             lastCapacityProvided = capacity;
         }
+        if (turbo) {
+            capacity *= TURBO_BOOST;
+            lastCapacityProvided = capacity;
+        }
         return capacity;
     }
 
@@ -282,7 +294,12 @@ public class CombustionEngineBlockEntity extends GeneratingKineticBlockEntity im
 
         if (!powered) {
             if (burnTime > 0) {
-                burnTime -= MachineBuffs.burnScale(this, compressed ? COMPRESSED_BURN_RATE : 1); // Maintenance Fuel Economy
+                // Engine Sump: Motor Oil saves a quarter of the fuel; a Turbocharger then burns it twice as fast
+                long time = level.getGameTime();
+                if (!oiled || time % 4 != 0)
+                    burnTime -= MachineBuffs.burnScale(this, compressed ? COMPRESSED_BURN_RATE : 1); // Maintenance Fuel Economy
+                if (turbo)
+                    burnTime -= MachineBuffs.burnScale(this, compressed ? COMPRESSED_BURN_RATE : 1);
                 if (burnTime <= 0) {
                     burnTime = 0;
                     unitRpm = 0;
@@ -294,6 +311,7 @@ public class CombustionEngineBlockEntity extends GeneratingKineticBlockEntity im
         }
 
         boolean running = burnTime > 0 && !powered;
+        changed |= tickSump(running);
         if (running && !coolant.isEmpty() && ++coolantTimer >= COOLANT_INTERVAL) {
             coolantTimer = 0;
             coolant.drain(COOLANT_USE * (compressed ? COMPRESSED_BURN_RATE : 1), IFluidHandler.FluidAction.EXECUTE);
@@ -318,6 +336,30 @@ public class CombustionEngineBlockEntity extends GeneratingKineticBlockEntity im
             dirty = false;
             sendData();
         }
+    }
+
+    /** Looks for an Engine Sump and a Turbocharger next to the engine and uses oil while it runs. */
+    private boolean tickSump(boolean running) {
+        if (level.getGameTime() % SUMP_INTERVAL != 0)
+            return false;
+        EngineSumpBlockEntity sump = null;
+        boolean turbocharger = false;
+        for (Direction side : Direction.values()) {
+            BlockPos next = worldPosition.relative(side);
+            if (sump == null && level.getBlockEntity(next) instanceof EngineSumpBlockEntity found && found.ready())
+                sump = found;
+            turbocharger |= level.getBlockState(next).is(PyroUpgrades.TURBOCHARGER.get());
+        }
+        boolean nowOiled = running && sump != null;
+        boolean nowTurbo = nowOiled && turbocharger;
+        if (nowOiled)
+            sump.use((nowTurbo ? 2 : 1) * (compressed ? COMPRESSED_BURN_RATE : 1));
+        if (nowOiled == oiled && nowTurbo == turbo)
+            return false;
+        oiled = nowOiled;
+        turbo = nowTurbo;
+        dirty = true;
+        return true;
     }
 
     /** Starts the next fuel unit (items first, then fluid). Returns whether one started. */
@@ -412,6 +454,8 @@ public class CombustionEngineBlockEntity extends GeneratingKineticBlockEntity im
         compound.putInt("BurnTime", burnTime);
         compound.putInt("UnitRpm", unitRpm);
         compound.putBoolean("Powered", powered);
+        compound.putBoolean("Oiled", oiled);
+        compound.putBoolean("Turbo", turbo);
         super.write(compound, registries, clientPacket);
     }
 
@@ -425,6 +469,8 @@ public class CombustionEngineBlockEntity extends GeneratingKineticBlockEntity im
         burnTime = compound.getInt("BurnTime");
         unitRpm = compound.getInt("UnitRpm");
         powered = compound.getBoolean("Powered");
+        oiled = compound.getBoolean("Oiled");
+        turbo = compound.getBoolean("Turbo");
         super.read(compound, registries, clientPacket);
     }
 
@@ -458,6 +504,10 @@ public class CombustionEngineBlockEntity extends GeneratingKineticBlockEntity im
             ChatFormatting.GRAY));
         if (cooled)
             tooltip.add(line(Component.translatable("createevenmorerecipes.combustion.coolant_boost"), ChatFormatting.AQUA));
+        if (oiled)
+            tooltip.add(line(Component.translatable("createevenmorerecipes.combustion.oiled"), ChatFormatting.GOLD));
+        if (turbo)
+            tooltip.add(line(Component.translatable("createevenmorerecipes.combustion.turbo"), ChatFormatting.GOLD));
         containedFluidTooltip(tooltip, isPlayerSneaking, fluidHandler);
         super.addToGoggleTooltip(tooltip, isPlayerSneaking);
         return true;
@@ -469,38 +519,6 @@ public class CombustionEngineBlockEntity extends GeneratingKineticBlockEntity im
 
     // ---- Capabilities -----------------------------------------------------------------------------------------
 
-    /** Items go in from any side; nothing comes out. */
-    private class InsertOnlyItems implements IItemHandler {
-        @Override
-        public int getSlots() {
-            return 1;
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return fuelSlot.getStackInSlot(slot);
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return fuelSlot.insertItem(slot, stack, simulate);
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return ItemStack.EMPTY;
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return fuelSlot.getSlotLimit(slot);
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return fuelSlot.isItemValid(slot, stack);
-        }
-    }
 
     /** Two fill-only tanks: [0] fuel (any fluid fuel), [1] Coolant. Fill routes Coolant to [1], fuels to [0]. */
     private class FillOnlyTank implements IFluidHandler {

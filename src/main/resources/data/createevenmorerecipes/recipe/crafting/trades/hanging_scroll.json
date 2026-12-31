@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:scroll"
+    },
+    {
+      "item": "createevenmorerecipes:scroll"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:hanging_scroll"
+  }
+}

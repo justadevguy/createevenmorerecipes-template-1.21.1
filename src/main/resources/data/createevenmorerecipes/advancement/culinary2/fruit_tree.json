@@ -1,0 +1,68 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:lemon_sapling"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.fruit_tree.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.fruit_tree.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "lemon_sapling": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:lemon_sapling"
+          }
+        ]
+      }
+    },
+    "orange_sapling": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:orange_sapling"
+          }
+        ]
+      }
+    },
+    "olive_sapling": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:olive_sapling"
+          }
+        ]
+      }
+    },
+    "peach_sapling": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:peach_sapling"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "lemon_sapling",
+      "orange_sapling",
+      "olive_sapling",
+      "peach_sapling"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/root"
+}

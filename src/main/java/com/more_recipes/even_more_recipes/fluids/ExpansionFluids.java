@@ -43,11 +43,14 @@ public final class ExpansionFluids {
     public static final ExpansionFluid SHALE_OIL = def("shale_oil:OILY:3A2A18:F,V2");
     public static final ExpansionFluid BIO_CRUDE = def("bio_crude:OILY:3B3015:F,V2");
     public static final ExpansionFluid BITUMEN = def("bitumen:OILY:0C0A08:P,V8");
+    public static final ExpansionFluid MOTOR_OIL = def("motor_oil:OILY:9A6A18");
+    public static final ExpansionFluid BUNKER_FUEL = def("bunker_fuel:OILY:241A10:F,V4");
     public static final ExpansionFluid BASE_OIL = def("base_oil:OILY:C8A040");
     public static final ExpansionFluid DIESEL = def("diesel:OILY:D6C25A:F");
     public static final ExpansionFluid GASOLINE = def("gasoline:OILY:F0D878:F");
     public static final ExpansionFluid PETROLEUM_GAS = def("petroleum_gas:GAS:D9D2C0:F");
     public static final ExpansionFluid LPG = def("lpg:OILY:E8E4F0:F");
+    public static final ExpansionFluid ISOBUTANE = def("isobutane:GAS:E4DCEC:F");
     public static final ExpansionFluid ETHYLENE = def("ethylene:GAS:E0F0E8:F");
     public static final ExpansionFluid PROPYLENE = def("propylene:GAS:F0E8D8:F");
     public static final ExpansionFluid BENZENE = def("benzene:WATERY:F4F0C8:F,T");
@@ -123,6 +126,15 @@ public final class ExpansionFluids {
     public static final ExpansionFluid ROAD_PAINT = def("road_paint:WATERY:F8F8F0");
     public static final ExpansionFluid OIL_SLICK = def("oil_slick:OILY:0C0A08:P,F,V4");
 
+    // Gas Expansion (guide/systems/gas-expansion.md)
+    public static final ExpansionFluid METHANE = def("methane:GAS:DCEFF2:F");
+    public static final ExpansionFluid ETHANE = def("ethane:GAS:E4E0F4:F");
+    public static final ExpansionFluid PROPANE = def("propane:GAS:F4DCD0:F");
+    public static final ExpansionFluid BUTANE = def("butane:GAS:F0E4B8:F");
+    public static final ExpansionFluid DRY_NATURAL_GAS = def("dry_natural_gas:GAS:F2F4E0:F");
+
+    public static final ExpansionFluid ACETYLENE = def("acetylene:GAS:FFF2B0:F");
+
     private ExpansionFluids() {}
 
     public static List<ExpansionFluid> all() {
@@ -153,6 +165,7 @@ public final class ExpansionFluids {
                     case "F" -> flags.add(Flag.FLAMMABLE);
                     case "C1" -> flags.add(Flag.CORROSIVE_1);
                     case "C2" -> flags.add(Flag.CORROSIVE_2);
+                    case "C3" -> flags.add(Flag.CORROSIVE_3); // Fluid Expansion III superacid: only PTFE resists it
                     case "T" -> flags.add(Flag.TOXIC);
                     case "H" -> flags.add(Flag.HOT);
                     default -> {

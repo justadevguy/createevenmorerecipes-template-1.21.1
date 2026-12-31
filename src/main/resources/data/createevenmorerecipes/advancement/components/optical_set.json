@@ -1,0 +1,87 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:laser_diode"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.components.optical_set.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.components.optical_set.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "mirror": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mirror"
+          }
+        ]
+      }
+    },
+    "photodiode": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:photodiode"
+          }
+        ]
+      }
+    },
+    "laser_diode": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:laser_diode"
+          }
+        ]
+      }
+    },
+    "beam_splitter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:beam_splitter"
+          }
+        ]
+      }
+    },
+    "fibre_optic_strand": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fibre_optic_strand"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "mirror"
+    ],
+    [
+      "photodiode"
+    ],
+    [
+      "laser_diode"
+    ],
+    [
+      "beam_splitter"
+    ],
+    [
+      "fibre_optic_strand"
+    ]
+  ],
+  "parent": "createevenmorerecipes:components/photonics_bench"
+}

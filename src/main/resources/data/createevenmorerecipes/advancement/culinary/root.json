@@ -1,0 +1,167 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:tomato_seeds"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.root.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "minecraft:textures/block/hay_block_side.png"
+  },
+  "criteria": {
+    "tomato_seeds": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:tomato_seeds"
+          }
+        ]
+      }
+    },
+    "rice": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:rice"
+          }
+        ]
+      }
+    },
+    "corn_kernels": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:corn_kernels"
+          }
+        ]
+      }
+    },
+    "onion": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:onion"
+          }
+        ]
+      }
+    },
+    "chili_seeds": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chili_seeds"
+          }
+        ]
+      }
+    },
+    "lettuce_seeds": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:lettuce_seeds"
+          }
+        ]
+      }
+    },
+    "garlic": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:garlic"
+          }
+        ]
+      }
+    },
+    "cucumber_seeds": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cucumber_seeds"
+          }
+        ]
+      }
+    },
+    "vanilla_cuttings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:vanilla_cuttings"
+          }
+        ]
+      }
+    },
+    "peppercorns": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:peppercorns"
+          }
+        ]
+      }
+    },
+    "tea_cuttings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:tea_cuttings"
+          }
+        ]
+      }
+    },
+    "grape_cuttings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:grape_cuttings"
+          }
+        ]
+      }
+    },
+    "cardamom_cuttings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cardamom_cuttings"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tomato_seeds",
+      "rice",
+      "corn_kernels",
+      "onion",
+      "chili_seeds",
+      "lettuce_seeds",
+      "garlic",
+      "cucumber_seeds",
+      "vanilla_cuttings",
+      "peppercorns",
+      "tea_cuttings",
+      "grape_cuttings",
+      "cardamom_cuttings"
+    ]
+  ]
+}

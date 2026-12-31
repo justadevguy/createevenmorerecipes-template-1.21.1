@@ -1,5 +1,11 @@
 package com.more_recipes.even_more_recipes.fluids.mechanics;
 
+import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.tiered_fluids.FluidTier;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.material.Fluid;
 import java.util.Set;
 
 import net.createmod.catnip.math.BlockFace;
@@ -22,6 +28,10 @@ import net.neoforged.neoforge.fluids.FluidStack;
  */
 public final class FluidViscosity {
 
+    /** Fluids a Stainless network moves at full speed (tags/fluid/food_grade). */
+    public static final TagKey<Fluid> FOOD_GRADE = TagKey.create(Registries.FLUID,
+        ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "food_grade"));
+
     public static final int RESCAN_TICKS = 20;
 
     private FluidViscosity() {}
@@ -40,6 +50,10 @@ public final class FluidViscosity {
         if (!(level instanceof ServerLevel server) || fluid == null || fluid.isEmpty())
             return speed;
         int divisor = FluidHazards.viscosityDivisor(fluid);
+        // Steel Variants: food-grade fluids run at full speed through Stainless networks (tiers never mix).
+        if (divisor > 1 && start != null && fluid.is(FOOD_GRADE)
+            && FluidTier.of(server.getBlockState(start.getPos())) == FluidTier.STAINLESS)
+            divisor = 1;
         CorrosionData corrosion = CorrosionData.get(server);
         boolean anyCorrosion = !corrosion.isEmpty();
         if (divisor <= 1 && !anyCorrosion)

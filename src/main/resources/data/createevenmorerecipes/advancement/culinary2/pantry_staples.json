@@ -1,0 +1,68 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:soy_flour"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.pantry_staples.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.pantry_staples.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "soy_flour": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:soy_flour"
+          }
+        ]
+      }
+    },
+    "sweet_potato_flour": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:sweet_potato_flour"
+          }
+        ]
+      }
+    },
+    "peanut_butter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:peanut_butter"
+          }
+        ]
+      }
+    },
+    "tahini": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:tahini"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "soy_flour",
+      "sweet_potato_flour",
+      "peanut_butter",
+      "tahini"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/root"
+}

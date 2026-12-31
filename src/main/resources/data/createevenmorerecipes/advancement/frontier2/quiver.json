@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:quiver"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.quiver.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.quiver.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "quiver": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:quiver"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "quiver"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/fletchers_bench"
+}

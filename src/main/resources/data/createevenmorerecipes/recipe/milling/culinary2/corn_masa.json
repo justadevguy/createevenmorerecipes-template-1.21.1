@@ -1,0 +1,14 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:corn_cob"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "createevenmorerecipes:corn_masa"
+    }
+  ]
+}

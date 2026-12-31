@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "createevenmorerecipes:block/multiblocks/isostatic_press_casing",
+    "front": "createevenmorerecipes:block/multiblocks/hot_isostatic_press_controller_off",
+    "side": "createevenmorerecipes:block/multiblocks/isostatic_press_casing"
+  }
+}

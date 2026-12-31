@@ -1,0 +1,496 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "elements": [
+    {
+      "name": "footing",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        3,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "bench",
+      "from": [
+        1,
+        3,
+        1
+      ],
+      "to": [
+        15,
+        7,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            9,
+            15,
+            13
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            1,
+            9,
+            15,
+            13
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            1,
+            9,
+            15,
+            13
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            1,
+            9,
+            15,
+            13
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "splash_guard",
+      "from": [
+        1,
+        7,
+        1
+      ],
+      "to": [
+        15,
+        11,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            5,
+            15,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            13,
+            5,
+            15,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            1,
+            5,
+            15,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            1,
+            5,
+            3,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            3
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            1,
+            13,
+            15,
+            15
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "wheel_arm",
+      "from": [
+        6.5,
+        7,
+        3
+      ],
+      "to": [
+        9.5,
+        12,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.5,
+            4,
+            9.5,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            8,
+            4,
+            13,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            6.5,
+            4,
+            9.5,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            3,
+            4,
+            8,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            6.5,
+            3,
+            9.5,
+            8
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            6.5,
+            8,
+            9.5,
+            13
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "wheel",
+      "from": [
+        2,
+        7,
+        5.5
+      ],
+      "to": [
+        14,
+        10.5,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "tray",
+      "from": [
+        4,
+        7,
+        10.5
+      ],
+      "to": [
+        12,
+        8.5,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            7.5,
+            12,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            7.5,
+            5.5,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            4,
+            7.5,
+            12,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            7.5,
+            14.5,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            4,
+            10.5,
+            12,
+            14.5
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            4,
+            1.5,
+            12,
+            5.5
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "head",
+      "from": [
+        0,
+        12,
+        0
+      ],
+      "to": [
+        16,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            2,
+            16,
+            4
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            0,
+            2,
+            16,
+            4
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            0,
+            2,
+            16,
+            4
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            0,
+            2,
+            16,
+            4
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        }
+      }
+    }
+  ],
+  "textures": {
+    "casing": "createevenmorerecipes:block/supercompressed/titanium/gemworks_tiers_compressed_lapidary_bench_createevenmorerecipes_block_lapidary_bench_casing",
+    "glass": "minecraft:block/glass",
+    "axis": "create:block/axis",
+    "axis_top": "create:block/axis_top",
+    "particle": "createevenmorerecipes:block/supercompressed/titanium/gemworks_tiers_compressed_lapidary_bench_createevenmorerecipes_block_lapidary_bench_casing"
+  }
+}

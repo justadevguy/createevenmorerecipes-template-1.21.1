@@ -226,6 +226,14 @@ _stamp("rail_die", 1, "minecraft:detector_rail", {IRON_I: 1}, nonmetal={"minecra
 _stamp("rail_die", 1, "minecraft:activator_rail", {IRON_I: 1}, nonmetal={"minecraft:redstone_torch": F(1, 6)})
 
 
+# Small Parts: propellers and brass hands (whisks only on the Extruder: their 7 ingredients a unit do not fit a belt stack
+# of 9). No Offcut: it would push the only batch that fits (8 sheets + 2 alloy -> 3) over 1.5x.
+STAMPING.parts += [
+    Part(out="create:propeller", inputs={"create:iron_sheet": 4}, supply={AA_: 1}, extra={"die": _T + "plate_die", "processing_time": 2}),
+    Part(out="create:brass_hand", inputs={"create:brass_sheet": 4}, supply={AA_: 1}, extra={"die": _T + "plate_die", "processing_time": 2}),
+]
+
+
 # Infrastructure decor (I11): Bronze and Steel plating, doors, trapdoors, shutter and bars. No Offcut (there is no Bronze or
 # Steel Offcut), the ingot is the unit and the picker finds the batch at the press's 1.5x. Plate Die: plating, doors,
 # trapdoors; Frame Die: bars and the shutter.
@@ -316,6 +324,9 @@ EXTRUDING.parts += [
     Part("minecraft:lightning_rod", {"minecraft:copper_ingot": 1}, extra=_EX),
     Part("minecraft:tripwire_hook", {"minecraft:iron_ingot": 1}, nonmetal={"minecraft:stick": F(1, 2), "#minecraft:planks": F(1, 2)}, extra=_EX),
     Part("create:belt_connector", {"minecraft:dried_kelp": 1}, extra=_EX),
+    Part("create:propeller", {"create:iron_sheet": 4, "create:andesite_alloy": 1}, extra=_EX),
+    Part("create:whisk", {"create:iron_sheet": 5, "create:andesite_alloy": 2}, extra=_EX),
+    Part("create:brass_hand", {"create:brass_sheet": 4, "create:andesite_alloy": 1}, extra=_EX),
 ]
 
 # Infrastructure decor (I11): chains of the three metals, the Steel I-Beam and the Pipe Rack, one ingot a unit.
@@ -535,8 +546,9 @@ def write_all():
 
 
 def _extra_owned(path):
+    """True for a file another generator writes inside one of our machine directories (never delete those)."""
     parts = path.relative_to(RECIPES).parts
-    return len(parts) >= 2 and parts[:2] == ("sand_casting", "fluids")
+    return parts[:2] in (("sand_casting", "fluids"), ("stamping", "fluids3"), ("stamping", "fluids4"))
 
 
 # --- checks ----------------------------------------------------------------------------------------------------------

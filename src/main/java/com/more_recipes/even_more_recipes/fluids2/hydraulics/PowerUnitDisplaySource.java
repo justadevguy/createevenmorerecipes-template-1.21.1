@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.fluids2.hydraulics;
 
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.util.DisplayModes;
 import com.simibubi.create.api.behaviour.display.DisplaySource;
 import com.simibubi.create.content.redstone.displayLink.DisplayLinkContext;
 import com.simibubi.create.content.redstone.displayLink.target.DisplayTargetStats;
@@ -37,11 +38,6 @@ public class PowerUnitDisplaySource extends DisplaySource {
     @Override
     @OnlyIn(Dist.CLIENT)
     public void initConfigurationWidgets(DisplayLinkContext context, ModularGuiLineBuilder builder, boolean isFirstLine) {
-        if (isFirstLine)
-            return;
-        builder.addSelectionScrollInput(0, 120, (si, label) -> si
-            .forOptions(List.of(Component.translatable(KEY + "mode.efficiency"), Component.translatable(KEY + "mode.fluid"),
-                Component.translatable(KEY + "mode.network"), Component.translatable(KEY + "mode.state")))
-            .titled(Component.translatable(KEY + "mode")), "Mode");
+        DisplayModes.addModeInput(builder, isFirstLine, KEY, "efficiency", "fluid", "network", "state");
     }
 }

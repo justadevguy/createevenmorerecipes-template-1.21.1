@@ -1,0 +1,41 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "food_factory",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:pizza_base"
+    },
+    {
+      "item": "createevenmorerecipes:pizza_base"
+    },
+    {
+      "item": "createevenmorerecipes:pizza_base"
+    },
+    {
+      "item": "createevenmorerecipes:tomato"
+    },
+    {
+      "item": "createevenmorerecipes:tomato"
+    },
+    {
+      "item": "createevenmorerecipes:tomato"
+    },
+    {
+      "item": "createevenmorerecipes:cheese"
+    },
+    {
+      "item": "createevenmorerecipes:cheese"
+    },
+    {
+      "item": "createevenmorerecipes:cheese"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pizza_margherita",
+      "count": 3
+    }
+  ],
+  "processing_time": 200,
+  "heat_requirement": "heated"
+}

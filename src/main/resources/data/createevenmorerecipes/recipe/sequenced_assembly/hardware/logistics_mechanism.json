@@ -30,6 +30,22 @@
           "item": "createevenmorerecipes:incomplete_logistics_mechanism"
         },
         {
+          "item": "createevenmorerecipes:copper_wire"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_logistics_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_logistics_mechanism"
+        },
+        {
           "item": "create:electron_tube"
         }
       ],
@@ -47,22 +63,6 @@
         },
         {
           "tag": "c:plates/gold"
-        }
-      ],
-      "results": [
-        {
-          "id": "createevenmorerecipes:incomplete_logistics_mechanism"
-        }
-      ]
-    },
-    {
-      "type": "create:deploying",
-      "ingredients": [
-        {
-          "item": "createevenmorerecipes:incomplete_logistics_mechanism"
-        },
-        {
-          "item": "createevenmorerecipes:copper_wire"
         }
       ],
       "results": [

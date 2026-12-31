@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:stock_link"
+    },
+    {
+      "item": "createevenmorerecipes:logistics_mechanism"
+    },
+    {
+      "tag": "c:plates/gold"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:priority_link"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#c:racks/iron",
+    "#c:racks/brass",
+    "#c:racks/bronze",
+    "#c:racks/cast_iron",
+    "#c:racks/steel",
+    "#c:racks/stainless_steel",
+    "#c:racks/titanium",
+    "#c:racks/carbon_steel",
+    "#c:racks/cryosteel"
+  ]
+}

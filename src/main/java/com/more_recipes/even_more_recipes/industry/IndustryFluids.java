@@ -32,10 +32,13 @@ public final class IndustryFluids {
     /** Glycerin: a byproduct that makes Coolant with Distilled Water. Cream. */
     public static final OreProcessing.Slurry GLYCERIN = OreProcessing.slurry("glycerin", 0xFFF4F0DC, false);
 
+    /** Black Liquor: the spent cooking liquor of the Paper Mill Line; the Recovery Boiler burns it back to chemicals. Dark olive. */
+    public static final OreProcessing.Slurry BLACK_LIQUOR = OreProcessing.slurry("black_liquor", 0xFF2A2412, false);
+
     private IndustryFluids() {}
 
     public static List<OreProcessing.Slurry> all() {
-        return List.of(COOLANT, DISTILLED_WATER, TAR, NAPHTHA, ETHANOL, FUEL_OIL, KEROSENE, FUEL_GAS, GLYCERIN);
+        return List.of(COOLANT, DISTILLED_WATER, TAR, NAPHTHA, ETHANOL, FUEL_OIL, KEROSENE, FUEL_GAS, GLYCERIN, BLACK_LIQUOR);
     }
 
     /** Loading the class registers the fluids (on OreProcessing's registers, which the mod constructor binds). */

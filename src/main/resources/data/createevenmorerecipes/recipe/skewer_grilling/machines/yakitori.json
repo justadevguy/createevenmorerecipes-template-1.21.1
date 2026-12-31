@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:skewer_grilling",
+  "heat_requirement": "heated",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:chicken_strips"
+    },
+    {
+      "item": "createevenmorerecipes:soy_sauce"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:yakitori",
+      "count": 2
+    }
+  ]
+}

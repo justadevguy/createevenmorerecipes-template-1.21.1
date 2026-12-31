@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "boiler_shop",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/rods/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/rods/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/rods/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/rods/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:steel_rivets",
+      "count": 20
+    }
+  ],
+  "processing_time": 160,
+  "heat_requirement": "none"
+}

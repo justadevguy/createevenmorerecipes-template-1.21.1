@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:jacquard_weaving",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:linen_cloth"
+    },
+    {
+      "item": "createevenmorerecipes:linen_cloth"
+    },
+    {
+      "item": "createevenmorerecipes:linen_cloth"
+    },
+    {
+      "item": "createevenmorerecipes:linen_cloth"
+    },
+    {
+      "item": "createevenmorerecipes:music_roll_waltz"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:damask_cloth",
+      "count": 4
+    }
+  ],
+  "processing_time": 120
+}

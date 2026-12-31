@@ -18,6 +18,10 @@
       "chance": 0.02
     },
     {
+      "id": "createevenmorerecipes:earthworm",
+      "chance": 0.04
+    },
+    {
       "id": "minecraft:mangrove_roots",
       "chance": 0.04
     },

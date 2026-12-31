@@ -1,0 +1,129 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "#casing",
+    "casing": "createevenmorerecipes:block/trolley/cover_casing",
+    "sleeve": "createevenmorerecipes:block/trolley/cover_sleeve"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        3,
+        13
+      ],
+      "to": [
+        13,
+        13,
+        16
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#sleeve"
+        },
+        "west": {
+          "uv": [
+            13,
+            3,
+            16,
+            13
+          ],
+          "texture": "#sleeve"
+        },
+        "east": {
+          "uv": [
+            0,
+            3,
+            3,
+            13
+          ],
+          "texture": "#sleeve"
+        },
+        "up": {
+          "uv": [
+            3,
+            13,
+            13,
+            16
+          ],
+          "texture": "#sleeve"
+        },
+        "down": {
+          "uv": [
+            3,
+            0,
+            13,
+            3
+          ],
+          "texture": "#sleeve"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        4,
+        11
+      ],
+      "to": [
+        12,
+        12,
+        13
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#sleeve"
+        },
+        "west": {
+          "uv": [
+            11,
+            4,
+            13,
+            12
+          ],
+          "texture": "#sleeve"
+        },
+        "east": {
+          "uv": [
+            3,
+            4,
+            5,
+            12
+          ],
+          "texture": "#sleeve"
+        },
+        "up": {
+          "uv": [
+            4,
+            11,
+            12,
+            13
+          ],
+          "texture": "#sleeve"
+        },
+        "down": {
+          "uv": [
+            4,
+            3,
+            12,
+            5
+          ],
+          "texture": "#sleeve"
+        }
+      }
+    }
+  ]
+}

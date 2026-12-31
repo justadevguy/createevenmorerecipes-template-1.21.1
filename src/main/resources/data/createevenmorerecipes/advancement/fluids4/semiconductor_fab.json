@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:semiconductor_fab_controller"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids4.semiconductor_fab.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids4.semiconductor_fab.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "semiconductor_fab_controller": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:semiconductor_fab_controller"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "semiconductor_fab_controller"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids4/electronics"
+}

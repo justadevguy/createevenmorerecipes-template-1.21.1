@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:weathering_steel_plating"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:weathering_steel_plating_wall"
+  }
+}

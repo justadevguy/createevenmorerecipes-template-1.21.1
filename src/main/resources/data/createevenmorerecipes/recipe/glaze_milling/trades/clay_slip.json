@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:glaze_milling",
+  "ingredients": [
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:clay_slip",
+      "count": 2
+    }
+  ],
+  "processing_time": 50
+}

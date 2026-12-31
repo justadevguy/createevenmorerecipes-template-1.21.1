@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:component_assembly",
+  "processing_time": 40,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:carbon_black"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "createevenmorerecipes:copper_wire"
+    },
+    {
+      "item": "createevenmorerecipes:copper_wire"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:resistor",
+      "count": 8
+    }
+  ]
+}

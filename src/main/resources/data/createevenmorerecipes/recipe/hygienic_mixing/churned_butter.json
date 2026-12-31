@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:hygienic_mixing",
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:pasteurised_milk",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:churned_butter",
+      "count": 3
+    },
+    {
+      "id": "createevenmorerecipes:whey_bottle"
+    }
+  ],
+  "processing_time": 120
+}

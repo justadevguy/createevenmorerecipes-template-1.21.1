@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/dishwasher/block"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/dishwasher/block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/dishwasher/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/dishwasher/block",
+      "y": 270
+    }
+  }
+}

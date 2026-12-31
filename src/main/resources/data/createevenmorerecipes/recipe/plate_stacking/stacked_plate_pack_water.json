@@ -1,0 +1,37 @@
+{
+  "type": "createevenmorerecipes:plate_stacking",
+  "processing_time": 240,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:anodized_titanium_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:anodized_titanium_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:anodized_titanium_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:anodized_titanium_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:rubber_gasket"
+    },
+    {
+      "item": "createevenmorerecipes:rubber_gasket"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_tube"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 25
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:stacked_plate_pack"
+    }
+  ]
+}

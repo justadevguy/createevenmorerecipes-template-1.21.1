@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.dread_scope.name",
+  "display": "createevenmorerecipes:dread_scope_display",
+  "data": "createevenmorerecipes:dread_scope_data",
+  "tooltip": "createevenmorerecipes.attachment.dread_scope.desc",
+  "type": "scope",
+  "sort": 200
+}

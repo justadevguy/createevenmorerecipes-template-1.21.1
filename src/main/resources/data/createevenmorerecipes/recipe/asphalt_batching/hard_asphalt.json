@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:asphalt_batching",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:graded_aggregate"
+    },
+    {
+      "item": "createevenmorerecipes:graded_aggregate"
+    },
+    {
+      "item": "createevenmorerecipes:graded_aggregate"
+    },
+    {
+      "item": "createevenmorerecipes:asphaltene"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:asphalt_binder",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:asphalt",
+      "count": 8
+    }
+  ]
+}

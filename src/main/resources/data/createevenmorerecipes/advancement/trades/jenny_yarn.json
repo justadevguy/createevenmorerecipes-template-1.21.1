@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:wool_yarn"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.jenny_yarn.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.jenny_yarn.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "wool_yarn": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:wool_yarn"
+          }
+        ]
+      }
+    },
+    "hemp_twine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hemp_twine"
+          }
+        ]
+      }
+    },
+    "linen_thread": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:linen_thread"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "wool_yarn",
+      "hemp_twine",
+      "linen_thread"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/spinning_jenny"
+}

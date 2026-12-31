@@ -59,9 +59,17 @@ public abstract class ChainConveyorBlockEntityMixin implements NodeHolder, Chain
     @Unique
     private final ChainConveyorRoutingTable createevenmorerecipes$heavyTable = new ChainConveyorRoutingTable();
 
+    @Unique
+    private final Map<BlockPos, Boolean> createevenmorerecipes$switchStates = new HashMap<>();
+
     @Override
     public Map<BlockPos, AddressFilter> createevenmorerecipes$nodes() {
         return createevenmorerecipes$nodes;
+    }
+
+    @Override
+    public Map<BlockPos, Boolean> createevenmorerecipes$switchStates() {
+        return createevenmorerecipes$switchStates;
     }
 
     @Override
@@ -87,6 +95,7 @@ public abstract class ChainConveyorBlockEntityMixin implements NodeHolder, Chain
         remap = false)
     private void createevenmorerecipes$tickHeavyTable(CallbackInfo ci) {
         createevenmorerecipes$heavyTable.tick();
+        LogisticsNodes.tickSwitches(createevenmorerecipes$self());
         if (createevenmorerecipes$heavyTable.changed)
             createevenmorerecipes$self().routingTable.changed = true;
     }

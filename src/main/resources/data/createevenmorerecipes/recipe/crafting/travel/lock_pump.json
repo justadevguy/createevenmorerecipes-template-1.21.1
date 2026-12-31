@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:andesite_mechanism"
+    },
+    {
+      "item": "create:copper_casing"
+    },
+    {
+      "item": "create:mechanical_pump"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:lock_pump"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:annealing",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/weathering_steel"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:weathering_cladding_sheet"
+    }
+  ],
+  "processing_time": 80
+}

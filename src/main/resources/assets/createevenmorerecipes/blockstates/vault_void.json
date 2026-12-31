@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/logext/vault_void"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/logext/vault_void",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/logext/vault_void",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/logext/vault_void",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "createevenmorerecipes:block/logext/vault_void",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "createevenmorerecipes:block/logext/vault_void",
+      "x": 90
+    }
+  }
+}

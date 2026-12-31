@@ -6,6 +6,8 @@ import static com.simibubi.create.content.kinetics.belt.behaviour.BeltProcessing
 import java.util.ArrayList;
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.util.ItemStackLists;
 import com.simibubi.create.AllSoundEvents;
 import com.simibubi.create.content.fluids.spout.FillingBySpout;
@@ -21,6 +23,7 @@ import com.simibubi.create.foundation.fluid.SmartFluidTank;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -33,7 +36,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
  * the held stack as the tank allows (Create fills one). The rest stays under the spout for the next cycle.
  * Filling blocks below (cauldrons, farmland, ...) and sequenced assembly are inherited unchanged.
  */
-public class CompressedSpoutBlockEntity extends SpoutBlockEntity {
+public class CompressedSpoutBlockEntity extends SpoutBlockEntity implements CompressedMachine {
 
     public static final int CAPACITY = 10_000;
 
@@ -44,9 +47,10 @@ public class CompressedSpoutBlockEntity extends SpoutBlockEntity {
         super(type, pos, state);
     }
 
-    public static void registerCapabilities(RegisterCapabilitiesEvent event, BlockEntityType<CompressedSpoutBlockEntity> type) {
+    public static <T extends CompressedSpoutBlockEntity> void registerCapabilities(RegisterCapabilitiesEvent event,
+                                                                                   BlockEntityType<T> type) {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, type,
-            (be, side) -> side != Direction.DOWN ? be.fluidTank.getCapability() : null);
+            (be, side) -> side != Direction.DOWN ? ((CompressedSpoutBlockEntity) be).fluidTank.getCapability() : null);
     }
 
     @Override
@@ -55,7 +59,29 @@ public class CompressedSpoutBlockEntity extends SpoutBlockEntity {
         for (BlockEntityBehaviour behaviour : behaviours)
             if (behaviour instanceof SmartFluidTankBehaviour tank)
                 fluidTank = tank;
-        fluidTank.getPrimaryHandler().setCapacity(CAPACITY);
+        fluidTank.getPrimaryHandler().setCapacity(capacity());
+    }
+
+    /** Tank size in mB. Called from addBehaviours (inside the super constructor): it must not read any field. */
+    protected int capacity() {
+        return CAPACITY;
+    }
+
+    @Override
+    public boolean isCompressed() {
+        return true;
+    }
+
+    @Override
+    public CompressionTier compressionTier() {
+        return CompressionTier.COMPRESSED;
+    }
+
+    @Override
+    public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
+        super.addToGoggleTooltip(tooltip, isPlayerSneaking);
+        compressionTier().addGoggleLine(tooltip);
+        return true;
     }
 
     @Override

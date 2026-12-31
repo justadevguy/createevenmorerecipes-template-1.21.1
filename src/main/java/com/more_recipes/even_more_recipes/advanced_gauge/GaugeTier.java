@@ -5,6 +5,7 @@ import java.util.function.Supplier;
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.casing_expansion.CasingExpansion;
 
 import net.minecraft.world.item.Item;
 
@@ -16,8 +17,11 @@ public enum GaugeTier {
 
     NORMAL(null, 9, 16, 0, 1, 9, null),
     ADVANCED("Advanced", 18, 48, 20, 1, 9, CreateEvenMoreRecipes.ADVANCED_FACTORY_GAUGE),
+    CAST_IRON("CastIron", 18, 32, 40, 2, 18, CasingExpansion.CAST_IRON_FACTORY_GAUGE),
     PARALLEL("Parallel", 27, 96, 10, 3, 27, CreateEvenMoreRecipes.PARALLEL_FACTORY_GAUGE),
-    COMPRESSED_PARALLEL("CompressedParallel", 27, 192, 10, 9, 27, CreateEvenMoreRecipes.COMPRESSED_PARALLEL_FACTORY_GAUGE);
+    STEEL("Steel", 27, 128, 12, 6, 36, CasingExpansion.STEEL_FACTORY_GAUGE),
+    COMPRESSED_PARALLEL("CompressedParallel", 27, 192, 10, 9, 27, CreateEvenMoreRecipes.COMPRESSED_PARALLEL_FACTORY_GAUGE),
+    TITANIUM("Titanium", 27, 256, 6, 16, 54, CasingExpansion.TITANIUM_FACTORY_GAUGE);
 
     /** Boolean key in the panel's NBT (Advanced kept its original key, so older saves still load). */
     @Nullable
@@ -58,6 +62,6 @@ public enum GaugeTier {
 
     /** The highest tier's range, for checks that don't know which gauge is involved. */
     public static int maxRange() {
-        return COMPRESSED_PARALLEL.range;
+        return TITANIUM.range;
     }
 }

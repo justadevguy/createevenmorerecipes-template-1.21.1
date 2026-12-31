@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.tacz.armory;
 
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlock;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -52,7 +53,8 @@ public class ArmoryMachineBlock extends WorkshopMachineBlock<ArmoryMachineBlockE
 
     @Override
     public BlockEntityType<? extends ArmoryMachineBlockEntity> getBlockEntityType() {
-        return isCompressed() ? Armory.compressedMachine(kind).type().get() : Armory.machine(kind).type().get();
+        return WorkshopMachines.typeOf(this,
+            isCompressed() ? Armory.compressedMachine(kind).type().get() : Armory.machine(kind).type().get());
     }
 
     @Override

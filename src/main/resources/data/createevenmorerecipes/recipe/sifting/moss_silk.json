@@ -1,0 +1,42 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:sifting/moss"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:silk_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:azalea",
+      "chance": 0.24
+    },
+    {
+      "id": "minecraft:flowering_azalea",
+      "chance": 0.18
+    },
+    {
+      "id": "minecraft:small_dripleaf",
+      "chance": 0.18
+    },
+    {
+      "id": "minecraft:big_dripleaf",
+      "chance": 0.12
+    },
+    {
+      "id": "minecraft:glow_berries",
+      "chance": 0.24
+    },
+    {
+      "id": "minecraft:hanging_roots",
+      "chance": 0.24
+    },
+    {
+      "id": "minecraft:spore_blossom",
+      "chance": 0.015
+    }
+  ],
+  "processing_time": 80
+}

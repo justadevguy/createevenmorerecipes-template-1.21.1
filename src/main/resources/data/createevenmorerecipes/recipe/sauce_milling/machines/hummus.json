@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:sauce_milling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:soybeans"
+    },
+    {
+      "item": "createevenmorerecipes:tahini"
+    },
+    {
+      "item": "createevenmorerecipes:lemon"
+    },
+    {
+      "item": "createevenmorerecipes:garlic"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:hummus",
+      "count": 2
+    }
+  ]
+}

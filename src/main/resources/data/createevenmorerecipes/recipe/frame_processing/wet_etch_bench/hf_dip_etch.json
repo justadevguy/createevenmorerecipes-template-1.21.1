@@ -1,0 +1,44 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "wet_etch_bench",
+  "processing_time": 240,
+  "min_weight": 3,
+  "special": 1,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:patterned_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:patterned_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:patterned_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:patterned_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:patterned_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:patterned_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:patterned_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:patterned_wafer"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:hydrofluoric_acid",
+      "amount": 600
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:etched_wafer",
+      "count": 8
+    }
+  ]
+}

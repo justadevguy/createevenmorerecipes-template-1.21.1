@@ -1,0 +1,38 @@
+{
+  "type": "createevenmorerecipes:scrap_baling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:brass_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:brass_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:brass_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:brass_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:brass_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:brass_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:brass_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:brass_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:brass_offcuts"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:brass_scrap_bale"
+    }
+  ]
+}

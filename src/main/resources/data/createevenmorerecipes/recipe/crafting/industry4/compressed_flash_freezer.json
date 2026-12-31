@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GMG",
+    "SXS",
+    "BSB"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:steel_sheet_block"
+    },
+    "X": {
+      "item": "createevenmorerecipes:flash_freezer"
+    },
+    "M": {
+      "item": "createevenmorerecipes:chilled_mechanism"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/steel"
+    },
+    "B": {
+      "tag": "createevenmorerecipes:gated/bolts/steel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_flash_freezer"
+  }
+}

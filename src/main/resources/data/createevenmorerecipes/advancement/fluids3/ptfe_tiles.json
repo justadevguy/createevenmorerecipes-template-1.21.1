@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:ptfe_tiles"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids3.ptfe_tiles.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids3.ptfe_tiles.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "ptfe_tiles": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ptfe_tiles"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ptfe_tiles"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids3/ptfe_sheet"
+}

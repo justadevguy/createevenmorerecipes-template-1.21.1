@@ -1,0 +1,10 @@
+{
+  "slot": "createevenmorerecipes:attachment/slot/tool_steel_marksman_stock",
+  "model": "tacz:attachment/stock_psg_geo",
+  "texture": "createevenmorerecipes:attachment/uv/tool_steel_marksman_stock",
+  "adapter": "ar_stock_adapter",
+  "sounds": {
+    "install": "tacz:attachments/attachment_general_a",
+    "uninstall": "tacz:attachments/attachment_general_uninstall"
+  }
+}

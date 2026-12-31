@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.tool_steel_stubby_grip.name",
+  "display": "createevenmorerecipes:tool_steel_stubby_grip_display",
+  "data": "createevenmorerecipes:tool_steel_stubby_grip_data",
+  "tooltip": "createevenmorerecipes.attachment.tool_steel_stubby_grip.desc",
+  "type": "grip",
+  "sort": 227
+}

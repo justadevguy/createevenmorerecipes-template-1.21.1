@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:kiln_firing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:unfired_urn"
+    },
+    {
+      "item": "createevenmorerecipes:glaze_cobalt"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cobalt_urn"
+    }
+  ],
+  "processing_time": 100
+}

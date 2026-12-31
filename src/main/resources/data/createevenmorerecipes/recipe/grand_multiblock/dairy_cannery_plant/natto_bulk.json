@@ -1,0 +1,41 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "dairy_cannery_plant",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:soybeans"
+    },
+    {
+      "item": "createevenmorerecipes:soybeans"
+    },
+    {
+      "item": "createevenmorerecipes:soybeans"
+    },
+    {
+      "item": "createevenmorerecipes:soybeans"
+    },
+    {
+      "item": "createevenmorerecipes:soybeans"
+    },
+    {
+      "item": "createevenmorerecipes:soybeans"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:natto",
+      "count": 6
+    }
+  ],
+  "processing_time": 300,
+  "heat_requirement": "none"
+}

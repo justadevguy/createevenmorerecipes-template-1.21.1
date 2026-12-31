@@ -1,0 +1,35 @@
+{
+  "type": "createevenmorerecipes:cobbling",
+  "ingredients": [
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "createevenmorerecipes:leather_strap"
+    },
+    {
+      "item": "createevenmorerecipes:leather_strap"
+    },
+    {
+      "item": "createevenmorerecipes:leather_belt"
+    },
+    {
+      "item": "createevenmorerecipes:linen_cloth"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:satchel"
+    }
+  ],
+  "processing_time": 200
+}

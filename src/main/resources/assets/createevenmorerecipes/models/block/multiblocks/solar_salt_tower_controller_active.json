@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "createevenmorerecipes:block/multiblocks/heliostat_tower_casing",
+    "front": "createevenmorerecipes:block/multiblocks/solar_salt_tower_controller_active",
+    "side": "createevenmorerecipes:block/multiblocks/heliostat_tower_casing"
+  }
+}

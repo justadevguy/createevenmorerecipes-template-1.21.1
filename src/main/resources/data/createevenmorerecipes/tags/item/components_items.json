@@ -1,0 +1,29 @@
+{
+  "values": [
+    "createevenmorerecipes:component_assembler",
+    "createevenmorerecipes:precision_assembler",
+    "createevenmorerecipes:vacuum_sealer",
+    "createevenmorerecipes:photonics_bench",
+    "createevenmorerecipes:compressed_component_assembler",
+    "createevenmorerecipes:compressed_precision_assembler",
+    "createevenmorerecipes:compressed_vacuum_sealer",
+    "createevenmorerecipes:compressed_photonics_bench",
+    "#createevenmorerecipes:components",
+    "createevenmorerecipes:multimeter",
+    "createevenmorerecipes:infrared_thermometer",
+    "createevenmorerecipes:pressure_probe",
+    "createevenmorerecipes:laser_rangefinder",
+    "createevenmorerecipes:gyro_compass",
+    "createevenmorerecipes:one_way_valve",
+    "createevenmorerecipes:fibre_light_pipe",
+    "createevenmorerecipes:servo_kit",
+    "createevenmorerecipes:precision_servo_kit",
+    "createevenmorerecipes:governor_kit",
+    "createevenmorerecipes:precision_governor_kit",
+    "createevenmorerecipes:circuit_panel",
+    "createevenmorerecipes:circuit_panel_stairs",
+    "createevenmorerecipes:circuit_panel_slab",
+    "createevenmorerecipes:circuit_panel_tiles",
+    "createevenmorerecipes:fibre_lamp"
+  ]
+}

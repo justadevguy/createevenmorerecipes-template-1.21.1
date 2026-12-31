@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PTP",
+    " X "
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "X": {
+      "item": "createevenmorerecipes:bronze_long_tongue_frogport"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:steel_long_tongue_frogport"
+  }
+}

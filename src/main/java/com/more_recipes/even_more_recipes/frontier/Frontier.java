@@ -66,6 +66,22 @@ public final class Frontier {
         com.more_recipes.even_more_recipes.frontier.copper_tools.CopperTools.init();
         // FR20 Galvanized Item Vacuum
         // FR21 Ponder and Advancements
+        // FR22 Calloy Materials
+        com.more_recipes.even_more_recipes.frontier.calloy.CalloyMaterials.init();
+        // FR23 Alloy Crucible
+        com.more_recipes.even_more_recipes.frontier.crucible.AlloyCrucibles.init();
+        // FR25 Calloy Machines
+        com.more_recipes.even_more_recipes.frontier.calloy_machines.CalloyMachines.init();
+        // FR26 Calloy Tools & Armor
+        com.more_recipes.even_more_recipes.frontier.calloy_tools.CalloyTools.init();
+        // FR27 Calloy Decor
+        com.more_recipes.even_more_recipes.frontier.calloy_decor.CalloyDecor.init();
+        // Frontier + Workshop expansion (frontier2/)
+        com.more_recipes.even_more_recipes.frontier2.Frontier2.init();
+        // Trades update (trades/)
+        com.more_recipes.even_more_recipes.trades.Trades.init();
+        // Pyro (pyro/)
+        com.more_recipes.even_more_recipes.pyro.Pyro.init();
     }
 
     /** Called from the mod constructor: our own registers (recipe types and serializers, Display Sources, ...). */
@@ -99,6 +115,14 @@ public final class Frontier {
         com.more_recipes.even_more_recipes.frontier.copper_tools.CopperTools.register(modEventBus);
         // FR20 Galvanized Item Vacuum
         // FR21 Ponder and Advancements
+        // FR23 Alloy Crucible
+        com.more_recipes.even_more_recipes.frontier.crucible.AlloyCrucibles.register(modEventBus);
+        // FR26 Calloy Tools & Armor
+        com.more_recipes.even_more_recipes.frontier.calloy_tools.CalloyTools.register(modEventBus);
+        // Frontier + Workshop expansion (frontier2/)
+        com.more_recipes.even_more_recipes.frontier2.Frontier2.register(modEventBus);
+        // Pyro (pyro/)
+        com.more_recipes.even_more_recipes.pyro.Pyro.register(modEventBus);
     }
 
     /** Common setup, inside {@code enqueueWork}: stress values, fuels, Display Sources, arm points. */
@@ -134,6 +158,18 @@ public final class Frontier {
         // FR19 Copper Tools
         // FR20 Galvanized Item Vacuum
         // FR21 Ponder and Advancements
+        // FR22 Calloy Materials
+        com.more_recipes.even_more_recipes.frontier.calloy.CalloyMaterials.commonSetup();
+        // FR23 Alloy Crucible
+        com.more_recipes.even_more_recipes.frontier.crucible.AlloyCrucibles.commonSetup();
+        // FR25 Calloy Machines
+        com.more_recipes.even_more_recipes.frontier.calloy_machines.CalloyMachines.commonSetup();
+        // Frontier + Workshop expansion (frontier2/)
+        com.more_recipes.even_more_recipes.frontier2.Frontier2.commonSetup();
+        // Trades update (trades/)
+        com.more_recipes.even_more_recipes.trades.Trades.commonSetup();
+        // Pyro (pyro/)
+        com.more_recipes.even_more_recipes.pyro.Pyro.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -168,6 +204,16 @@ public final class Frontier {
         // FR19 Copper Tools
         // FR20 Galvanized Item Vacuum
         // FR21 Ponder and Advancements
+        // FR23 Alloy Crucible
+        com.more_recipes.even_more_recipes.frontier.crucible.AlloyCrucibles.registerCapabilities(event);
+        // FR25 Calloy Machines
+        com.more_recipes.even_more_recipes.frontier.calloy_machines.CalloyMachines.registerCapabilities(event);
+        // Frontier + Workshop expansion (frontier2/)
+        com.more_recipes.even_more_recipes.frontier2.Frontier2.registerCapabilities(event);
+        // Trades update (trades/)
+        com.more_recipes.even_more_recipes.trades.Trades.registerCapabilities(event);
+        // Pyro (pyro/)
+        com.more_recipes.even_more_recipes.pyro.Pyro.registerCapabilities(event);
     }
 
     /** Creative tab entries (Create's base tab), in order. */
@@ -210,6 +256,22 @@ public final class Frontier {
         items.addAll(com.more_recipes.even_more_recipes.frontier.copper_tools.CopperTools.tabItems());
         // FR20 Galvanized Item Vacuum
         // FR21 Ponder and Advancements
+        // FR22 Calloy Materials
+        items.addAll(com.more_recipes.even_more_recipes.frontier.calloy.CalloyMaterials.tabItems());
+        // FR23 Alloy Crucible
+        items.addAll(com.more_recipes.even_more_recipes.frontier.crucible.AlloyCrucibles.tabItems());
+        // FR25 Calloy Machines
+        items.addAll(com.more_recipes.even_more_recipes.frontier.calloy_machines.CalloyMachines.tabItems());
+        // FR26 Calloy Tools & Armor
+        items.addAll(com.more_recipes.even_more_recipes.frontier.calloy_tools.CalloyTools.tabItems());
+        // FR27 Calloy Decor
+        items.addAll(com.more_recipes.even_more_recipes.frontier.calloy_decor.CalloyDecor.tabItems());
+        // Frontier + Workshop expansion (frontier2/)
+        items.addAll(com.more_recipes.even_more_recipes.frontier2.Frontier2.tabItems());
+        // Trades update (trades/)
+        items.addAll(com.more_recipes.even_more_recipes.trades.Trades.tabItems());
+        // Pyro (pyro/)
+        items.addAll(com.more_recipes.even_more_recipes.pyro.Pyro.tabItems());
         return items;
     }
 }

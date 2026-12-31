@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " I ",
+    "PMP",
+    "AKA"
+  ],
+  "key": {
+    "I": {
+      "item": "create:mechanical_press"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "M": {
+      "item": "createevenmorerecipes:andesite_mechanism"
+    },
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "K": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:cup_sealer"
+  }
+}

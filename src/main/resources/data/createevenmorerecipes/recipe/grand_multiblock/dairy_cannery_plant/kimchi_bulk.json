@@ -1,0 +1,46 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "dairy_cannery_plant",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:lettuce"
+    },
+    {
+      "item": "createevenmorerecipes:lettuce"
+    },
+    {
+      "item": "createevenmorerecipes:lettuce"
+    },
+    {
+      "item": "createevenmorerecipes:chili_powder"
+    },
+    {
+      "item": "createevenmorerecipes:chili_powder"
+    },
+    {
+      "item": "createevenmorerecipes:chili_powder"
+    },
+    {
+      "item": "createevenmorerecipes:garlic_powder"
+    },
+    {
+      "item": "createevenmorerecipes:garlic_powder"
+    },
+    {
+      "item": "createevenmorerecipes:garlic_powder"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 750
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:kimchi",
+      "count": 6
+    }
+  ],
+  "processing_time": 400,
+  "heat_requirement": "none"
+}

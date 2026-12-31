@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "createevenmorerecipes:block/silal_machines/ember_oven_top_lit",
+    "side": "createevenmorerecipes:block/silal_machines/ember_oven_side_lit",
+    "bottom": "createevenmorerecipes:block/silal_sheet_block"
+  }
+}

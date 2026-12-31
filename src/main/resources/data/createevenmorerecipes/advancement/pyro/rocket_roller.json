@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:rocket_roller"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.rocket_roller.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.rocket_roller.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "rocket_roller": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:rocket_roller"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "rocket_roller"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/star_roller"
+}

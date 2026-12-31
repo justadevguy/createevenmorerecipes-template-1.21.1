@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "light=off": {
+      "model": "createevenmorerecipes:block/andon_tower_off"
+    },
+    "light=green": {
+      "model": "createevenmorerecipes:block/andon_tower_green"
+    },
+    "light=amber": {
+      "model": "createevenmorerecipes:block/andon_tower_amber"
+    },
+    "light=red": {
+      "model": "createevenmorerecipes:block/andon_tower_red"
+    }
+  }
+}

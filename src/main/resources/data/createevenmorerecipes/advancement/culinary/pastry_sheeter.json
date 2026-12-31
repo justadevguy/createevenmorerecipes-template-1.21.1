@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:pastry_sheeter"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.pastry_sheeter.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.pastry_sheeter.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "pastry_sheeter": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:pastry_sheeter"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pastry_sheeter"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/brick_oven"
+}

@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:punching",
+  "processing_time": 40,
+  "ingredients": [
+    {
+      "tag": "c:plates/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:iron_washer",
+      "count": 27
+    }
+  ]
+}

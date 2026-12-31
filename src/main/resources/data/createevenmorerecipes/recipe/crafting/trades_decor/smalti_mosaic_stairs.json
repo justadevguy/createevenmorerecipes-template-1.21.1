@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "A  ",
+    "AA ",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "createevenmorerecipes:smalti_mosaic"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:smalti_mosaic_stairs"
+  }
+}

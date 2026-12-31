@@ -1,0 +1,123 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:steel_overhead_rail"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.rail_tiers.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.rail_tiers.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/rail_control",
+  "criteria": {
+    "bronze_overhead_rail": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bronze_overhead_rail"
+          }
+        ]
+      }
+    },
+    "steel_overhead_rail": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:steel_overhead_rail"
+          }
+        ]
+      }
+    },
+    "titanium_overhead_rail": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:titanium_overhead_rail"
+          }
+        ]
+      }
+    },
+    "blazesteel_overhead_rail": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:blazesteel_overhead_rail"
+          }
+        ]
+      }
+    },
+    "cryosteel_overhead_rail": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cryosteel_overhead_rail"
+          }
+        ]
+      }
+    },
+    "express_trolley": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:express_trolley"
+          }
+        ]
+      }
+    },
+    "cargo_crate_trolley": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cargo_crate_trolley"
+          }
+        ]
+      }
+    },
+    "compressed_trolley": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_trolley"
+          }
+        ]
+      }
+    },
+    "sorting_yard": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:sorting_yard"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bronze_overhead_rail",
+      "steel_overhead_rail",
+      "titanium_overhead_rail",
+      "blazesteel_overhead_rail",
+      "cryosteel_overhead_rail",
+      "express_trolley",
+      "cargo_crate_trolley",
+      "compressed_trolley",
+      "sorting_yard"
+    ]
+  ]
+}

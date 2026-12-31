@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:delivery_dock"
+    },
+    {
+      "item": "create:railway_casing"
+    },
+    {
+      "item": "create:portable_storage_interface"
+    },
+    {
+      "item": "create:precision_mechanism"
+    },
+    {
+      "item": "createevenmorerecipes:logistics_mechanism"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:intermodal_terminal"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/smalti_mosaic_slab"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/smalti_mosaic"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/smalti_mosaic_slab_top"
+    }
+  }
+}

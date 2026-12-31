@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:precision_assembly",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:silicon_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:gold_wire"
+    },
+    {
+      "item": "minecraft:glowstone_dust"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:led",
+      "count": 6
+    }
+  ]
+}

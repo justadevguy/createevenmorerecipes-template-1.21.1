@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:mosaic_cutting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ceramic_tile"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ceramic_tesserae",
+      "count": 4
+    }
+  ],
+  "processing_time": 60
+}

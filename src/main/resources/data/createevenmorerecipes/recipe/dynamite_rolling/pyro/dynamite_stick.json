@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:dynamite_rolling",
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "createevenmorerecipes:sawdust"
+    },
+    {
+      "item": "createevenmorerecipes:sawdust"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:nitroglycerin",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:dynamite_stick",
+      "count": 4
+    }
+  ],
+  "processing_time": 120
+}

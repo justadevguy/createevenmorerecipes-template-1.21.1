@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/packager/block",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "0": "createevenmorerecipes:block/tank_port/frame",
+    "1": "createevenmorerecipes:block/tank_port/details",
+    "particle": "createevenmorerecipes:block/tank_port/particle",
+    "2": "createevenmorerecipes:block/tank_port/horizontal_unpowered"
+  }
+}

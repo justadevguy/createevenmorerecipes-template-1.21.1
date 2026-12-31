@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:frying",
+  "heat_requirement": "heated",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:breaded_chicken_cutlet"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:plant_oil",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:katsu"
+    }
+  ]
+}

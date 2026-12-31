@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PMP",
+    "SRS",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/electrical_steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "R": {
+      "item": "createevenmorerecipes:ferrite_magnet"
+    },
+    "C": {
+      "item": "createevenmorerecipes:electrical_steel_casing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:magnetic_separator"
+  }
+}

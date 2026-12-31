@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:chipping",
+  "ingredients": [
+    {
+      "tag": "minecraft:leaves"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:wood_chips"
+    }
+  ],
+  "processing_time": 30
+}

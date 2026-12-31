@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:canning",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:empty_can"
+    },
+    {
+      "item": "createevenmorerecipes:tomato"
+    },
+    {
+      "item": "createevenmorerecipes:tomato"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:canned_tomatoes"
+    }
+  ]
+}

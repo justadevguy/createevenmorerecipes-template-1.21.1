@@ -11,6 +11,9 @@
     },
     "cold=cryogenic": {
       "model": "createevenmorerecipes:block/world/cryogenic_trap_cryogenic"
+    },
+    "cold=absolute": {
+      "model": "createevenmorerecipes:block/world/cryogenic_trap_absolute"
     }
   }
 }

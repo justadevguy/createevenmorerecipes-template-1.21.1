@@ -54,6 +54,7 @@ public final class GasJEI {
                 .addTypedRecipes(GasCompressors.COMPRESSING)
                 .catalyst(GasCompressors.COMPRESSOR.block()::get)
                 .catalyst(GasCompressors.COMPRESSED_COMPRESSOR.block()::get)
+                .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines.GAS_COMPRESSOR.block()::get)
                 .itemIcon(GasCompressors.COMPRESSOR.block().get())
                 .emptyBackground(178, 60)
                 .build(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "gas_compressing"),

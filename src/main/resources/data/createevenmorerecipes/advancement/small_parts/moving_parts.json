@@ -1,0 +1,67 @@
+{
+  "display": {
+    "icon": {
+      "id": "create:propeller"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.small_parts.moving_parts.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.small_parts.moving_parts.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fabrication/stamping_press",
+  "criteria": {
+    "propeller": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "create:propeller"
+            ]
+          }
+        ]
+      }
+    },
+    "whisk": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "create:whisk"
+            ]
+          }
+        ]
+      }
+    },
+    "brass_hand": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "create:brass_hand"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "propeller"
+    ],
+    [
+      "whisk"
+    ],
+    [
+      "brass_hand"
+    ]
+  ]
+}

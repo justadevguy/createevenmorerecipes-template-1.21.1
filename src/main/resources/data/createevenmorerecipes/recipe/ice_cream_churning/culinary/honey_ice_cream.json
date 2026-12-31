@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:ice_cream_churning",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "minecraft:honey_bottle"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:milk",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:honey_ice_cream",
+      "count": 2
+    },
+    {
+      "id": "minecraft:glass_bottle"
+    }
+  ]
+}

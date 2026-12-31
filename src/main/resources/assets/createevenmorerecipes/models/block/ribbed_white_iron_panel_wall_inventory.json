@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "createevenmorerecipes:block/steel_variants/ribbed_white_iron"
+  }
+}

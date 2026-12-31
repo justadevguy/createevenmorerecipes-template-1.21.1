@@ -531,11 +531,13 @@ def melt_to_molten(m):
 
 
 def remelt(m):
-    """mixing (superheated): an ingot back into molten metal, 1:1, so ingots can be cast into other shapes."""
+    """mixing: an ingot back into molten metal, 1:1, so ingots can be cast into other shapes. Superheated, except zinc:
+    the Galvanizing Vat melts zinc ingots on plain Heat (Frontier, before Bronze), so its remelt must not need Superheated
+    or Galvanized Iron would be gated behind it."""
     ingredient = item(m.ingot) if m.ingot == "minecraft:netherite_scrap" else {"tag": ("createevenmorerecipes:gated/ingots/" if m.id in GATED_METALS else "c:ingots/") + m.id}
     write("mixing", m.id + "_remelt", with_cond(cond(m), {
         "type": "create:mixing",
-        "heat_requirement": "superheated",
+        "heat_requirement": "heated" if m.id == "zinc" else "superheated",
         "ingredients": [ingredient],
         "results": [result(m.molten, amount=INGOT_MB)],
     }))

@@ -7,7 +7,7 @@ Usage (from the repo root):
 
 Ponder reads scene text from the lang file (`<modid>.ponder.<scene id>.header`, `.text_N`, and
 `<modid>.ponder.tag.<tag>` / `.description`); Create generates those lines with datagen, this mod writes them from the
-Java sources instead. It reads the scenes/*.java of every package in PONDERS (kinetic, industry, workshop, fabrication, hardware, foundry, frontier, infrastructure, lubrication, millworks, smart_pump) in file-name order: `scene.title("id", "Title")` starts a
+Java sources instead. It reads the scenes/*.java of every package in PONDERS (kinetic, industry, workshop, fabrication, hardware, foundry, frontier, infrastructure, lubrication, millworks, smart_pump, fluids3, industry4, fortified, bitsbobs) in file-name order: `scene.title("id", "Title")` starts a
 scene and each `.text("...")` call after it is `text_1`, `text_2`, ... in source order (which is the order Ponder
 numbers them in when the scene runs, so scene text has to be written inline, in order, never in loops or helpers).
 `.text` calls may use "a" + "b" concatenation. It also reads each Ponder tag's title and description from
@@ -29,16 +29,21 @@ JAVA = ROOT / "src/main/java/com/more_recipes/even_more_recipes"
 PONDERS = [
     (JAVA / "kinetic/ponder", "KineticPonderTags.java"),
     (JAVA / "industry/ponder", "IndustryPonderTags.java"),
+    (JAVA / "measuring/ponder", "MeasuringPonderTags.java"),  # no tags class: the scenes are in Create's Kinetic Appliances tag
     (JAVA / "industry2/ponder", "Industry2PonderTags.java"),  # no tags class: the scenes use the Industry tag
     (JAVA / "workshop/ponder", "WorkshopPonderTags.java"),
     (JAVA / "fabrication/ponder", "FabricationPonderTags.java"),
     (JAVA / "tacz/armory/ponder", "ArmoryPonderTags.java"),
     (JAVA / "hardware/ponder", "HardwarePonderTags.java"),
+    (JAVA / "bitsbobs/ponder", "BitsBobsPonderTags.java"),
+    (JAVA / "components/ponder", "ComponentsPonderTags.java"),
+    (JAVA / "indlog/ponder", "IndLogPonderTags.java"),
     (JAVA / "foundry/ponder", "FoundryPonderTags.java"),
     (JAVA / "frontier/ponder", "FrontierPonderTags.java"),
     (JAVA / "infrastructure/ponder", "InfrastructurePonderTags.java"),
     (JAVA / "lubrication/ponder", "LubricationPonderTags.java"),
     (JAVA / "maintenance/ponder", "MaintenancePonderTags.java"),
+    (JAVA / "extension/ponder", "ExtensionPonderTags.java"),
     (JAVA / "nature/ponder", "NaturePonderTags.java"),
     (JAVA / "fluids2/ponder", "BreweryPonderTags.java"),
     (JAVA / "fluids2/ponder", "ChemistryPonderTags.java"),
@@ -52,8 +57,23 @@ PONDERS = [
     (JAVA / "fluids/ponder", "OilWorksPonderTags.java"),
     (JAVA / "revolution/ponder", "RevolutionPonderTags.java"),
     (JAVA / "smart_pump/ponder", "SmartPumpPonderTags.java"),  # no tags class: the pumps are in the Infrastructure tag
+    (JAVA / "multiblocks/ponder", "GrandPonderTags.java"),  # no tags class: the scenes are in the Infrastructure tag
     (JAVA / "industry3/ponder", "Industry3PonderTags.java"),  # no tags class: the scenes are in the Infrastructure tag
     (JAVA / "transport/ponder", "TransportPonderTags.java"),  # no tags class: the scenes are in the Infrastructure tag
+    (JAVA / "fluids3/ponder", "Fluids3PonderTags.java"),
+    (JAVA / "fluids4/ponder", "Fluids4PonderTags.java"),
+    (JAVA / "culinary/ponder", "CulinaryPonderTags.java"),
+    (JAVA / "frontier2/ponder", "Frontier2PonderTags.java"),
+    (JAVA / "industry4/ponder", "Industry4PonderTags.java"),  # no tags class: the scenes are in the Industry tag
+    (JAVA / "fortified/ponder", "FortifiedPonderTags.java"),  # no tags class: the scenes are in the Industry and Infrastructure tags
+    (JAVA / "trolley/ponder", "TrolleyPonderTags.java"),
+    (JAVA / "logext/ponder", "LogExtPonderTags.java"),
+    (JAVA / "gemworks/ponder", "GemworksPonderTags.java"),
+    (JAVA / "postal/ponder", "PostalPonderTags.java"),
+    (JAVA / "trades/ponder", "TradesPonderTags.java"),
+    (JAVA / "deepfreeze/ponder", "DeepFreezePonderTags.java"),
+    (JAVA / "pyro/ponder", "PyroPonderTags.java"),
+    (JAVA / "fluidindustry/ponder", "FluidIndustryPonderTags.java"),
 ]
 LANG = ROOT / "src/main/resources/assets" / MOD / "lang/en_us.json"
 

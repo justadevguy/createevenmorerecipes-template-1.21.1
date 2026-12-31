@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:sifting/mud"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:coarse_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:clay_ball",
+      "chance": 0.64
+    }
+  ],
+  "processing_time": 28
+}

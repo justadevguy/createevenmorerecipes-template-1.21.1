@@ -1,0 +1,8 @@
+{
+  "parent": "createevenmorerecipes:block/mushroom_cellar/item",
+  "textures": {
+    "casing": "createevenmorerecipes:block/supercompressed/titanium/compressed_mushroom_cellar_casing",
+    "wall": "createevenmorerecipes:block/supercompressed/titanium/compressed_mushroom_cellar_wall",
+    "particle": "createevenmorerecipes:block/supercompressed/titanium/compressed_mushroom_cellar_casing"
+  }
+}

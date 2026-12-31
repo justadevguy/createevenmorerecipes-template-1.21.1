@@ -1,0 +1,165 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/address_switch_core"
+      }
+    },
+    {
+      "when": {
+        "output": "north",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/switch_output_north"
+      }
+    },
+    {
+      "when": {
+        "output": "north",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/switch_forced_north"
+      }
+    },
+    {
+      "when": {
+        "output": "east",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/switch_output_east"
+      }
+    },
+    {
+      "when": {
+        "output": "east",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/switch_forced_east"
+      }
+    },
+    {
+      "when": {
+        "output": "south",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/switch_output_south"
+      }
+    },
+    {
+      "when": {
+        "output": "south",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/switch_forced_south"
+      }
+    },
+    {
+      "when": {
+        "output": "west",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/switch_output_west"
+      }
+    },
+    {
+      "when": {
+        "output": "west",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/switch_forced_west"
+      }
+    },
+    {
+      "when": {
+        "output": "up",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/switch_output_up"
+      }
+    },
+    {
+      "when": {
+        "output": "up",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/switch_forced_up"
+      }
+    },
+    {
+      "when": {
+        "output": "down",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/switch_output_down"
+      }
+    },
+    {
+      "when": {
+        "output": "down",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/switch_forced_down"
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/rail_arm_north"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/rail_arm_east"
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/rail_arm_south"
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/rail_arm_west"
+      }
+    },
+    {
+      "when": {
+        "up": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/rail_arm_up"
+      }
+    },
+    {
+      "when": {
+        "down": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/rail_arm_down"
+      }
+    }
+  ]
+}

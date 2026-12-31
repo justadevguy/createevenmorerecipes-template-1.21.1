@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:ice_packing",
+  "ingredients": [
+    {
+      "item": "minecraft:snowball"
+    },
+    {
+      "item": "minecraft:snowball"
+    },
+    {
+      "item": "minecraft:snowball"
+    },
+    {
+      "item": "minecraft:snowball"
+    },
+    {
+      "item": "createevenmorerecipes:straw"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:ice"
+    }
+  ],
+  "processing_time": 100
+}

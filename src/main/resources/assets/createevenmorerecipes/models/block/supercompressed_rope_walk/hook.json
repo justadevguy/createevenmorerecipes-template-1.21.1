@@ -1,0 +1,287 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "name": "shaft",
+      "from": [
+        6,
+        3,
+        6
+      ],
+      "to": [
+        10,
+        13,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "east": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "south": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "west": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "up": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#axis_top"
+        },
+        "down": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#axis_top"
+        }
+      }
+    },
+    {
+      "name": "crank",
+      "from": [
+        4,
+        10.5,
+        7
+      ],
+      "to": [
+        12,
+        11.5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4.5,
+            12,
+            5.5
+          ],
+          "texture": "#log"
+        },
+        "east": {
+          "uv": [
+            7,
+            4.5,
+            9,
+            5.5
+          ],
+          "texture": "#log"
+        },
+        "south": {
+          "uv": [
+            4,
+            4.5,
+            12,
+            5.5
+          ],
+          "texture": "#log"
+        },
+        "west": {
+          "uv": [
+            7,
+            4.5,
+            9,
+            5.5
+          ],
+          "texture": "#log"
+        },
+        "up": {
+          "uv": [
+            4,
+            7,
+            12,
+            9
+          ],
+          "texture": "#log"
+        },
+        "down": {
+          "uv": [
+            4,
+            7,
+            12,
+            9
+          ],
+          "texture": "#log"
+        }
+      }
+    },
+    {
+      "name": "hook_a",
+      "from": [
+        4,
+        8.5,
+        7
+      ],
+      "to": [
+        5,
+        11.5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            4.5,
+            12,
+            7.5
+          ],
+          "texture": "#log"
+        },
+        "east": {
+          "uv": [
+            7,
+            4.5,
+            9,
+            7.5
+          ],
+          "texture": "#log"
+        },
+        "south": {
+          "uv": [
+            4,
+            4.5,
+            5,
+            7.5
+          ],
+          "texture": "#log"
+        },
+        "west": {
+          "uv": [
+            7,
+            4.5,
+            9,
+            7.5
+          ],
+          "texture": "#log"
+        },
+        "up": {
+          "uv": [
+            4,
+            7,
+            5,
+            9
+          ],
+          "texture": "#log"
+        },
+        "down": {
+          "uv": [
+            4,
+            7,
+            5,
+            9
+          ],
+          "texture": "#log"
+        }
+      }
+    },
+    {
+      "name": "hook_b",
+      "from": [
+        11,
+        8.5,
+        7
+      ],
+      "to": [
+        12,
+        11.5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4.5,
+            5,
+            7.5
+          ],
+          "texture": "#log"
+        },
+        "east": {
+          "uv": [
+            7,
+            4.5,
+            9,
+            7.5
+          ],
+          "texture": "#log"
+        },
+        "south": {
+          "uv": [
+            11,
+            4.5,
+            12,
+            7.5
+          ],
+          "texture": "#log"
+        },
+        "west": {
+          "uv": [
+            7,
+            4.5,
+            9,
+            7.5
+          ],
+          "texture": "#log"
+        },
+        "up": {
+          "uv": [
+            11,
+            7,
+            12,
+            9
+          ],
+          "texture": "#log"
+        },
+        "down": {
+          "uv": [
+            11,
+            7,
+            12,
+            9
+          ],
+          "texture": "#log"
+        }
+      }
+    }
+  ],
+  "textures": {
+    "axis": "create:block/axis",
+    "axis_top": "create:block/axis_top",
+    "log": "createevenmorerecipes:block/supercompressed/titanium/frontier2_tiers_compressed_rope_walk_minecraft_block_stripped_spruce_log",
+    "particle": "createevenmorerecipes:block/supercompressed/titanium/frontier2_tiers_compressed_rope_walk_minecraft_block_spruce_planks"
+  }
+}

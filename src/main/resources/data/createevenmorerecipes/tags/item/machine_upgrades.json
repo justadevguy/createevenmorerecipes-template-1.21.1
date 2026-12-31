@@ -12,6 +12,25 @@
     "createevenmorerecipes:babbitt_bearing_kit",
     "createevenmorerecipes:spring_steel_loader",
     "createevenmorerecipes:invar_stabilizer",
-    "createevenmorerecipes:carbide_cutting_tip"
+    "createevenmorerecipes:carbide_cutting_tip",
+    "createevenmorerecipes:fortified_steel_bearing_kit",
+    "createevenmorerecipes:fortified_steel_gearset",
+    "createevenmorerecipes:carbon_steel_bearing_kit",
+    "createevenmorerecipes:carbon_steel_gearset",
+    "createevenmorerecipes:roller_bearing_kit",
+    "createevenmorerecipes:worm_gearset",
+    "createevenmorerecipes:seal_kit",
+    "createevenmorerecipes:cryosteel_bearing_kit",
+    "createevenmorerecipes:cryosteel_gearset",
+    "createevenmorerecipes:superconducting_gearset",
+    "createevenmorerecipes:cryo_spring_loader",
+    "createevenmorerecipes:servo_kit",
+    "createevenmorerecipes:precision_servo_kit",
+    "createevenmorerecipes:governor_kit",
+    "createevenmorerecipes:precision_governor_kit",
+    "createevenmorerecipes:ruby_lens_kit",
+    "createevenmorerecipes:sapphire_lens_kit",
+    "createevenmorerecipes:topaz_lens_kit",
+    "createevenmorerecipes:diamond_lens_kit"
   ]
 }

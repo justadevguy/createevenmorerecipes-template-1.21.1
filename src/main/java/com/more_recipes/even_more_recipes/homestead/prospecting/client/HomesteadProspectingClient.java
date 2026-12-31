@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.homestead.prospecting.client;
 
+import com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines;
 import com.more_recipes.even_more_recipes.homestead.prospecting.HomesteadProspecting;
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.content.kinetics.base.ShaftRenderer;
@@ -22,6 +23,7 @@ public final class HomesteadProspectingClient {
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(HomesteadProspecting.SLUICE_BOX.type().get(), ShaftRenderer::new);
         event.registerBlockEntityRenderer(HomesteadProspecting.COMPRESSED_SLUICE_BOX.type().get(), ShaftRenderer::new);
+        event.registerBlockEntityRenderer(SupercompressedMachines.SLUICE_BOX.type().get(), ShaftRenderer::new);
     }
 
     private static void clientSetup(FMLClientSetupEvent event) {
@@ -30,6 +32,9 @@ public final class HomesteadProspectingClient {
                 .factory(SingleAxisRotatingVisual.of(AllPartialModels.SHAFT))
                 .apply();
             SimpleBlockEntityVisualizer.builder(HomesteadProspecting.COMPRESSED_SLUICE_BOX.type().get())
+                .factory(SingleAxisRotatingVisual.of(AllPartialModels.SHAFT))
+                .apply();
+            SimpleBlockEntityVisualizer.builder(SupercompressedMachines.SLUICE_BOX.type().get())
                 .factory(SingleAxisRotatingVisual.of(AllPartialModels.SHAFT))
                 .apply();
         });

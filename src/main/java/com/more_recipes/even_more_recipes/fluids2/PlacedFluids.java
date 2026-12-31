@@ -55,6 +55,7 @@ public final class PlacedFluids {
             case "napalm" -> 100;
             case "greek_fire" -> 120;
             case "soul_oil" -> 30;
+            case "synthetic_crude" -> 40;
             default -> 0;
         };
     }
@@ -67,6 +68,7 @@ public final class PlacedFluids {
             case "whitewash", "nether_brine", "manure_slurry" -> 100;
             case "liquid_helium" -> 100;
             case "napalm" -> 400;
+            case "deep_brine" -> 1200;
             default -> 0;
         };
     }
@@ -106,7 +108,50 @@ public final class PlacedFluids {
                         .getHolderOrThrow(ExpansionLiquidBlock.ACID)), 3.0F);
                 }
             }
+            case "hot_spring_water" -> {
+                // Fluid Expansion III: a hot spring soothes (Regeneration while you soak) and puts out fire.
+                if (entity.isOnFire()) entity.clearFire();
+                if (entity instanceof LivingEntity living && entity.tickCount % 40 == 0)
+                    living.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80, 0, false, false, true));
+            }
+            case "thermal_mud" -> {
+                slow(entity, 1);
+                if (entity instanceof LivingEntity living && entity.tickCount % 40 == 0)
+                    living.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80, 0, false, false, true));
+            }
             case "nether_brine" -> entity.lavaHurt();
+            // Fluid Expansion III chat 4: effects of the placeable Earth, Chemistry and Power fluids.
+            case "warm_water" -> {
+                if (entity.isOnFire()) entity.clearFire();
+                if (entity.getTicksFrozen() > 0) entity.setTicksFrozen(0);
+            }
+            case "chilled_water" -> {
+                if (entity.isOnFire()) entity.clearFire();
+                // A chill, never the damage: stays one tick short of what powder snow needs.
+                if (entity.canFreeze())
+                    entity.setTicksFrozen(Math.min(entity.getTicksRequiredToFreeze() - 1, entity.getTicksFrozen() + 2));
+            }
+            case "scale_slurry", "synthetic_crude" -> slow(entity, 0);
+            case "sulfur_water" -> {
+                if (entity instanceof LivingEntity living && entity.tickCount % 40 == 0)
+                    living.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0, false, true, true));
+            }
+            case "geothermal_brine" -> {
+                if (entity.tickCount % 20 == 0 && !entity.fireImmune()) entity.hurt(level.damageSources().hotFloor(), 1.0F);
+            }
+            case "charged_electrolyte" -> {
+                if (entity instanceof LivingEntity living && entity.tickCount % 40 == 0) {
+                    living.hurt(level.damageSources().magic(), 1.0F);
+                    living.addEffect(new MobEffectInstance(MobEffects.GLOWING, 200, 0, false, false, true));
+                }
+            }
+            case "hydrofluoric_acid", "fluorosulfuric_acid" -> {
+                if (entity instanceof LivingEntity living && entity.tickCount % 20 == 0) {
+                    living.hurt(new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                        .getHolderOrThrow(ExpansionLiquidBlock.ACID)), id.equals("hydrofluoric_acid") ? 4.0F : 6.0F);
+                    living.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0, false, true, true));
+                }
+            }
             case "liquid_helium" -> {
                 if (entity.canFreeze())
                     entity.setTicksFrozen(Math.min(entity.getTicksRequiredToFreeze() + 20, entity.getTicksFrozen() + 4));
@@ -157,6 +202,13 @@ public final class PlacedFluids {
                         plant.performBonemeal(level, random, rel, state);
                 }
                 level.scheduleTick(pos, level.getBlockState(pos).getBlock(), delay(id));
+            }
+            case "deep_brine" -> {
+                // Like Brine: a source under open sky in a hot biome dries into Salt Crust; otherwise look again later.
+                if (level.canSeeSky(pos.above()) && level.getBiome(pos).value().getBaseTemperature() >= ExpansionLiquidBlock.BRINE_MIN_TEMPERATURE)
+                    level.setBlockAndUpdate(pos, ExpansionItems.SALT_CRUST.get().defaultBlockState());
+                else
+                    level.scheduleTick(pos, level.getBlockState(pos).getBlock(), delay(id));
             }
             case "liquid_helium" -> {
                 level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());

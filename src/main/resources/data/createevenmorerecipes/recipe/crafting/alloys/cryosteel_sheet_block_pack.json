@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "tag": "createevenmorerecipes:gated/ingots/cryosteel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:cryosteel_sheet_block"
+  }
+}

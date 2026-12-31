@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:andesite_mechanism"
+    },
+    {
+      "item": "create:andesite_casing"
+    },
+    {
+      "item": "create:propeller"
+    },
+    {
+      "item": "minecraft:iron_bars"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:updraft_vent"
+  }
+}

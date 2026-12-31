@@ -1,5 +1,10 @@
 {
   "values": [
-    "createevenmorerecipes:copper_shovel"
+    "createevenmorerecipes:brass_shovel",
+    "createevenmorerecipes:calloy_shovel",
+    "createevenmorerecipes:copper_shovel",
+    "createevenmorerecipes:dreadite_shovel",
+    "createevenmorerecipes:galvanized_iron_shovel",
+    "createevenmorerecipes:pitchfork"
   ]
 }

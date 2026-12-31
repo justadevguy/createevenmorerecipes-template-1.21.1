@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "createevenmorerecipes:gated/plates/carbon_steel"
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:carbon_steel_catwalk"
+  }
+}

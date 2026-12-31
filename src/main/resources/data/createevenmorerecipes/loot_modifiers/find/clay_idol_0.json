@@ -1,0 +1,16 @@
+{
+  "type": "createevenmorerecipes:find",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:chests/abandoned_mineshaft"
+    },
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.12
+    }
+  ],
+  "item": "createevenmorerecipes:clay_idol",
+  "max": 1,
+  "replace": false
+}

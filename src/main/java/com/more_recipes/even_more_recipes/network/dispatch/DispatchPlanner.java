@@ -53,7 +53,7 @@ public final class DispatchPlanner<K> {
         List<Need<K>> needs();
     }
 
-    public enum Kind { SATISFIED, PRODUCING, MISSING, NO_PORT }
+    public enum Kind { SATISFIED, PRODUCING, MISSING, NO_PORT, LOW }
 
     /** {@code ports}: ports given crafts for this goal, sub-goals included. {@code missing}: the item short, when MISSING. */
     public record Result<K>(Kind kind, int stock, int ports, @Nullable K missing) {}
@@ -66,13 +66,21 @@ public final class DispatchPlanner<K> {
     private final Map<K, Integer> reserved = new HashMap<>();
     private final Map<String, Integer> demand = new LinkedHashMap<>();
 
-    private DispatchPlanner(List<PortInfo<K>> ports, ToIntFunction<K> stock) {
+    private final int maxDepth;
+
+    private DispatchPlanner(List<PortInfo<K>> ports, ToIntFunction<K> stock, int maxDepth) {
         this.ports = ports;
         this.stock = stock;
+        this.maxDepth = maxDepth;
     }
 
     public static <K> Plan<K> plan(List<Goal<K>> goals, List<PortInfo<K>> ports, ToIntFunction<K> stock) {
-        DispatchPlanner<K> planner = new DispatchPlanner<>(ports, stock);
+        return plan(goals, ports, stock, MAX_DEPTH);
+    }
+
+    /** As {@link #plan(List, List, ToIntFunction)} with sub-goals up to {@code maxDepth} levels deep. */
+    public static <K> Plan<K> plan(List<Goal<K>> goals, List<PortInfo<K>> ports, ToIntFunction<K> stock, int maxDepth) {
+        DispatchPlanner<K> planner = new DispatchPlanner<>(ports, stock, maxDepth);
         for (Goal<K> goal : goals)
             if (goal.item() != null)
                 planner.manage(goal.item(), 0, new HashSet<>());
@@ -106,7 +114,7 @@ public final class DispatchPlanner<K> {
             return;
         for (PortInfo<K> port : portsOf(item)) {
             demand.putIfAbsent(port.id(), 0);
-            if (depth < MAX_DEPTH)
+            if (depth < maxDepth)
                 for (Need<K> need : port.needs())
                     for (K option : need.options())
                         manage(option, depth + 1, seen);
@@ -172,7 +180,7 @@ public final class DispatchPlanner<K> {
                 // the next cycle runs the rest once the ingredient is in stock.
                 K gap = null;
                 boolean raised = false;
-                if (limiting != null && depth < MAX_DEPTH) {
+                if (limiting != null && depth < maxDepth) {
                     for (K option : orderedOptions(limiting, bestOfLimiting)) {
                         if (path.contains(option))
                             continue;

@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:photonic_assembly",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:industrial_resistor"
+    },
+    {
+      "item": "createevenmorerecipes:industrial_resistor"
+    },
+    {
+      "item": "createevenmorerecipes:laser_diode"
+    },
+    {
+      "item": "createevenmorerecipes:gold_wire"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:precision_resistor",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:supercompressed_cold_press"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.supercompressed_kitchen.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.supercompressed_kitchen.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "supercompressed_cold_press": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:supercompressed_cold_press"
+          }
+        ]
+      }
+    },
+    "supercompressed_culturing_crock": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:supercompressed_culturing_crock"
+          }
+        ]
+      }
+    },
+    "supercompressed_butchers_block": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:supercompressed_butchers_block"
+          }
+        ]
+      }
+    },
+    "supercompressed_sausage_stuffer": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:supercompressed_sausage_stuffer"
+          }
+        ]
+      }
+    },
+    "supercompressed_bbq_smoker": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:supercompressed_bbq_smoker"
+          }
+        ]
+      }
+    },
+    "supercompressed_wok_station": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:supercompressed_wok_station"
+          }
+        ]
+      }
+    },
+    "supercompressed_soup_pot": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:supercompressed_soup_pot"
+          }
+        ]
+      }
+    },
+    "supercompressed_griddle": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:supercompressed_griddle"
+          }
+        ]
+      }
+    },
+    "supercompressed_tortilla_press": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:supercompressed_tortilla_press"
+          }
+        ]
+      }
+    },
+    "supercompressed_tandoor_oven": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:supercompressed_tandoor_oven"
+          }
+        ]
+      }
+    },
+    "supercompressed_sushi_counter": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:supercompressed_sushi_counter"
+          }
+        ]
+      }
+    },
+    "supercompressed_sandwich_station": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:supercompressed_sandwich_station"
+          }
+        ]
+      }
+    },
+    "supercompressed_steamer": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:supercompressed_steamer"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "supercompressed_cold_press",
+      "supercompressed_culturing_crock",
+      "supercompressed_butchers_block",
+      "supercompressed_sausage_stuffer",
+      "supercompressed_bbq_smoker",
+      "supercompressed_wok_station",
+      "supercompressed_soup_pot",
+      "supercompressed_griddle",
+      "supercompressed_tortilla_press",
+      "supercompressed_tandoor_oven",
+      "supercompressed_sushi_counter",
+      "supercompressed_sandwich_station",
+      "supercompressed_steamer"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/compressed_kitchen"
+}

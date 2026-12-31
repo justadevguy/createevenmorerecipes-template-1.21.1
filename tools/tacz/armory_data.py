@@ -149,7 +149,7 @@ ATTACH = [
     ("armory_suppressor", "Armory Suppressor", "A machined baffle suppressor.", "muzzle", "muzzle_silencer_phantom_s1", "tool_steel",
      ["muzzle_silencer", "pistol_silencer"], P("barrel_shroud*2", "gas_tube")),
     ("machined_compensator", "Machined Compensator", "A slotted compensator that tames recoil.", "muzzle", "muzzle_compensator_trident", "steel",
-     ["muzzle_compensator", "pistol_compensator"], P("barrel_shroud", "gas_tube")),
+     ["muzzle_compensator", "muzzle", "pistol_compensator", "pistol_muzzle"], P("barrel_shroud", "gas_tube")),
     ("ground_scope", "Ground-Glass Scope", "A scope tube with a ground lens and etched reticle.", "scope", "scope_mk5hd", "titanium_carbide",
      ["scope", "scope_sniper"], P("scope_tube", "optic_lens*2", "reticle_module")),
     ("armory_red_dot", "Armory Red Dot", "A red-dot sight in a milled housing.", "scope", "sight_t1", "red_alloy",

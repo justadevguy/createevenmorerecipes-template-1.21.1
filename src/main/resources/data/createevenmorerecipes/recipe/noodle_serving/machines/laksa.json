@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:noodle_serving",
+  "heat_requirement": "heated",
+  "processing_time": 240,
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "createevenmorerecipes:rice_noodles"
+    },
+    {
+      "item": "createevenmorerecipes:red_curry_paste"
+    },
+    {
+      "item": "createevenmorerecipes:fish_fillet"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:milk",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:laksa"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:table_washing",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:gravel_tailings"
+    },
+    {
+      "item": "createevenmorerecipes:gravel_tailings"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:river_silt",
+      "chance": 0.5
+    },
+    {
+      "id": "minecraft:sand",
+      "chance": 0.25
+    }
+  ]
+}

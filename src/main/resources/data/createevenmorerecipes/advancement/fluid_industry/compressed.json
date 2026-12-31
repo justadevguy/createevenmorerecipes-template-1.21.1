@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compressed_strainer"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluid_industry.compressed.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluid_industry.compressed.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fluid_industry/strainer",
+  "criteria": {
+    "compressed_strainer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_strainer"
+          }
+        ]
+      }
+    },
+    "compressed_river_intake": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_river_intake"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "compressed_strainer",
+      "compressed_river_intake"
+    ]
+  ]
+}

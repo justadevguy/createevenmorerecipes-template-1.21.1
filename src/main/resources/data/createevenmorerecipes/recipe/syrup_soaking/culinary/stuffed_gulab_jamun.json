@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:syrup_soaking",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:stuffed_fried_jamun"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:gulab_syrup",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:stuffed_gulab_jamun"
+    }
+  ]
+}

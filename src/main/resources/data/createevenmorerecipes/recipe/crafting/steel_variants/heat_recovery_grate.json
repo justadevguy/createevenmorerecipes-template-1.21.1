@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "PCP",
+    " M "
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/silal"
+    },
+    "B": {
+      "item": "createevenmorerecipes:silal_grate_bar"
+    },
+    "C": {
+      "item": "createevenmorerecipes:silal_casing"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:heat_recovery_grate"
+  }
+}

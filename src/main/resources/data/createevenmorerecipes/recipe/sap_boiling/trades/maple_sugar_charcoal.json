@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:sap_boiling",
+  "ingredients": [
+    {
+      "item": "minecraft:charcoal"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:tree_sap",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:maple_sugar",
+      "count": 3
+    }
+  ],
+  "processing_time": 300
+}

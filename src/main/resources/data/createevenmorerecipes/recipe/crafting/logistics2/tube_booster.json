@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:package_tube"
+    },
+    {
+      "item": "create:propeller"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bushings/bronze"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:tube_booster"
+  }
+}

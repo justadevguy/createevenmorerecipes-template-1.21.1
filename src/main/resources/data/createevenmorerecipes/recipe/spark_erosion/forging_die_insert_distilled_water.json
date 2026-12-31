@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:spark_erosion",
+  "processing_time": 240,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:certified_titanium_forging"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:distilled_water",
+      "amount": 10
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:forging_die_insert"
+    }
+  ]
+}

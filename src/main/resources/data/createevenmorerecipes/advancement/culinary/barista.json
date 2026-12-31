@@ -1,0 +1,68 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:mug_of_espresso"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.barista.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.barista.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "mug_of_espresso": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mug_of_espresso"
+          }
+        ]
+      }
+    },
+    "mug_of_latte": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mug_of_latte"
+          }
+        ]
+      }
+    },
+    "mug_of_cappuccino": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mug_of_cappuccino"
+          }
+        ]
+      }
+    },
+    "mug_of_mocha": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mug_of_mocha"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "mug_of_espresso",
+      "mug_of_latte",
+      "mug_of_cappuccino",
+      "mug_of_mocha"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/espresso_machine"
+}

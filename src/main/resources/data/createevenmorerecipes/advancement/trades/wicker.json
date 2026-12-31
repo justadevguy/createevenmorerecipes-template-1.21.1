@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:wicker_strip"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.wicker.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.wicker.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "wicker_strip": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:wicker_strip"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "wicker_strip"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/basket_weavers_bench"
+}

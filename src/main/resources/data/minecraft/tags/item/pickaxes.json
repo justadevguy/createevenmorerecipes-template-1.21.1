@@ -1,5 +1,11 @@
 {
   "values": [
-    "createevenmorerecipes:copper_pickaxe"
+    "createevenmorerecipes:borer_pickaxe",
+    "createevenmorerecipes:brass_pickaxe",
+    "createevenmorerecipes:calloy_pickaxe",
+    "createevenmorerecipes:copper_pickaxe",
+    "createevenmorerecipes:dreadite_pickaxe",
+    "createevenmorerecipes:galvanized_iron_pickaxe",
+    "createevenmorerecipes:pneumatic_pickaxe"
   ]
 }

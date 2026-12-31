@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/multiblocks/kiln_brick_wall"
+    }
+  }
+}

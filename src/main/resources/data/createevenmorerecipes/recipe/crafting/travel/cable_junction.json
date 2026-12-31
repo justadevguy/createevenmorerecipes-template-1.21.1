@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cable_anchor"
+    },
+    {
+      "item": "createevenmorerecipes:cable_anchor"
+    },
+    {
+      "item": "createevenmorerecipes:andesite_mechanism"
+    },
+    {
+      "item": "create:iron_sheet"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:cable_junction"
+  }
+}

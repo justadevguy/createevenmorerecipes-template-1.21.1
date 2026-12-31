@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.network.postbox;
 
+import com.more_recipes.even_more_recipes.indlog.IndLog;
 import com.more_recipes.even_more_recipes.network.NetworkTier;
 import com.more_recipes.even_more_recipes.network.crate.CargoCrates;
 import com.simibubi.create.content.trains.station.GlobalPackagePort;
@@ -23,6 +24,10 @@ public final class CargoPostboxes {
         boolean createevenmorerecipes$isCargo();
 
         void createevenmorerecipes$setCargo(boolean cargo);
+
+        boolean createevenmorerecipes$isFreight();
+
+        void createevenmorerecipes$setFreight(boolean freight);
     }
 
     public static boolean isCargo(GlobalPackagePort port) {
@@ -33,13 +38,24 @@ public final class CargoPostboxes {
         ((CargoPortFlag) port).createevenmorerecipes$setCargo(cargo);
     }
 
+    /** Whether the port belongs to a Freight Postbox, which also takes Freight Containers and Pallets. */
+    public static boolean isFreight(GlobalPackagePort port) {
+        return ((CargoPortFlag) port).createevenmorerecipes$isFreight();
+    }
+
+    public static void setFreight(GlobalPackagePort port, boolean freight) {
+        ((CargoPortFlag) port).createevenmorerecipes$setFreight(freight);
+    }
+
     /** Whether a train may unload {@code box} into this station port. */
     public static boolean accepts(GlobalPackagePort port, ItemStack box) {
+        if (CargoCrates.isFreight(box))
+            return isFreight(port);
         return !CargoCrates.isCrate(box) || isCargo(port);
     }
 
     public static boolean isCargoPostboxItem(ItemStack stack) {
-        return stack.is(NetworkTier.CARGO_POSTBOX_ITEM.get());
+        return stack.is(NetworkTier.CARGO_POSTBOX_ITEM.get()) || stack.is(IndLog.FREIGHT_POSTBOX_ITEM.get());
     }
 
     private CargoPostboxes() {}

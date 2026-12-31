@@ -1,0 +1,28 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:wood_chips"
+    },
+    {
+      "item": "createevenmorerecipes:wood_chips"
+    },
+    {
+      "item": "createevenmorerecipes:wood_chips"
+    },
+    {
+      "item": "createevenmorerecipes:wood_chips"
+    },
+    {
+      "item": "createevenmorerecipes:wood_chips"
+    },
+    {
+      "item": "createevenmorerecipes:wood_chips"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:chip_briquette"
+    }
+  ]
+}

@@ -24,6 +24,11 @@ import net.neoforged.neoforge.items.IItemHandler;
  */
 public class AnimalBreederBlockEntity extends CropAreaBlockEntity {
 
+    @Override
+    public boolean isAnimalMachine() {
+        return true;
+    }
+
     public static final int BASE_CAP = 12, COMPRESSED_CAP = 24;
 
     private final IItemHandler outside = restricted(inventory, true, false);

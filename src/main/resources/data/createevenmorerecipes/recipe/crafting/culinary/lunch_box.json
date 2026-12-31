@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " L ",
+    "IPI",
+    "III"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "item": "createevenmorerecipes:dinner_plate"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:lunch_box"
+  }
+}

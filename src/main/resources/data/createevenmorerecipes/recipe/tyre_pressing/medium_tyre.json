@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:tyre_pressing",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rubber_compound"
+    },
+    {
+      "item": "createevenmorerecipes:rubber_compound"
+    },
+    {
+      "item": "createevenmorerecipes:rubber_compound"
+    },
+    {
+      "item": "createevenmorerecipes:rubber_compound"
+    },
+    {
+      "item": "createevenmorerecipes:tyre_cord"
+    },
+    {
+      "item": "createevenmorerecipes:rubberised_fabric"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:medium_tyre"
+    }
+  ]
+}

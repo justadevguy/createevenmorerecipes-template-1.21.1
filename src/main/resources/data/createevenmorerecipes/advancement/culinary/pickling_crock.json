@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:pickling_crock"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.pickling_crock.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.pickling_crock.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "pickling_crock": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:pickling_crock"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pickling_crock"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/first_harvest"
+}

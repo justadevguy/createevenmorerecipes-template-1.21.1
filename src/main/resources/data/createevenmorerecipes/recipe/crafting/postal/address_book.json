@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "minecraft:ink_sac"
+    },
+    {
+      "item": "create:package_filter"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:address_book"
+  }
+}

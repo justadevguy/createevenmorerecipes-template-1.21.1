@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RR",
+    "PP"
+  ],
+  "key": {
+    "R": {
+      "item": "createevenmorerecipes:spice_rack"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:large_spice_rack"
+  }
+}

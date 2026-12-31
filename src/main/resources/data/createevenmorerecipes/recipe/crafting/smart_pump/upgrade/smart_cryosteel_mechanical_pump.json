@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:blazesteel_smart_mechanical_pump"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/cryosteel"
+    },
+    {
+      "item": "createevenmorerecipes:cryo_mechanism"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/cryosteel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/cryosteel"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:cryosteel_smart_mechanical_pump"
+  }
+}

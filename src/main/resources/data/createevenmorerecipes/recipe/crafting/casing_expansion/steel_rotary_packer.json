@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PMP",
+    "CSC",
+    "PBP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:structural_mechanism"
+    },
+    "C": {
+      "item": "createevenmorerecipes:steel_casing"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "B": {
+      "item": "create:belt_connector"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:steel_rotary_packer",
+    "count": 1
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:order_ticket"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_orders.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_orders.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/rail_tiers",
+  "criteria": {
+    "order_ticket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:order_ticket"
+          }
+        ]
+      }
+    },
+    "freight_requester": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:freight_requester"
+          }
+        ]
+      }
+    },
+    "stock_loading_station": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:stock_loading_station"
+          }
+        ]
+      }
+    },
+    "restock_station": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:restock_station"
+          }
+        ]
+      }
+    },
+    "freight_board": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:freight_board"
+          }
+        ]
+      }
+    },
+    "address_switch": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:address_switch"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "order_ticket",
+      "freight_requester",
+      "stock_loading_station",
+      "restock_station",
+      "freight_board",
+      "address_switch"
+    ]
+  ]
+}

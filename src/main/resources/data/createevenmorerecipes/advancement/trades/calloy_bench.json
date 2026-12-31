@@ -1,0 +1,90 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:calloy_wool_carder"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.calloy_bench.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.calloy_bench.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "calloy_wool_carder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:calloy_wool_carder"
+          }
+        ]
+      }
+    },
+    "calloy_potters_wheel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:calloy_potters_wheel"
+          }
+        ]
+      }
+    },
+    "calloy_brick_press": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:calloy_brick_press"
+          }
+        ]
+      }
+    },
+    "calloy_thresher": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:calloy_thresher"
+          }
+        ]
+      }
+    },
+    "calloy_hay_baler": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:calloy_hay_baler"
+          }
+        ]
+      }
+    },
+    "calloy_flour_bolter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:calloy_flour_bolter"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "calloy_wool_carder",
+      "calloy_potters_wheel",
+      "calloy_brick_press",
+      "calloy_thresher",
+      "calloy_hay_baler",
+      "calloy_flour_bolter"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

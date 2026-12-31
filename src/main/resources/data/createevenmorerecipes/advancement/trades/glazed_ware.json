@@ -1,0 +1,123 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:celadon_pot"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.glazed_ware.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.glazed_ware.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "celadon_pot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:celadon_pot"
+          }
+        ]
+      }
+    },
+    "celadon_urn": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:celadon_urn"
+          }
+        ]
+      }
+    },
+    "celadon_jug": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:celadon_jug"
+          }
+        ]
+      }
+    },
+    "cobalt_pot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cobalt_pot"
+          }
+        ]
+      }
+    },
+    "cobalt_urn": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cobalt_urn"
+          }
+        ]
+      }
+    },
+    "cobalt_jug": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cobalt_jug"
+          }
+        ]
+      }
+    },
+    "ash_pot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ash_pot"
+          }
+        ]
+      }
+    },
+    "ash_urn": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ash_urn"
+          }
+        ]
+      }
+    },
+    "ash_jug": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ash_jug"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "celadon_pot",
+      "celadon_urn",
+      "celadon_jug",
+      "cobalt_pot",
+      "cobalt_urn",
+      "cobalt_jug",
+      "ash_pot",
+      "ash_urn",
+      "ash_jug"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/special_glaze"
+}

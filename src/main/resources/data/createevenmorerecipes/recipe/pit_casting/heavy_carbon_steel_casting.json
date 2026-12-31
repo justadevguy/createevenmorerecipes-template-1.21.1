@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:pit_casting",
+  "processing_time": 240,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:housing_pattern"
+    },
+    {
+      "item": "createevenmorerecipes:sand_core"
+    },
+    {
+      "item": "createevenmorerecipes:sand_core"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_carbon_steel",
+      "amount": 810
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:heavy_carbon_steel_casting"
+    },
+    {
+      "id": "createevenmorerecipes:spent_foundry_sand",
+      "count": 2
+    }
+  ]
+}

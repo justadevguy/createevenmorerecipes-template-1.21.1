@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "powered=false,stalled=false": {
+      "model": "createevenmorerecipes:block/casing_expansion/steel_gauge_aggregator"
+    },
+    "powered=false,stalled=true": {
+      "model": "createevenmorerecipes:block/casing_expansion/steel_gauge_aggregator"
+    },
+    "powered=true,stalled=false": {
+      "model": "createevenmorerecipes:block/casing_expansion/steel_gauge_aggregator"
+    },
+    "powered=true,stalled=true": {
+      "model": "createevenmorerecipes:block/casing_expansion/steel_gauge_aggregator"
+    }
+  }
+}

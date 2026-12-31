@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:addressed_station"
+    },
+    {
+      "item": "create:chute"
+    },
+    {
+      "item": "createevenmorerecipes:logistics_mechanism"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:hatch_feed_station"
+  }
+}

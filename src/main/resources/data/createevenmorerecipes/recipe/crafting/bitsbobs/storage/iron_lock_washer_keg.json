@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "c:lock_washers/iron"
+    },
+    {
+      "tag": "c:lock_washers/iron"
+    },
+    {
+      "tag": "c:lock_washers/iron"
+    },
+    {
+      "tag": "c:lock_washers/iron"
+    },
+    {
+      "tag": "c:lock_washers/iron"
+    },
+    {
+      "tag": "c:lock_washers/iron"
+    },
+    {
+      "tag": "c:lock_washers/iron"
+    },
+    {
+      "tag": "c:lock_washers/iron"
+    },
+    {
+      "tag": "c:lock_washers/iron"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:iron_lock_washer_keg",
+    "count": 1
+  }
+}

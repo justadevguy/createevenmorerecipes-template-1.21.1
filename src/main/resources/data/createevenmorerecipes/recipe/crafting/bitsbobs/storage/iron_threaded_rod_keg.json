@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "c:threaded_rods/iron"
+    },
+    {
+      "tag": "c:threaded_rods/iron"
+    },
+    {
+      "tag": "c:threaded_rods/iron"
+    },
+    {
+      "tag": "c:threaded_rods/iron"
+    },
+    {
+      "tag": "c:threaded_rods/iron"
+    },
+    {
+      "tag": "c:threaded_rods/iron"
+    },
+    {
+      "tag": "c:threaded_rods/iron"
+    },
+    {
+      "tag": "c:threaded_rods/iron"
+    },
+    {
+      "tag": "c:threaded_rods/iron"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:iron_threaded_rod_keg",
+    "count": 1
+  }
+}

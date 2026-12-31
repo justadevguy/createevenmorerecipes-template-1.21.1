@@ -301,7 +301,9 @@ def tags():
         # Fluid Expansion F8b: the gases it adds also feed Gas Lamps
         MOD + ":coal_gas", MOD + ":wood_gas", MOD + ":lpg", MOD + ":petroleum_gas",
         # Oil Works: Natural Gas
-        MOD + ":natural_gas"]})
+        MOD + ":natural_gas",
+        # Gas Expansion: the light gases
+        MOD + ":methane", MOD + ":ethane", MOD + ":propane", MOD + ":butane", MOD + ":dry_natural_gas"]})
     write_data("tags/block/detector_smoke_sources.json", {"values": [MOD + ":gas_lamp", MOD + ":brazier"]})
 
 

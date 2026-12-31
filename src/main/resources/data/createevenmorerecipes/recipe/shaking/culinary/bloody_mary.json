@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:shaking",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:tomato"
+    },
+    {
+      "item": "createevenmorerecipes:tomato"
+    },
+    {
+      "item": "minecraft:ice"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:vodka",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bloody_mary",
+      "amount": 250
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:hydraulic_jack"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluid5.hydraulic_jack.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluid5.hydraulic_jack.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fluid5/intensifier_pump",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:hydraulic_jack"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

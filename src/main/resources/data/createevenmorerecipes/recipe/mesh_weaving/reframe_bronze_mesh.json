@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:mesh_weaving",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "items": "createevenmorerecipes:mesh_frame",
+      "components": {
+        "createevenmorerecipes:frame_of": "bronze"
+      },
+      "strict": false
+    },
+    {
+      "item": "createevenmorerecipes:bronze_rivets"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_rivets"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_rivets"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bronze_mesh"
+    }
+  ]
+}

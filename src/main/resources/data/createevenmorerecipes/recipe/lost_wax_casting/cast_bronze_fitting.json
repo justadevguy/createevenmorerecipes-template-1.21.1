@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:lost_wax_casting",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:wax_mould"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_bronze",
+      "amount": 180
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cast_bronze_fitting"
+    }
+  ]
+}

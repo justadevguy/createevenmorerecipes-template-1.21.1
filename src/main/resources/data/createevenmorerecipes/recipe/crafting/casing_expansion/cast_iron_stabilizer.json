@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PSP",
+    "CMC",
+    "PSP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "C": {
+      "item": "createevenmorerecipes:cast_iron_casing"
+    },
+    "M": {
+      "item": "createevenmorerecipes:heavy_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:cast_iron_stabilizer",
+    "count": 1
+  }
+}

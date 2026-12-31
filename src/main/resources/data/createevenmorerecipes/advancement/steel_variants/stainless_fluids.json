@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:stainless_steel_fluid_pipe"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.stainless_fluids.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.stainless_fluids.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "pipe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:stainless_steel_fluid_pipe"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pipe"
+    ]
+  ],
+  "parent": "createevenmorerecipes:steel_variants/root"
+}

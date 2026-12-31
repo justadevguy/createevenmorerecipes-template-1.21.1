@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R ",
+    "RFR",
+    " R "
+  ],
+  "key": {
+    "R": {
+      "item": "createevenmorerecipes:overhead_rail"
+    },
+    "F": {
+      "item": "create:andesite_funnel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:rail_switch"
+  }
+}

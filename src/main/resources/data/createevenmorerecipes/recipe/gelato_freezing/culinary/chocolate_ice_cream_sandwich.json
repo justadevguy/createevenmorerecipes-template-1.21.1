@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:gelato_freezing",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:chocolate_chip_cookie"
+    },
+    {
+      "item": "createevenmorerecipes:chocolate_chip_cookie"
+    },
+    {
+      "item": "createevenmorerecipes:chocolate_ice_cream"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:chocolate_ice_cream_sandwich"
+    }
+  ]
+}

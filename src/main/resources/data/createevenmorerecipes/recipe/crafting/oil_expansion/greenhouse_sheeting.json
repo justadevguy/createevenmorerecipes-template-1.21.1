@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FSF",
+    "FSF"
+  ],
+  "key": {
+    "F": {
+      "item": "createevenmorerecipes:polythene_film"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:greenhouse_sheeting"
+  }
+}

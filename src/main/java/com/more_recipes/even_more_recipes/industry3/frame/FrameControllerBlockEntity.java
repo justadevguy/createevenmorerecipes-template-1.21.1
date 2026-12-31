@@ -33,6 +33,8 @@ import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import com.more_recipes.even_more_recipes.util.InputOutputItemHandler;
+import com.more_recipes.even_more_recipes.util.ThreeTankFluidHandler;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
@@ -46,12 +48,12 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * <ul>
  * <li>the shape decides where it looks: TOWER straight up, LINE straight behind the controller, HALL over the flat
  * layer in every horizontal direction;</li>
- * <li>at most {@link FrameMachine#STEEL_CAP} Steel and {@link FrameMachine#COMPRESSED_CAP} Compressed segments count
- * (the hard cap);</li>
- * <li>BODY segments add throughput weight (Steel 1, Compressed {@value FrameMachine#COMPRESSED_WEIGHT}); SPECIAL
+ * <li>at most {@link FrameTier#cap()} segments of each {@link FrameTier} count (16 Steel, 32 Compressed, 24 Cast
+ * Iron, 24 Titanium, 20 Carbon Steel: the hard cap);</li>
+ * <li>BODY segments add throughput weight (Steel 1, Compressed 4, Cast Iron 8, Titanium 6, Carbon Steel 12, Cryosteel 16); SPECIAL
  * segments are counted for recipes that need them; a Relief Hatch vents a stalled machine.</li>
  * </ul>
- * Weight sets how many runs happen per cycle (at most {@value FrameMachine#MAX_RUNS}) and the buffer sizes. Heat is
+ * Weight sets how many runs happen per cycle (at most 64, or the highest {@link FrameTier#maxRuns()} of a tier present: 96 Titanium, 128 Cast Iron, 192 Carbon Steel) and the buffer sizes. Heat is
  * read from the block below, a Smokestack column above the structure adds draft, and a Control Console beside the
  * controller throttles or pauses it by redstone.
  */
@@ -63,9 +65,11 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
     public static final int OUTPUT_SLOTS = 18;
     /** Ticks a stalled machine waits before a Relief Hatch vents its fluid outputs. */
     public static final int VENT_DELAY = 200;
+    /** Most Insulated Casing / Glass Roof blocks a scan walks through (they weigh nothing, so this only bounds the scan). */
+    public static final int CASING_CAP = 64;
 
     /** What a scan found. */
-    public record Structure(int weight, int bodies, int specials, int segments, boolean relief, boolean compressed, BlockPos top) {}
+    public record Structure(int weight, int bodies, int specials, int segments, boolean relief, boolean compressed, int maxRuns, BlockPos top) {}
 
     private final FrameMachine machine;
     public final ItemStackHandler inputInv;
@@ -73,8 +77,8 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
     public final FluidTank outputA;
     public final FluidTank outputB;
     public final ItemStackHandler outputInv;
-    private final IFluidHandler fluidHandler = new FrameFluids();
-    private final IItemHandler itemHandler = new FrameItems();
+    private final IFluidHandler fluidHandler;
+    private final IItemHandler itemHandler;
 
     private Structure structure;
     private boolean scanRequested = true;
@@ -86,6 +90,7 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
     private boolean running;
     private boolean needsHeat;
     private boolean needsStructure;
+    private boolean held; // the machine's FrameHook says no
     private int stalledTicks;
     private AutoclaveHeat heat = AutoclaveHeat.NONE;
     private SmokestackDraft.Draft draft = SmokestackDraft.Draft.NONE;
@@ -93,11 +98,13 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
     private boolean dirty;
     private boolean recheck = true;
     private @Nullable FrameRecipe lastRecipe;
+    /** What the current recipe wants and the structure lacks (synced for the goggle readout); 0 when satisfied. */
+    private int needWeight, needSpecial;
 
     public FrameControllerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, FrameMachine machine) {
         super(type, pos, state);
         this.machine = machine;
-        structure = new Structure(0, 0, 0, 0, false, false, pos);
+        structure = new Structure(0, 0, 0, 0, false, false, FrameMachine.MAX_RUNS, pos);
         setLazyTickRate(20);
         inputInv = new ItemStackHandler(INPUT_SLOTS) {
             @Override
@@ -115,6 +122,7 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
         input = tank(true);
         outputA = tank(false);
         outputB = tank(false);
+        fluidHandler = new ThreeTankFluidHandler(input, outputA, outputB, this::isRecipeFluid);
         outputInv = new ItemStackHandler(OUTPUT_SLOTS) {
             @Override
             protected void onContentsChanged(int slot) {
@@ -122,6 +130,7 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
                 setChanged();
             }
         };
+        itemHandler = new InputOutputItemHandler(inputInv, outputInv, this::isRecipeItem);
     }
 
     private FluidTank tank(boolean isInput) {
@@ -178,7 +187,7 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
             return State.PAUSED;
         if (stalled)
             return State.STALLED;
-        if (!active)
+        if (!active || held)
             return State.IDLE;
         if (needsStructure)
             return State.NEEDS_STRUCTURE;
@@ -212,6 +221,14 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
 
     // ---- Structure --------------------------------------------------------------------------------------------
 
+    private Direction[] shapeDirections(Direction facing) {
+        return switch (machine.shape()) {
+            case TOWER -> new Direction[] {Direction.UP};
+            case LINE -> new Direction[] {facing.getOpposite()};
+            case HALL -> Direction.Plane.HORIZONTAL.stream().toArray(Direction[]::new);
+        };
+    }
+
     private void scan() {
         BlockPos controller = worldPosition;
         Direction facing = getBlockState().hasProperty(FrameControllerBlock.FACING)
@@ -226,7 +243,9 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
         ArrayDeque<BlockPos> queue = new ArrayDeque<>();
         for (Direction dir : first)
             queue.add(controller.relative(dir));
-        int steel = 0, compressedCount = 0, weight = 0, bodies = 0, specials = 0, segments = 0;
+        int[] tierCount = new int[FrameTier.values().length];
+        int casings = 0;
+        int weight = 0, bodies = 0, specials = 0, segments = 0;
         boolean relief = false;
         BlockPos top = controller;
         while (!queue.isEmpty()) {
@@ -237,22 +256,27 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
                 continue;
             if (segment.machine() != null && segment.machine() != machine)
                 continue;
-            if (segment.isCompressed() ? compressedCount >= FrameMachine.COMPRESSED_CAP : steel >= FrameMachine.STEEL_CAP)
+            if (segment.role() == FrameSegmentBlock.Role.CASING) {
+                if (++casings <= CASING_CAP)
+                    for (Direction dir : shapeDirections(facing))
+                        queue.add(pos.relative(dir));
                 continue;
-            if (segment.isCompressed())
-                compressedCount++;
-            else
-                steel++;
+            }
+            FrameTier tier = segment.tier();
+            if (tierCount[tier.ordinal()] >= tier.cap())
+                continue;
+            tierCount[tier.ordinal()]++;
             segments++;
             if (pos.getY() > top.getY())
                 top = pos;
             switch (segment.role()) {
                 case BODY -> {
                     bodies++;
-                    weight += segment.isCompressed() ? FrameMachine.COMPRESSED_WEIGHT : 1;
+                    weight += tier.weight();
                 }
-                case SPECIAL -> specials += segment.isCompressed() ? 2 : 1;
+                case SPECIAL -> specials += tier.specialValue();
                 case RELIEF -> relief = true;
+                case CASING -> {}
             }
             Direction[] next = switch (machine.shape()) {
                 case TOWER -> new Direction[] {Direction.UP};
@@ -262,7 +286,14 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
             for (Direction dir : next)
                 queue.add(pos.relative(dir));
         }
-        Structure found = new Structure(weight, bodies, specials, segments, relief, compressedCount > 0, top);
+        boolean upgraded = false;
+        int maxRuns = FrameMachine.MAX_RUNS;
+        for (FrameTier t : FrameTier.values())
+            if (tierCount[t.ordinal()] > 0) {
+                upgraded |= t != FrameTier.STEEL;
+                maxRuns = Math.max(maxRuns, t.maxRuns());
+            }
+        Structure found = new Structure(weight, bodies, specials, segments, relief, upgraded, maxRuns, top);
         if (!found.equals(structure)) {
             structure = found;
             int capacity = BASE_CAPACITY + CAPACITY_PER_WEIGHT * weight;
@@ -327,12 +358,29 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
             sendData();
         }
 
+        machine.hook().tick(this);
+
         FrameRecipe recipe = findRecipe();
         if (recipe == null) {
             setFlags(false, false, false, false);
             return;
         }
         boolean structureOk = recipe.structureSatisfied(structure.weight(), structure.specials());
+        int wantWeight = structureOk ? 0 : recipe.minWeight(), wantSpecial = structureOk ? 0 : recipe.special();
+        if (wantWeight != needWeight || wantSpecial != needSpecial) {
+            needWeight = wantWeight;
+            needSpecial = wantSpecial;
+            dirty = true;
+        }
+        boolean heldNow = !machine.hook().canRun(this, recipe);
+        if (heldNow != held) {
+            held = heldNow;
+            dirty = true;
+        }
+        if (held) {
+            setFlags(false, false, false, false);
+            return;
+        }
         boolean heatOk = recipe.heatSatisfied(heat);
         if (!structureOk || !heatOk) {
             setFlags(false, false, !heatOk && structureOk, !structureOk);
@@ -344,12 +392,14 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
         }
         int time = recipe.time();
         if (progress < time)
-            progress = Math.min(time, progress + draft.heat() * throttleFactor());
+            progress = Math.min(time, progress + draft.heat() * throttleFactor() * machine.hook().speed(this, recipe));
         if (progress < time) {
             setFlags(true, false, false, false);
             return;
         }
-        if (complete(recipe) > 0) {
+        int runs = complete(recipe);
+        if (runs > 0) {
+            machine.hook().completed(this, recipe, runs);
             progress = 0;
             stalledTicks = 0;
             setFlags(true, false, false, false);
@@ -459,7 +509,7 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
     /** Runs the recipe as often as input and output room allow, up to the structure weight (at most 64) times. */
     private int complete(FrameRecipe recipe) {
         int runs = 0;
-        int max = Math.max(1, Math.min(structure.weight(), FrameMachine.MAX_RUNS));
+        int max = Math.max(1, Math.min(structure.weight(), structure.maxRuns()));
         while (runs < max && recipe.matches(inputInv, input.getFluid())) {
             List<ItemStack> items = recipe.rollResults(level.random);
             FluidStack[] fluids = ProcessingOutputs.routeFluids(outputA, outputB, recipe.getFluidResults());
@@ -505,13 +555,16 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
         compound.putBoolean("Running", running);
         compound.putBoolean("NeedsHeat", needsHeat);
         compound.putBoolean("NeedsStructure", needsStructure);
+        compound.putBoolean("Held", held);
         compound.putInt("Throttle", throttle);
+        compound.putInt("NeedWeight", needWeight);
+        compound.putInt("NeedSpecial", needSpecial);
         compound.putInt("Draft", draft.pack());
         compound.putInt("HeatLevel", heat.level().ordinal());
         compound.putBoolean("HeatUltra", heat.ultra());
         compound.putIntArray("Structure", new int[] {structure.weight(), structure.bodies(), structure.specials(),
             structure.segments(), structure.relief() ? 1 : 0, structure.compressed() ? 1 : 0,
-            structure.top().getX(), structure.top().getY(), structure.top().getZ()});
+            structure.maxRuns(), structure.top().getX(), structure.top().getY(), structure.top().getZ()});
         compound.put("Input", input.writeToNBT(registries, new CompoundTag()));
         compound.put("OutputA", outputA.writeToNBT(registries, new CompoundTag()));
         compound.put("OutputB", outputB.writeToNBT(registries, new CompoundTag()));
@@ -529,14 +582,17 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
         running = compound.getBoolean("Running");
         needsHeat = compound.getBoolean("NeedsHeat");
         needsStructure = compound.getBoolean("NeedsStructure");
+        held = compound.getBoolean("Held");
         throttle = compound.getInt("Throttle");
+        needWeight = compound.getInt("NeedWeight");
+        needSpecial = compound.getInt("NeedSpecial");
         draft = SmokestackDraft.Draft.unpack(compound.getInt("Draft"));
         HeatLevel[] levels = HeatLevel.values();
         heat = new AutoclaveHeat(levels[Math.max(0, Math.min(levels.length - 1, compound.getInt("HeatLevel")))],
             compound.getBoolean("HeatUltra"));
         int[] s = compound.getIntArray("Structure");
-        if (s.length == 9)
-            structure = new Structure(s[0], s[1], s[2], s[3], s[4] != 0, s[5] != 0, new BlockPos(s[6], s[7], s[8]));
+        if (s.length == 10)
+            structure = new Structure(s[0], s[1], s[2], s[3], s[4] != 0, s[5] != 0, s[6] > 1 ? s[6] : s[6] == 1 ? 128 : FrameMachine.MAX_RUNS, new BlockPos(s[7], s[8], s[9]));
         int capacity = BASE_CAPACITY + CAPACITY_PER_WEIGHT * structure.weight();
         input.setCapacity(capacity);
         outputA.setCapacity(capacity);
@@ -560,7 +616,10 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
             Component.translatable("createevenmorerecipes.frame.state." + state().name().toLowerCase())
                 .withStyle(stateColour())), ChatFormatting.GRAY));
         tooltip.add(line(Component.translatable("createevenmorerecipes.frame.structure", structure.bodies(),
-            structure.specials(), structure.weight(), Math.min(structure.weight(), FrameMachine.MAX_RUNS)), ChatFormatting.GRAY));
+            structure.specials(), structure.weight(), Math.min(structure.weight(), structure.maxRuns())), ChatFormatting.GRAY));
+        if (needsStructure && (needWeight > 0 || needSpecial > 0))
+            tooltip.add(line(Component.translatable("createevenmorerecipes.frame.needs", needWeight, needSpecial,
+                structure.weight(), structure.specials()), ChatFormatting.YELLOW));
         tooltip.add(line(Component.translatable("createevenmorerecipes.frame.heat",
             Component.translatable("createevenmorerecipes.crucible.heat." + heat.key())), ChatFormatting.GRAY));
         if (throttle > 0)
@@ -571,6 +630,7 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
         containedFluidTooltip(tooltip, isPlayerSneaking, fluidHandler);
         if (stalled)
             tooltip.add(line(Component.translatable("createevenmorerecipes.frame.stalled"), ChatFormatting.RED));
+        machine.hook().addGoggles(this, tooltip);
         return true;
     }
 
@@ -585,108 +645,5 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
 
     private static Component line(Component text, ChatFormatting colour) {
         return Component.literal("    ").append(text).withStyle(colour);
-    }
-
-    // ---- Capabilities -----------------------------------------------------------------------------------------
-
-    private class FrameFluids implements IFluidHandler {
-
-        private boolean accepts(FluidStack stack) {
-            if (stack.isEmpty())
-                return false;
-            if (!input.isEmpty())
-                return FluidStack.isSameFluidSameComponents(input.getFluid(), stack);
-            return isRecipeFluid(stack);
-        }
-
-        private boolean inputStuck() {
-            return !input.isEmpty() && !isRecipeFluid(input.getFluid());
-        }
-
-        @Override
-        public int getTanks() {
-            return 3;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int tank) {
-            return tank == 0 ? input.getFluid() : tank == 1 ? outputA.getFluid() : outputB.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int tank) {
-            return input.getCapacity();
-        }
-
-        @Override
-        public boolean isFluidValid(int tank, FluidStack stack) {
-            return tank == 0 && accepts(stack);
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return accepts(resource) ? input.fill(resource, action) : 0;
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            if (resource.isEmpty())
-                return FluidStack.EMPTY;
-            for (FluidTank tank : new FluidTank[] {outputA, outputB}) {
-                FluidStack drained = tank.drain(resource, action);
-                if (!drained.isEmpty())
-                    return drained;
-            }
-            return inputStuck() ? input.drain(resource, action) : FluidStack.EMPTY;
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            for (FluidTank tank : new FluidTank[] {outputA, outputB}) {
-                FluidStack drained = tank.drain(maxDrain, action);
-                if (!drained.isEmpty())
-                    return drained;
-            }
-            return inputStuck() ? input.drain(maxDrain, action) : FluidStack.EMPTY;
-        }
-    }
-
-    private class FrameItems implements IItemHandler {
-
-        private int inputs() {
-            return inputInv.getSlots();
-        }
-
-        @Override
-        public int getSlots() {
-            return inputs() + outputInv.getSlots();
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return slot < inputs() ? inputInv.getStackInSlot(slot) : outputInv.getStackInSlot(slot - inputs());
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return slot < inputs() ? inputInv.insertItem(slot, stack, simulate) : stack;
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            if (slot >= inputs())
-                return outputInv.extractItem(slot - inputs(), amount, simulate);
-            return isRecipeItem(inputInv.getStackInSlot(slot)) ? ItemStack.EMPTY : inputInv.extractItem(slot, amount, simulate);
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return slot < inputs() ? inputInv.getSlotLimit(slot) : outputInv.getSlotLimit(slot - inputs());
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return slot < inputs() && inputInv.isItemValid(slot, stack);
-        }
     }
 }

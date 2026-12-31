@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:barrel_drilling",
+  "processing_time": 260,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/rods/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/rods/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bushings/titanium_carbide"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:soluble_oil",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:heavy_fluted_barrel"
+    }
+  ]
+}

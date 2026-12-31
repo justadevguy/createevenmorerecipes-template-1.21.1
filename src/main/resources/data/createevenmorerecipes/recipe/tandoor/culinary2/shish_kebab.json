@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:tandoor",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:beef_strips"
+    },
+    {
+      "item": "createevenmorerecipes:bell_pepper"
+    },
+    {
+      "item": "createevenmorerecipes:onion"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:shish_kebab",
+      "count": 2
+    }
+  ]
+}

@@ -57,6 +57,7 @@ public final class BronzeAJEI {
             .addTypedRecipes(FermentationVats.FERMENTING)
             .catalyst(FermentationVats.VAT.block()::get)
             .catalyst(FermentationVats.COMPRESSED_VAT.block()::get)
+            .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines.FERMENTATION_VAT.block()::get)
             .itemIcon(FermentationVats.VAT.block().get())
             .emptyBackground(178, 90)
             .build(id("fermenting"), FermentingCategory::new));

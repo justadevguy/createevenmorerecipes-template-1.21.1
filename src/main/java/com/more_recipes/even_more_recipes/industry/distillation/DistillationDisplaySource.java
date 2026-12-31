@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.industry.distillation;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.util.DisplayModes;
 import com.simibubi.create.api.behaviour.display.DisplaySource;
 import com.simibubi.create.content.redstone.displayLink.DisplayLinkContext;
 import com.simibubi.create.content.redstone.displayLink.target.DisplayTargetStats;
@@ -62,7 +63,7 @@ public class DistillationDisplaySource extends DisplaySource {
         return switch (column.state()) {
             case RUNNING -> Component.translatable(KEY + "running", column.progressPercent());
             case STALLED -> Component.translatable(KEY + "stalled");
-            case NEEDS_HEAT -> Component.translatable(KEY + (column.needsCold() ? "needs_cold" : column.needsVacuum() ? "needs_vacuum" : "needs_heat"));
+            case NEEDS_HEAT -> Component.translatable(KEY + (column.needsCold() ? "needs_cold" : column.needsVacuum() ? "needs_vacuum" : column.needsPressure() ? "needs_pressure" : "needs_heat"));
             case IDLE -> Component.translatable(KEY + "idle");
         };
     }
@@ -81,11 +82,6 @@ public class DistillationDisplaySource extends DisplaySource {
     @Override
     @OnlyIn(Dist.CLIENT)
     public void initConfigurationWidgets(DisplayLinkContext context, ModularGuiLineBuilder builder, boolean isFirstLine) {
-        if (isFirstLine)
-            return;
-        builder.addSelectionScrollInput(0, 120, (si, label) -> si
-            .forOptions(List.of(Component.translatable(KEY + "mode.all"), Component.translatable(KEY + "mode.status"),
-                Component.translatable(KEY + "mode.tanks")))
-            .titled(Component.translatable(KEY + "mode")), "Mode");
+        DisplayModes.addModeInput(builder, isFirstLine, KEY, "all", "status", "tanks");
     }
 }

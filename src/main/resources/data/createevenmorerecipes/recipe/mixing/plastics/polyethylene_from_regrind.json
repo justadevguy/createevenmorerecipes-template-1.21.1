@@ -1,0 +1,23 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:plastic_regrind"
+    },
+    {
+      "item": "createevenmorerecipes:plastic_regrind"
+    },
+    {
+      "item": "createevenmorerecipes:plastic_regrind"
+    },
+    {
+      "item": "createevenmorerecipes:plastic_regrind"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:polyethylene_pellets"
+    }
+  ]
+}

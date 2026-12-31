@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:faceting",
+  "processing_time": 600,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:diamond_brilliant"
+    },
+    {
+      "item": "createevenmorerecipes:industrial_diamond_grit"
+    },
+    {
+      "item": "createevenmorerecipes:industrial_diamond_grit"
+    },
+    {
+      "item": "createevenmorerecipes:industrial_diamond_grit"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:diamond_flawless_brilliant"
+    }
+  ]
+}

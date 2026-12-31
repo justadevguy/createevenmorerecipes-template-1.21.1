@@ -12,8 +12,8 @@ import net.minecraft.world.phys.Vec3;
  * directions from the centre of the source endpoint ({@link #origin}) to the centre of the destination endpoint, and
  * {@link #d} is the distance covered along it in blocks: {@code d = k} is the centre of the k-th node of the route.
  * The stack is held (and saved) by the block entity of the node whose block contains its position, that is node
- * {@code floor(d + 0.5)}; the server hands it from one to the next. The speed is fixed at launch, so a client can draw
- * the flight alone from this record ({@link ClientFlights}).
+ * {@code floor(d + 0.5)}; the server hands it from one to the next. The speed is fixed at launch (a part may change or hold
+ * it, and then re-sends the flight), so a client can draw the flight alone from this record ({@link ClientFlights}).
  */
 public final class TubeItem {
 
@@ -21,7 +21,10 @@ public final class TubeItem {
     public final ItemStack stack;
     public final byte[] route;
     public final BlockPos origin;
-    public final float speed;
+    /** Blocks per tick. Fixed at launch except where a part changes it ({@code onEnter}) or holds the stack (0). */
+    public float speed;
+    /** The speed a held stack (speed 0) goes on at when it is released; 0 for a stack that is not held. */
+    public float cruise;
     public float d;
     /** Game time of the last move (server only, transient): stops a stack that was handed on from moving twice a tick. */
     long movedAt = Long.MIN_VALUE;
@@ -77,6 +80,8 @@ public final class TubeItem {
         tag.putByteArray("Route", route);
         tag.putLong("Origin", origin.asLong());
         tag.putFloat("Speed", speed);
+        if (cruise > 0)
+            tag.putFloat("Cruise", cruise);
         tag.putFloat("D", d);
         return tag;
     }
@@ -89,7 +94,9 @@ public final class TubeItem {
         for (byte b : route)
             if (b < 0 || b > 5)
                 return null;
-        return new TubeItem(tag.getLong("Id"), stack, route, BlockPos.of(tag.getLong("Origin")),
+        TubeItem item = new TubeItem(tag.getLong("Id"), stack, route, BlockPos.of(tag.getLong("Origin")),
             tag.getFloat("Speed"), tag.getFloat("D"));
+        item.cruise = tag.getFloat("Cruise");
+        return item;
     }
 }

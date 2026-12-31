@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "part=single": {
+      "model": "createevenmorerecipes:block/armoured_vault/single"
+    },
+    "part=bottom": {
+      "model": "createevenmorerecipes:block/armoured_vault/bottom"
+    },
+    "part=middle": {
+      "model": "createevenmorerecipes:block/armoured_vault/middle"
+    },
+    "part=top": {
+      "model": "createevenmorerecipes:block/armoured_vault/top"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "createevenmorerecipes.ammo.hollow_point_12g.name",
+  "display": "createevenmorerecipes:hollow_point_12g_display",
+  "stack_size": 36,
+  "tooltip": "createevenmorerecipes.ammo.round.hollow_point.desc",
+  "sort": 222
+}

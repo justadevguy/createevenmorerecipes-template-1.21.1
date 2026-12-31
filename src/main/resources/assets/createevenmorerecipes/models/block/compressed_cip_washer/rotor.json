@@ -1,0 +1,219 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "name": "shaft",
+      "from": [
+        7,
+        4,
+        7
+      ],
+      "to": [
+        9,
+        12,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "east": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "south": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "west": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "up": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#axis_top"
+        },
+        "down": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#axis_top"
+        }
+      }
+    },
+    {
+      "name": "bar_x",
+      "from": [
+        2,
+        12,
+        7
+      ],
+      "to": [
+        14,
+        13,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            3,
+            14,
+            4
+          ],
+          "texture": "#sheet"
+        },
+        "east": {
+          "uv": [
+            7,
+            3,
+            9,
+            4
+          ],
+          "texture": "#sheet"
+        },
+        "south": {
+          "uv": [
+            2,
+            3,
+            14,
+            4
+          ],
+          "texture": "#sheet"
+        },
+        "west": {
+          "uv": [
+            7,
+            3,
+            9,
+            4
+          ],
+          "texture": "#sheet"
+        },
+        "up": {
+          "uv": [
+            2,
+            7,
+            14,
+            9
+          ],
+          "texture": "#sheet"
+        },
+        "down": {
+          "uv": [
+            2,
+            7,
+            14,
+            9
+          ],
+          "texture": "#sheet"
+        }
+      }
+    },
+    {
+      "name": "bar_z",
+      "from": [
+        7,
+        12,
+        2
+      ],
+      "to": [
+        9,
+        13,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            3,
+            9,
+            4
+          ],
+          "texture": "#sheet"
+        },
+        "east": {
+          "uv": [
+            2,
+            3,
+            14,
+            4
+          ],
+          "texture": "#sheet"
+        },
+        "south": {
+          "uv": [
+            7,
+            3,
+            9,
+            4
+          ],
+          "texture": "#sheet"
+        },
+        "west": {
+          "uv": [
+            2,
+            3,
+            14,
+            4
+          ],
+          "texture": "#sheet"
+        },
+        "up": {
+          "uv": [
+            7,
+            2,
+            9,
+            14
+          ],
+          "texture": "#sheet"
+        },
+        "down": {
+          "uv": [
+            7,
+            2,
+            9,
+            14
+          ],
+          "texture": "#sheet"
+        }
+      }
+    }
+  ],
+  "textures": {
+    "casing": "createevenmorerecipes:block/trades/tiers/compressed_cip_washer/createevenmorerecipes_block_stainless_steel_casing",
+    "axis": "create:block/axis",
+    "axis_top": "create:block/axis_top",
+    "sheet": "createevenmorerecipes:block/trades/tiers/compressed_cip_washer/createevenmorerecipes_block_stainless_steel_sheet_block",
+    "particle": "createevenmorerecipes:block/trades/tiers/compressed_cip_washer/createevenmorerecipes_block_stainless_steel_sheet_block"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "createevenmorerecipes.ammo.incendiary_357mag.name",
+  "display": "createevenmorerecipes:incendiary_357mag_display",
+  "stack_size": 48,
+  "tooltip": "createevenmorerecipes.ammo.round.incendiary.desc",
+  "sort": 284
+}

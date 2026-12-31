@@ -1,9 +1,14 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "front": "createevenmorerecipes:block/transport/steel_funnel_push",
-    "body": "createevenmorerecipes:block/transport/steel_tunnel",
-    "particle": "createevenmorerecipes:block/transport/steel_tunnel"
+    "frame": "createevenmorerecipes:block/transport/steel_funnel_frame",
+    "inner": "createevenmorerecipes:block/transport/steel_vault_side_small",
+    "particle": "createevenmorerecipes:block/transport/steel_vault_side_small",
+    "t_east": "createevenmorerecipes:block/transport/steel_andesite_casing",
+    "t_south": "createevenmorerecipes:block/transport/steel_andesite_casing",
+    "t_west": "createevenmorerecipes:block/transport/steel_andesite_casing",
+    "t_up": "createevenmorerecipes:block/transport/steel_tunnel_top",
+    "t_down": "createevenmorerecipes:block/transport/steel_tunnel_top"
   },
   "elements": [
     {
@@ -25,16 +30,7 @@
             16,
             16
           ],
-          "texture": "#front"
-        },
-        "south": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#body"
+          "texture": "#frame"
         },
         "east": {
           "uv": [
@@ -43,8 +39,16 @@
             16,
             16
           ],
-          "texture": "#body",
-          "rotation": 0
+          "texture": "#t_east"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#t_south"
         },
         "west": {
           "uv": [
@@ -53,8 +57,7 @@
             16,
             16
           ],
-          "texture": "#body",
-          "rotation": 0
+          "texture": "#t_west"
         },
         "up": {
           "uv": [
@@ -63,7 +66,7 @@
             16,
             16
           ],
-          "texture": "#body"
+          "texture": "#t_up"
         },
         "down": {
           "uv": [
@@ -72,7 +75,122 @@
             16,
             16
           ],
-          "texture": "#body"
+          "texture": "#t_down"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        2,
+        4
+      ],
+      "to": [
+        14,
+        14,
+        4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            12,
+            12
+          ],
+          "texture": "#inner"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        2,
+        0
+      ],
+      "to": [
+        2,
+        14,
+        4
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            12,
+            12
+          ],
+          "texture": "#inner"
+        }
+      }
+    },
+    {
+      "from": [
+        14,
+        2,
+        0
+      ],
+      "to": [
+        14,
+        14,
+        4
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            12,
+            12
+          ],
+          "texture": "#inner"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        2,
+        0
+      ],
+      "to": [
+        14,
+        2,
+        4
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            12,
+            12
+          ],
+          "texture": "#inner"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        14,
+        0
+      ],
+      "to": [
+        14,
+        14,
+        4
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            12,
+            12
+          ],
+          "texture": "#inner"
         }
       }
     }

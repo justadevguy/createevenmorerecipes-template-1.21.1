@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.banisher_carbine.name",
+  "display": "createevenmorerecipes:banisher_carbine_display",
+  "data": "createevenmorerecipes:banisher_carbine_data",
+  "tooltip": "createevenmorerecipes.gun.banisher_carbine.desc",
+  "type": "rifle",
+  "item_type": "modern_kinetic",
+  "sort": 315
+}

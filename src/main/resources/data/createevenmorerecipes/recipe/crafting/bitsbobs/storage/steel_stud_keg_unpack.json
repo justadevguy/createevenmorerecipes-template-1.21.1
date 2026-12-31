@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:steel_stud_keg"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:steel_stud",
+    "count": 9
+  }
+}

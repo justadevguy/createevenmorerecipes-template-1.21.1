@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/weathering_steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:weathering_steel_sheet"
+    }
+  ]
+}

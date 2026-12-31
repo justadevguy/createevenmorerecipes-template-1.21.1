@@ -1,0 +1,35 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "beneficiation_trommel",
+  "ingredients": [
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:gravel",
+      "count": 4
+    },
+    {
+      "id": "createevenmorerecipes:slag",
+      "chance": 0.25
+    }
+  ],
+  "processing_time": 100,
+  "heat_requirement": "none"
+}

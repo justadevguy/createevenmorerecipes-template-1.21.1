@@ -141,6 +141,9 @@ public class SprinklerBlockEntity extends SmartBlockEntity implements IHaveGoggl
             }
             default -> enabled = !powered;
         }
+        // Pyro: a Fire Control Panel in alarm makes a linked sprinkler spray whatever its mode
+        if (com.more_recipes.even_more_recipes.pyro.safety.FireControl.driven(level, worldPosition))
+            enabled = true;
         boolean working = enabled && hasFluid;
         setActive(state, working);
         if (!working)

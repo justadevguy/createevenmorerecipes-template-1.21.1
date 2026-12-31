@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:baking",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:danish_dough"
+    },
+    {
+      "item": "createevenmorerecipes:berry_jam"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:berry_danish",
+      "count": 2
+    }
+  ]
+}

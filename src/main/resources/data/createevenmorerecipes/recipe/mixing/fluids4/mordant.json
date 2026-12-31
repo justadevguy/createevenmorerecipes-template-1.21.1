@@ -1,0 +1,25 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "item": "createevenmorerecipes:soda_ash"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:distilled_water",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:mordant",
+      "amount": 1000
+    }
+  ]
+}

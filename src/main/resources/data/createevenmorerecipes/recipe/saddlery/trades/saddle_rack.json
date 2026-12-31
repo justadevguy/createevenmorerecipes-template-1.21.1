@@ -1,0 +1,32 @@
+{
+  "type": "createevenmorerecipes:saddlery",
+  "ingredients": [
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "createevenmorerecipes:leather_strap"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:saddle_rack"
+    }
+  ],
+  "processing_time": 100
+}

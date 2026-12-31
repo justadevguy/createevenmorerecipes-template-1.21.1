@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PMP",
+    "BRB",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "C": {
+      "item": "createevenmorerecipes:bronze_casing"
+    },
+    "B": {
+      "item": "createevenmorerecipes:ship_bell"
+    },
+    "R": {
+      "item": "createevenmorerecipes:church_bell"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:carillon"
+  }
+}

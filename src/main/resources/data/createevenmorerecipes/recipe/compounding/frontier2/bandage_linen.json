@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:compounding",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:antiseptic",
+      "amount": 50
+    },
+    {
+      "item": "createevenmorerecipes:linen_cloth"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bandage",
+      "count": 2
+    }
+  ],
+  "processing_time": 100
+}

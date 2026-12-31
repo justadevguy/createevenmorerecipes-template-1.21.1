@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:pocket_watch"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.pocket_watch.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.pocket_watch.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "pocket_watch": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pocket_watch"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pocket_watch"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/watchmakers_bench"
+}

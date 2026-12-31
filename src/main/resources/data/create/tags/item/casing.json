@@ -4,6 +4,16 @@
     "createevenmorerecipes:cast_iron_casing",
     "createevenmorerecipes:galvanized_casing",
     "createevenmorerecipes:bronze_casing",
-    "createevenmorerecipes:titanium_casing"
+    "createevenmorerecipes:titanium_casing",
+    "createevenmorerecipes:fortified_steel_casing",
+    "createevenmorerecipes:carbon_steel_casing",
+    "createevenmorerecipes:cryosteel_casing",
+    "createevenmorerecipes:stainless_steel_casing",
+    "createevenmorerecipes:electrical_steel_casing",
+    "createevenmorerecipes:weathering_steel_casing",
+    "createevenmorerecipes:armour_steel_casing",
+    "createevenmorerecipes:white_iron_casing",
+    "createevenmorerecipes:silal_casing",
+    "createevenmorerecipes:dreadite_casing"
   ]
 }

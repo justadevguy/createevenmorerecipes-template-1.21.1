@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/steel_variants/exposed_weathering_sheeting",
+    "side": "createevenmorerecipes:block/steel_variants/exposed_weathering_sheeting",
+    "top": "createevenmorerecipes:block/steel_variants/exposed_weathering_sheeting"
+  }
+}

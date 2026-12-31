@@ -40,6 +40,7 @@ public class BlastSmeltingCategory extends CreateRecipeCategory<BlastSmeltingRec
             .addTypedRecipes(BlastFurnaces.BLAST_SMELTING)
             .catalyst(BlastFurnaces.CONTROLLER.block()::get)
             .catalyst(BlastFurnaces.COMPRESSED_CONTROLLER.block()::get)
+            .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines4.BLAST_FURNACE_CONTROLLER.block()::get)
             .itemIcon(BlastFurnaces.CONTROLLER.block().get())
             .emptyBackground(178, 96)
             .build(WorkshopJEI.id("blast_smelting"), BlastSmeltingCategory::new);

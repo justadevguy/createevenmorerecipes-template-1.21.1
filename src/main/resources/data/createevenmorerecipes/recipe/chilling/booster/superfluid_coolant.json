@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:chilling",
+  "cold": "absolute",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:supercooled_frost_quartz"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:liquid_neon",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:superfluid_coolant",
+      "amount": 1000
+    }
+  ],
+  "processing_time": 300
+}

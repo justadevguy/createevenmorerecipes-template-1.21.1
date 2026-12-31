@@ -29,7 +29,7 @@ public final class CoolingTowers {
     public static final DeferredItem<BlockItem> BASE_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(BASE);
     public static final DeferredBlock<TowerSegmentBlock> SEGMENT =
         CreateEvenMoreRecipes.BLOCKS.registerBlock("cooling_tower_segment",
-            props -> new TowerSegmentBlock(props, () -> CoolingTowers.BASE.get()), properties());
+            props -> new TowerSegmentBlock(props, state -> state.is(CoolingTowers.BASE.get())), properties());
     public static final DeferredItem<BlockItem> SEGMENT_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(SEGMENT);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CoolingTowerBlockEntity>> BE =
         CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("cooling_tower", () -> BlockEntityType.Builder.of(

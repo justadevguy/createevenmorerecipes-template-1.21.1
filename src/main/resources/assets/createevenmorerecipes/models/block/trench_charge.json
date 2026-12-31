@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "createevenmorerecipes:block/pyro/trench_charge_top",
+    "front": "createevenmorerecipes:block/pyro/trench_charge_front",
+    "side": "createevenmorerecipes:block/pyro/trench_charge_side",
+    "particle": "createevenmorerecipes:block/pyro/trench_charge_side"
+  }
+}

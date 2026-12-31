@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/storage_blocks/electrical_steel"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:electrical_steel_ingot",
+    "count": 9
+  }
+}

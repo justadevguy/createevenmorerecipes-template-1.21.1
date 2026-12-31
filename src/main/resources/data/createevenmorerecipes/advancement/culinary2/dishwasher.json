@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:dishwasher"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.dishwasher.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.dishwasher.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "dishwasher": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:dishwasher"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "dishwasher"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/feast_table"
+}

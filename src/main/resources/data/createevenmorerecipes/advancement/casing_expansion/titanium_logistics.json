@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:titanium_chain_conveyor"
+    },
+    "title": {
+      "translate": "advancement.createevenmorerecipes.casing_expansion.titanium_logistics.title"
+    },
+    "description": {
+      "translate": "advancement.createevenmorerecipes.casing_expansion.titanium_logistics.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:titanium_chain_conveyor"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:casing_expansion/aero_mechanism"
+}

@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:cryo_quenching",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:red_hot_steel_sheet"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:quench_polymer",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:hardened_steel_sheet"
+    }
+  ]
+}

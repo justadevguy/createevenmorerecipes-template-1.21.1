@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:brake_forming",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:steel_strip"
+    },
+    {
+      "item": "createevenmorerecipes:steel_strip"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:steel_channel"
+    }
+  ]
+}

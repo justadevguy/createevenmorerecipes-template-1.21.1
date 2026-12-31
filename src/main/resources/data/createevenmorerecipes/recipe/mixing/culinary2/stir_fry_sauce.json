@@ -1,0 +1,25 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:soy_sauce"
+    },
+    {
+      "item": "createevenmorerecipes:ginger_powder"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sesame_oil",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:stir_fry_sauce",
+      "count": 2
+    }
+  ]
+}

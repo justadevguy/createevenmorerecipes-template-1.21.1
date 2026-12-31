@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:stainless_steel_catwalk"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:stainless_steel_catwalk_stairs"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:fluid_packager"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.liquid_logistics.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.liquid_logistics.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/parcel_service",
+  "criteria": {
+    "fluid_packager": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fluid_packager"
+          }
+        ]
+      }
+    },
+    "tank_port": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:tank_port"
+          }
+        ]
+      }
+    },
+    "tank_level_gauge": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:tank_level_gauge"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fluid_packager",
+      "tank_port",
+      "tank_level_gauge"
+    ]
+  ]
+}

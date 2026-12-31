@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:noodle_pressing",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rice"
+    },
+    {
+      "item": "createevenmorerecipes:rice"
+    },
+    {
+      "item": "createevenmorerecipes:rice"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:raw_rice_noodles",
+      "count": 2
+    }
+  ]
+}

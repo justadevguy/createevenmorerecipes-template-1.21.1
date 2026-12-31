@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:cake_decorating",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:carrot_sponge"
+    },
+    {
+      "item": "createevenmorerecipes:carrot_sponge"
+    },
+    {
+      "item": "createevenmorerecipes:cinnamon_sugar"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:cream_cheese_frosting",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:carrot_cake"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:silica_sol",
+      "amount": 500
+    },
+    {
+      "item": "createevenmorerecipes:borax"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:distilled_water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:glaze_slip",
+      "amount": 750
+    }
+  ]
+}

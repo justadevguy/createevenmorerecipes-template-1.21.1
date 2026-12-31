@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/calloy"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:calloy_sheet"
+    }
+  ]
+}

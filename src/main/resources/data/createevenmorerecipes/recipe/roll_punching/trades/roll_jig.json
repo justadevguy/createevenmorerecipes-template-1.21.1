@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:roll_punching",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:blank_music_roll"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:music_roll_jig"
+    }
+  ],
+  "processing_time": 80
+}

@@ -10,6 +10,8 @@ import com.more_recipes.even_more_recipes.growing.FanAdvancements;
 import com.more_recipes.even_more_recipes.lubrication.LubricatedMachine;
 import com.more_recipes.even_more_recipes.lubrication.Lubricant;
 import com.more_recipes.even_more_recipes.lubrication.Lubrications;
+import com.more_recipes.even_more_recipes.util.InsertOnlyItemHandler;
+import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.belt.BeltHelper;
 import com.simibubi.create.content.kinetics.belt.behaviour.BeltProcessingBehaviour;
@@ -69,7 +71,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * (funnels, chutes, Mechanical Arms) and by hand (click a side face). <b>Filter</b> on top: which forging recipe to
  * use (by its first result); empty means the first matching recipe by id.
  */
-public class TripHammerBlockEntity extends KineticBlockEntity implements CompressedMachine, LubricatedMachine {
+public class TripHammerBlockEntity extends KineticBlockEntity implements CompressedMachine, LubricatedMachine, com.more_recipes.even_more_recipes.maintenance.HydraulicMachine {
 
     /** Ticks of one stroke at 1 tick per tick (the Mechanical Press's). */
     public static final int CYCLE = 240;
@@ -139,8 +141,8 @@ public class TripHammerBlockEntity extends KineticBlockEntity implements Compres
                 notifyUpdate();
             }
         };
-        supplyHandler = new SupplyHandler();
-        oilHandler = new OilHandler();
+        supplyHandler = new InsertOnlyItemHandler(supply);
+        oilHandler = OneTankFluidHandler.fillOnly(oil, OIL_CAPACITY, stack -> isOil(stack));
     }
 
     public static boolean isOil(FluidStack stack) {
@@ -651,75 +653,4 @@ public class TripHammerBlockEntity extends KineticBlockEntity implements Compres
     }
 
     // ---- Capabilities -------------------------------------------------------------------------------------------
-
-    /** The supply slot: insert only (Mechanical Arms and funnels never pull it back out). */
-    private class SupplyHandler implements IItemHandler {
-        @Override
-        public int getSlots() {
-            return 1;
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return supply.getStackInSlot(slot);
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return supply.insertItem(slot, stack, simulate);
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return ItemStack.EMPTY;
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return SUPPLY_LIMIT;
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return true;
-        }
-    }
-
-    /** The oil tank: fill only, any fluid lubricant. */
-    private class OilHandler implements IFluidHandler {
-        @Override
-        public int getTanks() {
-            return 1;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int tank) {
-            return oil.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int tank) {
-            return OIL_CAPACITY;
-        }
-
-        @Override
-        public boolean isFluidValid(int tank, FluidStack stack) {
-            return isOil(stack);
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return oil.fill(resource, action);
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
-    }
 }

@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "municipal_waterworks",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:soft_water",
+      "amount": 4000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:potable_water",
+      "amount": 4000
+    }
+  ],
+  "processing_time": 200,
+  "heat_requirement": "none"
+}

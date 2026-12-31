@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:pickling_line_special"
+    },
+    {
+      "item": "createevenmorerecipes:certified_titanium_forging"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:titanium_pickling_line_special",
+    "count": 1
+  }
+}

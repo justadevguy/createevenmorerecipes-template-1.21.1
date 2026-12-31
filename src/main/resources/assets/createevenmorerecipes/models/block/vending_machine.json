@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "createevenmorerecipes:block/vending_machine_front",
+    "side": "createevenmorerecipes:block/vending_machine_side",
+    "top": "createevenmorerecipes:block/vending_machine_top",
+    "particle": "createevenmorerecipes:block/vending_machine_side"
+  }
+}

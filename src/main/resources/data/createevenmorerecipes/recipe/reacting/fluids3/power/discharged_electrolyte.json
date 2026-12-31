@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:reacting",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:formaldehyde",
+      "amount": 250
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sulfuric_acid",
+      "amount": 250
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:distilled_water",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:discharged_electrolyte",
+      "amount": 1000
+    }
+  ]
+}

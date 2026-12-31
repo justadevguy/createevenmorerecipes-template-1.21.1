@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:hazard_paving"
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:hazard_paving_slab"
+  }
+}

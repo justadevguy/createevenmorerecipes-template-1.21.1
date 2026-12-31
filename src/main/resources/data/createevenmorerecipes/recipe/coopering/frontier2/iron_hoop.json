@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:coopering",
+  "ingredients": [
+    {
+      "tag": "c:nuggets/iron"
+    },
+    {
+      "tag": "c:nuggets/iron"
+    },
+    {
+      "tag": "c:nuggets/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:iron_hoop"
+    }
+  ],
+  "processing_time": 60
+}

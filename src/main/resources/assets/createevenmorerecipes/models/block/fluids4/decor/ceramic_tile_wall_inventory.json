@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "createevenmorerecipes:block/fluids4/decor/ceramic_tile_block"
+  }
+}

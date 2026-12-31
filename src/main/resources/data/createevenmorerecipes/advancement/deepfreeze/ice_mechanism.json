@@ -1,0 +1,32 @@
+{
+  "parent": "createevenmorerecipes:deepfreeze/frozen_mechanism",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:ice_mechanism"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.ice_mechanism.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.ice_mechanism.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:ice_mechanism"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

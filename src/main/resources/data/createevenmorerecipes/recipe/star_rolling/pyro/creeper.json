@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:star_rolling",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:black_powder"
+    },
+    {
+      "item": "createevenmorerecipes:colourant_salt"
+    },
+    {
+      "item": "minecraft:creeper_head"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:firework_star",
+      "components": {
+        "minecraft:firework_explosion": {
+          "shape": "creeper",
+          "colors": [
+            15262936
+          ]
+        }
+      }
+    }
+  ],
+  "processing_time": 100
+}

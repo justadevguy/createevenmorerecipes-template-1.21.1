@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:freight_voucher"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.first_voucher.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.first_voucher.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/freight_contracts",
+  "criteria": {
+    "freight_voucher": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:freight_voucher"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "freight_voucher"
+    ]
+  ]
+}

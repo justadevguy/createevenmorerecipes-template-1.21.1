@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/dreadite"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:dreadite_sheet"
+    }
+  ]
+}

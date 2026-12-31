@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:sweet_dough"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pie_crust"
+    }
+  ]
+}

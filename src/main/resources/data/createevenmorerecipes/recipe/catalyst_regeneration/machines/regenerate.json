@@ -1,0 +1,33 @@
+{
+  "type": "createevenmorerecipes:catalyst_regeneration",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:spent_catalyst"
+    },
+    {
+      "item": "createevenmorerecipes:spent_catalyst"
+    },
+    {
+      "item": "createevenmorerecipes:spent_catalyst"
+    },
+    {
+      "item": "createevenmorerecipes:spent_catalyst"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:oxygen",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:zeolite_catalyst"
+    },
+    {
+      "id": "createevenmorerecipes:carbon_dioxide",
+      "amount": 500
+    }
+  ]
+}

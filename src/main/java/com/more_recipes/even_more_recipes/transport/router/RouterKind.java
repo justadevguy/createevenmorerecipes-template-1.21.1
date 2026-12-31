@@ -27,6 +27,11 @@ public enum RouterKind {
         this.period = period;
     }
 
+    /** Do the horizontal output faces carry swinging flap strips (as a Create belt tunnel's)? The Chute Splitter drops items like a chute. */
+    public boolean hasFlaps() {
+        return this != CHUTE_SPLITTER;
+    }
+
     public boolean directional() {
         return this != CHUTE_SPLITTER;
     }

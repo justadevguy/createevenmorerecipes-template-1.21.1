@@ -27,6 +27,11 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  */
 public class ApiaryBlockEntity extends CropAreaBlockEntity {
 
+    @Override
+    public boolean isAnimalMachine() {
+        return true;
+    }
+
     public static final int JELLY_ONE_IN = 8;
 
     private final IItemHandler outside = new IItemHandler() {

@@ -6,8 +6,10 @@ import java.util.List;
 import java.util.UUID;
 import java.util.stream.Stream;
 
+import com.more_recipes.even_more_recipes.logistics2.fluid.CanisterStock;
 import com.more_recipes.even_more_recipes.network.port.ProductionPortBlockEntity;
 import com.more_recipes.even_more_recipes.network.port.ProductionPorts;
+import com.more_recipes.even_more_recipes.supply.FluidStock;
 import com.simibubi.create.Create;
 import com.simibubi.create.content.logistics.BigItemStack;
 import com.simibubi.create.content.logistics.packager.InventorySummary;
@@ -23,6 +25,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.api.distmarker.OnlyIn;
 
 /**
@@ -30,7 +33,9 @@ import net.neoforged.api.distmarker.OnlyIn;
  * <ul>
  * <li>Production Ports: each port on the network, items it sent in the last minute, its product and status;</li>
  * <li>Orders: items ordered and not yet arrived, from Factory Gauges and Production Ports alike;</li>
- * <li>Summary: stock, item types, linked inventories, ports (and how many wait for stock), items on the way.</li>
+ * <li>Summary: stock, item types, linked inventories, ports (and how many wait for stock), items on the way, buckets in
+ * Canisters;</li>
+ * <li>Fluids: every fluid the network holds in Canisters (filled ones, as Fluid Packagers advertise them), in buckets.</li>
  * </ul>
  */
 public class NetworkMonitorDisplaySource extends ValueListDisplaySource {
@@ -45,6 +50,8 @@ public class NetworkMonitorDisplaySource extends ValueListDisplaySource {
         return (switch (context.sourceConfig().getInt("Mode")) {
             case 1 -> orders(network);
             case 2 -> summary(network);
+            case 3 -> fluids(network);
+            case 4 -> throughput(monitor);
             default -> ports(network);
         }).stream().limit(maxRows);
     }
@@ -75,7 +82,16 @@ public class NetworkMonitorDisplaySource extends ValueListDisplaySource {
                 pending.add(promise.promisedStack.stack, promise.promisedStack.count);
         List<IntAttached<MutableComponent>> entries = new ArrayList<>();
         for (BigItemStack stack : pending.getStacksByCount())
-            entries.add(IntAttached.with(stack.count, stack.stack.getHoverName().copy()));
+            entries.add(IntAttached.with(FluidStock.is(stack.stack) ? CanisterStock.buckets(stack.count) : stack.count,
+                stack.stack.getHoverName().copy()));
+        return entries;
+    }
+
+    public static List<IntAttached<MutableComponent>> fluids(UUID network) {
+        List<IntAttached<MutableComponent>> entries = new ArrayList<>();
+        for (FluidStack fluid : CanisterStock.fluids(LogisticsManager.getSummaryOfNetwork(network, false)))
+            entries.add(IntAttached.with(CanisterStock.buckets(fluid.getAmount()),
+                Component.translatable(KEY + "fluid", fluid.getHoverName())));
         return entries;
     }
 
@@ -95,15 +111,27 @@ public class NetworkMonitorDisplaySource extends ValueListDisplaySource {
         RequestPromiseQueue queue = Create.LOGISTICS.getQueuedPromises(network);
         if (queue != null)
             for (RequestPromise promise : queue.flatten(false))
-                onTheWay += promise.promisedStack.count;
+                if (!FluidStock.is(promise.promisedStack.stack))
+                    onTheWay += promise.promisedStack.count;
+        long fluid = 0;
+        for (FluidStack each : CanisterStock.fluids(stock))
+            fluid += each.getAmount();
         return List.of(
-            IntAttached.with(stock.getTotalCount(), Component.translatable(KEY + "stock")),
-            IntAttached.with(stock.getStacks().size(), Component.translatable(KEY + "item_types")),
+            IntAttached.with(FluidStock.itemsMatching(stock, stack -> true),
+                Component.translatable(KEY + "stock")),
+            IntAttached.with(stock.getStacks().size() - FluidStock.totals(stock).size(),
+                Component.translatable(KEY + "item_types")),
             IntAttached.with(stock.contributingLinks, Component.translatable(KEY + "links")),
             IntAttached.with(ports.size(), Component.translatable(KEY + "ports")),
             IntAttached.with(waiting, Component.translatable(KEY + "waiting")),
             IntAttached.with(onTheWay, Component.translatable(KEY + "on_the_way")),
-            IntAttached.with(made, Component.translatable(KEY + "made")));
+            IntAttached.with(made, Component.translatable(KEY + "made")),
+            IntAttached.with(CanisterStock.buckets(fluid), Component.translatable(KEY + "fluid_buckets")));
+    }
+
+    public static List<IntAttached<MutableComponent>> throughput(NetworkMonitorBlockEntity monitor) {
+        return List.of(IntAttached.with(monitor.inPerMinute(), Component.translatable(KEY + "arrived")),
+            IntAttached.with(monitor.outPerMinute(), Component.translatable(KEY + "left")));
     }
 
     @Override
@@ -125,7 +153,8 @@ public class NetworkMonitorDisplaySource extends ValueListDisplaySource {
         }
         builder.addSelectionScrollInput(0, 120, (si, label) -> si
             .forOptions(List.of(Component.translatable(KEY + "mode.ports"), Component.translatable(KEY + "mode.orders"),
-                Component.translatable(KEY + "mode.summary")))
+                Component.translatable(KEY + "mode.summary"), Component.translatable(KEY + "mode.fluids"),
+                Component.translatable(KEY + "mode.throughput")))
             .titled(Component.translatable(KEY + "mode")), "Mode");
     }
 }

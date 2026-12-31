@@ -1,0 +1,35 @@
+{
+  "type": "createevenmorerecipes:rope_laying",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/wires/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/wires/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/wires/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/wires/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/wires/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/wires/carbon_steel"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:synthetic_lubricant",
+      "amount": 10
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:wire_rope",
+      "count": 2
+    }
+  ]
+}

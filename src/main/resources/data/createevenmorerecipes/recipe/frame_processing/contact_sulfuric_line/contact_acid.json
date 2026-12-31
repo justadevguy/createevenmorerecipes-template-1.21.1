@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "contact_sulfuric_line",
+  "processing_time": 200,
+  "heat_requirement": "heated",
+  "min_weight": 2,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sulfur_dioxide",
+      "amount": 2000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:sulfuric_acid",
+      "amount": 1000
+    }
+  ]
+}

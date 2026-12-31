@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createevenmorerecipes:block/casing_expansion/titanium_kinetic_booster",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "createevenmorerecipes:block/casing_expansion/titanium_kinetic_booster"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/casing_expansion/titanium_kinetic_booster",
+      "x": 90
+    }
+  }
+}

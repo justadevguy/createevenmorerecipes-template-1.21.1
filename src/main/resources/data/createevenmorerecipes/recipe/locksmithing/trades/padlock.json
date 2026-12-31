@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:locksmithing",
+  "ingredients": [
+    {
+      "item": "create:brass_sheet"
+    },
+    {
+      "item": "create:brass_sheet"
+    },
+    {
+      "tag": "c:plates/iron"
+    },
+    {
+      "item": "create:brass_nugget"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:padlock"
+    }
+  ],
+  "processing_time": 100
+}

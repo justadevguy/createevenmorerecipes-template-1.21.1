@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:sous_viding",
+  "heat_requirement": "heated",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "minecraft:porkchop"
+    },
+    {
+      "item": "createevenmorerecipes:rosemary"
+    },
+    {
+      "item": "minecraft:apple"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pork_tenderloin"
+    }
+  ]
+}

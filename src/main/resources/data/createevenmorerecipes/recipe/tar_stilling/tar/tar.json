@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:tar_stilling",
+  "heat_requirement": "superheated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:tar",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:creosote",
+      "amount": 450
+    },
+    {
+      "id": "createevenmorerecipes:naphtha",
+      "amount": 150
+    },
+    {
+      "id": "createevenmorerecipes:naphthalene",
+      "count": 2
+    },
+    {
+      "id": "createevenmorerecipes:coal_tar_pitch",
+      "count": 3
+    }
+  ]
+}

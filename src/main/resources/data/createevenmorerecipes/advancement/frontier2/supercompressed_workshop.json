@@ -1,0 +1,156 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:supercompressed_mechanical_loom"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.supercompressed_workshop.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.supercompressed_workshop.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "supercompressed_mechanical_loom": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_mechanical_loom"
+          }
+        ]
+      }
+    },
+    "supercompressed_honey_extractor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_honey_extractor"
+          }
+        ]
+      }
+    },
+    "supercompressed_tanning_vat": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_tanning_vat"
+          }
+        ]
+      }
+    },
+    "supercompressed_retting_tank": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_retting_tank"
+          }
+        ]
+      }
+    },
+    "supercompressed_spinning_wheel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_spinning_wheel"
+          }
+        ]
+      }
+    },
+    "supercompressed_rope_walk": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_rope_walk"
+          }
+        ]
+      }
+    },
+    "supercompressed_cobbler_bench": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_cobbler_bench"
+          }
+        ]
+      }
+    },
+    "supercompressed_fletchers_bench": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_fletchers_bench"
+          }
+        ]
+      }
+    },
+    "supercompressed_wood_chipper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_wood_chipper"
+          }
+        ]
+      }
+    },
+    "supercompressed_planer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_planer"
+          }
+        ]
+      }
+    },
+    "supercompressed_coopers_bench": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_coopers_bench"
+          }
+        ]
+      }
+    },
+    "supercompressed_stone_dresser": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_stone_dresser"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "supercompressed_mechanical_loom",
+      "supercompressed_honey_extractor",
+      "supercompressed_tanning_vat",
+      "supercompressed_retting_tank",
+      "supercompressed_spinning_wheel",
+      "supercompressed_rope_walk",
+      "supercompressed_cobbler_bench",
+      "supercompressed_fletchers_bench",
+      "supercompressed_wood_chipper",
+      "supercompressed_planer",
+      "supercompressed_coopers_bench",
+      "supercompressed_stone_dresser"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/compressed_workshop"
+}

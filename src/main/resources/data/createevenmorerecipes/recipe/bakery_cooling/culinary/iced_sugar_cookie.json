@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:bakery_cooling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:sugar_cookie"
+    },
+    {
+      "item": "createevenmorerecipes:sugar_cookie"
+    },
+    {
+      "item": "createevenmorerecipes:sugar_cookie"
+    },
+    {
+      "item": "createevenmorerecipes:sugar_cookie"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sugar_glaze",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:iced_sugar_cookie",
+      "count": 4
+    }
+  ]
+}

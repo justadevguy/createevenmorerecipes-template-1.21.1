@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:mesh_weaving",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "items": "createevenmorerecipes:mesh_frame",
+      "components": {
+        "createevenmorerecipes:frame_of": "steel"
+      },
+      "strict": false
+    },
+    {
+      "item": "createevenmorerecipes:steel_wire"
+    },
+    {
+      "item": "createevenmorerecipes:steel_wire"
+    },
+    {
+      "item": "createevenmorerecipes:steel_wire"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:steel_mesh"
+    }
+  ]
+}

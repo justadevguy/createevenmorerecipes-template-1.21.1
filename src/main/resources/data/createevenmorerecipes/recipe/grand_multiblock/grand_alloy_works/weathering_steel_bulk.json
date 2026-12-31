@@ -1,0 +1,38 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "grand_alloy_works",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/steel"
+    },
+    {
+      "tag": "c:ingots/copper"
+    },
+    {
+      "tag": "c:ingots/copper"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:weathering_steel_ingot",
+      "count": 8
+    }
+  ],
+  "processing_time": 180,
+  "heat_requirement": "superheated"
+}

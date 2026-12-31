@@ -1,0 +1,193 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:map"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.all_ruins.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.all_ruins.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "watchtower_camp": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "createevenmorerecipes:watchtower_camp"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "trench_bunker": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "createevenmorerecipes:trench_bunker"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "ruined_foundry": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "createevenmorerecipes:ruined_foundry"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "proving_grounds": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "createevenmorerecipes:proving_grounds"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "siege_citadel": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "createevenmorerecipes:siege_citadel"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "legion_airfield": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "createevenmorerecipes:legion_airfield"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "flak_tower": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "createevenmorerecipes:flak_tower"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mooring_mast": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "createevenmorerecipes:mooring_mast"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "downed_zeppelin": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "createevenmorerecipes:downed_zeppelin"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "watchtower_camp"
+    ],
+    [
+      "trench_bunker"
+    ],
+    [
+      "ruined_foundry"
+    ],
+    [
+      "proving_grounds"
+    ],
+    [
+      "siege_citadel"
+    ],
+    [
+      "legion_airfield"
+    ],
+    [
+      "flak_tower"
+    ],
+    [
+      "mooring_mast"
+    ],
+    [
+      "downed_zeppelin"
+    ]
+  ],
+  "parent": "createevenmorerecipes:war_ruins/root"
+}

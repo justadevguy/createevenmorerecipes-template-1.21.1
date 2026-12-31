@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:roll_punching",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:blank_music_roll"
+    },
+    {
+      "item": "minecraft:redstone"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:music_roll_march"
+    }
+  ],
+  "processing_time": 80
+}

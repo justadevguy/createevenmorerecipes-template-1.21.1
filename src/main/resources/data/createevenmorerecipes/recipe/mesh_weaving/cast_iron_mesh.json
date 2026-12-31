@@ -1,0 +1,32 @@
+{
+  "type": "createevenmorerecipes:mesh_weaving",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cast_iron_nugget"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_nugget"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_nugget"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_nugget"
+    },
+    {
+      "tag": "c:rods/iron"
+    },
+    {
+      "tag": "c:rods/iron"
+    },
+    {
+      "tag": "c:rods/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cast_iron_mesh"
+    }
+  ]
+}

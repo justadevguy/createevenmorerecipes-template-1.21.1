@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:electromagnet_crane"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.electromagnet_crane.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.electromagnet_crane.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:electromagnet_crane"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "parent": "createevenmorerecipes:steel_variants/electrical_steel"
+}

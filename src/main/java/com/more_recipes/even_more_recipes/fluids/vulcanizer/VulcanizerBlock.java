@@ -3,6 +3,8 @@ package com.more_recipes.even_more_recipes.fluids.vulcanizer;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
 
+import com.more_recipes.even_more_recipes.util.ItemStackLists;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
@@ -14,7 +16,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
  * The Vulcanizer: a heated bronze pressure vessel. An empty-handed click takes everything in the output buffer; any
@@ -41,16 +42,7 @@ public class VulcanizerBlock extends Block implements IBE<VulcanizerBlockEntity>
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide)
             return ItemInteractionResult.SUCCESS;
-        withBlockEntityDo(level, pos, vulcanizer -> {
-            ItemStackHandler inv = vulcanizer.outputInv;
-            for (int slot = 0; slot < inv.getSlots(); slot++) {
-                ItemStack inSlot = inv.getStackInSlot(slot);
-                if (inSlot.isEmpty())
-                    continue;
-                player.getInventory().placeItemBackInInventory(inSlot.copy());
-                inv.setStackInSlot(slot, ItemStack.EMPTY);
-            }
-        });
+        withBlockEntityDo(level, pos, vulcanizer -> ItemStackLists.takeAll(vulcanizer.outputInv, player));
         return ItemInteractionResult.SUCCESS;
     }
 

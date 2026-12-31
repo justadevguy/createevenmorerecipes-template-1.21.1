@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:lectern"
+    },
+    {
+      "item": "createevenmorerecipes:logistics_mechanism"
+    },
+    {
+      "item": "createevenmorerecipes:order_slip"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:order_lectern"
+  }
+}

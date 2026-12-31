@@ -1,0 +1,74 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:fire_suit_hood"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.fire_suit.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.fire_suit.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fire_suit_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fire_suit_hood"
+          }
+        ]
+      }
+    },
+    "fire_suit_jacket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fire_suit_jacket"
+          }
+        ]
+      }
+    },
+    "fire_suit_trousers": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fire_suit_trousers"
+          }
+        ]
+      }
+    },
+    "fire_suit_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fire_suit_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fire_suit_hood"
+    ],
+    [
+      "fire_suit_jacket"
+    ],
+    [
+      "fire_suit_trousers"
+    ],
+    [
+      "fire_suit_boots"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/root"
+}

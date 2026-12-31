@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:sailmakers_bench"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.sailmakers_bench.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.sailmakers_bench.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "sailmakers_bench": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:sailmakers_bench"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "sailmakers_bench"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

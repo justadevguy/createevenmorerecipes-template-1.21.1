@@ -1,0 +1,214 @@
+{
+ "cassava": {
+  "hash": "37b0d134cdf8",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/crops/cassava_plant_stage0.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/crops/cassava_plant_stage0.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/crops/cassava_plant_stage1.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/crops/cassava_plant_stage1.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/crops/cassava_plant_stage2.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/crops/cassava_plant_stage2.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/crops/cassava_plant_stage3.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/crops/cassava_plant_stage3.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/crops/cassava_cuttings.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/cassava_cuttings.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/crops/cassava.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/cassava.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/cassava_plant.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cassava_plant.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/wild_cassava_plant.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/wild_cassava_plant.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/configured_feature/wild_cassava.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/placed_feature/wild_cassava.json",
+   "src/main/resources/data/createevenmorerecipes/neoforge/biome_modifier/wild_cassava.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/crops",
+    "createevenmorerecipes:cassava_plant"
+   ],
+   [
+    "minecraft:block/maintains_farmland",
+    "createevenmorerecipes:cassava_plant"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.cassava_plant",
+   "item.createevenmorerecipes.cassava",
+   "item.createevenmorerecipes.cassava_cuttings",
+   "item.createevenmorerecipes.cassava_cuttings.tooltip.summary",
+   "item.createevenmorerecipes.cassava_cuttings.tooltip.condition1",
+   "item.createevenmorerecipes.cassava_cuttings.tooltip.behaviour1",
+   "block.createevenmorerecipes.wild_cassava_plant",
+   "createevenmorerecipes.info.item.cassava",
+   "createevenmorerecipes.info.item.cassava_cuttings"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/data_maps/item/compostables.json",
+    "values",
+    "createevenmorerecipes:cassava_cuttings"
+   ],
+   [
+    "src/main/resources/data/neoforge/data_maps/item/compostables.json",
+    "values",
+    "createevenmorerecipes:cassava"
+   ]
+  ]
+ },
+ "taro": {
+  "hash": "5c8fa2c1f40c",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/crops/taro_plant_stage0.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/crops/taro_plant_stage0.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/crops/taro_plant_stage1.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/crops/taro_plant_stage1.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/crops/taro_plant_stage2.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/crops/taro_plant_stage2.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/crops/taro_plant_stage3.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/crops/taro_plant_stage3.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/crops/taro.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/taro.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/taro_plant.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/taro_plant.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/wild_taro_plant.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/wild_taro_plant.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/configured_feature/wild_taro.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/placed_feature/wild_taro.json",
+   "src/main/resources/data/createevenmorerecipes/neoforge/biome_modifier/wild_taro.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/crops",
+    "createevenmorerecipes:taro_plant"
+   ],
+   [
+    "minecraft:block/maintains_farmland",
+    "createevenmorerecipes:taro_plant"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.taro_plant",
+   "item.createevenmorerecipes.taro",
+   "item.createevenmorerecipes.taro.tooltip.summary",
+   "item.createevenmorerecipes.taro.tooltip.condition1",
+   "item.createevenmorerecipes.taro.tooltip.behaviour1",
+   "block.createevenmorerecipes.wild_taro_plant",
+   "createevenmorerecipes.info.item.taro"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/data_maps/item/compostables.json",
+    "values",
+    "createevenmorerecipes:taro"
+   ]
+  ]
+ },
+ "gloomroot": {
+  "hash": "55b4f90ddac3",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/crops/gloomroot_plant_stage0.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/crops/gloomroot_plant_stage0.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/crops/gloomroot_plant_stage1.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/crops/gloomroot_plant_stage1.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/crops/gloomroot_plant_stage2.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/crops/gloomroot_plant_stage2.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/crops/gloomroot_plant_stage3.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/crops/gloomroot_plant_stage3.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/crops/gloomroot_seeds.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/gloomroot_seeds.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/crops/gloomroot.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/gloomroot.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/gloomroot_plant.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/gloomroot_plant.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/wild_gloomroot_plant.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/wild_gloomroot_plant.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/configured_feature/wild_gloomroot.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/placed_feature/wild_gloomroot.json",
+   "src/main/resources/data/createevenmorerecipes/neoforge/biome_modifier/wild_gloomroot.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/crops",
+    "createevenmorerecipes:gloomroot_plant"
+   ],
+   [
+    "minecraft:block/maintains_farmland",
+    "createevenmorerecipes:gloomroot_plant"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.gloomroot_plant",
+   "item.createevenmorerecipes.gloomroot",
+   "item.createevenmorerecipes.gloomroot_seeds",
+   "item.createevenmorerecipes.gloomroot_seeds.tooltip.summary",
+   "item.createevenmorerecipes.gloomroot_seeds.tooltip.condition1",
+   "item.createevenmorerecipes.gloomroot_seeds.tooltip.behaviour1",
+   "block.createevenmorerecipes.wild_gloomroot_plant",
+   "createevenmorerecipes.info.item.gloomroot",
+   "createevenmorerecipes.info.item.gloomroot_seeds"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/data_maps/item/compostables.json",
+    "values",
+    "createevenmorerecipes:gloomroot_seeds"
+   ],
+   [
+    "src/main/resources/data/neoforge/data_maps/item/compostables.json",
+    "values",
+    "createevenmorerecipes:gloomroot"
+   ]
+  ]
+ },
+ "warding_herb": {
+  "hash": "c5e12f897538",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/crops/warding_herb_bush_stage0.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/crops/warding_herb_bush_stage0.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/crops/warding_herb_bush_stage1.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/crops/warding_herb_bush_stage1.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/crops/warding_herb_bush_stage2.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/crops/warding_herb_bush_stage2.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/crops/warding_herb_bush_stage3.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/crops/warding_herb_bush_stage3.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/crops/warding_herb_cuttings.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warding_herb_cuttings.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/crops/warding_herb.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warding_herb.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/warding_herb_bush.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/warding_herb_bush.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/configured_feature/wild_warding_herb.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/placed_feature/wild_warding_herb.json",
+   "src/main/resources/data/createevenmorerecipes/neoforge/biome_modifier/wild_warding_herb.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/crops",
+    "createevenmorerecipes:warding_herb_bush"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.warding_herb_bush",
+   "item.createevenmorerecipes.warding_herb_cuttings",
+   "item.createevenmorerecipes.warding_herb",
+   "item.createevenmorerecipes.warding_herb_cuttings.tooltip.summary",
+   "item.createevenmorerecipes.warding_herb_cuttings.tooltip.condition1",
+   "item.createevenmorerecipes.warding_herb_cuttings.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.warding_herb",
+   "createevenmorerecipes.info.item.warding_herb_cuttings"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/data_maps/item/compostables.json",
+    "values",
+    "createevenmorerecipes:warding_herb_cuttings"
+   ],
+   [
+    "src/main/resources/data/neoforge/data_maps/item/compostables.json",
+    "values",
+    "createevenmorerecipes:warding_herb"
+   ]
+  ]
+ }
+}

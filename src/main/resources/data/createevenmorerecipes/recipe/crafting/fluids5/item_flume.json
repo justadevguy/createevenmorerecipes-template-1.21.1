@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C C",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "create:copper_sheet"
+    }
+  },
+  "result": {
+    "count": 8,
+    "id": "createevenmorerecipes:item_flume"
+  }
+}

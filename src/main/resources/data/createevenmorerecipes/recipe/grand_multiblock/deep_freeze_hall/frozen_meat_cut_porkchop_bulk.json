@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "deep_freeze_hall",
+  "ingredients": [
+    {
+      "item": "minecraft:porkchop"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:frozen_meat_cut",
+      "count": 1
+    }
+  ],
+  "processing_time": 120,
+  "heat_requirement": "none"
+}

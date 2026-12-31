@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:circuit_board"
+    },
+    {
+      "item": "createevenmorerecipes:thermopile"
+    },
+    {
+      "item": "createevenmorerecipes:led"
+    },
+    {
+      "item": "createevenmorerecipes:optic_lens"
+    },
+    {
+      "tag": "c:plates/brass"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:infrared_thermometer",
+    "count": 1
+  }
+}

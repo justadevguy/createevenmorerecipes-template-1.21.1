@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BRB",
+    "GMG",
+    "BCB"
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:cast_iron_sheet_block"
+    },
+    "R": {
+      "item": "minecraft:blast_furnace"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/cast_iron"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:core_oven"
+  }
+}

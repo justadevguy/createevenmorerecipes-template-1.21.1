@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:vanilla_ice_cream_sandwich"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.ice_cream_sandwich.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.ice_cream_sandwich.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "vanilla_ice_cream_sandwich": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:vanilla_ice_cream_sandwich"
+          }
+        ]
+      }
+    },
+    "chocolate_ice_cream_sandwich": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chocolate_ice_cream_sandwich"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "vanilla_ice_cream_sandwich",
+      "chocolate_ice_cream_sandwich"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/gelato_freezer"
+}

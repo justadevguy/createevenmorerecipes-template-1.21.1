@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:conching",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cocoa_nibs"
+    },
+    {
+      "item": "createevenmorerecipes:cocoa_nibs"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cocoa_mass",
+      "count": 2
+    }
+  ]
+}

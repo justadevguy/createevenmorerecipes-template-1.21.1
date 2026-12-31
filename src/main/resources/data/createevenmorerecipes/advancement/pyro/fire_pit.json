@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:fire_pit"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.fire_pit.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.fire_pit.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fire_pit": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:fire_pit"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fire_pit"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/root"
+}

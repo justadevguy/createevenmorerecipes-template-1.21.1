@@ -1,0 +1,281 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "stripes": "createevenmorerecipes:block/culinary/decor/dining_stripes",
+    "particle": "createevenmorerecipes:block/culinary/decor/dining_stripes"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        13,
+        11
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ],
+          "texture": "#stripes"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ],
+          "texture": "#stripes"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            5,
+            3
+          ],
+          "texture": "#stripes"
+        },
+        "west": {
+          "uv": [
+            11,
+            0,
+            16,
+            3
+          ],
+          "texture": "#stripes"
+        },
+        "up": {
+          "uv": [
+            0,
+            11,
+            16,
+            16
+          ],
+          "texture": "#stripes"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            5
+          ],
+          "texture": "#stripes"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        11,
+        6
+      ],
+      "to": [
+        16,
+        14,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            2,
+            16,
+            5
+          ],
+          "texture": "#stripes"
+        },
+        "south": {
+          "uv": [
+            0,
+            2,
+            16,
+            5
+          ],
+          "texture": "#stripes"
+        },
+        "east": {
+          "uv": [
+            5,
+            2,
+            10,
+            5
+          ],
+          "texture": "#stripes"
+        },
+        "west": {
+          "uv": [
+            6,
+            2,
+            11,
+            5
+          ],
+          "texture": "#stripes"
+        },
+        "up": {
+          "uv": [
+            0,
+            6,
+            16,
+            11
+          ],
+          "texture": "#stripes"
+        },
+        "down": {
+          "uv": [
+            0,
+            5,
+            16,
+            10
+          ],
+          "texture": "#stripes"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        9,
+        1
+      ],
+      "to": [
+        16,
+        12,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4,
+            16,
+            7
+          ],
+          "texture": "#stripes"
+        },
+        "south": {
+          "uv": [
+            0,
+            4,
+            16,
+            7
+          ],
+          "texture": "#stripes"
+        },
+        "east": {
+          "uv": [
+            10,
+            4,
+            15,
+            7
+          ],
+          "texture": "#stripes"
+        },
+        "west": {
+          "uv": [
+            1,
+            4,
+            6,
+            7
+          ],
+          "texture": "#stripes"
+        },
+        "up": {
+          "uv": [
+            0,
+            1,
+            16,
+            6
+          ],
+          "texture": "#stripes"
+        },
+        "down": {
+          "uv": [
+            0,
+            10,
+            16,
+            15
+          ],
+          "texture": "#stripes"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        7,
+        0
+      ],
+      "to": [
+        16,
+        9,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            7,
+            16,
+            9
+          ],
+          "texture": "#stripes"
+        },
+        "south": {
+          "uv": [
+            0,
+            7,
+            16,
+            9
+          ],
+          "texture": "#stripes"
+        },
+        "east": {
+          "uv": [
+            15,
+            7,
+            16,
+            9
+          ],
+          "texture": "#stripes"
+        },
+        "west": {
+          "uv": [
+            0,
+            7,
+            1,
+            9
+          ],
+          "texture": "#stripes"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ],
+          "texture": "#stripes"
+        },
+        "down": {
+          "uv": [
+            0,
+            15,
+            16,
+            16
+          ],
+          "texture": "#stripes"
+        }
+      }
+    }
+  ]
+}

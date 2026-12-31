@@ -9,6 +9,7 @@ import com.simibubi.create.api.connectivity.ConnectivityHandler;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.foundation.blockEntity.IMultiBlockEntityContainer;
 
+import com.more_recipes.even_more_recipes.util.ControllerLookup;
 import net.createmod.catnip.nbt.NBTHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -318,15 +319,9 @@ public class BucketElevatorBlockEntity extends KineticBlockEntity implements IMu
         return controller == null || worldPosition.equals(controller);
     }
 
-    @SuppressWarnings("unchecked")
     @Override
     public BucketElevatorBlockEntity getControllerBE() {
-        if (isController())
-            return this;
-        if (level == null)
-            return null;
-        BlockEntity be = level.getBlockEntity(controller);
-        return be instanceof BucketElevatorBlockEntity elevator ? elevator : null;
+        return ControllerLookup.of(this, isController(), controller, BucketElevatorBlockEntity.class);
     }
 
     @Override

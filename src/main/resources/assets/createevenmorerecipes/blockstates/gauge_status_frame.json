@@ -1,0 +1,96 @@
+{
+  "variants": {
+    "facing=north,status=off": {
+      "model": "createevenmorerecipes:block/logext/gauge_status_frame_off"
+    },
+    "facing=north,status=red": {
+      "model": "createevenmorerecipes:block/logext/gauge_status_frame_red"
+    },
+    "facing=north,status=amber": {
+      "model": "createevenmorerecipes:block/logext/gauge_status_frame_amber"
+    },
+    "facing=north,status=green": {
+      "model": "createevenmorerecipes:block/logext/gauge_status_frame_green"
+    },
+    "facing=east,status=off": {
+      "model": "createevenmorerecipes:block/logext/gauge_status_frame_off",
+      "y": 90
+    },
+    "facing=east,status=red": {
+      "model": "createevenmorerecipes:block/logext/gauge_status_frame_red",
+      "y": 90
+    },
+    "facing=east,status=amber": {
+      "model": "createevenmorerecipes:block/logext/gauge_status_frame_amber",
+      "y": 90
+    },
+    "facing=east,status=green": {
+      "model": "createevenmorerecipes:block/logext/gauge_status_frame_green",
+      "y": 90
+    },
+    "facing=south,status=off": {
+      "model": "createevenmorerecipes:block/logext/gauge_status_frame_off",
+      "y": 180
+    },
+    "facing=south,status=red": {
+      "model": "createevenmorerecipes:block/logext/gauge_status_frame_red",
+      "y": 180
+    },
+    "facing=south,status=amber": {
+      "model": "createevenmorerecipes:block/logext/gauge_status_frame_amber",
+      "y": 180
+    },
+    "facing=south,status=green": {
+      "model": "createevenmorerecipes:block/logext/gauge_status_frame_green",
+      "y": 180
+    },
+    "facing=west,status=off": {
+      "model": "createevenmorerecipes:block/logext/gauge_status_frame_off",
+      "y": 270
+    },
+    "facing=west,status=red": {
+      "model": "createevenmorerecipes:block/logext/gauge_status_frame_red",
+      "y": 270
+    },
+    "facing=west,status=amber": {
+      "model": "createevenmorerecipes:block/logext/gauge_status_frame_amber",
+      "y": 270
+    },
+    "facing=west,status=green": {
+      "model": "createevenmorerecipes:block/logext/gauge_status_frame_green",
+      "y": 270
+    },
+    "facing=up,status=off": {
+      "model": "createevenmorerecipes:block/logext/gauge_status_frame_off",
+      "x": 270
+    },
+    "facing=up,status=red": {
+      "model": "createevenmorerecipes:block/logext/gauge_status_frame_red",
+      "x": 270
+    },
+    "facing=up,status=amber": {
+      "model": "createevenmorerecipes:block/logext/gauge_status_frame_amber",
+      "x": 270
+    },
+    "facing=up,status=green": {
+      "model": "createevenmorerecipes:block/logext/gauge_status_frame_green",
+      "x": 270
+    },
+    "facing=down,status=off": {
+      "model": "createevenmorerecipes:block/logext/gauge_status_frame_off",
+      "x": 90
+    },
+    "facing=down,status=red": {
+      "model": "createevenmorerecipes:block/logext/gauge_status_frame_red",
+      "x": 90
+    },
+    "facing=down,status=amber": {
+      "model": "createevenmorerecipes:block/logext/gauge_status_frame_amber",
+      "x": 90
+    },
+    "facing=down,status=green": {
+      "model": "createevenmorerecipes:block/logext/gauge_status_frame_green",
+      "x": 90
+    }
+  }
+}

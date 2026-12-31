@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GMG",
+    "SXS",
+    "BSB"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:cast_iron_sheet_block"
+    },
+    "X": {
+      "item": "createevenmorerecipes:casting_conveyor"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/cast_iron"
+    },
+    "B": {
+      "item": "createevenmorerecipes:machined_cast_iron_housing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_casting_conveyor"
+  }
+}

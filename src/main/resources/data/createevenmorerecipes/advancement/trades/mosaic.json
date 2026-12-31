@@ -1,0 +1,68 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:terracotta_mosaic"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.mosaic.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.mosaic.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "terracotta_mosaic": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:terracotta_mosaic"
+          }
+        ]
+      }
+    },
+    "ceramic_mosaic": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ceramic_mosaic"
+          }
+        ]
+      }
+    },
+    "smalti_mosaic": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:smalti_mosaic"
+          }
+        ]
+      }
+    },
+    "harlequin_mosaic": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:harlequin_mosaic"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "terracotta_mosaic",
+      "ceramic_mosaic",
+      "smalti_mosaic",
+      "harlequin_mosaic"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/mosaic_tile_cutter"
+}

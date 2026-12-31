@@ -2,6 +2,8 @@ package com.more_recipes.even_more_recipes.fluids.scrubber;
 
 import com.simibubi.create.foundation.block.IBE;
 
+import com.more_recipes.even_more_recipes.util.ItemStackLists;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
@@ -13,7 +15,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.fluids.FluidUtil;
-import net.neoforged.neoforge.items.ItemStackHandler;
 
 /** Flue Gas Scrubber: sits on a Smokestack column, a Coke Oven valve or the Blast Furnace top. An empty hand takes the Gypsum. */
 public class FlueGasScrubberBlock extends Block implements IBE<FlueGasScrubberBlockEntity> {
@@ -32,16 +33,7 @@ public class FlueGasScrubberBlock extends Block implements IBE<FlueGasScrubberBl
         }
         if (level.isClientSide)
             return ItemInteractionResult.SUCCESS;
-        withBlockEntityDo(level, pos, scrubber -> {
-            ItemStackHandler inv = scrubber.outputInv;
-            for (int slot = 0; slot < inv.getSlots(); slot++) {
-                ItemStack inSlot = inv.getStackInSlot(slot);
-                if (inSlot.isEmpty())
-                    continue;
-                player.getInventory().placeItemBackInInventory(inSlot.copy());
-                inv.setStackInSlot(slot, ItemStack.EMPTY);
-            }
-        });
+        withBlockEntityDo(level, pos, scrubber -> ItemStackLists.takeAll(scrubber.outputInv, player));
         return ItemInteractionResult.SUCCESS;
     }
 

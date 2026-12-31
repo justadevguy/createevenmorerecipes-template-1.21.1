@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:thermoforming",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:acrylic_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:acrylic_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:acrylic_sheet"
+    },
+    {
+      "item": "minecraft:quartz"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:acrylic_dome",
+      "count": 2
+    }
+  ]
+}

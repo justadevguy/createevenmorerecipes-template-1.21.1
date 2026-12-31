@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WHW",
+    "HGH",
+    "WHW"
+  ],
+  "key": {
+    "W": {
+      "tag": "createevenmorerecipes:gated/worm_gears/steel"
+    },
+    "H": {
+      "tag": "createevenmorerecipes:gated/helical_gears/steel"
+    },
+    "G": {
+      "item": "createevenmorerecipes:steel_gearset"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:worm_gearset"
+  }
+}

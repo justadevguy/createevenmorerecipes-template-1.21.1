@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:net_making",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rope"
+    },
+    {
+      "item": "createevenmorerecipes:rope"
+    },
+    {
+      "item": "createevenmorerecipes:rope"
+    },
+    {
+      "item": "createevenmorerecipes:rope"
+    },
+    {
+      "item": "createevenmorerecipes:rope"
+    },
+    {
+      "item": "createevenmorerecipes:rope"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cargo_net",
+      "count": 4
+    }
+  ],
+  "processing_time": 80
+}

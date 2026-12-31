@@ -9,6 +9,7 @@ import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander;
 import com.more_recipes.even_more_recipes.ore_processing.ProcessingOutputs;
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveHeat;
+import com.more_recipes.even_more_recipes.util.InputOutputItemHandler;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
@@ -66,7 +67,7 @@ public class VulcanizerBlockEntity extends SmartBlockEntity implements Compresse
     public final FluidTank input;
     public final ItemStackHandler outputInv;
     private final IFluidHandler fluidHandler = new VulcanizerFluids();
-    private final IItemHandler itemHandler = new VulcanizerItems();
+    private final IItemHandler itemHandler;
     /** Client: the fill of the pool, smoothed. */
     public final LerpedFloat fluidLevel = LerpedFloat.linear().startWithValue(0);
 
@@ -112,6 +113,7 @@ public class VulcanizerBlockEntity extends SmartBlockEntity implements Compresse
                 markDirty();
             }
         };
+        itemHandler = new InputOutputItemHandler(inputInv, outputInv, this::isRecipeItem);
     }
 
     @Override
@@ -481,46 +483,6 @@ public class VulcanizerBlockEntity extends SmartBlockEntity implements Compresse
         @Override
         public FluidStack drain(int maxDrain, FluidAction action) {
             return inputStuck() ? input.drain(maxDrain, action) : FluidStack.EMPTY;
-        }
-    }
-
-    /** Slots [0, 2) are the input slots (only items some recipe uses), the rest the output buffer (extract only). */
-    private class VulcanizerItems implements IItemHandler {
-
-        private int inputs() {
-            return inputInv.getSlots();
-        }
-
-        @Override
-        public int getSlots() {
-            return inputs() + outputInv.getSlots();
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return slot < inputs() ? inputInv.getStackInSlot(slot) : outputInv.getStackInSlot(slot - inputs());
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return slot < inputs() ? inputInv.insertItem(slot, stack, simulate) : stack;
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            if (slot >= inputs())
-                return outputInv.extractItem(slot - inputs(), amount, simulate);
-            return isRecipeItem(inputInv.getStackInSlot(slot)) ? ItemStack.EMPTY : inputInv.extractItem(slot, amount, simulate);
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return slot < inputs() ? inputInv.getSlotLimit(slot) : outputInv.getSlotLimit(slot - inputs());
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return slot < inputs() && inputInv.isItemValid(slot, stack);
         }
     }
 }

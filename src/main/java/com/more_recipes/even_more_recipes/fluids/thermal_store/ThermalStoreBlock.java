@@ -6,6 +6,8 @@ import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import com.simibubi.create.foundation.block.IBE;
 
+import com.more_recipes.even_more_recipes.util.ItemStackLists;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.util.StringRepresentable;
@@ -25,7 +27,6 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
-import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
  * One block of a Molten Salt Thermal Store column. {@link #PART} (set when the column forms) picks the frame model;
@@ -88,8 +89,8 @@ public class ThermalStoreBlock extends Block implements IWrenchable, IBE<Thermal
                 ThermalStoreBlockEntity ctrl = store.getControllerBE();
                 if (ctrl == null)
                     return;
-                if (!takeAll(ctrl.buffer, player))
-                    takeAll(ctrl.saltInput, player);
+                if (!ItemStackLists.takeAll(ctrl.buffer, player))
+                    ItemStackLists.takeAll(ctrl.saltInput, player);
             });
             return ItemInteractionResult.SUCCESS;
         }
@@ -109,19 +110,6 @@ public class ThermalStoreBlock extends Block implements IWrenchable, IBE<Thermal
         if (FluidUtil.interactWithFluidHandler(player, hand, level, pos, hit.getDirection()))
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-    }
-
-    private static boolean takeAll(ItemStackHandler inv, Player player) {
-        boolean any = false;
-        for (int slot = 0; slot < inv.getSlots(); slot++) {
-            ItemStack inSlot = inv.getStackInSlot(slot);
-            if (inSlot.isEmpty())
-                continue;
-            any = true;
-            player.getInventory().placeItemBackInInventory(inSlot.copy());
-            inv.setStackInSlot(slot, ItemStack.EMPTY);
-        }
-        return any;
     }
 
     /** Wrenching the top or bottom face splits the column up again. */

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/decor/halite_block",
+    "side": "createevenmorerecipes:block/decor/halite_block",
+    "top": "createevenmorerecipes:block/decor/halite_block"
+  }
+}

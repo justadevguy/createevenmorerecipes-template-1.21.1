@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=bottom": {
+      "model": "createevenmorerecipes:block/dreadite_catwalk"
+    },
+    "half=top": {
+      "model": "createevenmorerecipes:block/dreadite_catwalk_top"
+    }
+  }
+}

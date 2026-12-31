@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:bell_foundry"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.bell_foundry.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.bell_foundry.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "bell_foundry": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:bell_foundry"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bell_foundry"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

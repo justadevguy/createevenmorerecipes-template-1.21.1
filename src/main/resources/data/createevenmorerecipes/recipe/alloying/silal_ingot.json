@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:alloying",
+  "processing_time": 180,
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/cast_iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/cast_iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/cast_iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/ferrosilicon"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:silal_ingot",
+      "count": 4
+    }
+  ]
+}

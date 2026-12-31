@@ -20,6 +20,7 @@ public final class FlotationClient {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(FlotationCells.FLOTATION_CELL_BE.get(), FlotationCellRenderer::new);
         event.registerBlockEntityRenderer(FlotationCells.COMPRESSED_FLOTATION_CELL_BE.get(), FlotationCellRenderer::new);
+        event.registerBlockEntityRenderer(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.FLOTATION_CELL.type().get(), FlotationCellRenderer::new);
     }
 
     public static class FlotationCellRenderer extends SafeBlockEntityRenderer<FlotationCellBlockEntity> {

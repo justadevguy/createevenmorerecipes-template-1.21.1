@@ -1,0 +1,68 @@
+{
+  "parent": "createevenmorerecipes:deepfreeze/frozen_mechanism",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:frost_chestplate"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.frost_armor.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.frost_armor.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_frost_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:frost_helmet"
+            ]
+          }
+        ]
+      }
+    },
+    "has_frost_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:frost_chestplate"
+            ]
+          }
+        ]
+      }
+    },
+    "has_frost_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:frost_leggings"
+            ]
+          }
+        ]
+      }
+    },
+    "has_frost_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:frost_boots"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

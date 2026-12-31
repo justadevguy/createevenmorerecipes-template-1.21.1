@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SBS",
+    "BPB",
+    "SFS"
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "B": {
+      "item": "minecraft:blue_ice"
+    },
+    "P": {
+      "item": "createevenmorerecipes:cold_plate"
+    },
+    "F": {
+      "item": "createevenmorerecipes:frozen_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_cold_plate"
+  }
+}

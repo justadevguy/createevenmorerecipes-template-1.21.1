@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "createevenmorerecipes:block/supercompressed/titanium/lubrication_compressed_drip_oiler_top",
+    "bottom": "createevenmorerecipes:block/supercompressed/titanium/lubrication_compressed_drip_oiler_top",
+    "side": "createevenmorerecipes:block/supercompressed/titanium/lubrication_compressed_drip_oiler_side"
+  }
+}

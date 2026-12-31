@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:dark_chocolate_bar"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.bean_to_bar.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.bean_to_bar.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "dark_chocolate_bar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:dark_chocolate_bar"
+          }
+        ]
+      }
+    },
+    "ruby_chocolate_bar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ruby_chocolate_bar"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "dark_chocolate_bar",
+      "ruby_chocolate_bar"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/chocolate_moulder"
+}

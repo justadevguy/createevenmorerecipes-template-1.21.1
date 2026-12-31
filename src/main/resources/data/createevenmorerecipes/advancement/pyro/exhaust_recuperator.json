@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:exhaust_recuperator"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.exhaust_recuperator.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.exhaust_recuperator.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "exhaust_recuperator": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:exhaust_recuperator"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "exhaust_recuperator"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/gas_engine"
+}

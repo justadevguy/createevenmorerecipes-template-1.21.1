@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:magnetic_separator"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.magnetic_separator.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.magnetic_separator.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:magnetic_separator"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "parent": "createevenmorerecipes:steel_variants/electrical_steel"
+}

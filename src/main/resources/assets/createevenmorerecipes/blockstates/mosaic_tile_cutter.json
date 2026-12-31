@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/mosaic_tile_cutter/block"
+    }
+  }
+}

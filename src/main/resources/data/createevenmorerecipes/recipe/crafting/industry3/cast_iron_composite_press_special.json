@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:compressed_composite_press_special"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_sheet_block"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:cast_iron_composite_press_special",
+    "count": 1
+  }
+}

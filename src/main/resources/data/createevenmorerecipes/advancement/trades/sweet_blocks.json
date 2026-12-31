@@ -1,0 +1,61 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:maple_sugar_block"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.sweet_blocks.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.sweet_blocks.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "maple_sugar_block": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:maple_sugar_block"
+          }
+        ]
+      }
+    },
+    "bagasse_block": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bagasse_block"
+          }
+        ]
+      }
+    },
+    "beeswax_block": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:beeswax_block"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "maple_sugar_block"
+    ],
+    [
+      "bagasse_block"
+    ],
+    [
+      "beeswax_block"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/maple_sugar"
+}

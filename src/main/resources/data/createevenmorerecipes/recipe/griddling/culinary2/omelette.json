@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:griddling",
+  "heat_requirement": "heated",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "createevenmorerecipes:cheese"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:omelette"
+    }
+  ]
+}

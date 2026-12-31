@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/decor/terracotta_kitchen_tile",
+    "side": "createevenmorerecipes:block/decor/terracotta_kitchen_tile",
+    "top": "createevenmorerecipes:block/decor/terracotta_kitchen_tile"
+  }
+}

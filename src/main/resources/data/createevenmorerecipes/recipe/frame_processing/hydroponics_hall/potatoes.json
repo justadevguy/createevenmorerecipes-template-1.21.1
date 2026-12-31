@@ -1,0 +1,31 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "hydroponics_hall",
+  "processing_time": 400,
+  "min_weight": 2,
+  "ingredients": [
+    {
+      "item": "minecraft:potato"
+    },
+    {
+      "item": "minecraft:potato"
+    },
+    {
+      "item": "minecraft:potato"
+    },
+    {
+      "item": "minecraft:potato"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:liquid_fertilizer",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:potato",
+      "count": 12
+    }
+  ]
+}

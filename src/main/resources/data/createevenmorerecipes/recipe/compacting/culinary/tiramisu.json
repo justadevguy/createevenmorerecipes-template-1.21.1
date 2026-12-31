@@ -1,0 +1,26 @@
+{
+  "type": "create:compacting",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ladyfinger"
+    },
+    {
+      "item": "createevenmorerecipes:ladyfinger"
+    },
+    {
+      "item": "createevenmorerecipes:cream_dollop"
+    },
+    {
+      "item": "createevenmorerecipes:coffee_beans"
+    },
+    {
+      "item": "createevenmorerecipes:cocoa_powder"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:tiramisu"
+    }
+  ]
+}

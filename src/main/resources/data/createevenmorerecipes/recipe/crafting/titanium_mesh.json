@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FWF",
+    "WWW",
+    "FWF"
+  ],
+  "key": {
+    "F": {
+      "tag": "createevenmorerecipes:gated/rods/titanium"
+    },
+    "W": {
+      "tag": "createevenmorerecipes:gated/nuggets/titanium"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:titanium_mesh"
+  }
+}

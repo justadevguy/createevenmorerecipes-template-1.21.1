@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:brake_forming",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:stainless_strip"
+    },
+    {
+      "item": "createevenmorerecipes:stainless_strip"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:stainless_trim"
+    }
+  ]
+}

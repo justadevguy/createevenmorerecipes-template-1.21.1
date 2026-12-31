@@ -1,0 +1,15 @@
+{
+  "type": "create:crushing",
+  "processing_time": 150,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:asphaltene"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:carbon_black",
+      "chance": 0.6
+    }
+  ]
+}

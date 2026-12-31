@@ -47,7 +47,8 @@ public final class Rockets {
         "titanium_carbide_anti_armor_launcher",
         "red_alloy_cluster_launcher",
         "siege_mortar",
-        "demolition_launcher");
+        "demolition_launcher",
+        "cryo_launcher");
 
     public static final List<String> AMMO_IDS = List.of(
         "bronze_rocket",
@@ -58,7 +59,8 @@ public final class Rockets {
         "ap_rocket",
         "cluster_rocket",
         "mortar_shell",
-        "demolition_rocket");
+        "demolition_rocket",
+        "cryo_rocket");
 
     // --- Real Java projectiles (Stage 3) ---
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
@@ -78,6 +80,8 @@ public final class Rockets {
 
     public static final ResourceLocation GUIDED_ROCKET = ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "guided_rocket");
     public static final ResourceLocation CLUSTER_ROCKET = ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "cluster_rocket");
+    /** Deep Freeze: a freeze burst where it explodes ({@link RocketBehavior#burst}). */
+    public static final ResourceLocation CRYO_ROCKET = ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "cryo_rocket");
 
     public static final List<String> ATTACHMENT_IDS = List.of(
         "rocket_ranging_sight",

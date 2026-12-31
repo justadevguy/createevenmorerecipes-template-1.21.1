@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:deasphalting",
+  "pressure": "pressurised",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:bitumen",
+      "amount": 1000
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:propane",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:deasphalted_oil",
+      "amount": 600
+    },
+    {
+      "id": "createevenmorerecipes:asphaltene",
+      "count": 3
+    }
+  ]
+}

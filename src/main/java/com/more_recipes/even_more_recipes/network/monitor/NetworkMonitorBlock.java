@@ -6,6 +6,12 @@ import com.simibubi.create.AllShapes;
 import com.simibubi.create.foundation.block.IBE;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
+import com.more_recipes.even_more_recipes.supply.control.ControlPackets;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
@@ -48,6 +54,15 @@ public class NetworkMonitorBlock extends HorizontalDirectionalBlock implements I
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return AllShapes.STOCK_TICKER;
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
+                                               BlockHitResult hit) {
+        if (player instanceof ServerPlayer server && level.getBlockEntity(pos) instanceof NetworkMonitorBlockEntity monitor
+            && ControlPackets.mayUse(player, monitor.network()))
+            ControlPackets.openStock(server, monitor.network(), monitor);
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     @Override

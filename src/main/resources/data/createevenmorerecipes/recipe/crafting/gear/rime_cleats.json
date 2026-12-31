@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "L L",
+    "NEN"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
+    "E": {
+      "item": "createevenmorerecipes:everfrost_shard"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:rime_cleats"
+  }
+}

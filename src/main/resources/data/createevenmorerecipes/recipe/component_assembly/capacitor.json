@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:component_assembly",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "create:copper_sheet"
+    },
+    {
+      "item": "create:copper_sheet"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "createevenmorerecipes:copper_wire"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:capacitor",
+      "count": 4
+    }
+  ]
+}

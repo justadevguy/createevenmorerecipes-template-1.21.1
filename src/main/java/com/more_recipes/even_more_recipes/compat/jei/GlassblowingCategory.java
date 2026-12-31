@@ -49,6 +49,7 @@ public class GlassblowingCategory extends CreateRecipeCategory<GlassblowingRecip
             .addTypedRecipes(Glassworks.GLASSBLOWING)
             .catalyst(Glassworks.GLASSWORKS.block()::get)
             .catalyst(Glassworks.COMPRESSED_GLASSWORKS.block()::get)
+            .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines.GLASSWORKS.block()::get)
             .itemIcon(Glassworks.GLASSWORKS.block().get())
             .emptyBackground(178, 100)
             .build(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "glassblowing"), GlassblowingCategory::new);

@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:tyre_shredding",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:small_tyre"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:crumb_rubber"
+    },
+    {
+      "id": "createevenmorerecipes:carbon_black",
+      "chance": 0.25
+    },
+    {
+      "id": "createevenmorerecipes:fuel_oil",
+      "amount": 50
+    }
+  ]
+}

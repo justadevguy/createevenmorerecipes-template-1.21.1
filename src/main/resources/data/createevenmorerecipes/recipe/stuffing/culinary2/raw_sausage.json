@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:stuffing",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ground_pork"
+    },
+    {
+      "item": "createevenmorerecipes:sausage_casing"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:raw_sausage",
+      "count": 3
+    }
+  ]
+}

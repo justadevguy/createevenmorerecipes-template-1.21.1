@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:dish_plating",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dinner_plate"
+    },
+    {
+      "item": "createevenmorerecipes:hash_browns"
+    },
+    {
+      "item": "createevenmorerecipes:bacon"
+    },
+    {
+      "item": "createevenmorerecipes:cheese"
+    },
+    {
+      "item": "createevenmorerecipes:scrambled_eggs"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:loaded_hash"
+    }
+  ]
+}

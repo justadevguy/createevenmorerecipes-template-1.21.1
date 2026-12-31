@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "bites=0": {
+      "model": "createevenmorerecipes:block/chocolate_assortment_box/bites0"
+    },
+    "bites=1": {
+      "model": "createevenmorerecipes:block/chocolate_assortment_box/bites1"
+    },
+    "bites=2": {
+      "model": "createevenmorerecipes:block/chocolate_assortment_box/bites2"
+    },
+    "bites=3": {
+      "model": "createevenmorerecipes:block/chocolate_assortment_box/bites3"
+    },
+    "bites=4": {
+      "model": "createevenmorerecipes:block/chocolate_assortment_box/bites4"
+    },
+    "bites=5": {
+      "model": "createevenmorerecipes:block/chocolate_assortment_box/bites5"
+    },
+    "bites=6": {
+      "model": "createevenmorerecipes:block/chocolate_assortment_box/bites6"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "type": "createevenmorerecipes:net_making",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:netting"
+    },
+    {
+      "item": "createevenmorerecipes:netting"
+    },
+    {
+      "item": "createevenmorerecipes:netting"
+    },
+    {
+      "item": "createevenmorerecipes:netting"
+    },
+    {
+      "item": "createevenmorerecipes:netting"
+    },
+    {
+      "item": "createevenmorerecipes:netting"
+    },
+    {
+      "item": "createevenmorerecipes:tarred_rope"
+    },
+    {
+      "item": "createevenmorerecipes:tarred_rope"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:safety_net"
+    }
+  ],
+  "processing_time": 140
+}

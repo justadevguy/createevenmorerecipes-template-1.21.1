@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:autoclaving",
+  "heat_requirement": "heated",
+  "processing_time": 2400,
+  "ingredients": [
+    {
+      "item": "minecraft:prismarine_shard"
+    },
+    {
+      "item": "minecraft:prismarine_shard"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:silica_sol",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:lab_rough_opal"
+    },
+    {
+      "id": "createevenmorerecipes:flawless_lab_rough_opal",
+      "chance": 0.05
+    }
+  ]
+}

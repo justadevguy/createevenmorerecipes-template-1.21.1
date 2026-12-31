@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/offcut_bin/block"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/offcut_bin/block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/offcut_bin/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/offcut_bin/block",
+      "y": 270
+    }
+  }
+}

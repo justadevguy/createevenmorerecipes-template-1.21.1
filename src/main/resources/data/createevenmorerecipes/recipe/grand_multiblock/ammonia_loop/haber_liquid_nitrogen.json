@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "ammonia_loop",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:liquid_nitrogen",
+      "amount": 2000
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:crude_hydrogen",
+      "amount": 6000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ammonia",
+      "amount": 4000
+    }
+  ],
+  "processing_time": 240,
+  "heat_requirement": "superheated"
+}

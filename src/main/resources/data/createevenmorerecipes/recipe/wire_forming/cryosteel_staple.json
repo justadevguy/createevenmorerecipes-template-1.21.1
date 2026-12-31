@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:wire_forming",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/cryosteel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cryosteel_staple",
+      "count": 36
+    }
+  ]
+}

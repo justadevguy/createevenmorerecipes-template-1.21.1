@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/radiant_heat_wall/block"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "air_separation_plant",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:liquid_air",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:nitrogen",
+      "amount": 760
+    },
+    {
+      "id": "createevenmorerecipes:oxygen",
+      "amount": 210
+    }
+  ],
+  "processing_time": 160,
+  "heat_requirement": "none"
+}

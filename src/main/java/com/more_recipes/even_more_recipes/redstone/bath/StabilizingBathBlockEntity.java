@@ -100,7 +100,7 @@ public class StabilizingBathBlockEntity extends SmartBlockEntity implements IHav
         this(type, pos, blockState, STEEL);
     }
 
-    protected StabilizingBathBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState blockState, Params params) {
+    public StabilizingBathBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState blockState, Params params) {
         super(type, pos, blockState);
         this.params = params;
         setLazyTickRate(20);

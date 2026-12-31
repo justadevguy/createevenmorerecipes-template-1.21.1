@@ -27,6 +27,13 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.mechanics.heater.PipeHeaters.init();
         com.more_recipes.even_more_recipes.fluids.cold.ColdPlates.init();
         com.more_recipes.even_more_recipes.fluids.crude.CrudeWorks.init();
+        com.more_recipes.even_more_recipes.fluids.drilling.DrillingWorks.init();
+        com.more_recipes.even_more_recipes.fluids.recovery.RecoveryWorks.init();
+        com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.init();
+        com.more_recipes.even_more_recipes.fluids.tar.TarWorks.init();
+        com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.init();
+        com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.init();
+        com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.init();
         com.more_recipes.even_more_recipes.fluids.loading.FluidLoadingArms.init();
         com.more_recipes.even_more_recipes.fluids.railtank.RailTanks.init();
         com.more_recipes.even_more_recipes.fluids.pyrolysis.Pyrolysis.init();
@@ -45,6 +52,7 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.evaporation.EvaporationPans.init();
         com.more_recipes.even_more_recipes.fluids.intake.SeawaterIntakes.init();
         com.more_recipes.even_more_recipes.fluids.steelb.SteelB.init();
+        com.more_recipes.even_more_recipes.gasworks.Gasworks.init();
         com.more_recipes.even_more_recipes.fluids.settling.Settling.init(); // F3b
         com.more_recipes.even_more_recipes.fluids.blender.Blender.init();
         com.more_recipes.even_more_recipes.fluids.dip.Dips.init();
@@ -72,6 +80,8 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.utility.FluidUtilities.init();
         com.more_recipes.even_more_recipes.oilworks.OilWorks.init();
         com.more_recipes.even_more_recipes.fluids2.FluidExpansion2.init();
+        com.more_recipes.even_more_recipes.fluids3.FluidExpansion3.init();
+        com.more_recipes.even_more_recipes.fluids4.FluidExpansion4.init();
     }
 
     /** Mod constructor: our own registers (fluids ride on OreProcessing's registers, already bound). */
@@ -82,12 +92,15 @@ public final class FluidExpansion {
         CastIronB.register(modEventBus); // F4b
         com.more_recipes.even_more_recipes.fluids.cold.ColdPlates.register(modEventBus);
         com.more_recipes.even_more_recipes.fluids.crude.CrudeWorks.register(modEventBus);
+        com.more_recipes.even_more_recipes.fluids.drilling.DrillingWorks.register(modEventBus);
+        com.more_recipes.even_more_recipes.fluids.recovery.RecoveryWorks.register(modEventBus);
         com.more_recipes.even_more_recipes.fluids.railtank.RailTanks.register(modEventBus);
         com.more_recipes.even_more_recipes.fluids.pyrolysis.Pyrolysis.register(modEventBus);
         com.more_recipes.even_more_recipes.fluids.reactor.Reactors.register(modEventBus);
         com.more_recipes.even_more_recipes.fluids.horton.HortonSpheres.register(modEventBus);
         com.more_recipes.even_more_recipes.oilworks.OilWorks.register(modEventBus);
         com.more_recipes.even_more_recipes.fluids2.FluidExpansion2.register(modEventBus);
+        com.more_recipes.even_more_recipes.fluids3.FluidExpansion3.register(modEventBus);
     }
 
     /** Common setup, inside {@code enqueueWork}. */
@@ -97,6 +110,13 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.mechanics.FluidMechanics.commonSetup();
         com.more_recipes.even_more_recipes.fluids.cold.ColdPlates.commonSetup();
         com.more_recipes.even_more_recipes.fluids.crude.CrudeWorks.commonSetup();
+        com.more_recipes.even_more_recipes.fluids.drilling.DrillingWorks.commonSetup();
+        com.more_recipes.even_more_recipes.fluids.recovery.RecoveryWorks.commonSetup();
+        com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.commonSetup();
+        com.more_recipes.even_more_recipes.fluids.tar.TarWorks.commonSetup();
+        com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.commonSetup();
+        com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.commonSetup();
+        com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.commonSetup();
         com.more_recipes.even_more_recipes.fluids.railtank.RailTanks.commonSetup();
         com.more_recipes.even_more_recipes.fluids.pyrolysis.Pyrolysis.commonSetup();
         com.more_recipes.even_more_recipes.fluids.sulfur.SulfurBurners.commonSetup();
@@ -110,6 +130,7 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.coil.CondensingCoils.commonSetup();
         com.more_recipes.even_more_recipes.fluids.intake.SeawaterIntakes.commonSetup();
         com.more_recipes.even_more_recipes.fluids.steelb.SteelB.commonSetup();
+        com.more_recipes.even_more_recipes.gasworks.Gasworks.commonSetup();
         com.more_recipes.even_more_recipes.fluids.fuels.ExpansionFuels.commonSetup();
         com.more_recipes.even_more_recipes.fluids.horton.HortonSpheres.commonSetup();
         com.more_recipes.even_more_recipes.fluids.airintake.AirIntakes.commonSetup();
@@ -123,6 +144,8 @@ public final class FluidExpansion {
         FluidUsesDisplaySources.commonSetup();
         com.more_recipes.even_more_recipes.oilworks.OilWorks.commonSetup();
         com.more_recipes.even_more_recipes.fluids2.FluidExpansion2.commonSetup();
+        com.more_recipes.even_more_recipes.fluids3.FluidExpansion3.commonSetup();
+        com.more_recipes.even_more_recipes.fluids4.FluidExpansion4.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -144,6 +167,13 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.mechanics.heater.PipeHeaters.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.cold.ColdPlates.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.crude.CrudeWorks.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.drilling.DrillingWorks.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.recovery.RecoveryWorks.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.tar.TarWorks.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.loading.FluidLoadingArms.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.railtank.RailTanks.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.hose.Hoses.registerCapabilities(event);
@@ -155,6 +185,7 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.evaporation.EvaporationPans.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.intake.SeawaterIntakes.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.steelb.SteelB.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.gasworks.Gasworks.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.settling.Settling.registerCapabilities(event); // F3b
         com.more_recipes.even_more_recipes.fluids.blender.Blender.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.dip.Dips.registerCapabilities(event);
@@ -178,6 +209,8 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.utility.FluidUtilities.registerCapabilities(event);
         com.more_recipes.even_more_recipes.oilworks.OilWorks.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids2.FluidExpansion2.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids3.FluidExpansion3.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids4.FluidExpansion4.registerCapabilities(event);
     }
 
     /** The buckets, for the creative tab. */
@@ -193,6 +226,13 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.loading.FluidLoadingArms.tabItems(items);
         com.more_recipes.even_more_recipes.fluids.railtank.RailTanks.tabItems(items);
         items.addAll(com.more_recipes.even_more_recipes.fluids.crude.CrudeWorks.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.drilling.DrillingWorks.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.recovery.RecoveryWorks.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.tar.TarWorks.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.pyrolysis.Pyrolysis.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.sulfur.SulfurBurners.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.scrubber.Scrubbers.tabItems());
@@ -212,6 +252,7 @@ public final class FluidExpansion {
         items.addAll(com.more_recipes.even_more_recipes.fluids.evaporation.EvaporationPans.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.intake.SeawaterIntakes.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.steelb.SteelB.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.gasworks.Gasworks.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.settling.Settling.tabItems()); // F3b
         items.addAll(com.more_recipes.even_more_recipes.fluids.blender.Blender.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.dip.Dips.tabItems());
@@ -239,6 +280,8 @@ public final class FluidExpansion {
         items.addAll(com.more_recipes.even_more_recipes.fluids.utility.FluidUtilities.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.oilworks.OilWorks.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids2.FluidExpansion2.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids3.FluidExpansion3.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids4.FluidExpansion4.tabItems());
         return items;
     }
 }

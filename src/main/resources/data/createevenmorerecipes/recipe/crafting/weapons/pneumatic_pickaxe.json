@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MMM",
+    " S ",
+    " S "
+  ],
+  "key": {
+    "M": {
+      "item": "createevenmorerecipes:war_drill"
+    },
+    "S": {
+      "item": "createevenmorerecipes:combustion_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:pneumatic_pickaxe"
+  }
+}

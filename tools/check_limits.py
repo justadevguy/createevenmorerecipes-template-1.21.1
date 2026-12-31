@@ -25,10 +25,13 @@ Errors:
   limit-heat      a `heat_requirement` other than "none" on a class that cannot require heat (Create rejects it)
 Warnings:
   limit-unmapped  an own recipe type whose class this check could not find or read (its recipes are not checked)
-ChemRecipe's limits come from its `Kind` enum rows, the six Armory types' from the `ArmoryKind` rows. Not checked: `validate()` rules that read anything but the four counts (params, kind, levels, ...).
+ChemRecipe's limits come from its `Kind` enum rows, the six Armory types' from the `ArmoryKind` rows,
+Industry IV's from the `Industry4Kind` rows, a
+MachineKit machine's from its inline `MachineLayout`. Not checked: `validate()` rules that read anything but the four counts (params, kind, levels, ...).
 """
 
 import re
+from pathlib import Path
 import sys
 
 from _check_common import MOD, cli, own
@@ -64,16 +67,20 @@ METHODS = {"getMaxInputCount": 0, "getMaxOutputCount": 1, "getMaxFluidInputCount
            "canSpecifyDuration": 4, "canRequireHeat": 5}
 METHOD_RE = re.compile(r"(?:protected|public)\s+(?:int|boolean)\s+(%s)\s*\(\s*\)\s*\{\s*return\s+([^;]+?)\s*;\s*\}"
                        % "|".join(METHODS))
+FIELD_RE = re.compile(r"([a-z]\w*)(?:\s*\?\s*(\d+)\s*:\s*(\d+))?")
 CLASS_RE = re.compile(r"\b(?:class|record)\s+(\w+)(?:<[^{]*?>)?(?:\s+extends\s+(\w+))?")
 
 
-def _balanced(text, start):
-    """Index just past the `)` that closes the `(` at text[start]."""
+NESTED_RE = re.compile(r"\b(?:class|record)\s+(\w+)(?:<[^{]*?>)?(?:\([^{]*?\))?(?:\s+extends\s+(\w+))?[^{;]*\{")
+
+
+def _balanced(text, start, opening="(", closing=")"):
+    """Index just past the bracket that closes the one at text[start]."""
     depth = 0
     for i in range(start, len(text)):
-        if text[i] == "(":
+        if text[i] == opening:
             depth += 1
-        elif text[i] == ")":
+        elif text[i] == closing:
             depth -= 1
             if depth == 0:
                 return i + 1
@@ -121,32 +128,86 @@ def _value(text, raw):
     return int(m.group(1)) if m else None
 
 
+def _overrides(text, body):
+    """{method: value, None (unknown) or a field expression (`inputs`, `fluids ? 1 : 0`)} of the limit methods in a class body;
+    constants are looked up in the whole file."""
+    out = {}
+    for name, raw in METHOD_RE.findall(body):
+        value = _value(text, raw)
+        out[name] = raw.strip() if value is None and FIELD_RE.fullmatch(raw.strip()) else value
+    return out
+
+
+def _constructor(body, name):
+    """(parameter names, `super(...)` arguments) of a class's constructor; empty lists when it has none."""
+    m = re.search(r"\b%s\(([^)]*)\)\s*\{\s*super\(([^;]*)\);" % re.escape(name), body)
+    if not m:
+        return [], []
+    return [p.split()[-1] for p in m.group(1).split(",") if p.strip()], [a.strip() for a in m.group(2).split(",")]
+
+
+def _argument(expr, params, args):
+    """The limit a field expression of a base class gets from the subclass's super(...) arguments, or None."""
+    m = FIELD_RE.fullmatch(expr)
+    if m.group(1) not in params or len(params) != len(args):
+        return None
+    raw = args[params.index(m.group(1))]
+    if m.group(2) is not None:
+        return {"true": int(m.group(2)), "false": int(m.group(3))}.get(raw)
+    return _value("", raw)
+
+
 def parse_classes(java_files):
-    """{class name: (parent name or None, {method: value or None}, validate() rules)} of the first class of every Java file."""
-    classes = {}
+    """{class name: (parent name or None, {method: value or None}, validate() rules)} of the first class of every Java file and of
+    the classes nested in it, under `MeatRecipes.Griddling` and, when no other class has it, the short name. The 4th value holds
+    what limits_of needs for a base class that takes its limits as constructor arguments: (constructor parameters, super(...) arguments)."""
+    classes, nested = {}, {}
     for text in java_files.values():
         text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)       # comments say "class" too
         text = re.sub(r"(?m)^\s*//.*$", "", text)
         m = CLASS_RE.search(text)
         if not m:
             continue
-        overrides = {name: _value(text, raw) for name, raw in METHOD_RE.findall(text)}
-        classes[m.group(1)] = (m.group(2), overrides, rules_of(text))
+        outer = text
+        for n in reversed(list(NESTED_RE.finditer(text, m.end())) if "ProcessingRecipeParams" in text else []):  # innermost / last first, so the cuts keep the offsets valid
+            end = _balanced(outer, n.end() - 1, "{", "}")
+            if end < 0:
+                continue
+            body = outer[n.start():end]
+            outer = outer[:n.start()] + outer[end:]
+            nested.setdefault(n.group(1), []).append((m.group(1), n.group(2), body, text))
+        classes[m.group(1)] = (m.group(2), _overrides(text, outer), rules_of(outer), _constructor(outer, m.group(1)))
+    for name, found in nested.items():
+        for owner, parent, body, text in found:
+            if any(o == owner for o, *_ in nested.get(parent, ())):
+                parent = "%s.%s" % (owner, parent)  # the base class of the same file, not another file's `Base`
+            entry = (parent, _overrides(text, body), rules_of(body), _constructor(body, name))
+            classes["%s.%s" % (owner, name)] = entry
+            if len(found) == 1:
+                classes.setdefault(name, entry)
     return classes
 
 
-def limits_of(classes, name, seen=()):
+def limits_of(classes, name):
+    """The six limits of a class; None in place of one the source does not spell out. None when it is no processing recipe."""
+    found = _inherited_limits(classes, name)
+    return found and [None if isinstance(v, str) else v for v in found]
+
+
+def _inherited_limits(classes, name, seen=()):
     """The six limits of a class, following `extends`; None when the chain does not end in a known processing recipe."""
     if name in CREATE_BASES:
         return list(CREATE_BASES[name])
     if name not in classes or name in seen:
         return None
-    parent, overrides, _rules = classes[name]
+    parent, overrides, _rules, (_params, args) = classes[name]
     if parent is None:
         return None
-    inherited = limits_of(classes, parent, seen + (name,))
+    inherited = _inherited_limits(classes, parent, seen + (name,))
     if inherited is None:
         return None
+    params = classes[parent][3][0] if parent in classes else []
+    inherited = [_argument(v, params, args) if isinstance(v, str) else v for v in inherited]
     for method, index in METHODS.items():
         if method in overrides:
             inherited[index] = overrides[method]
@@ -184,6 +245,30 @@ def armory_kinds(java_files, classes):
     return kinds
 
 
+INDUSTRY4_ROW_RE = re.compile(r'[A-Z][A-Z_0-9]*\(\s*"\w+"\s*,\s*"(\w+)"\s*,\s*\d+\s*,\s*\d+\s*,\s*(\d+)\s*,\s*\d+\s*,\s*[\d.]+\s*,\s*(true|false)\s*,')
+
+
+def industry4_kinds(java_files, classes):
+    """{recipe type name: limits} of Industry4Kind rows: KIND("id", "recipe name", in slots, out slots, tank mB, runs, stress, heated, ...).
+    All share Industry4Recipe: one fluid input when the row has a tank, heat only when it is heated."""
+    text = next((t for path, t in java_files.items() if path.endswith("/Industry4Kind.java")), "")
+    base = limits_of(classes, "Industry4Recipe")
+    if base is None:
+        return {}
+    return {m.group(1): base[:2] + [1 if int(m.group(2)) > 0 else 0] + base[3:4] + [base[4], m.group(3) == "true"]
+            for m in INDUSTRY4_ROW_RE.finditer(text)}
+
+
+def limited_types(java_text):
+    """{recipe type name: limits} of `WorkshopRecipeType.create("name", RecipeLimits.items(a, b).withFluids(c, d).withHeat())`."""
+    out = {}
+    for m in re.finditer(r'\bcreate\(\s*"([a-z0-9_]+)"\s*,\s*RecipeLimits\s*\.items\(\s*(\d+)\s*,\s*(\d+)\s*\)([^;]*);', java_text):
+        fluids = re.search(r"\.withFluids\(\s*(\d+)\s*,\s*(\d+)", m.group(4))
+        out[m.group(1)] = [int(m.group(2)), int(m.group(3)), *(map(int, fluids.groups()) if fluids else (0, 0)), True,
+                           ".withHeat(" in m.group(4)]
+    return out
+
+
 def index_java(java_text):
     """(string literal -> end positions in the text, [(ENUM CONSTANT, class)] of `NAME(X::new)` constants), built once."""
     literals = {}
@@ -197,7 +282,7 @@ def rules_for(classes, name, seen=()):
     """The validate() rules of a class and its parents."""
     if name not in classes or name in seen:
         return []
-    parent, _overrides, rules = classes[name]
+    parent, _limits, rules, _ctor = classes[name]
     return list(rules) + (rules_for(classes, parent, seen + (name,)) if parent else [])
 
 
@@ -212,8 +297,10 @@ def registered_class(java_text, index, classes, type_name):
     literals, enums = index
     for end in literals.get(type_name, ()):
         statement = java_text[end:end + 400].split(";", 1)[0]
-        for pattern in (r"(\w+)(?:\.Serializer)?::new", r"new\s+(\w+)\.Serializer\b", r"->\s*new\s+(\w+)\s*\("):
-            found += [f.group(1) for f in re.finditer(pattern, statement) if f.group(1) in classes]
+        for pattern in (r"((?:\w+\.)*\w+)::new", r"new\s+(\w+)\.Serializer\b", r"->\s*new\s+(\w+)\s*\("):
+            for f in re.finditer(pattern, statement):
+                full = f.group(1).removesuffix(".Serializer")
+                found += [n for n in (full, full.split(".")[-1]) if n in classes][:1]
     for constant, name in enums:
         if constant.lower() == type_name and name in classes:
             found.append(name)
@@ -234,9 +321,15 @@ def run(ctx):
     java = ctx.java_text()
     kinds = chem_kinds(ctx.java_files())
     armory = armory_kinds(ctx.java_files(), classes)
+    industry4 = industry4_kinds(ctx.java_files(), classes)
     index = index_java(java)
+    kit = {kind: limits for _id, kind, limits, _path in ctx.kit_machines()}
+    limited = limited_types(java)
     unmapped = {}
     resolved = {}
+
+    made = Path(__file__).resolve().parents[1] / "src/main/java/com/more_recipes/even_more_recipes/benchkit/GeneratedBenches.java"
+    benches = set(re.findall(r'BenchKit\.bench\("(\w+)"', made.read_text(encoding="utf-8")))
 
     def resolve(rtype, path):
         """(limits, who, rules) of a recipe type, or None when it has no limits to check."""
@@ -249,6 +342,14 @@ def run(ctx):
                 resolved[rtype] = (list(kinds[own(rtype)]), "ChemRecipe.Kind", rules_for(classes, "ChemRecipe"))
             elif own(rtype) in armory:
                 resolved[rtype] = (list(armory[own(rtype)]), "ArmoryRecipe", rules_for(classes, "ArmoryRecipe"))
+            elif own(rtype) in industry4:
+                resolved[rtype] = (list(industry4[own(rtype)]), "Industry4Recipe", rules_for(classes, "Industry4Recipe"))
+            elif own(rtype) in benches:  # BenchKit: RecipeLimits.items(4 slots, 4)
+                resolved[rtype] = ([4, 4, 0, 0, False, False], "BenchKit", [])
+            elif own(rtype) in limited:
+                resolved[rtype] = (limited[own(rtype)], "RecipeLimits", [])
+            elif kit.get(own(rtype)):
+                resolved[rtype] = (list(kit[own(rtype)][:4]) + [True, kit[own(rtype)][4]], "KitRecipe", [])
             else:
                 cls, found = registered_class(java, index, classes, own(rtype))
                 resolved[rtype] = (found, cls, rules_for(classes, cls) if cls else [])

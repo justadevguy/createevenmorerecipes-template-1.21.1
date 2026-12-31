@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:baking",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:pie_crust"
+    },
+    {
+      "item": "minecraft:cooked_chicken"
+    },
+    {
+      "item": "createevenmorerecipes:onion"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:chicken_pot_pie"
+    }
+  ]
+}

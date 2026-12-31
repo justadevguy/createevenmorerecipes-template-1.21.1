@@ -1,0 +1,113 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:check_valve"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.components.fluid_set.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.components.fluid_set.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "check_valve": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:check_valve"
+          }
+        ]
+      }
+    },
+    "diaphragm": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:diaphragm"
+          }
+        ]
+      }
+    },
+    "nozzle_tip": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:nozzle_tip"
+          }
+        ]
+      }
+    },
+    "impeller": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:impeller"
+          }
+        ]
+      }
+    },
+    "filter_element": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:filter_element"
+          }
+        ]
+      }
+    },
+    "heating_element": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:heating_element"
+          }
+        ]
+      }
+    },
+    "pressure_sensor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pressure_sensor"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "check_valve"
+    ],
+    [
+      "diaphragm"
+    ],
+    [
+      "nozzle_tip"
+    ],
+    [
+      "impeller"
+    ],
+    [
+      "filter_element"
+    ],
+    [
+      "heating_element"
+    ],
+    [
+      "pressure_sensor"
+    ]
+  ],
+  "parent": "createevenmorerecipes:components/vacuum_sealer"
+}

@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createevenmorerecipes:block/frontier2/bunting_x"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/frontier2/bunting_x",
+      "y": 90
+    }
+  }
+}

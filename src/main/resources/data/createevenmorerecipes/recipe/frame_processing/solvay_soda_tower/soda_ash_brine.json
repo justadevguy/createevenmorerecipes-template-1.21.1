@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "solvay_soda_tower",
+  "processing_time": 300,
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:ammonia",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:soda_ash",
+      "count": 4
+    },
+    {
+      "id": "createevenmorerecipes:ammonia",
+      "amount": 400
+    }
+  ]
+}

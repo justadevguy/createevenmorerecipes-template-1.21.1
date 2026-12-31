@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/belt_funnel/block_pushing",
+  "textures": {
+    "base": "createevenmorerecipes:block/transport/armour_steel_funnel",
+    "block": "createevenmorerecipes:block/transport/armour_steel_funnel",
+    "direction": "createevenmorerecipes:block/transport/armour_steel_funnel_push",
+    "particle": "createevenmorerecipes:block/transport/armour_steel_funnel",
+    "redstone": "create:block/funnel/brass_funnel_unpowered"
+  }
+}

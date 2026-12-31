@@ -1,0 +1,32 @@
+{
+  "parent": "createevenmorerecipes:deepfreeze/chilled_mechanism",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cryo_grenade"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.cryo_grenade.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.cryo_grenade.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_cryo_grenade": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:cryo_grenade"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

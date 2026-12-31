@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:steamer"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.steamer.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.steamer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "steamer": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:steamer"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "steamer"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/tortilla_press"
+}

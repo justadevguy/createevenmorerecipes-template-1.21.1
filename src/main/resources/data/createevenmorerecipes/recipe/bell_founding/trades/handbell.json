@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:bell_founding",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    {
+      "item": "createevenmorerecipes:leather_strap"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:handbell"
+    }
+  ],
+  "processing_time": 100
+}

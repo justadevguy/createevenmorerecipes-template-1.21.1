@@ -1,0 +1,14 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:withered_tea_leaves"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:matcha_powder"
+    }
+  ],
+  "processing_time": 100
+}

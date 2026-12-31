@@ -148,7 +148,7 @@ public class PowerScenes {
             .attachKeyFrame()
             .placeNearTarget()
             .pointAt(util.vector().topOf(wheelPos))
-            .text("Small walkers like Chickens and Rabbits give the wheel 64 su of stress capacity at 16 RPM.");
+            .text("Small walkers like Chickens and Rabbits give the wheel 512 su of stress capacity at 16 RPM.");
         SceneKit.keepWalking(scene, chicken, 80);
         scene.world().modifyEntity(chicken, Entity::discard);
         scene.world().setKineticSpeed(line, 0);
@@ -161,7 +161,7 @@ public class PowerScenes {
             .attachKeyFrame()
             .placeNearTarget()
             .pointAt(util.vector().topOf(wheelPos))
-            .text("Pigs, Sheep, Villagers and Players are medium: 256 su. A player only counts while moving.");
+            .text("Pigs, Sheep, Villagers and Players are medium: 2,048 su. A player only counts while moving.");
         SceneKit.keepWalking(scene, pig, 80);
         scene.world().modifyEntity(pig, Entity::discard);
         scene.world().setKineticSpeed(line, 0);
@@ -175,7 +175,7 @@ public class PowerScenes {
             .placeNearTarget()
             .colored(PonderPalette.GREEN)
             .pointAt(util.vector().topOf(wheelPos))
-            .text("Cows and Horses are large and give 512 su. The bigger the walker, the more it can drive.");
+            .text("Cows and Horses are large and give 4,096 su. The bigger the walker, the more it can drive.");
         SceneKit.keepWalking(scene, cow, 90);
         scene.world().modifyEntity(cow, Entity::discard);
         scene.world().setKineticSpeed(line, 0);

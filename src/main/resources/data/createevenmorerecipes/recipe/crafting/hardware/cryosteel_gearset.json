@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "BHB",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "item": "createevenmorerecipes:cryo_treated_gear"
+    },
+    "B": {
+      "tag": "createevenmorerecipes:gated/bolts/cryosteel"
+    },
+    "H": {
+      "item": "createevenmorerecipes:carbon_steel_gearset"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:cryosteel_gearset"
+  }
+}

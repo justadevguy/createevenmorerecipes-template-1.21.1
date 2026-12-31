@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:cold_heading",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "tag": "c:ingots/brass"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:brass_hex_nut",
+      "count": 21
+    }
+  ]
+}

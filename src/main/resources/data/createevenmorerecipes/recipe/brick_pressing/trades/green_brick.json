@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:brick_pressing",
+  "ingredients": [
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:green_brick",
+      "count": 4
+    }
+  ],
+  "processing_time": 60
+}

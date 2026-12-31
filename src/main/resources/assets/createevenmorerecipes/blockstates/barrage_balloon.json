@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "on=false": {
+      "model": "createevenmorerecipes:block/barrage_balloon"
+    },
+    "on=true": {
+      "model": "createevenmorerecipes:block/barrage_balloon"
+    }
+  }
+}

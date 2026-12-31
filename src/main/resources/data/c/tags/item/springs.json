@@ -17,6 +17,15 @@
     "#c:springs/titanium_carbide",
     "#c:springs/ductile_iron",
     "#c:springs/gunmetal",
-    "#c:springs/stainless_steel"
+    "#c:springs/stainless_steel",
+    "#c:springs/carbon_steel",
+    "#c:springs/fortified_steel",
+    "#c:springs/cryosteel",
+    "#c:springs/electrical_steel",
+    "#c:springs/weathering_steel",
+    "#c:springs/armour_steel",
+    "#c:springs/white_iron",
+    "#c:springs/silal",
+    "#c:springs/dreadite"
   ]
 }

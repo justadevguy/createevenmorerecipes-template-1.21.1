@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "A  ",
+    "AA ",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "createevenmorerecipes:wattle_and_daub"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:wattle_and_daub_stairs"
+  }
+}

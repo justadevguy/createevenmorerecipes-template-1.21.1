@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "processing_time": 4,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/carbon_steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:carbon_steel_gear"
+    }
+  ]
+}

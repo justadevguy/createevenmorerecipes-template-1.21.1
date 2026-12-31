@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:horners_bench"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.horners_bench.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.horners_bench.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "horners_bench": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:horners_bench"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "horners_bench"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

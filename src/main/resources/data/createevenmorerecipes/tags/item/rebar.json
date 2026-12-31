@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "#createevenmorerecipes:gated/rods/steel",
+    "createevenmorerecipes:rebar"
+  ]
+}

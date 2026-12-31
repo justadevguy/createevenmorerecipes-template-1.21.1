@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:straw"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.straw.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.straw.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "straw": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:straw"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "straw"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/thresher"
+}

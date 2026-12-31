@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:blister_steel_bar"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry4.blister.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry4.blister.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:blister_steel_bar"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:industry4/degassed"
+}

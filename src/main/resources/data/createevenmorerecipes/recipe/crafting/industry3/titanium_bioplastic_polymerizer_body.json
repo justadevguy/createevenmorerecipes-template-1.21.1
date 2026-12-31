@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:bioplastic_polymerizer_body"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_sheet_block"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:titanium_bioplastic_polymerizer_body",
+    "count": 1
+  }
+}

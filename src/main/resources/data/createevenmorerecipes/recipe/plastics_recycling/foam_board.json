@@ -1,0 +1,35 @@
+{
+  "type": "createevenmorerecipes:plastics_recycling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:foam_board"
+    },
+    {
+      "item": "createevenmorerecipes:foam_board"
+    },
+    {
+      "item": "createevenmorerecipes:foam_board"
+    },
+    {
+      "item": "createevenmorerecipes:foam_board"
+    },
+    {
+      "item": "createevenmorerecipes:foam_board"
+    },
+    {
+      "item": "createevenmorerecipes:foam_board"
+    },
+    {
+      "item": "createevenmorerecipes:foam_board"
+    },
+    {
+      "item": "createevenmorerecipes:foam_board"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:plastic_regrind"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:white_painted_plaster"
+    },
+    {
+      "item": "createevenmorerecipes:white_painted_plaster"
+    },
+    {
+      "item": "createevenmorerecipes:veneer"
+    },
+    {
+      "item": "createevenmorerecipes:veneer"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:timber_frame",
+    "count": 4
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "dye_vat",
+  "processing_time": 200,
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "minecraft:white_wool"
+    },
+    {
+      "item": "minecraft:white_wool"
+    },
+    {
+      "item": "minecraft:white_wool"
+    },
+    {
+      "item": "minecraft:white_wool"
+    },
+    {
+      "item": "minecraft:white_wool"
+    },
+    {
+      "item": "minecraft:white_wool"
+    },
+    {
+      "item": "minecraft:white_wool"
+    },
+    {
+      "item": "minecraft:white_wool"
+    },
+    {
+      "item": "minecraft:cyan_dye"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:mordant",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:cyan_wool",
+      "count": 8
+    }
+  ]
+}

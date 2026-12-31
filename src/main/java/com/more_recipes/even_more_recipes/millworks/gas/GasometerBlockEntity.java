@@ -10,6 +10,7 @@ import com.simibubi.create.foundation.blockEntity.IMultiBlockEntityContainer;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 
+import com.more_recipes.even_more_recipes.util.ControllerLookup;
 import net.createmod.catnip.nbt.NBTHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -143,15 +144,9 @@ public class GasometerBlockEntity extends SmartBlockEntity implements IMultiBloc
         return controller == null || worldPosition.equals(controller);
     }
 
-    @SuppressWarnings("unchecked")
     @Override
     public GasometerBlockEntity getControllerBE() {
-        if (isController())
-            return this;
-        if (level == null)
-            return null;
-        BlockEntity be = level.getBlockEntity(controller);
-        return be instanceof GasometerBlockEntity g ? g : null;
+        return ControllerLookup.of(this, isController(), controller, GasometerBlockEntity.class);
     }
 
     @Override

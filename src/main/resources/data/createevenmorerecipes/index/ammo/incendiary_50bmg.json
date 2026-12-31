@@ -1,0 +1,7 @@
+{
+  "name": "createevenmorerecipes.ammo.incendiary_50bmg.name",
+  "display": "createevenmorerecipes:incendiary_50bmg_display",
+  "stack_size": 30,
+  "tooltip": "createevenmorerecipes.ammo.round.incendiary.desc",
+  "sort": 301
+}

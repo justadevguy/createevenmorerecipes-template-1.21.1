@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:phosphating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:phosphoric_acid",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:phosphated_steel_plate"
+    }
+  ]
+}

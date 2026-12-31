@@ -119,7 +119,8 @@ public final class Pharmacy {
 
     /** Every block entity type with a shaft on top (for the renderers and visuals). */
     public static List<BlockEntityType<? extends KettleBlockEntity>> shaftTypes() {
-        return List.of(REACTOR_BE.get(), COMPRESSED_REACTOR_BE.get(), PARALLEL.masterType().get(), ROUTED.masterType().get());
+        return List.of(REACTOR_BE.get(), COMPRESSED_REACTOR_BE.get(), com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.PHARMACY_REACTOR.type().get(),
+            PARALLEL.masterType().get(), ROUTED.masterType().get());
     }
 
     public static List<ItemStack> tabItems() {

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "SMS",
+    " C "
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:tar_still"
+    },
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "M": {
+      "item": "createevenmorerecipes:parallel_mechanism"
+    },
+    "C": {
+      "item": "createevenmorerecipes:cast_iron_sheet_block"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:parallel_tar_still"
+  }
+}

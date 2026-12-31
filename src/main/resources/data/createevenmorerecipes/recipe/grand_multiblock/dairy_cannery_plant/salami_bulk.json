@@ -1,0 +1,41 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "dairy_cannery_plant",
+  "ingredients": [
+    {
+      "item": "minecraft:porkchop"
+    },
+    {
+      "item": "minecraft:porkchop"
+    },
+    {
+      "item": "minecraft:porkchop"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "item": "createevenmorerecipes:black_pepper"
+    },
+    {
+      "item": "createevenmorerecipes:black_pepper"
+    },
+    {
+      "item": "createevenmorerecipes:black_pepper"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:salami",
+      "count": 6
+    }
+  ],
+  "processing_time": 1200,
+  "heat_requirement": "none"
+}

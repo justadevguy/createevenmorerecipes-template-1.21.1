@@ -2,6 +2,7 @@
 """Checks this mod's tag files (data/createevenmorerecipes/tags/{item,block,fluid}/) and the hand-listed advancement tags.
 
 Usage (repo root, standard library only):  python3 tools/check_tags.py [--only s] [--changed] [--no-warn]
+       python3 tools/check_tags.py --fix    adds missing items to the advancement tags (ore_dusts, crystals, ...)
 
 Errors:
   tag-entry     an own-namespace entry that does not exist (item: item model or blockstate; block: blockstate; fluid:
@@ -18,7 +19,7 @@ Warnings:
 import re
 import sys
 
-from _check_common import DATA, MOD, cli, own
+from _check_common import ASSETS, DATA, MOD, cli, own
 
 NAME = "check_tags"
 PREFIXES = ("tag-",)  # finding ids this check emits (stale-allowlist detection)
@@ -105,13 +106,19 @@ def run(ctx):
             done.add(node)
 
     # Advancement tags are hand-listed: every refinery item must be in one.
-    tag_values = {t: set(entries(ctx, DATA / "tags/item" / (t + ".json"))) for _, tags in COVERAGE for t in tags
-                  if (DATA / "tags/item" / (t + ".json")).exists()}
+    values = {t: set(entries(ctx, DATA / "tags/item" / (t + ".json"))) for _, tags in COVERAGE for t in tags
+              if (DATA / "tags/item" / (t + ".json")).exists()}
+    for item, tags in missing(ctx.item_models(), values):
+        ctx.error("tag-coverage", "%s is in none of the tags %s (python3 tools/check_tags.py --fix)" % (item, ", ".join(tags)),
+                  file=DATA / "tags/item" / (tags[0] + ".json"))
+
+
+def missing(models, values):
+    """(item, tags that may hold it) of every refinery item in none of them."""
     # The line's materials: every `<x>_ore_dust` item, every alloy crystal, every `rough_<gem>` item.
-    models = ctx.item_models()
     materials = {m.group(1) for i in models for m in [re.fullmatch(r"(\w+)_ore_dust", i)] if m}
     materials |= {m.group(1) for i in models for m in [re.fullmatch(r"(\w+)_crystal", i)]
-                  if m and "%s:%s" % (MOD, i) in tag_values.get("alloy_crystals", set())}
+                  if m and "%s:%s" % (MOD, i) in values.get("alloy_crystals", set())}
     materials |= {m.group(1) for i in models for m in [re.fullmatch(r"rough_(\w+)", i)] if m}
     for item in sorted(models):
         if item in COVERAGE_SKIP:
@@ -121,12 +128,26 @@ def run(ctx):
             if m:
                 if m.group(1) not in materials:
                     break  # a crystal / concentrate of something outside the metal and gem line (tuning crystals, ...)
-                holders = [t for t in tags if "%s:%s" % (MOD, item) in tag_values.get(t, set())]
-                if not holders:
-                    ctx.error("tag-coverage", "%s is in none of the tags %s (update the hand-listed tag)" % (item, ", ".join(tags)),
-                              file=DATA / "tags/item" / (tags[0] + ".json"))
+                if not any("%s:%s" % (MOD, item) in values.get(t, set()) for t in tags):
+                    yield item, tags
                 break
 
 
+def fix():
+    """Adds every missing item to its advancement tag: alloy and gem forms to the second tag of their pair."""
+    import json
+    import tag_add
+    from check_progression import ALLOYS
+    models = {p.stem for p in (ASSETS / "models/item").glob("*.json")}
+    paths = {t: DATA / "tags/item" / (t + ".json") for _, tags in COVERAGE for t in tags}
+    values = {t: set(json.loads(p.read_text())["values"]) for t, p in paths.items() if p.exists()}
+    for item, tags in list(missing(models, values)):
+        material = re.sub(r"_(crystal|concentrate)$", "", item)
+        second = len(tags) > 1 and (material in ALLOYS or "rough_" + material in models)
+        tag_add.main([str(paths[tags[second]]), "%s:%s" % (MOD, item)])
+
+
 if __name__ == "__main__":
+    if "--fix" in sys.argv:
+        sys.exit(fix())
     sys.exit(cli(NAME, run))

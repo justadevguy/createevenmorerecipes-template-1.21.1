@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:confectionery",
+  "heat_requirement": "heated",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "minecraft:honey_bottle"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:gummy_bears",
+      "count": 4
+    },
+    {
+      "id": "minecraft:glass_bottle"
+    }
+  ]
+}

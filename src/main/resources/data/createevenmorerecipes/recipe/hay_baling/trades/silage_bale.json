@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:hay_baling",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:silage"
+    },
+    {
+      "item": "createevenmorerecipes:silage"
+    },
+    {
+      "item": "createevenmorerecipes:silage"
+    },
+    {
+      "item": "createevenmorerecipes:silage"
+    },
+    {
+      "item": "createevenmorerecipes:silage"
+    },
+    {
+      "item": "createevenmorerecipes:silage"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:silage_bale"
+    }
+  ],
+  "processing_time": 80
+}

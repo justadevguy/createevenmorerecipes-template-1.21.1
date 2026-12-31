@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:gear_shaping",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/bronze"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bronze_sprocket",
+      "count": 7
+    }
+  ]
+}

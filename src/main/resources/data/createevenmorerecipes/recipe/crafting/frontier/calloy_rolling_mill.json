@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "R R",
+    "GCG",
+    "SMS"
+  ],
+  "key": {
+    "R": {"tag": "createevenmorerecipes:gated/rods/calloy"},
+    "G": {"tag": "createevenmorerecipes:gated/gears/calloy"},
+    "C": {"item": "createevenmorerecipes:calloy_casing"},
+    "S": {"tag": "createevenmorerecipes:gated/plates/calloy"},
+    "M": {"item": "createevenmorerecipes:calloy_mechanism"}
+  },
+  "result": {"count": 1, "id": "createevenmorerecipes:calloy_rolling_mill"}
+}

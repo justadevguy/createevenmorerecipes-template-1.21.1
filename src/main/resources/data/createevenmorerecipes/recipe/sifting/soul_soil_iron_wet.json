@@ -27,6 +27,10 @@
       "chance": 0.05
     },
     {
+      "id": "createevenmorerecipes:raptor_bone",
+      "chance": 0.002
+    },
+    {
       "id": "minecraft:gold_nugget",
       "chance": 0.06
     }

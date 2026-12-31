@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PTP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "createevenmorerecipes:ptfe_fluid_pipe"
+    },
+    "T": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    }
+  },
+  "result": {
+    "count": 8,
+    "id": "createevenmorerecipes:compressed_ptfe_fluid_pipe"
+  }
+}

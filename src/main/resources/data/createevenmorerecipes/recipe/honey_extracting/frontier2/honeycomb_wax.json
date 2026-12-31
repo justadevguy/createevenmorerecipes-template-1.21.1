@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:honey_extracting",
+  "ingredients": [
+    {
+      "item": "minecraft:honeycomb"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:molten_beeswax",
+      "amount": 150
+    }
+  ],
+  "processing_time": 80
+}

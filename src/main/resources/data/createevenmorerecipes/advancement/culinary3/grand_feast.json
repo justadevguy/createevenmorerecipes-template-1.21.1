@@ -1,0 +1,115 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:whole_roast"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary3.grand_feast.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary3.grand_feast.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:culinary3/full_house",
+  "criteria": {
+    "whole_roast": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:whole_roast"
+            ]
+          }
+        ]
+      }
+    },
+    "taco_platter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:taco_platter"
+            ]
+          }
+        ]
+      }
+    },
+    "charcuterie_board": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:charcuterie_board"
+            ]
+          }
+        ]
+      }
+    },
+    "lasagna_tray": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:lasagna_tray"
+            ]
+          }
+        ]
+      }
+    },
+    "seafood_tower": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:seafood_tower"
+            ]
+          }
+        ]
+      }
+    },
+    "barbecue_spread": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:barbecue_spread"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "whole_roast"
+    ],
+    [
+      "taco_platter"
+    ],
+    [
+      "charcuterie_board"
+    ],
+    [
+      "lasagna_tray"
+    ],
+    [
+      "seafood_tower"
+    ],
+    [
+      "barbecue_spread"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

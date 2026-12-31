@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:planing",
+  "ingredients": [
+    {
+      "tag": "minecraft:planks"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:veneer",
+      "count": 4
+    },
+    {
+      "id": "createevenmorerecipes:wood_chips"
+    }
+  ],
+  "processing_time": 60
+}

@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:white_iron_ball_mill"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.white_iron_ball_mill.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.white_iron_ball_mill.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:white_iron_ball_mill"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "parent": "createevenmorerecipes:steel_variants/white_iron"
+}

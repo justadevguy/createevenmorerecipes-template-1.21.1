@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:chilling",
+  "cold": "cryogenic",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:argon",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:liquid_argon",
+      "amount": 400
+    }
+  ],
+  "processing_time": 240
+}

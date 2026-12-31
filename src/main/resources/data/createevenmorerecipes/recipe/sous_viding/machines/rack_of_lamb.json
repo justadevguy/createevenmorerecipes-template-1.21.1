@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:sous_viding",
+  "heat_requirement": "heated",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "minecraft:mutton"
+    },
+    {
+      "item": "createevenmorerecipes:rosemary"
+    },
+    {
+      "item": "createevenmorerecipes:garlic"
+    },
+    {
+      "item": "createevenmorerecipes:black_pepper"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rack_of_lamb"
+    }
+  ]
+}

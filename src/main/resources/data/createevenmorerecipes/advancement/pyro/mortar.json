@@ -1,0 +1,48 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:mortar_tube"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.mortar.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.mortar.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "mortar_tube": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:mortar_tube"
+          }
+        ]
+      }
+    },
+    "mortar_rack": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:mortar_rack"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "mortar_tube",
+      "mortar_rack"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/aerial_shell"
+}

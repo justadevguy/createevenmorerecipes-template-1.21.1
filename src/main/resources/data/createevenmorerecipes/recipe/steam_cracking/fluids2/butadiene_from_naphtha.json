@@ -9,7 +9,7 @@
     },
     {
       "type": "neoforge:single",
-      "fluid": "minecraft:water",
+      "fluid": "createevenmorerecipes:distilled_water",
       "amount": 250
     }
   ],

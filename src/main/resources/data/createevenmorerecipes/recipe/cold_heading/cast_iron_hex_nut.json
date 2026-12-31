@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:cold_heading",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/cast_iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cast_iron_hex_nut",
+      "count": 21
+    }
+  ]
+}

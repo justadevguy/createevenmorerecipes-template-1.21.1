@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CC",
+    "CC"
+  ],
+  "key": {
+    "C": {
+      "item": "createevenmorerecipes:weathering_cladding_sheet"
+    }
+  },
+  "result": {
+    "count": 8,
+    "id": "createevenmorerecipes:weathering_steel_sheeting"
+  }
+}

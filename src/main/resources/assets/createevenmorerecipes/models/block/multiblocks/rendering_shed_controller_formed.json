@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "createevenmorerecipes:block/multiblocks/tannery_wall",
+    "front": "createevenmorerecipes:block/multiblocks/rendering_shed_controller_formed",
+    "side": "createevenmorerecipes:block/multiblocks/tannery_wall"
+  }
+}

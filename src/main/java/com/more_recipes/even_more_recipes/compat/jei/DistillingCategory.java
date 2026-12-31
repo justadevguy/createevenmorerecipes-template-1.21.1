@@ -71,6 +71,7 @@ public class DistillingCategory extends CreateRecipeCategory<DistillingRecipe> {
             .catalyst(com.more_recipes.even_more_recipes.industry.distillation.compressed.CompressedDistillation.SEGMENT::get)
             .catalyst(com.more_recipes.even_more_recipes.fluids.cold.ColdPlates.COLD_PLATE::get)
             .catalyst(com.more_recipes.even_more_recipes.oilworks.vacuum.Vacuums.SEGMENT::get)
+            .catalyst(com.more_recipes.even_more_recipes.gasworks.Gasworks.BRONZE_BOOSTER::get)
             .itemIcon(Distillation.COLUMN.get())
             .emptyBackground(WIDTH, HEAT_Y + 23)
             .build(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "distilling"), DistillingCategory::new);
@@ -149,6 +150,9 @@ public class DistillingCategory extends CreateRecipeCategory<DistillingRecipe> {
         if (recipe.vacuum())
             graphics.drawString(font, Component.translatable("createevenmorerecipes.recipe.distilling.vacuum"),
                 VACUUM_X + 20, HEAT_Y + 6, VACUUM_COLOR, false);
+        if (recipe.pressure() != com.more_recipes.even_more_recipes.gasworks.pressure.PressureLevel.NONE)
+            graphics.drawWordWrap(font, Component.translatable("createevenmorerecipes.recipe.pressure",
+                Component.translatable("createevenmorerecipes.pressure." + recipe.pressure().key())), 4, 44, 54, 0x2A7FB0);
         HeatCondition heat = recipe.heat();
         (heat == HeatCondition.NONE ? AllGuiTextures.JEI_NO_HEAT_BAR : AllGuiTextures.JEI_HEAT_BAR).render(graphics, 4, HEAT_Y);
         if (recipe.isCold()) {

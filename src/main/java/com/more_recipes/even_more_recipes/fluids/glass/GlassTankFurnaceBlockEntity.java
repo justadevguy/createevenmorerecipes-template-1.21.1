@@ -6,6 +6,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander;
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveHeat;
+import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
@@ -47,7 +48,7 @@ public class GlassTankFurnaceBlockEntity extends SmartBlockEntity implements IHa
 
     public final ItemStackHandler inputInv;
     public final FluidTank tank;
-    private final IFluidHandler fluidHandler = new DrainOnly();
+    private final IFluidHandler fluidHandler;
     private final IItemHandler itemHandler = new FurnaceItems();
     /** Client: the fill of the tank, smoothed. */
     public final LerpedFloat fluidLevel = LerpedFloat.linear().startWithValue(0);
@@ -88,6 +89,7 @@ public class GlassTankFurnaceBlockEntity extends SmartBlockEntity implements IHa
                 setChanged();
             }
         };
+        fluidHandler = OneTankFluidHandler.drainOnly(tank);
     }
 
     @Override
@@ -384,43 +386,6 @@ public class GlassTankFurnaceBlockEntity extends SmartBlockEntity implements IHa
 
     // ---- Capabilities -----------------------------------------------------------------------------------------
 
-    /** Pipes only take Molten Glass out: nothing fills the tank. */
-    private class DrainOnly implements IFluidHandler {
-        @Override
-        public int getTanks() {
-            return 1;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int t) {
-            return tank.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int t) {
-            return tank.getCapacity();
-        }
-
-        @Override
-        public boolean isFluidValid(int t, FluidStack stack) {
-            return false;
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return 0;
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            return tank.drain(resource, action);
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            return tank.drain(maxDrain, action);
-        }
-    }
 
     /** The four input slots: insert only items some recipe uses; a leftover no recipe uses may be taken back out. */
     private class FurnaceItems implements IItemHandler {

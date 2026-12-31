@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/mail_slot"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/mail_slot",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/mail_slot",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/mail_slot",
+      "y": 270
+    }
+  }
+}

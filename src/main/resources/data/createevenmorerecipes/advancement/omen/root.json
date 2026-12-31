@@ -1,0 +1,50 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:gloomroot"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.omen.root.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.omen.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "minecraft:textures/block/dark_oak_planks.png"
+  },
+  "criteria": {
+    "gloomroot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:gloomroot"
+            ]
+          }
+        ]
+      }
+    },
+    "gloomroot_seeds": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:gloomroot_seeds"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "gloomroot",
+      "gloomroot_seeds"
+    ]
+  ]
+}

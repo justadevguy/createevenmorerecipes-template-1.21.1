@@ -1,0 +1,6 @@
+{
+  "parent": "createevenmorerecipes:block/trolley/control_cargo_off",
+  "textures": {
+    "hub": "createevenmorerecipes:block/trolley_kit/tracking_checkpoint_hub"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:wire_forming",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "tag": "c:ingots/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:iron_cotter_pin",
+      "count": 36
+    }
+  ]
+}

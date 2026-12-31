@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:wet_etch_bench_special"
+    },
+    {
+      "item": "createevenmorerecipes:certified_titanium_forging"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:titanium_wet_etch_bench_special",
+    "count": 1
+  }
+}

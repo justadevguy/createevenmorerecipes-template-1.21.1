@@ -61,7 +61,7 @@ public final class BlastFurnaces {
 
     private BlastFurnaces() {}
 
-    private static BlockBehaviour.Properties shell(boolean compressed) {
+    public static BlockBehaviour.Properties shell(boolean compressed) {
         return compressed
             ? BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(4.5f, 9f).sound(SoundType.DEEPSLATE_BRICKS)
             : BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).strength(3f, 6f).sound(SoundType.STONE);

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PMP",
+    "CLC",
+    "P P"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:structural_mechanism"
+    },
+    "C": {
+      "item": "createevenmorerecipes:steel_casing"
+    },
+    "L": {
+      "item": "create:stock_link"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:steel_stock_bridge",
+    "count": 1
+  }
+}

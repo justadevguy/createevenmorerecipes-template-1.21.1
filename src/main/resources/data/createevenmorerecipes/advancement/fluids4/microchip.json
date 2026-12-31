@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:microchip"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids4.microchip.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids4.microchip.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "microchip": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:microchip"
+          }
+        ]
+      }
+    },
+    "logic_chip": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:logic_chip"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "microchip",
+      "logic_chip"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids4/semiconductor_fab"
+}

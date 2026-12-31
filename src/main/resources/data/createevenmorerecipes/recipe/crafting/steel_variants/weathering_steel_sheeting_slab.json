@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:weathering_steel_sheeting"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:weathering_steel_sheeting_slab"
+  }
+}

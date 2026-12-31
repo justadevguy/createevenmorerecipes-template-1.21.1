@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:ice_shaving",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "minecraft:ice"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:berry_shaved_ice",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " M ",
+    "SVS",
+    " C "
+  ],
+  "key": {
+    "M": {"item": "createevenmorerecipes:calloy_mechanism"},
+    "S": {"tag": "createevenmorerecipes:gated/plates/calloy"},
+    "V": {"item": "create:fluid_valve"},
+    "C": {"item": "createevenmorerecipes:calloy_casing"}
+  },
+  "result": {"count": 1, "id": "createevenmorerecipes:calloy_pressure_valve"}
+}

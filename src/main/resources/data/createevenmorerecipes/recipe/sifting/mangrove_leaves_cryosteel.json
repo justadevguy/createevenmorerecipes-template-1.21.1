@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "minecraft:mangrove_leaves"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:cryosteel_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:stick",
+      "count": 2,
+      "chance": 0.56
+    },
+    {
+      "id": "minecraft:mangrove_propagule",
+      "chance": 0.22
+    }
+  ],
+  "processing_time": 6
+}

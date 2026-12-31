@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:confectionery",
+  "heat_requirement": "heated",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "item": "minecraft:honey_bottle"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:candied_berry",
+      "count": 3
+    }
+  ]
+}

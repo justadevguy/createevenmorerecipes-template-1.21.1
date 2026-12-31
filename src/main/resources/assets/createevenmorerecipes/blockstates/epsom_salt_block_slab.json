@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/epsom_salt_block_slab"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/epsom_salt_block_slab_double"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/epsom_salt_block_slab_top"
+    }
+  }
+}

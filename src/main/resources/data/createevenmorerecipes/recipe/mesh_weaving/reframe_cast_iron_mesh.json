@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:mesh_weaving",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "items": "createevenmorerecipes:mesh_frame",
+      "components": {
+        "createevenmorerecipes:frame_of": "cast_iron"
+      },
+      "strict": false
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_nugget"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_nugget"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_nugget"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cast_iron_mesh"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "RPR",
+    "PGP",
+    "RPR"
+  ],
+  "key": {
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/white_iron"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/white_iron"
+    },
+    "G": {
+      "item": "minecraft:glowstone"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:white_iron_lamp"
+  }
+}

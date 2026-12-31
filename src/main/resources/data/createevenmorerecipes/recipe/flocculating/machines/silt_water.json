@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:flocculating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:silt_water",
+      "amount": 1000
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:flocculant",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:water",
+      "amount": 950
+    },
+    {
+      "id": "createevenmorerecipes:river_silt"
+    },
+    {
+      "id": "createevenmorerecipes:river_silt",
+      "chance": 0.3
+    }
+  ]
+}

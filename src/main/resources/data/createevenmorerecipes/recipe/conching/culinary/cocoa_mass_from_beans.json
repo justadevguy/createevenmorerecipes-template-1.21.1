@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:conching",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "minecraft:cocoa_beans"
+    },
+    {
+      "item": "minecraft:cocoa_beans"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cocoa_mass"
+    }
+  ]
+}

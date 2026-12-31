@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BS",
+    "SB"
+  ],
+  "key": {
+    "B": {
+      "tag": "createevenmorerecipes:gated/plates/blazesteel"
+    },
+    "S": {
+      "item": "create:metal_girder"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:derrick_steel_frame",
+    "count": 4
+  }
+}

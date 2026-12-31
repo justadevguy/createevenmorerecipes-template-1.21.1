@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:black_powder"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.stamped_powder.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.stamped_powder.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "black_powder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:black_powder"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "black_powder"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/stamp_mill"
+}

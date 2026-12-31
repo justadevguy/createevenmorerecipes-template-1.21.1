@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,load=false": {
+      "model": "createevenmorerecipes:block/cart_dock_unload"
+    },
+    "facing=north,load=true": {
+      "model": "createevenmorerecipes:block/cart_dock_load"
+    },
+    "facing=east,load=false": {
+      "model": "createevenmorerecipes:block/cart_dock_unload",
+      "y": 90
+    },
+    "facing=east,load=true": {
+      "model": "createevenmorerecipes:block/cart_dock_load",
+      "y": 90
+    },
+    "facing=south,load=false": {
+      "model": "createevenmorerecipes:block/cart_dock_unload",
+      "y": 180
+    },
+    "facing=south,load=true": {
+      "model": "createevenmorerecipes:block/cart_dock_load",
+      "y": 180
+    },
+    "facing=west,load=false": {
+      "model": "createevenmorerecipes:block/cart_dock_unload",
+      "y": 270
+    },
+    "facing=west,load=true": {
+      "model": "createevenmorerecipes:block/cart_dock_load",
+      "y": 270
+    }
+  }
+}

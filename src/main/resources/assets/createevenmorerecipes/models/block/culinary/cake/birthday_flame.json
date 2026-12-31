@@ -1,0 +1,42 @@
+{
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "flame": "createevenmorerecipes:block/culinary/birthday_flame",
+    "particle": "createevenmorerecipes:block/culinary/birthday_flame"
+  },
+  "elements": [
+    {
+      "name": "flame",
+      "from": [
+        6.5,
+        16,
+        7.5
+      ],
+      "to": [
+        9.5,
+        19.5,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            5,
+            12,
+            16
+          ],
+          "texture": "#flame"
+        },
+        "south": {
+          "uv": [
+            4,
+            5,
+            12,
+            16
+          ],
+          "texture": "#flame"
+        }
+      }
+    }
+  ]
+}

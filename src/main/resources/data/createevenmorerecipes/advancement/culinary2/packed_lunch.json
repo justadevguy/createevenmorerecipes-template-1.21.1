@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:lunch_box"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.packed_lunch.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.packed_lunch.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "lunch_box": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:lunch_box"
+          }
+        ]
+      }
+    },
+    "thermos": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:thermos"
+          }
+        ]
+      }
+    },
+    "picnic_basket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:picnic_basket"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "lunch_box",
+      "thermos",
+      "picnic_basket"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/root"
+}

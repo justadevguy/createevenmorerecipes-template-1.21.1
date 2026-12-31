@@ -44,6 +44,7 @@ public final class Maintenance {
         CapRaisers.init();
         MaintenanceTools.init();
         ServiceBays.init();
+        com.more_recipes.even_more_recipes.booster.Boosters.init();
     }
 
     /** Called from the mod constructor: our own registers and game-bus listeners. */
@@ -52,6 +53,7 @@ public final class Maintenance {
         BuffAttachments.register(modEventBus);
         MaintenanceTools.register(modEventBus);
         ServiceBays.register(modEventBus);
+        com.more_recipes.even_more_recipes.booster.Boosters.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, Maintenance::onRightClickBlock);
     }
 
@@ -81,6 +83,7 @@ public final class Maintenance {
         BuffAttachments.commonSetup();
         CapRaisers.commonSetup();
         ServiceBays.commonSetup();
+        com.more_recipes.even_more_recipes.booster.Boosters.commonSetup();
     }
 
     private static void fluid(ExpansionFluid fluid, BuffGrade grade) {
@@ -97,6 +100,7 @@ public final class Maintenance {
         BuffAttachments.registerCapabilities(event);
         OverdriveCoils.registerCapabilities(event);
         ServiceBays.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.booster.Boosters.registerCapabilities(event);
     }
 
     /** Creative tab entries (Create's base tab), in order. */
@@ -107,6 +111,7 @@ public final class Maintenance {
         items.addAll(CapRaisers.tabItems());
         items.addAll(MaintenanceTools.tabItems());
         items.addAll(ServiceBays.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.booster.Boosters.tabItems());
         items.addAll(MaintenanceItems.tabItems());
         return items;
     }

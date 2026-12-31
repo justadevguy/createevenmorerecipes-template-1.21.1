@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:freeze_drying",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "minecraft:wet_sponge"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:sponge"
+    }
+  ]
+}

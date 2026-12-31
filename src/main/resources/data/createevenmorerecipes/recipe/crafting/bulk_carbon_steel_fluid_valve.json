@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_fluid_valve"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_fluid_valve"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_fluid_valve"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_fluid_valve"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/carbon_steel"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:carbon_steel_fluid_valve"
+  }
+}

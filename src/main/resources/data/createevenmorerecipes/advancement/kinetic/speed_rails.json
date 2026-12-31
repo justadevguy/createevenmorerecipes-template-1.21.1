@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:steel_speed_rail"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.speed_rails.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.speed_rails.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/ropeways",
+  "criteria": {
+    "steel_speed_rail": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:steel_speed_rail"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "steel_speed_rail"
+    ]
+  ]
+}

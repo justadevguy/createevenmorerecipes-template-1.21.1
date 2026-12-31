@@ -20,6 +20,33 @@
     },
     "createevenmorerecipes:particle_board": {
       "burn_time": 300
+    },
+    "createevenmorerecipes:firelog": {
+      "burn_time": 1200
+    },
+    "createevenmorerecipes:pitch_brand": {
+      "burn_time": 600
+    },
+    "createevenmorerecipes:coal_brick": {
+      "burn_time": 4000
+    },
+    "createevenmorerecipes:fuel_pellet": {
+      "burn_time": 400
+    },
+    "createevenmorerecipes:bagasse": {
+      "burn_time": 200
+    },
+    "createevenmorerecipes:bagasse_block": {
+      "burn_time": 1800
+    },
+    "createevenmorerecipes:asphaltene": {
+      "burn_time": 1600
+    },
+    "createevenmorerecipes:coal_tar_pitch": {
+      "burn_time": 1200
+    },
+    "createevenmorerecipes:firewood": {
+      "burn_time": 250
     }
   }
 }

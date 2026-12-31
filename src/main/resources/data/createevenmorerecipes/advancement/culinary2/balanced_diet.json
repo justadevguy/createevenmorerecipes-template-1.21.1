@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:food_journal"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.balanced_diet.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.balanced_diet.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "balanced_diet": {
+      "trigger": "minecraft:effects_changed",
+      "conditions": {
+        "effects": {
+          "createevenmorerecipes:balanced_diet": {}
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "balanced_diet"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/food_journal"
+}

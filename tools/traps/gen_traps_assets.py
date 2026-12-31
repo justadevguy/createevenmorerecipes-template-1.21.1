@@ -18,16 +18,17 @@ TIERS = [
     ("steel", "Steel", (68, 74, 84), (140, 152, 168), (38, 42, 48)),
     ("titanium", "Titanium", (168, 178, 194), (228, 234, 242), (112, 120, 134)),
     ("blazesteel", "Blazesteel", (98, 28, 24), (225, 105, 42), (46, 12, 14)),
+    ("cryosteel", "Cryosteel", (88, 138, 168), (196, 238, 252), (34, 62, 84)),
 ]
 TIER_MAP = {t[0]: t for t in TIERS}
 
 ALL_7 = [t[0] for t in TIERS]
-CHEM_TIERS = ["bronze", "cast_iron", "steel", "titanium", "blazesteel"]
-CLUSTER_TIERS = ["steel", "titanium", "blazesteel"]
-ELEC_TIERS = ["bronze", "steel", "titanium", "blazesteel"]
+CHEM_TIERS = ["bronze", "cast_iron", "steel", "titanium", "blazesteel", "cryosteel"]
+CLUSTER_TIERS = ["steel", "titanium", "blazesteel", "cryosteel"]
+ELEC_TIERS = ["bronze", "steel", "titanium", "blazesteel", "cryosteel"]
 CATAPULT_TIERS = ["iron", "bronze", "steel"]
-GRINDER_TIERS = ["iron", "bronze", "steel", "blazesteel"]
-CLAYMORE_TIERS = ["steel", "titanium", "blazesteel"]
+GRINDER_TIERS = ["iron", "bronze", "steel", "blazesteel", "cryosteel"]
+CLAYMORE_TIERS = ["steel", "titanium", "blazesteel", "cryosteel"]
 TRIPWIRE_TIERS = ["iron", "steel"]
 SPRAYER_TIERS = ["bronze", "steel", "titanium"]
 HEDGEHOG_TIERS = ["cast_iron", "steel", "titanium"]
@@ -519,7 +520,7 @@ def main():
         "createevenmorerecipes.traps.mode.non_allies": "Trap Mode: Non-Allies",
         "createevenmorerecipes.traps.mode.everyone": "Trap Mode: Everyone",
         "createevenmorerecipes.traps.executioner_installed": "Executioner Module installed!",
-        "createevenmorerecipes.traps.executioner_redundant": "Blazesteel traps already grant player-kill loot & XP.",
+        "createevenmorerecipes.traps.executioner_redundant": "Blazesteel and Cryosteel traps already grant player-kill loot & XP.",
         "createevenmorerecipes.traps.disarmed": "Trap disarmed.",
         "createevenmorerecipes.traps.rearmed": "Trap re-armed.",
         "createevenmorerecipes.traps.detector.found": "Detected %s armed trap(s) nearby!",
@@ -528,7 +529,8 @@ def main():
         "createevenmorerecipes.info.traps.wire_cutters": "Safely harvests Barbed/Concertina Wire and disarms Landmines, Claymores, and Bear Traps without triggering them.",
         "createevenmorerecipes.info.traps.mine_detector": "Right-click to ping and highlight nearby armed mines and tripwires.",
         "createevenmorerecipes.info.traps.mine_sweeper": "Contraption-mounted attachment that disarms mines it passes over.",
-        "createevenmorerecipes.info.traps.spikes": "Directional spikes across all 7 metal tiers. Cycle targeting mode with a Wrench.",
+        "createevenmorerecipes.info.traps.spikes": "Directional spikes across all 8 metal tiers. Cycle targeting mode with a Wrench.",
+        "createevenmorerecipes.info.traps.cryosteel": "Cryosteel traps (grade 9): 19 spike damage, 7 block mines for 31, 140 tick bear trap, wire 7.5, blast resistance 80. They do not ignite: every hit freezes the target (powder-snow frostbite) and slows it (Slowness II, 5 s). Like Blazesteel they grant player-kill loot and XP. Cluster mines throw 8 bomblets.",
         "createevenmorerecipes.info.traps.landmines": "Pressure-triggered mines. Re-arm with Gunpowder or a Deployer.",
         "createevenmorerecipes.info.traps.chemical_landmines": "Fill with 1000 mB of Fluid Expansion fluids to release area-denial clouds on detonation.",
         "createevenmorerecipes.info.traps.barbed_wire": "Slows and cuts entities. Higher tiers resist explosions.",
@@ -541,6 +543,8 @@ def main():
         "advancements.createevenmorerecipes.traps.root.description": "Craft your first metal trap or fortification.",
         "advancements.createevenmorerecipes.traps.blazesteel.title": "Hellfire Perimeter",
         "advancements.createevenmorerecipes.traps.blazesteel.description": "Craft a Blazesteel-tier trap.",
+        "advancements.createevenmorerecipes.traps.cryosteel.title": "Absolute Zero Perimeter",
+        "advancements.createevenmorerecipes.traps.cryosteel.description": "Craft a Cryosteel-tier trap: it freezes and slows what it hits.",
     })
 
     # Merge mineable tags

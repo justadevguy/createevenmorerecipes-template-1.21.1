@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:overhead_rail"
+    },
+    {
+      "item": "create:stock_link"
+    },
+    {
+      "item": "minecraft:note_block"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:shortage_alarm"
+  }
+}

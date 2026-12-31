@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:ordnance_filling",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:grenade_shell"
+    },
+    {
+      "item": "createevenmorerecipes:timer_fuze"
+    },
+    {
+      "item": "createevenmorerecipes:grenade_shell"
+    },
+    {
+      "item": "createevenmorerecipes:chilled_mechanism"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:liquid_nitrogen",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cryo_grenade",
+      "count": 3
+    }
+  ]
+}

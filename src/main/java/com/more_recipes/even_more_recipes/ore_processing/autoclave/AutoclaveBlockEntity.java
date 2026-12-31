@@ -29,6 +29,8 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.block.state.BlockState;
+import com.more_recipes.even_more_recipes.util.InputOutputItemHandler;
+import com.more_recipes.even_more_recipes.util.ThreeTankFluidHandler;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
@@ -58,7 +60,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * The Compressed Autoclave is the same class with the {@code compressed} flag: {@value CompressedMachine#SPEED_MULTIPLIER}x
  * faster, up to {@value #COMPRESSED_RUNS} runs per cycle, 8x the tank size, 8 input and 18 output slots.
  */
-public class AutoclaveBlockEntity extends KineticBlockEntity implements CompressedMachine, HeatDemander, LubricatedMachine {
+public class AutoclaveBlockEntity extends KineticBlockEntity implements CompressedMachine, HeatDemander, LubricatedMachine, com.more_recipes.even_more_recipes.maintenance.ChemicalMachine {
 
     public static final int MIN_RPM = 64;
     /** Stress per RPM (like Create's Mechanical Press); the compressed one multiplies it. */
@@ -78,7 +80,7 @@ public class AutoclaveBlockEntity extends KineticBlockEntity implements Compress
     public final FluidTank outputA;
     public final FluidTank outputB;
     public final ItemStackHandler outputInv;
-    private final IFluidHandler fluidHandler = new AutoclaveFluidHandler();
+    private final IFluidHandler fluidHandler;
     private final IItemHandler itemHandler;
 
     private float progress;
@@ -115,6 +117,7 @@ public class AutoclaveBlockEntity extends KineticBlockEntity implements Compress
         input = tank(capacity, true);
         outputA = tank(capacity, false);
         outputB = tank(capacity, false);
+        fluidHandler = new ThreeTankFluidHandler(input, outputA, outputB, this::isRecipeFluid);
         outputInv = new ItemStackHandler(compressed ? COMPRESSED_OUTPUT_SLOTS : OUTPUT_SLOTS) {
             @Override
             protected void onContentsChanged(int slot) {
@@ -122,7 +125,7 @@ public class AutoclaveBlockEntity extends KineticBlockEntity implements Compress
                 setChanged();
             }
         };
-        itemHandler = new AutoclaveItems();
+        itemHandler = new InputOutputItemHandler(inputInv, outputInv, this::isRecipeItem);
     }
 
     private FluidTank tank(int capacity, boolean isInput) {
@@ -512,111 +515,4 @@ public class AutoclaveBlockEntity extends KineticBlockEntity implements Compress
     }
 
     // ---- Capabilities -----------------------------------------------------------------------------------------
-
-    /** Three tanks: [0] input, [1] and [2] outputs (the Centrifuge's behaviour). */
-    private class AutoclaveFluidHandler implements IFluidHandler {
-
-        private boolean accepts(FluidStack stack) {
-            if (stack.isEmpty())
-                return false;
-            if (!input.isEmpty())
-                return FluidStack.isSameFluidSameComponents(input.getFluid(), stack);
-            return isRecipeFluid(stack);
-        }
-
-        /** Input the machine can't use (no recipe takes it, e.g. after a reload) can be drained so it never jams. */
-        private boolean inputStuck() {
-            return !input.isEmpty() && !isRecipeFluid(input.getFluid());
-        }
-
-        @Override
-        public int getTanks() {
-            return 3;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int tank) {
-            return tank == 0 ? input.getFluid() : tank == 1 ? outputA.getFluid() : outputB.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int tank) {
-            return input.getCapacity();
-        }
-
-        @Override
-        public boolean isFluidValid(int tank, FluidStack stack) {
-            return tank == 0 && accepts(stack);
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return accepts(resource) ? input.fill(resource, action) : 0;
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            if (resource.isEmpty())
-                return FluidStack.EMPTY;
-            for (FluidTank tank : new FluidTank[] {outputA, outputB}) {
-                FluidStack drained = tank.drain(resource, action);
-                if (!drained.isEmpty())
-                    return drained;
-            }
-            return inputStuck() ? input.drain(resource, action) : FluidStack.EMPTY;
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            for (FluidTank tank : new FluidTank[] {outputA, outputB}) {
-                FluidStack drained = tank.drain(maxDrain, action);
-                if (!drained.isEmpty())
-                    return drained;
-            }
-            return inputStuck() ? input.drain(maxDrain, action) : FluidStack.EMPTY;
-        }
-    }
-
-    /**
-     * Slots [0, n) are the input slots (insert only items some recipe uses; an item no recipe uses, left over after
-     * a reload, may be taken back out), the rest are the output buffer (extract only).
-     */
-    private class AutoclaveItems implements IItemHandler {
-
-        private int inputs() {
-            return inputInv.getSlots();
-        }
-
-        @Override
-        public int getSlots() {
-            return inputs() + outputInv.getSlots();
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return slot < inputs() ? inputInv.getStackInSlot(slot) : outputInv.getStackInSlot(slot - inputs());
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return slot < inputs() ? inputInv.insertItem(slot, stack, simulate) : stack;
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            if (slot >= inputs())
-                return outputInv.extractItem(slot - inputs(), amount, simulate);
-            return isRecipeItem(inputInv.getStackInSlot(slot)) ? ItemStack.EMPTY : inputInv.extractItem(slot, amount, simulate);
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return slot < inputs() ? inputInv.getSlotLimit(slot) : outputInv.getSlotLimit(slot - inputs());
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return slot < inputs() && inputInv.isItemValid(slot, stack);
-        }
-    }
 }

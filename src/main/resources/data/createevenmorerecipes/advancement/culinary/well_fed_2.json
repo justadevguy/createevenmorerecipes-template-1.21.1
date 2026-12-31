@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:tomato"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.well_fed_2.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.well_fed_2.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "well_fed": {
+      "trigger": "minecraft:effects_changed",
+      "conditions": {
+        "effects": {
+          "createevenmorerecipes:well_fed": {
+            "amplifier": {
+              "min": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "well_fed"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/well_fed"
+}

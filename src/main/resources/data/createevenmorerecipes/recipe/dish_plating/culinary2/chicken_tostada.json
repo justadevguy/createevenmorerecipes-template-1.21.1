@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:dish_plating",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dinner_plate"
+    },
+    {
+      "item": "createevenmorerecipes:tostada"
+    },
+    {
+      "item": "minecraft:cooked_chicken"
+    },
+    {
+      "item": "createevenmorerecipes:lettuce"
+    },
+    {
+      "item": "createevenmorerecipes:tomato"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:chicken_tostada"
+    }
+  ]
+}

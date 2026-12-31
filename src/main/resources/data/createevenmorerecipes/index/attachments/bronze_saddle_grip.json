@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.bronze_saddle_grip.name",
+  "display": "createevenmorerecipes:bronze_saddle_grip_display",
+  "data": "createevenmorerecipes:bronze_saddle_grip_data",
+  "tooltip": "createevenmorerecipes.attachment.bronze_saddle_grip.desc",
+  "type": "grip",
+  "sort": 154
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "R R",
+    " K ",
+    "RPR"
+  ],
+  "key": {
+    "R": {
+      "item": "createevenmorerecipes:case_hardened_bearing_race"
+    },
+    "K": {
+      "item": "createevenmorerecipes:titanium_bearing_kit"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/carbon_steel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:carbon_steel_bearing_kit"
+  }
+}

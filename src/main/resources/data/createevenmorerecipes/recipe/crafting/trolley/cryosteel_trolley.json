@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TPT",
+    "PMP",
+    "TPT"
+  ],
+  "key": {
+    "T": {
+      "item": "createevenmorerecipes:compressed_trolley"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/cryosteel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:cryo_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:cryosteel_trolley"
+  }
+}

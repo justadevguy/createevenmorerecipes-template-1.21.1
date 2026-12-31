@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:precision_assembly",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:silicon_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:copper_wire"
+    },
+    {
+      "item": "createevenmorerecipes:copper_wire"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:diode",
+      "count": 8
+    }
+  ]
+}

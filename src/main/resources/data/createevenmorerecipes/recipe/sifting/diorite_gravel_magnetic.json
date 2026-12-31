@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:diorite_gravel"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:magnetic_mesh"
+  },
+  "results": [
+    {
+      "id": "createevenmorerecipes:gravel_tailings",
+      "chance": 0.2
+    }
+  ],
+  "tag_results": [
+    {
+      "tag": "c:nuggets/nickel",
+      "chance": 0.075
+    }
+  ],
+  "processing_time": 50
+}

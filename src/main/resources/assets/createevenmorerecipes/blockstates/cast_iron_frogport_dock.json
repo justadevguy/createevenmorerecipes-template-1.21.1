@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "full=false": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_frogport_dock"
+    },
+    "full=true": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_frogport_dock"
+    }
+  }
+}

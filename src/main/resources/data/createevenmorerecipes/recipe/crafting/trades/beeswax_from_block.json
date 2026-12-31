@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:beeswax_block"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:beeswax",
+    "count": 9
+  }
+}

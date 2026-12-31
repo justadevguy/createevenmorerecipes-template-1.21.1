@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:brick_pressing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:fireclay_ball"
+    },
+    {
+      "item": "createevenmorerecipes:fireclay_ball"
+    },
+    {
+      "item": "createevenmorerecipes:fireclay_ball"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:green_firebrick",
+      "count": 4
+    }
+  ],
+  "processing_time": 80
+}

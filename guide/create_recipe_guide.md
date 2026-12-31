@@ -8,6 +8,8 @@ folder in your IDE (External Libraries → create) and copy a real recipe.
 
 # Where Recipes Go
 
+New recipes are one line each in `tools/tables/recipes_table.py` (bulk entries for many metals, woods or colours), not JSON files by hand; the formats below are what it writes.
+
 Same place as vanilla recipes: `src/main/resources/data/mystical_foods/recipe/`.
 
 You can use subfolders to keep things tidy. The subfolder becomes part of the recipe ID,

@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:galvanized_iron_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.galvanized_gear.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.galvanized_gear.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "galvanized_iron_pickaxe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:galvanized_iron_pickaxe"
+          }
+        ]
+      }
+    },
+    "galvanized_iron_sword": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:galvanized_iron_sword"
+          }
+        ]
+      }
+    },
+    "galvanized_iron_axe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:galvanized_iron_axe"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "galvanized_iron_pickaxe",
+      "galvanized_iron_sword",
+      "galvanized_iron_axe"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/metal_arrow"
+}

@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:crepe_griddling",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "create:wheat_flour"
+    },
+    {
+      "tag": "c:eggs"
+    },
+    {
+      "item": "createevenmorerecipes:sweet_bean_paste"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:milk",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:dorayaki",
+      "count": 2
+    }
+  ]
+}

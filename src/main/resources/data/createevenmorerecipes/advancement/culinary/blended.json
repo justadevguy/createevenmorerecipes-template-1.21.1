@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:berry_smoothie_bottle"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.blended.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.blended.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "berry_smoothie_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:berry_smoothie_bottle"
+          }
+        ]
+      }
+    },
+    "green_smoothie_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:green_smoothie_bottle"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "berry_smoothie_bottle",
+      "green_smoothie_bottle"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/cuppa"
+}

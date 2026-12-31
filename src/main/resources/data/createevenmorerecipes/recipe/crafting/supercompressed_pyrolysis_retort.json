@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GMG",
+    "SXS",
+    "SRS"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:fortified_steel_sheet_block"
+    },
+    "X": {
+      "item": "createevenmorerecipes:compressed_pyrolysis_retort"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "G": {
+      "item": "createevenmorerecipes:cast_iron_gear"
+    },
+    "R": {
+      "item": "createevenmorerecipes:cast_iron_gear"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:supercompressed_pyrolysis_retort"
+  }
+}

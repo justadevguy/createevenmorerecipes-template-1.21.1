@@ -1,0 +1,136 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:baguette"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.mass_production.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.mass_production.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "baguette": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:baguette",
+            "count": {
+              "min": 64
+            }
+          }
+        ]
+      }
+    },
+    "pizza_margherita": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pizza_margherita",
+            "count": {
+              "min": 64
+            }
+          }
+        ]
+      }
+    },
+    "meat_pizza": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:meat_pizza",
+            "count": {
+              "min": 64
+            }
+          }
+        ]
+      }
+    },
+    "veggie_pizza": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:veggie_pizza",
+            "count": {
+              "min": 64
+            }
+          }
+        ]
+      }
+    },
+    "french_fries": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:french_fries",
+            "count": {
+              "min": 64
+            }
+          }
+        ]
+      }
+    },
+    "pasta": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pasta",
+            "count": {
+              "min": 64
+            }
+          }
+        ]
+      }
+    },
+    "hard_candy": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hard_candy",
+            "count": {
+              "min": 64
+            }
+          }
+        ]
+      }
+    },
+    "chocolate_bar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chocolate_bar",
+            "count": {
+              "min": 64
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "baguette",
+      "pizza_margherita",
+      "meat_pizza",
+      "veggie_pizza",
+      "french_fries",
+      "pasta",
+      "hard_candy",
+      "chocolate_bar"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/food_factory"
+}

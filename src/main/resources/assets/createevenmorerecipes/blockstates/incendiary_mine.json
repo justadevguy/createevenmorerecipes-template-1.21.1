@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "armed=false": {
+      "model": "createevenmorerecipes:block/incendiary_mine"
+    },
+    "armed=true": {
+      "model": "createevenmorerecipes:block/incendiary_mine_armed"
+    }
+  }
+}

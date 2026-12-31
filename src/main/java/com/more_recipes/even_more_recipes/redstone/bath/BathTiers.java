@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.redstone.bath;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.parallel.ParallelTier;
 
 import net.minecraft.world.item.BlockItem;
@@ -27,6 +28,11 @@ public final class BathTiers {
 
     /** 8000 mB tanks, four lattices per cycle (400 mB of each fluid), twice as fast. */
     public static final StabilizingBathBlockEntity.Params COMPRESSED = new StabilizingBathBlockEntity.Params(8000, 4, 2f);
+
+    /** Supercompressed (supercompressed/): 4x the tanks, 2x the batch, 1.5x the speed of the Compressed bath. */
+    public static final StabilizingBathBlockEntity.Params SUPER = new StabilizingBathBlockEntity.Params(
+        COMPRESSED.tankCapacity() * CompressionTier.SUPER_TANK_FACTOR, COMPRESSED.batch() * CompressionTier.SUPER_BATCH_FACTOR,
+        COMPRESSED.speed() * (float) CompressionTier.SUPER_SPEED_FACTOR);
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StabilizingBathBlockEntity>> COMPRESSED_BE =
         CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("compressed_stabilizing_bath", () -> BlockEntityType.Builder.of(

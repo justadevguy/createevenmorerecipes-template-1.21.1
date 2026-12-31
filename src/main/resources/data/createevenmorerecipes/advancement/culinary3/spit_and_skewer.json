@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:rotisserie_chicken"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary3.spit_and_skewer.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary3.spit_and_skewer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:culinary/root",
+  "criteria": {
+    "rotisserie_chicken": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:rotisserie_chicken"
+            ]
+          }
+        ]
+      }
+    },
+    "souvlaki": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:souvlaki"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "rotisserie_chicken"
+    ],
+    [
+      "souvlaki"
+    ]
+  ]
+}

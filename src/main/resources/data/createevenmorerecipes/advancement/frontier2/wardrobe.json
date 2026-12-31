@@ -1,0 +1,178 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:hardened_leather_helmet"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.wardrobe.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.wardrobe.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hardened_leather_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hardened_leather_helmet"
+          }
+        ]
+      }
+    },
+    "hardened_leather_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hardened_leather_chestplate"
+          }
+        ]
+      }
+    },
+    "hardened_leather_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hardened_leather_leggings"
+          }
+        ]
+      }
+    },
+    "hardened_leather_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hardened_leather_boots"
+          }
+        ]
+      }
+    },
+    "galvanized_iron_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:galvanized_iron_helmet"
+          }
+        ]
+      }
+    },
+    "galvanized_iron_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:galvanized_iron_chestplate"
+          }
+        ]
+      }
+    },
+    "galvanized_iron_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:galvanized_iron_leggings"
+          }
+        ]
+      }
+    },
+    "galvanized_iron_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:galvanized_iron_boots"
+          }
+        ]
+      }
+    },
+    "brass_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:brass_helmet"
+          }
+        ]
+      }
+    },
+    "brass_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:brass_chestplate"
+          }
+        ]
+      }
+    },
+    "brass_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:brass_leggings"
+          }
+        ]
+      }
+    },
+    "brass_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:brass_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hardened_leather_helmet"
+    ],
+    [
+      "hardened_leather_chestplate"
+    ],
+    [
+      "hardened_leather_leggings"
+    ],
+    [
+      "hardened_leather_boots"
+    ],
+    [
+      "galvanized_iron_helmet"
+    ],
+    [
+      "galvanized_iron_chestplate"
+    ],
+    [
+      "galvanized_iron_leggings"
+    ],
+    [
+      "galvanized_iron_boots"
+    ],
+    [
+      "brass_helmet"
+    ],
+    [
+      "brass_chestplate"
+    ],
+    [
+      "brass_leggings"
+    ],
+    [
+      "brass_boots"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/brass_full"
+}

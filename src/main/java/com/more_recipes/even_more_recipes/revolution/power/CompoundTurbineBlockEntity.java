@@ -18,12 +18,14 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import com.more_recipes.even_more_recipes.industry5.RotorHost;
+import com.more_recipes.even_more_recipes.industry5.RotorSlot;
 
 /**
  * Compound Steam Turbine BE: generates 64 RPM and 128 SU/RPM * (1 + stages) while burning steam or fuel gases,
  * condensing 25% of consumed fluid into Distilled Water.
  */
-public class CompoundTurbineBlockEntity extends GeneratingKineticBlockEntity {
+public class CompoundTurbineBlockEntity extends GeneratingKineticBlockEntity implements RotorHost {
 
     public static final double BASE_CAPACITY = 128.0;
 
@@ -83,6 +85,7 @@ public class CompoundTurbineBlockEntity extends GeneratingKineticBlockEntity {
     private int stages;
     private boolean scanRequested = true;
     private int scanTimer;
+    private final RotorSlot rotor = new RotorSlot();
     private boolean running;
 
     public CompoundTurbineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -104,7 +107,9 @@ public class CompoundTurbineBlockEntity extends GeneratingKineticBlockEntity {
 
     @Override
     public float calculateAddedStressCapacity() {
-        return running ? (float) (BASE_CAPACITY * (1 + stages)) : 0f;
+        float capacity = running ? (float) (BASE_CAPACITY * (1 + stages)) * rotor.factor() : 0f;
+        lastCapacityProvided = capacity;
+        return capacity;
     }
 
     @Override
@@ -127,6 +132,10 @@ public class CompoundTurbineBlockEntity extends GeneratingKineticBlockEntity {
             inputTank.drain(4, IFluidHandler.FluidAction.EXECUTE);
             condensateTank.fill(new FluidStack(IndustryFluids.DISTILLED_WATER.source().get(), 1),
                 IFluidHandler.FluidAction.EXECUTE);
+        }
+        if (hasFuel && rotor.wear(level, worldPosition)) {
+            updateGeneratedRotation();
+            sendData();
         }
         if (hasFuel != running) {
             running = hasFuel;
@@ -151,12 +160,31 @@ public class CompoundTurbineBlockEntity extends GeneratingKineticBlockEntity {
     }
 
     @Override
+    public RotorSlot rotor() {
+        return rotor;
+    }
+
+    @Override
+    public void rotorChanged() {
+        updateGeneratedRotation();
+        setChanged();
+        sendData();
+    }
+
+    @Override
+    public void destroy() {
+        super.destroy();
+        rotor.drop(level, worldPosition);
+    }
+
+    @Override
     protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.write(tag, registries, clientPacket);
         tag.put("Input", inputTank.writeToNBT(registries, new CompoundTag()));
         tag.put("Condensate", condensateTank.writeToNBT(registries, new CompoundTag()));
         tag.putInt("Stages", stages);
         tag.putBoolean("Running", running);
+        rotor.write(tag, registries);
     }
 
     @Override
@@ -166,6 +194,7 @@ public class CompoundTurbineBlockEntity extends GeneratingKineticBlockEntity {
         if (tag.contains("Condensate")) condensateTank.readFromNBT(registries, tag.getCompound("Condensate"));
         stages = tag.getInt("Stages");
         running = tag.getBoolean("Running");
+        rotor.read(tag, registries);
     }
 
     @Override
@@ -173,6 +202,7 @@ public class CompoundTurbineBlockEntity extends GeneratingKineticBlockEntity {
         super.addToGoggleTooltip(tooltip, isPlayerSneaking);
         tooltip.add(Component.literal("  Turbine Stages: " + stages + " / 4").withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("  Fuel/Steam: " + inputTank.getFluidAmount() + " mB").withStyle(ChatFormatting.YELLOW));
+        rotor.addGoggleLine(tooltip);
         return true;
     }
 }

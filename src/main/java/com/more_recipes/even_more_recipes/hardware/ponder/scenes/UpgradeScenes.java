@@ -37,7 +37,8 @@ public final class UpgradeScenes {
     /** Called from {@code HardwarePonderScenes.register}. */
     public static void register(PonderSceneRegistrationHelper<ResourceLocation> helper) {
         helper.forComponents(id("bronze_bearing_kit"), id("steel_bearing_kit"), id("steel_gearset"),
-                id("hardened_gearset"), id("spring_loader"), id("advanced_spring_loader"))
+                id("hardened_gearset"), id("fortified_steel_bearing_kit"), id("fortified_steel_gearset"), id("carbon_steel_bearing_kit"), id("carbon_steel_gearset"), id("cryosteel_bearing_kit"), id("cryosteel_gearset"),
+                id("superconducting_gearset"), id("spring_loader"), id("advanced_spring_loader"), id("cryo_spring_loader"))
             .addStoryBoard("hardware/machine_upgrades", UpgradeScenes::machineUpgrades, HardwarePonderTags.HARDWARE);
     }
 
@@ -77,7 +78,7 @@ public final class UpgradeScenes {
             .placeNearTarget()
             .colored(PonderPalette.GREEN)
             .pointAt(util.vector().topOf(pressPos))
-            .text("Bearing Kits lower the machine's stress: the Bronze Bearing Kit by 15%% and the Steel Bearing Kit by 30%%. The press's 4 stress units per RPM become 3.4 or 2.8.");
+            .text("Bearing Kits lower the machine's stress: the Bronze Bearing Kit by 15%%, the Steel Bearing Kit by 30%%, the Fortified Steel Bearing Kit by 38%% and the Carbon Steel Bearing Kit by 52%%. The press's 4 stress units per RPM become 3.4, 2.8, 2.5 or 1.9.");
         scene.idle(130);
 
         scene.overlay().showControls(util.vector().blockSurface(pressPos, Direction.WEST), Pointing.RIGHT, 40).rightClick()
@@ -112,7 +113,7 @@ public final class UpgradeScenes {
             .placeNearTarget()
             .colored(PonderPalette.FAST)
             .pointAt(util.vector().topOf(pressPos))
-            .text("Gearsets make the machine work faster at the same RPM: the Steel Gearset by 50%% and the Hardened Gearset by 100%%. Both cost 25%% more stress, and they never change what is made.");
+            .text("Gearsets make the machine work faster at the same RPM: the Steel Gearset by 50%%, the Hardened Gearset by 100%%, the Fortified Steel Gearset by 125%% and the Carbon Steel Gearset by 175%%. The first two cost 25%% more stress, the Fortified one 20%%, the Carbon Steel one 10%%, and none of them changes what is made.");
         scene.idle(140);
         machineState(scene, pressPos, State.IDLE);
 

@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:taffy_pulling",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:caramel"
+    },
+    {
+      "item": "createevenmorerecipes:butter"
+    },
+    {
+      "item": "createevenmorerecipes:vanilla_extract"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:vanilla_taffy",
+      "count": 3
+    }
+  ]
+}

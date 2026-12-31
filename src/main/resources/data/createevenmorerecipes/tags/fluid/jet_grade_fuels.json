@@ -1,0 +1,10 @@
+{
+  "values": [
+    "createevenmorerecipes:jet_fuel",
+    "createevenmorerecipes:flowing_jet_fuel",
+    "createevenmorerecipes:bio_jet_fuel",
+    "createevenmorerecipes:flowing_bio_jet_fuel",
+    "createevenmorerecipes:rocket_kerosene",
+    "createevenmorerecipes:flowing_rocket_kerosene"
+  ]
+}

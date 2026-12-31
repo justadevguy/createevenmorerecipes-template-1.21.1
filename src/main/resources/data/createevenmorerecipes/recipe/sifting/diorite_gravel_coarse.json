@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:diorite_gravel"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:coarse_mesh"
+  },
+  "results": [
+    {
+      "id": "createevenmorerecipes:gravel_tailings",
+      "chance": 0.2
+    }
+  ],
+  "processing_time": 35
+}

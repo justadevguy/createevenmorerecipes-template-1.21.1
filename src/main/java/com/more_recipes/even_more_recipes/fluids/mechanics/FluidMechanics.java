@@ -70,10 +70,15 @@ public final class FluidMechanics {
         return List.of(PIPE_PATCH.toStack(), CORRODED_PIPE.toStack(), CORRODED_TANK_PLATE.toStack());
     }
 
+    /** Items that work as a Pipe Patch (the Pipe Patch, Fluid Expansion III's PTFE Tape). */
+    public static final net.minecraft.tags.TagKey<Item> PIPE_PATCHES = net.minecraft.tags.TagKey.create(
+        net.minecraft.core.registries.Registries.ITEM,
+        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "pipe_patches"));
+
     /** The Pipe Patch: on a corroded fluid block it clears the corrosion; otherwise it says there is none. */
     private static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
         ItemStack stack = event.getItemStack();
-        if (!stack.is(PIPE_PATCH.get()))
+        if (!stack.is(PIPE_PATCHES))
             return;
         BlockPos pos = event.getPos();
         if (!FluidDecay.handles(event.getLevel().getBlockState(pos).getBlock()))

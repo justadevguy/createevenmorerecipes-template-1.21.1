@@ -1,0 +1,14 @@
+{
+  "type": "create:sandpaper_polishing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:flawless_lab_rough_topaz"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:topaz",
+      "count": 2
+    }
+  ]
+}

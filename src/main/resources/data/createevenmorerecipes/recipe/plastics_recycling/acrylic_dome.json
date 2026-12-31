@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:plastics_recycling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:acrylic_dome"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:plastic_regrind"
+    }
+  ]
+}

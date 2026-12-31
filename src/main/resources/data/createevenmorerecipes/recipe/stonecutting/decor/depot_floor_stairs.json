@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:depot_floor"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:depot_floor_stairs"
+  }
+}

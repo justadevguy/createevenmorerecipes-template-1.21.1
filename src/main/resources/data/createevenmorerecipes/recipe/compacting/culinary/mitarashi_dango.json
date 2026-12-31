@@ -1,0 +1,17 @@
+{
+  "type": "create:compacting",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dango"
+    },
+    {
+      "item": "createevenmorerecipes:caramel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:mitarashi_dango"
+    }
+  ]
+}

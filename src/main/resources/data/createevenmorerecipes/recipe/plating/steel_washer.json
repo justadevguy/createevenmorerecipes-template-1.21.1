@@ -1,0 +1,42 @@
+{
+  "type": "createevenmorerecipes:plating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/washers/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/washers/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/washers/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/washers/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/washers/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/washers/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/washers/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/washers/steel"
+    },
+    {
+      "tag": "c:nuggets/zinc"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:steel_washer",
+      "count": 8,
+      "components": {
+        "createevenmorerecipes:plated": true
+      }
+    }
+  ]
+}

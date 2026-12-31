@@ -1,0 +1,15 @@
+// Cloud sessions only: tools/cloud_setup.sh copies this to ~/.gradle/init.d/ (guide/cloud.md "Slow or failing downloads").
+// Maven Central answers 429 (Too Many Requests) to the shared cloud addresses, and plugins.gradle.org redirects there.
+// Google's official mirror of Maven Central is asked first; anything it lacks still comes from the build's own repositories.
+def mirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
+
+beforeSettings { settings ->
+    settings.pluginManagement.repositories {
+        maven { name = 'CentralMirror'; url = mirror }
+        gradlePluginPortal()
+    }
+}
+allprojects {
+    buildscript.repositories { maven { name = 'CentralMirror'; url = mirror } }
+    repositories { maven { name = 'CentralMirror'; url = mirror } }
+}

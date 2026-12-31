@@ -1,0 +1,35 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "minecraft:snow_block"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:netting_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:snowball",
+      "count": 2,
+      "chance": 0.55
+    },
+    {
+      "id": "minecraft:sweet_berries",
+      "chance": 0.04
+    },
+    {
+      "id": "minecraft:fern",
+      "chance": 0.03
+    },
+    {
+      "id": "minecraft:spruce_sapling",
+      "chance": 0.015
+    },
+    {
+      "id": "minecraft:ice",
+      "chance": 0.03
+    }
+  ],
+  "processing_time": 48
+}

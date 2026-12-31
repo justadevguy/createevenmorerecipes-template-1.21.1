@@ -23,8 +23,8 @@ public class ReformerBlockEntity extends ChemKineticBlockEntity implements Compr
     private final boolean compressed;
 
     public ReformerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
-        super(type, pos, state, ChemRecipe.Kind.REFORMING, compressed ? COMPRESSED_LAYOUT : LAYOUT,
-            compressed ? CompressedMachine.SPEED_MULTIPLIER : 1f);
+        super(type, pos, state, ChemRecipe.Kind.REFORMING, ChemCore.layout(compressed, state, LAYOUT, COMPRESSED_LAYOUT),
+            ChemCore.speed(compressed, state));
         this.compressed = compressed;
     }
 

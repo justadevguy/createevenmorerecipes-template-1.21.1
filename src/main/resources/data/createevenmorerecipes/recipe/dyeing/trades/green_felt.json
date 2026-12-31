@@ -1,0 +1,44 @@
+{
+  "type": "createevenmorerecipes:dyeing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:white_felt"
+    },
+    {
+      "item": "createevenmorerecipes:white_felt"
+    },
+    {
+      "item": "createevenmorerecipes:white_felt"
+    },
+    {
+      "item": "createevenmorerecipes:white_felt"
+    },
+    {
+      "item": "createevenmorerecipes:white_felt"
+    },
+    {
+      "item": "createevenmorerecipes:white_felt"
+    },
+    {
+      "item": "createevenmorerecipes:white_felt"
+    },
+    {
+      "item": "createevenmorerecipes:white_felt"
+    },
+    {
+      "item": "minecraft:green_dye"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:green_felt",
+      "count": 8
+    }
+  ],
+  "processing_time": 100
+}

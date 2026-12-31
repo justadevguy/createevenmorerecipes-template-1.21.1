@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:ashlar"
+  },
+  "result": {
+    "id": "createevenmorerecipes:ashlar_slab",
+    "count": 2
+  }
+}

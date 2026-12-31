@@ -10,10 +10,18 @@ through a tag is caught too; other mods' tag members are not known and are ignor
 Errors:
   gate-blazesteel   a Blazesteel Blend / Crystal consumed by anything but Bulk Fluxing (smelting, blasting, melting,
                     molten recipes included)
+  gate-cryosteel    a Cryosteel Blend consumed by anything but a Cryo Forge `grand_multiblock` recipe (smelting, blasting,
+                    melting, freezing, chilling and every other Grand Multiblock included)
+  gate-cold-ladder  a cold mechanism (Chilled / Frozen / Ice, Cryo on top) not built by exactly one sequenced assembly on its
+                    base item (Thermal -> Chilled -> Frozen -> Ice), or also made by crafting, the Mechanism Fabricator or anything else
+  gate-cold         a recipe for a cold-gated item (tools/gates.json "cold") without a mechanism of at least its
+                    rung or another cold-gated item among its ingredients
   gate-frontier     a base-tier Frontier recipe (not a Compressed result) with a Bronze, Cast Iron, Steel, Blazesteel,
                     Hardened Steel or Thermal Mechanism ingredient
-  gate-thermal      (warning) a recipe for a Thermal-gated item (tools/gates.json) with neither a Thermal Mechanism nor another gated
+  gate-thermal      a recipe for a Thermal-gated item (tools/gates.json) with neither a Thermal Mechanism nor another gated
                     item among its ingredients
+  gate-fire         the same for the Fire Mechanism (Pyro; Combustion items inherit it through the Combustion Mechanism)
+  gate-combustion   the same for the Combustion Mechanism (Pyro; it holds a Thermal Mechanism, so these are Thermal gated too)
   gate-sifting      a sifting result that is metal beyond nuggets (crushed / raw ore, dust, concentrate, crystal, ingot,
                     rough gem, gem); a sifting gravel consumed by anything but sifting
   gate-dust-tag     one of our ore-line intermediates (ore dust, concentrate, crystal, slurry, grit) in a `c:dusts/*` tag
@@ -23,6 +31,7 @@ The yield cap (10x per crushed ore) and the no-loop ranks are checked where the 
 (tools/ore_yields.py via gen_ore_recipes.py); check_generated.py reruns that.
 """
 
+import importlib
 import json
 import re
 import sys
@@ -94,8 +103,25 @@ def full(ident):
     return ident if ":" in ident else "%s:%s" % (MOD, ident)
 
 
+def table_gates():
+    """{gate: [patterns]} of the table entries with a "gate" key (tools/tables/*_table.py), so they are not listed twice."""
+    out = {}
+    sys.path.insert(0, str(TOOLS / "tables"))
+    for file in sorted((TOOLS / "tables").glob("*_table.py")):
+        module = importlib.import_module(file.stem)
+        for value in vars(module).values():
+            for entry in value if isinstance(value, list) else ():
+                if isinstance(entry, dict) and "gate" in entry:
+                    if entry["gate"] not in ("thermal", "fire", "combustion"):
+                        sys.exit('%s: "gate" is thermal, fire or combustion' % entry.get("id"))
+                    out.setdefault(entry["gate"], []).append("^%s$" % entry["id"])
+    return out
+
+
 def run(ctx):
     gates = json.loads((TOOLS / "gates.json").read_text())
+    for gate, patterns in table_gates().items():
+        gates[gate]["gated_item_patterns"] = gates[gate]["gated_item_patterns"] + patterns
     recipes = ctx.recipes()
     parsed = []
     for path, data in recipes:
@@ -112,6 +138,45 @@ def run(ctx):
         if hit:
             ctx.error("gate-blazesteel", "consumes %s in a %s recipe (only Bulk Fluxing may)" % (", ".join(hit), data.get("type")), file=path)
 
+    # --- Cryosteel gate: the Blend goes only into the Cryo Forge ---
+    cs = gates["cryosteel"]
+    cz = {full(i) for i in cs["items"]}
+    for path, data, items, tags, results in parsed:
+        rtype = data.get("type")
+        machines = cs["consumed_only_by_machine"]
+        if rtype in cs["consumed_only_by"] or rtype in machines and machines[rtype] == data.get("machine"):
+            continue
+        hit = sorted((items & cz) - set(results))
+        if hit:
+            ctx.error("gate-cryosteel", "consumes %s in a %s recipe (only the Cryo Forge may)" % (", ".join(hit), rtype), file=path)
+
+    # --- Cold gate (Deep Freeze): Thermal -> Chilled -> Frozen -> Ice, Cryo on top ---
+    cold = gates["cold"]
+    rungs = [(r["id"], r["base"]) for r in cold["ladder"]] + [(cold["top"]["id"], cold["top"]["base"])]
+    rank = {full(r["id"]): i + 1 for i, r in enumerate(cold["ladder"])}
+    rank[full(cold["top"]["id"])] = len(rank) + 1
+    for mech_id, base_id in rungs:
+        makers = [(path, data) for path, data, items, tags, results in parsed if full(mech_id) in results]
+        if len(makers) != 1 or makers[0][1].get("type") != "create:sequenced_assembly":
+            ctx.error("gate-cold-ladder", "%s must be made by exactly one create:sequenced_assembly (found %s)" % (
+                mech_id, ", ".join("%s (%s)" % (rel(p), d.get("type")) for p, d in makers) or "none"))
+            continue
+        base = makers[0][1].get("ingredient") or {}
+        if base.get("item") != full(base_id):
+            ctx.error("gate-cold-ladder", "%s must be assembled on a %s, not %s" % (mech_id, base_id, base), file=makers[0][0])
+    cold_pats = [(re.compile(p), rank[full(low)]) for p, low in cold["gated_item_patterns"].items()]
+
+    def cold_need(ident):
+        return max((r for p, r in cold_pats if ident.startswith(MOD + ":") and p.search(ident.split(":")[-1])), default=0)
+    for path, data, items, tags, results in parsed:
+        need = max((cold_need(r) for r in results), default=0)
+        if not need or data.get("type") == "minecraft:stonecutting":
+            continue
+        if any(rank.get(i, 0) >= need or cold_need(i) for i in items):
+            continue
+        ctx.error("gate-cold", "makes %s with no cold mechanism of rung %d or higher and no cold-gated input" % (
+            ", ".join(r for r in results if cold_need(r)), need), file=path)
+
     # --- Pre-Bronze Frontier ---
     fr = gates["frontier"]
     bad_item = [re.compile(p) for p in fr["forbidden_item_patterns"]]
@@ -126,35 +191,37 @@ def run(ctx):
         if direct or via_tag:
             ctx.error("gate-frontier", "base-tier Frontier recipe contains %s" % ", ".join(sorted(direct | via_tag)), file=path)
 
-    # --- Thermal gate ---
-    th = gates["thermal"]
-    gated = [re.compile(p) for p in th["gated_item_patterns"]]
-    mech = full(th["mechanism"])
+    # --- Mechanism gates (Thermal, Fire, Combustion). The pattern lists approximate the prose rules: a deliberate
+    # exception goes in tools/check_allow.json ---
+    for gate in ("thermal", "fire", "combustion"):
+        gcfg = gates[gate]
+        gated = [re.compile(p) for p in gcfg["gated_item_patterns"]]
+        mech = full(gcfg["mechanism"])
 
-    def is_gated(ident):
-        return ident.startswith(MOD + ":") and any(p.search(ident.split(":")[-1]) for p in gated)
-    # Derived gating: an item is gated when every recipe that makes it has the mechanism or a gated input
-    # (routes from a gated block inherit the gate), computed to a fixed point.
-    made_by = {}
-    for path, data, items, tags, results in parsed:
-        for r in results:
-            made_by.setdefault(r, []).append(items)
-    derived = set()
-    changed = True
-    while changed:
-        changed = False
-        for item, recipes_for in made_by.items():
-            if item not in derived and all(mech in ing or any(is_gated(i) or i in derived for i in ing) for ing in recipes_for):
-                derived.add(item)
-                changed = True
-    for path, data, items, tags, results in parsed:
-        targets = [r for r in results if is_gated(r)]
-        if not targets or data.get("type") == "minecraft:stonecutting":
-            continue
-        if mech in items or any(is_gated(i) or i in derived for i in items):
-            continue
-        ctx.warn("gate-thermal", "makes %s with no Thermal Mechanism or gated input (review: the pattern list approximates the prose rules)"
-                 % ", ".join(targets), file=path)
+        def is_gated(ident, gated=gated):
+            return ident.startswith(MOD + ":") and any(p.search(ident.split(":")[-1]) for p in gated)
+        # Derived gating: an item is gated when every recipe that makes it has the mechanism or a gated input
+        # (routes from a gated block inherit the gate), computed to a fixed point.
+        made_by = {}
+        for path, data, items, tags, results in parsed:
+            for r in results:
+                made_by.setdefault(r, []).append(items)
+        derived = set()
+        changed = True
+        while changed:
+            changed = False
+            for item, recipes_for in made_by.items():
+                if item not in derived and all(mech in ing or any(is_gated(i) or i in derived for i in ing) for ing in recipes_for):
+                    derived.add(item)
+                    changed = True
+        for path, data, items, tags, results in parsed:
+            targets = [r for r in results if is_gated(r)]
+            if not targets or data.get("type") == "minecraft:stonecutting":
+                continue
+            if mech in items or any(is_gated(i) or i in derived for i in items):
+                continue
+            ctx.error("gate-" + gate, "makes %s with no %s or gated input (a deliberate exception goes in tools/check_allow.json)"
+                     % (", ".join(targets), gcfg["mechanism"].replace("_", " ").title()), file=path)
 
     # --- Sifting ---
     sf = gates["sifting"]

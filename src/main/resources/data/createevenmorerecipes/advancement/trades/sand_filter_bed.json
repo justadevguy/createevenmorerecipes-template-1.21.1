@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:sand_filter_bed"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.sand_filter_bed.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.sand_filter_bed.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "sand_filter_bed": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:sand_filter_bed"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "sand_filter_bed"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

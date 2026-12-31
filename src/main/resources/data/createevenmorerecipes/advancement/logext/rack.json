@@ -1,0 +1,44 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:extension_rack_casing"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.logext.rack.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.logext.rack.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:logext/root",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:extension_rack_casing",
+              "createevenmorerecipes:extension_rack_plating",
+              "createevenmorerecipes:extension_rack_panel",
+              "createevenmorerecipes:extension_rack_grate",
+              "createevenmorerecipes:extension_rack_vent",
+              "createevenmorerecipes:extension_rack_lamp",
+              "createevenmorerecipes:extension_rack_pillar",
+              "createevenmorerecipes:extension_rack_cabinet"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ]
+}

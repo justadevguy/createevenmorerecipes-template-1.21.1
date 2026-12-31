@@ -4,6 +4,8 @@ import java.util.List;
 
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
+import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -41,7 +43,7 @@ public class PowerUnitBlockEntity extends KineticBlockEntity {
                 sendData();
         }
     };
-    private final IFluidHandler fluidHandler = new HydraulicFluids.FillOnly(tank);
+    private final IFluidHandler fluidHandler = OneTankFluidHandler.fillOnly(tank);
 
     private int work;
     private boolean driving;

@@ -207,10 +207,20 @@ def model(elements, textures, keys):
     }
 
 
-def machine(block_id, textures, frame, frame_keys, part, part_elements, part_keys):
-    write_model("block/%s/block" % block_id, model(frame, textures, frame_keys))
+def machine(block_id, textures, frame, frame_keys, part, part_elements, part_keys, render_type=None, clear=None):
+    """`render_type`: "minecraft:cutout" when the frame shows a texture with see-through pixels (else they are drawn black).
+    `clear`: the key of a half see-through texture (stained glass): translucent layer, and those boxes drawn after the rest, because
+    the inventory and Ponder do not sort faces."""
+    whole = frame + part_elements
+    if clear:
+        render_type = "minecraft:translucent"
+        last = lambda e: any(f["texture"] == "#" + clear for f in e["faces"].values())
+        frame, whole = sorted(frame, key=last), sorted(whole, key=last)
+    layer = {"render_type": render_type} if render_type else {}
+    write_model("block/%s/block" % block_id, dict(model(frame, textures, frame_keys), **layer))
     write_model("block/%s/%s" % (block_id, part), model(part_elements, textures, part_keys))
-    write_model("block/%s/item" % block_id, model(frame + part_elements, textures, tuple(dict.fromkeys(frame_keys + part_keys))))
+    write_model("block/%s/item" % block_id,
+                dict(model(whole, textures, tuple(dict.fromkeys(frame_keys + part_keys))), **layer))
     write_json(ASSETS / "blockstates" / (block_id + ".json"),
                {"variants": {"": {"model": "%s:block/%s/block" % (MOD, block_id)}}})
     write_json(ASSETS / "models" / "item" / (block_id + ".json"), {"parent": "%s:block/%s/item" % (MOD, block_id)})
@@ -236,10 +246,13 @@ BARK = "%s:bark" % MOD
 
 
 def debarking(name, source, stripped, bark):
+    results = [{"id": stripped}, {"id": BARK, "count": bark}]
+    if name.startswith("jungle_"):  # Culinary chat 1: jungle logs give a cinnamon stick as well
+        results.append({"id": "%s:cinnamon_stick" % MOD})
     write_json(DATA / "recipe" / "debarking" / (name + ".json"), {
         "type": "%s:debarking" % MOD,
         "ingredients": [{"item": source}],
-        "results": [{"id": stripped}, {"id": BARK, "count": bark}],
+        "results": results,
         "processing_time": 60,
     })
 

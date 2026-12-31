@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:custard_cooking",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "createevenmorerecipes:caramel"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:milk",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:flan"
+    }
+  ]
+}

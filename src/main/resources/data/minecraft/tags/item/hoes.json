@@ -1,5 +1,10 @@
 {
   "values": [
-    "createevenmorerecipes:copper_hoe"
+    "createevenmorerecipes:brass_hoe",
+    "createevenmorerecipes:calloy_hoe",
+    "createevenmorerecipes:copper_hoe",
+    "createevenmorerecipes:dreadite_hoe",
+    "createevenmorerecipes:galvanized_iron_hoe",
+    "createevenmorerecipes:scythe"
   ]
 }

@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,receiving=false,sending=false": {
+      "model": "createevenmorerecipes:block/heliograph_off"
+    },
+    "facing=north,receiving=true,sending=false": {
+      "model": "createevenmorerecipes:block/heliograph_lit"
+    },
+    "facing=north,receiving=false,sending=true": {
+      "model": "createevenmorerecipes:block/heliograph_lit"
+    },
+    "facing=north,receiving=true,sending=true": {
+      "model": "createevenmorerecipes:block/heliograph_lit"
+    },
+    "facing=east,receiving=false,sending=false": {
+      "model": "createevenmorerecipes:block/heliograph_off",
+      "y": 90
+    },
+    "facing=east,receiving=true,sending=false": {
+      "model": "createevenmorerecipes:block/heliograph_lit",
+      "y": 90
+    },
+    "facing=east,receiving=false,sending=true": {
+      "model": "createevenmorerecipes:block/heliograph_lit",
+      "y": 90
+    },
+    "facing=east,receiving=true,sending=true": {
+      "model": "createevenmorerecipes:block/heliograph_lit",
+      "y": 90
+    },
+    "facing=south,receiving=false,sending=false": {
+      "model": "createevenmorerecipes:block/heliograph_off",
+      "y": 180
+    },
+    "facing=south,receiving=true,sending=false": {
+      "model": "createevenmorerecipes:block/heliograph_lit",
+      "y": 180
+    },
+    "facing=south,receiving=false,sending=true": {
+      "model": "createevenmorerecipes:block/heliograph_lit",
+      "y": 180
+    },
+    "facing=south,receiving=true,sending=true": {
+      "model": "createevenmorerecipes:block/heliograph_lit",
+      "y": 180
+    },
+    "facing=west,receiving=false,sending=false": {
+      "model": "createevenmorerecipes:block/heliograph_off",
+      "y": 270
+    },
+    "facing=west,receiving=true,sending=false": {
+      "model": "createevenmorerecipes:block/heliograph_lit",
+      "y": 270
+    },
+    "facing=west,receiving=false,sending=true": {
+      "model": "createevenmorerecipes:block/heliograph_lit",
+      "y": 270
+    },
+    "facing=west,receiving=true,sending=true": {
+      "model": "createevenmorerecipes:block/heliograph_lit",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:glazing",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:doughnut"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:caramel_sauce",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:caramel_doughnut"
+    }
+  ]
+}

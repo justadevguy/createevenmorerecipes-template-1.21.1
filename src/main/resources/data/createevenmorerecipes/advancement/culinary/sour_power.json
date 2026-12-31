@@ -1,0 +1,101 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:pickles"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.sour_power.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.sour_power.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "pickles": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pickles"
+          }
+        ]
+      }
+    },
+    "kimchi": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:kimchi"
+          }
+        ]
+      }
+    },
+    "sauerkraut": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:sauerkraut"
+          }
+        ]
+      }
+    },
+    "pickled_onions": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pickled_onions"
+          }
+        ]
+      }
+    },
+    "pickled_peppers": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pickled_peppers"
+          }
+        ]
+      }
+    },
+    "pickled_carrots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pickled_carrots"
+          }
+        ]
+      }
+    },
+    "pickled_herring": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pickled_herring"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pickles",
+      "kimchi",
+      "sauerkraut",
+      "pickled_onions",
+      "pickled_peppers",
+      "pickled_carrots",
+      "pickled_herring"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/pickling_crock"
+}

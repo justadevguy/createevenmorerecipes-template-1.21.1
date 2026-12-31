@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "minecraft:bamboo"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:tea_house_wall_lantern"
+  }
+}

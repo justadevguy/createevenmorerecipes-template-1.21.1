@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "warm=false": {
+      "model": "createevenmorerecipes:block/district_radiator/block"
+    },
+    "warm=true": {
+      "model": "createevenmorerecipes:block/district_radiator/warm"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "type": "createevenmorerecipes:supercritical_extraction",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "minecraft:wheat_seeds"
+    },
+    {
+      "item": "minecraft:wheat_seeds"
+    },
+    {
+      "item": "minecraft:wheat_seeds"
+    },
+    {
+      "item": "minecraft:wheat_seeds"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:carbon_dioxide",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:plant_oil",
+      "amount": 250
+    },
+    {
+      "id": "createevenmorerecipes:carbon_dioxide",
+      "amount": 400
+    }
+  ]
+}

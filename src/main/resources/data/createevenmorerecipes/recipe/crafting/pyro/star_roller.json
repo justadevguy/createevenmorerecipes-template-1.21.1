@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XMX",
+    "SCS",
+    "P P"
+  ],
+  "key": {
+    "M": {
+      "item": "createevenmorerecipes:fire_mechanism"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "X": {
+      "item": "minecraft:cauldron"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:star_roller"
+  }
+}

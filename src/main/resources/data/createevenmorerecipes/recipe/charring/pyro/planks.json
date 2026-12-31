@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:charring",
+  "ingredients": [
+    {
+      "tag": "minecraft:planks"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:charred_planks"
+    }
+  ]
+}

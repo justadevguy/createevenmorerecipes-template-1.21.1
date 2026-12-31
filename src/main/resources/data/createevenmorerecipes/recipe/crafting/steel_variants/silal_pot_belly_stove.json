@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PBP",
+    "P P",
+    "PBP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/silal"
+    },
+    "B": {
+      "item": "createevenmorerecipes:silal_grate_bar"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:silal_pot_belly_stove"
+  }
+}

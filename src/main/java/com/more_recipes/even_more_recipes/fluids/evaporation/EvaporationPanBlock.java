@@ -2,6 +2,8 @@ package com.more_recipes.even_more_recipes.fluids.evaporation;
 
 import com.simibubi.create.foundation.block.IBE;
 
+import com.more_recipes.even_more_recipes.util.ItemStackLists;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
@@ -19,7 +21,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.fluids.FluidUtil;
-import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
  * The Evaporation Pan: a shallow bronze pan, five sixteenths high. {@link #SALT} (0 to 2) is the thickness of the salt
@@ -52,16 +53,7 @@ public class EvaporationPanBlock extends Block implements IBE<EvaporationPanBloc
         if (stack.isEmpty()) {
             if (level.isClientSide)
                 return ItemInteractionResult.SUCCESS;
-            withBlockEntityDo(level, pos, pan -> {
-                ItemStackHandler inv = pan.outputInv;
-                for (int slot = 0; slot < inv.getSlots(); slot++) {
-                    ItemStack inSlot = inv.getStackInSlot(slot);
-                    if (inSlot.isEmpty())
-                        continue;
-                    player.getInventory().placeItemBackInInventory(inSlot.copy());
-                    inv.setStackInSlot(slot, ItemStack.EMPTY);
-                }
-            });
+            withBlockEntityDo(level, pos, pan -> ItemStackLists.takeAll(pan.outputInv, player));
             return ItemInteractionResult.SUCCESS;
         }
         if (FluidUtil.interactWithFluidHandler(player, hand, level, pos, hitResult.getDirection()))

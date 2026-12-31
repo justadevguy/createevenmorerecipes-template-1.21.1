@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:rotisserie_roasting",
+  "heat_requirement": "heated",
+  "processing_time": 240,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:marinated_lamb"
+    },
+    {
+      "item": "createevenmorerecipes:ground_beef"
+    },
+    {
+      "item": "createevenmorerecipes:flatbread"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:doner_kebab",
+      "count": 2
+    }
+  ]
+}

@@ -2,10 +2,13 @@ package com.more_recipes.even_more_recipes.workshop.ponder;
 
 import com.more_recipes.even_more_recipes.kinetic.ponder.KineticPonder;
 import com.more_recipes.even_more_recipes.workshop.oil_press.OilPresses;
+import com.more_recipes.even_more_recipes.workshop.ponder.scenes.GeneratedMachineScenes;
 import com.simibubi.create.infrastructure.ponder.AllCreatePonderTags;
 
 import net.createmod.ponder.api.registration.PonderTagRegistrationHelper;
 import net.minecraft.resources.ResourceLocation;
+import com.more_recipes.even_more_recipes.workshop.gravel.GeneratedGravels;
+import com.more_recipes.even_more_recipes.workshop.sifter.GeneratedMeshes;
 
 /**
  * The "Workshop" Ponder tag (its title and description are read by {@code tools/gen_ponder_lang.py}, so keep them as
@@ -33,7 +36,7 @@ public final class WorkshopPonderTags {
         "compressed_parallel_trip_hammer", "grinding_wheel",
         // D. Collection
         "kinetic_sifter", "compressed_kinetic_sifter", "string_mesh", "netting_mesh", "iron_mesh", "bronze_mesh",
-        "steel_mesh", "blazesteel_mesh", "tuff_gravel", "deepslate_gravel", "blackstone_gravel", "calcite_gravel",
+        "steel_mesh", "blazesteel_mesh", "titanium_mesh", "cryosteel_mesh", "coarse_mesh", "fine_mesh", "magnetic_mesh", "silk_mesh", "tuff_gravel", "deepslate_gravel", "blackstone_gravel", "calcite_gravel",
         "ochrum_gravel", "veridium_gravel", "asurine_gravel", "crimsite_gravel",
         "granite_gravel", "diorite_gravel", "andesite_gravel", "dripstone_gravel", "limestone_gravel", "scoria_gravel",
         "scorchia_gravel", "netherrack_gravel", "basalt_gravel", "end_stone_gravel",
@@ -51,6 +54,10 @@ public final class WorkshopPonderTags {
 
         var workshop = helper.addToTag(WORKSHOP);
         for (String item : WORKSHOP_ITEMS)
+            workshop.add(KineticPonder.id(item));
+        GeneratedMeshes.ITEMS.forEach(mesh -> workshop.add(mesh.getId()));
+        GeneratedGravels.ITEMS.forEach(gravel -> workshop.add(gravel.getId()));
+        for (String item : GeneratedMachineScenes.ITEMS)
             workshop.add(KineticPonder.id(item));
 
         // Create's own tags: one block per group.

@@ -1,0 +1,74 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:salmon_maki"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.sushi_chef.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.sushi_chef.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "salmon_maki": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:salmon_maki"
+          }
+        ]
+      }
+    },
+    "nigiri": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:nigiri"
+          }
+        ]
+      }
+    },
+    "california_roll": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:california_roll"
+          }
+        ]
+      }
+    },
+    "temaki": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:temaki"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "salmon_maki"
+    ],
+    [
+      "nigiri"
+    ],
+    [
+      "california_roll"
+    ],
+    [
+      "temaki"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/sushi_counter"
+}

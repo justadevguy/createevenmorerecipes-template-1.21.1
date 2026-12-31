@@ -253,6 +253,17 @@ public final class KineticTier {
                     AccumulatorKind.SPRING),
                 CLOCKWORK_SPRING.get()).build(null));
 
+    public static final DeferredBlock<FlywheelAccumulatorBlock> PUMPED_STORAGE = BLOCKS.registerBlock(
+        "pumped_storage", p -> new FlywheelAccumulatorBlock(p, AccumulatorKind.PUMPED), storage(MapColor.WATER));
+    public static final DeferredItem<AccumulatorBlockItem> PUMPED_STORAGE_ITEM = ITEMS.registerItem(
+        "pumped_storage", p -> new AccumulatorBlockItem(PUMPED_STORAGE.get(), p));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FlywheelAccumulatorBlockEntity>> PUMPED_STORAGE_BE =
+        BLOCK_ENTITY_TYPES.register("pumped_storage",
+            () -> BlockEntityType.Builder.of(
+                (pos, state) -> new FlywheelAccumulatorBlockEntity(KineticTier.PUMPED_STORAGE_BE.get(), pos, state,
+                    AccumulatorKind.PUMPED),
+                PUMPED_STORAGE.get()).build(null));
+
     // ---- Lubricator (kinetic/lubricator) --------------------------------------------------------------------------
 
     public static final DeferredBlock<LubricatorBlock> LUBRICATOR = BLOCKS.registerBlock(
@@ -323,7 +334,7 @@ public final class KineticTier {
             BlockStressValues.IMPACTS.register(block.get(), () -> 0);
         // Stress storage: a nominal capacity (the discharge rate at 32 RPM) so the tooltips say "up to" something.
         // The real values are dynamic (see FlywheelAccumulatorBlockEntity); the stress impact is hidden.
-        for (var block : List.of(FLYWHEEL_ACCUMULATOR, COMPRESSED_FLYWHEEL_ACCUMULATOR, CLOCKWORK_SPRING)) {
+        for (var block : List.of(FLYWHEEL_ACCUMULATOR, COMPRESSED_FLYWHEEL_ACCUMULATOR, CLOCKWORK_SPRING, PUMPED_STORAGE)) {
             AccumulatorKind kind = block.get().kind();
             BlockStressValues.CAPACITIES.register(block.get(), () -> kind.maxDischarge / (double) AccumulatorKind.NOMINAL_RPM);
             BlockStressValues.RPM.register(block.get(), new BlockStressValues.GeneratedRpm(AccumulatorKind.NOMINAL_RPM, true));
@@ -359,6 +370,7 @@ public final class KineticTier {
         items.add(TREADWHEEL_ITEM);
         items.add(STEEL_SAIL_ITEM);
         items.add(CLOCKWORK_SPRING_ITEM);
+        items.add(PUMPED_STORAGE_ITEM);
         items.add(FLYWHEEL_ACCUMULATOR_ITEM);
         items.add(COMPRESSED_FLYWHEEL_ACCUMULATOR_ITEM);
         items.add(RATIO_GEARBOX_ITEM);

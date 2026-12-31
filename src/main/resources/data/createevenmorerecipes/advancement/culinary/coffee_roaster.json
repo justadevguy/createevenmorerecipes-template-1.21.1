@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:coffee_roaster"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.coffee_roaster.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.coffee_roaster.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "coffee_roaster": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:coffee_roaster"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "coffee_roaster"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/brick_oven"
+}

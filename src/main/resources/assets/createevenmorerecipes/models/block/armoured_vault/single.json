@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "createevenmorerecipes:block/towers/armoured_vault_top",
+    "side": "createevenmorerecipes:block/towers/armoured_vault_side_single"
+  }
+}

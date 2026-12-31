@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:extension_rack_pillar"
+  },
+  "result": {
+    "id": "createevenmorerecipes:extension_rack_casing",
+    "count": 1
+  }
+}

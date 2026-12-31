@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "deep_freeze_hall",
+  "ingredients": [
+    {
+      "item": "minecraft:carrot"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:frozen_vegetables",
+      "count": 1
+    }
+  ],
+  "processing_time": 100,
+  "heat_requirement": "none"
+}

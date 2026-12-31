@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "createevenmorerecipes:gated/plates/white_iron"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:white_iron_catwalk"
+  }
+}

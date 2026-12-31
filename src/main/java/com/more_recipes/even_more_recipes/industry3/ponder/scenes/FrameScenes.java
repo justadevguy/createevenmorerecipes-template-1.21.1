@@ -8,6 +8,7 @@ import java.util.List;
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.industry3.frame.FrameMachine;
 import com.more_recipes.even_more_recipes.industry3.frame.FrameShape;
+import com.more_recipes.even_more_recipes.industry3.frame.FrameTier;
 import com.more_recipes.even_more_recipes.industry3.frame.Frames;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 
@@ -24,7 +25,7 @@ import net.minecraft.resources.ResourceLocation;
  * Industry III scenes, one per framework shape. Structures: {@code tools/ponder/industry3.py}; text: inline literals
  * numbered by {@code tools/gen_ponder_lang.py}. Tower shows the Cracking Tower, Line the Coke Battery (with the Control
  * Console), Hall the Reverberatory Smelter. The numbers quoted in the text come from {@link FrameMachine}: Steel cap
- * 16, Compressed cap 32 (each Compressed body counts 4), at most 64 runs per cycle, a stalled machine vents after 10
+ * 16, Compressed cap 32 (each Compressed body counts 4), Cast Iron cap 24 (counts 8), Titanium cap 24 (counts 6), Carbon Steel cap 20 (counts 12), at most 64 runs per cycle (96 Titanium, 128 Cast Iron, 192 Carbon Steel), a stalled machine vents after 10
  * seconds.
  */
 public final class FrameScenes {
@@ -40,9 +41,13 @@ public final class FrameScenes {
             for (FrameMachine machine : FrameMachine.ALL) {
                 if (machine.shape() != shape)
                     continue;
-                for (String name : List.of(machine.controllerId(), machine.bodyId(false), machine.specialId(false),
-                    machine.bodyId(true), machine.specialId(true)))
-                    items.add(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, name));
+                {
+                    items.add(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, machine.controllerId()));
+                    for (FrameTier tier : FrameTier.values()) {
+                        items.add(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, machine.bodyId(tier)));
+                        items.add(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, machine.specialId(tier)));
+                    }
+                }
             }
             if (shape == FrameShape.LINE) {
                 items.add(Frames.CONTROL_CONSOLE.getId());
@@ -93,7 +98,7 @@ public final class FrameScenes {
             .placeNearTarget()
             .colored(PonderPalette.GREEN)
             .pointAt(util.vector().centerOf(2, 4, 2))
-            .text("Every body segment adds throughput: more runs per cycle (up to 64) and bigger tanks. Add as many as you like, up to 16 Steel segments.");
+            .text("Every body segment adds throughput: more runs per cycle (up to 64) and bigger tanks. Add as many as you like, up to 16 Steel segments. Upgrade to Compressed (32 max, weight 4), Titanium (24 max, weight 6, up to 96 runs), Cast Iron (24 max, weight 8, up to 128 runs), Carbon Steel (20 max, weight 12, up to 192 runs) or Cryosteel (16 max, weight 16, up to 256 runs).");
         scene.idle(120);
 
         scene.world().showSection(special, Direction.DOWN);
@@ -172,7 +177,7 @@ public final class FrameScenes {
             .placeNearTarget()
             .colored(PonderPalette.GREEN)
             .pointAt(util.vector().centerOf(2, 2, 3))
-            .text("Each Coke Chamber adds throughput and tank size. The line may be up to 16 Steel segments long, or 32 Compressed ones.");
+            .text("Each Coke Chamber adds throughput and tank size. The line may be up to 16 Steel segments long, 32 Compressed, 24 Titanium or Cast Iron, or 20 Carbon Steel. Insulated Casing and Glass Roof can wrap it for free.");
         scene.idle(120);
 
         scene.world().showSection(special, Direction.NORTH);
@@ -257,7 +262,7 @@ public final class FrameScenes {
             .placeNearTarget()
             .colored(PonderPalette.GREEN)
             .pointAt(util.vector().centerOf(2, 2, 3))
-            .text("Every Hearth that touches the structure adds throughput. Segments only count when they connect to the Controller, and a Steel hall is capped at 16 segments (32 Compressed).");
+            .text("Every Hearth that touches the structure adds throughput. Segments only count when they connect to the Controller, and a Steel hall is capped at 16 segments (32 Compressed, 24 Titanium or Cast Iron, 20 Carbon Steel).");
         scene.idle(120);
 
         scene.world().showSection(special, Direction.DOWN);

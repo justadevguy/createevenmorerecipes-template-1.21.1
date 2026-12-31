@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:shot_blasting",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "minecraft:andesite"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:polished_andesite"
+    }
+  ]
+}

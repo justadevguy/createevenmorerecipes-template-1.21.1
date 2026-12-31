@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:sauce_milling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:peanut_butter"
+    },
+    {
+      "item": "createevenmorerecipes:soy_sauce"
+    },
+    {
+      "item": "createevenmorerecipes:garlic"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:peanut_sauce",
+      "count": 2
+    }
+  ]
+}

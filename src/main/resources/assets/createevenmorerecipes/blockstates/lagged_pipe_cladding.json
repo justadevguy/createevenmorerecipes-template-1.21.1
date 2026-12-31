@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createevenmorerecipes:block/lagged_pipe_cladding_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "createevenmorerecipes:block/lagged_pipe_cladding"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/lagged_pipe_cladding_horizontal",
+      "x": 90
+    }
+  }
+}

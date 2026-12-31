@@ -1,0 +1,31 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 500
+    },
+    {
+      "item": "createevenmorerecipes:soda_ash"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:porcelain_slip",
+      "amount": 500
+    }
+  ]
+}

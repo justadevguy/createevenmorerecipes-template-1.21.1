@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:waypoint_signpost"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.wayfinding.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.wayfinding.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/rider_trolleys",
+  "criteria": {
+    "route_map_table": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:route_map_table"
+          }
+        ]
+      }
+    },
+    "waypoint_signpost": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:waypoint_signpost"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "route_map_table",
+      "waypoint_signpost"
+    ]
+  ]
+}

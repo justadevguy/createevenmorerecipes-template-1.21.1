@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:acetylene_generation",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:calcium_carbide"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:acetylene",
+      "amount": 500
+    },
+    {
+      "id": "createevenmorerecipes:quicklime_slurry",
+      "amount": 125
+    }
+  ]
+}

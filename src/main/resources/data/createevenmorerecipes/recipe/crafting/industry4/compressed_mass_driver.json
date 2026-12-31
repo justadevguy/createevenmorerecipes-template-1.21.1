@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GMG",
+    "SXS",
+    "BSB"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:blazesteel_sheet_block"
+    },
+    "X": {
+      "item": "createevenmorerecipes:mass_driver"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/carbon_steel"
+    },
+    "B": {
+      "item": "createevenmorerecipes:impact_bonded_armor_plate"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_mass_driver"
+  }
+}

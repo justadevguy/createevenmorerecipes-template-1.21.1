@@ -1,0 +1,8 @@
+{
+  "parent": "createevenmorerecipes:block/crop_harvester/item",
+  "textures": {
+    "casing": "createevenmorerecipes:block/supercompressed/titanium/compressed_crop_harvester_casing",
+    "vessel": "createevenmorerecipes:block/supercompressed/titanium/compressed_crop_harvester_vessel",
+    "particle": "createevenmorerecipes:block/supercompressed/titanium/compressed_crop_harvester_vessel"
+  }
+}

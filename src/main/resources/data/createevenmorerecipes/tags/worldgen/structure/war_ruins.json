@@ -1,0 +1,19 @@
+{
+  "values": [
+    "createevenmorerecipes:watchtower_camp",
+    "createevenmorerecipes:trench_bunker",
+    "createevenmorerecipes:ruined_foundry",
+    "createevenmorerecipes:proving_grounds",
+    "createevenmorerecipes:siege_citadel",
+    "createevenmorerecipes:crashed_dreadnought",
+    "createevenmorerecipes:drowned_dock",
+    "createevenmorerecipes:artillery_fort",
+    "createevenmorerecipes:rail_depot",
+    "createevenmorerecipes:walker_graveyard",
+    "createevenmorerecipes:munitions_factory",
+    "createevenmorerecipes:crashed_airfield",
+    "createevenmorerecipes:sapper_tunnels",
+    "createevenmorerecipes:collapsed_mine",
+    "createevenmorerecipes:deep_foundry"
+  ]
+}

@@ -1,9 +1,11 @@
 package com.more_recipes.even_more_recipes.hardware;
 
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.Map;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.workshop.sifter.GeneratedMeshes;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -39,7 +41,13 @@ public final class HardwareRepairs {
         Map.entry(mod("bronze_mesh"), mod("bronze_rivets")),
         Map.entry(mod("cast_iron_mesh"), mod("cast_iron_nugget")),
         Map.entry(mod("steel_mesh"), mod("steel_wire")),
-        Map.entry(mod("blazesteel_mesh"), mod("blazesteel_rod")));
+        Map.entry(mod("blazesteel_mesh"), mod("blazesteel_rod")),
+        Map.entry(mod("titanium_mesh"), mod("titanium_nugget")),
+        Map.entry(mod("cryosteel_mesh"), mod("cryosteel_wire")),
+        Map.entry(mod("coarse_mesh"), ResourceLocation.withDefaultNamespace("flint")),
+        Map.entry(mod("fine_mesh"), mod("netting")),
+        Map.entry(mod("magnetic_mesh"), mod("iron_nails")),
+        Map.entry(mod("silk_mesh"), ResourceLocation.withDefaultNamespace("string")));
 
     private HardwareRepairs() {}
 
@@ -53,15 +61,17 @@ public final class HardwareRepairs {
             return false;
         ResourceLocation key = BuiltInRegistries.ITEM.getKey(tool.getItem());
         if (material.is(com.more_recipes.even_more_recipes.hardware.tools.HardwareTools.BRAZING_ROD.get())
-                && REPAIRS.containsKey(key)) {
+                && (REPAIRS.containsKey(key) || GeneratedMeshes.REPAIRS.containsKey(key))) {
             return true;
         }
-        ResourceLocation repair = REPAIRS.get(key);
+        ResourceLocation repair = REPAIRS.containsKey(key) ? REPAIRS.get(key) : GeneratedMeshes.REPAIRS.get(key);
         return repair != null && repair.equals(BuiltInRegistries.ITEM.getKey(material.getItem()));
     }
 
     /** Tool item id to repair material item id, for JEI. */
     public static Map<ResourceLocation, ResourceLocation> all() {
-        return Collections.unmodifiableMap(REPAIRS);
+        Map<ResourceLocation, ResourceLocation> all = new HashMap<>(REPAIRS);
+        all.putAll(GeneratedMeshes.REPAIRS);
+        return Collections.unmodifiableMap(all);
     }
 }

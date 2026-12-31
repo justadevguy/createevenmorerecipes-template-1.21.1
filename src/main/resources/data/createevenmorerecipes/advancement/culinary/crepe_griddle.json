@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:crepe_griddle"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.crepe_griddle.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.crepe_griddle.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "crepe_griddle": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:crepe_griddle"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "crepe_griddle"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/waffle_iron"
+}

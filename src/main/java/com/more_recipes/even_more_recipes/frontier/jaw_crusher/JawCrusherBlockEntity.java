@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.frontier.jaw_crusher;
 
+import com.more_recipes.even_more_recipes.frontier.FrontierTier;
 import com.more_recipes.even_more_recipes.workshop.machine.MachineLayout;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockEntity;
 import com.simibubi.create.foundation.recipe.IRecipeTypeInfo;
@@ -21,11 +22,24 @@ public class JawCrusherBlockEntity extends WorkshopMachineBlockEntity<JawCrushin
     /** Stress per RPM; the Compressed Jaw Crusher has 8x. */
     public static final double STRESS_IMPACT = 6;
     public static final MachineLayout LAYOUT = MachineLayout.items(1, 9);
+    public static final MachineLayout CALLOY_LAYOUT = new MachineLayout(1, 12, 0, 0, 0, 4, 0);
     /** 18 output slots, up to 16 runs per cycle (and, from the flag, 2x speed). */
     public static final MachineLayout COMPRESSED_LAYOUT = LAYOUT.compressed();
 
-    public JawCrusherBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
-        super(type, pos, state, compressed, compressed ? COMPRESSED_LAYOUT : LAYOUT);
+    private final FrontierTier tier;
+
+    public JawCrusherBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, FrontierTier tier) {
+        super(type, pos, state, tier.isCompressed(), switch (tier) {
+            case BASE -> LAYOUT;
+            case CALLOY -> CALLOY_LAYOUT;
+            case COMPRESSED -> COMPRESSED_LAYOUT;
+        });
+        this.tier = tier;
+    }
+
+    @Override
+    protected float speedMultiplier() {
+        return tier.isCalloy() ? 1.5f : super.speedMultiplier();
     }
 
     @Override

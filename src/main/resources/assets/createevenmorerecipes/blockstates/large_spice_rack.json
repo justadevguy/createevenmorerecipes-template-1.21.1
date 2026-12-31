@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/culinary/large_spice_rack"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/culinary/large_spice_rack",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/culinary/large_spice_rack",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/culinary/large_spice_rack",
+      "y": 270
+    }
+  }
+}

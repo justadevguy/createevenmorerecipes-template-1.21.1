@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:vacuum_sealing",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:iron_mesh"
+    },
+    {
+      "item": "createevenmorerecipes:synthetic_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:synthetic_fibre"
+    },
+    {
+      "item": "minecraft:paper"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:filter_element",
+      "count": 2
+    }
+  ]
+}

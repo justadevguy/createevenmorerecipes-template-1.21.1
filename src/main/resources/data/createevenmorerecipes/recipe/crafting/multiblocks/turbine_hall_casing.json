@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BC",
+    "CB"
+  ],
+  "key": {
+    "B": {
+      "tag": "createevenmorerecipes:gated/plates/blazesteel"
+    },
+    "C": {
+      "item": "create:copper_casing"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:turbine_hall_casing",
+    "count": 4
+  }
+}

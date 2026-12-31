@@ -1,0 +1,152 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:chocolate_chip_cookie"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.cookie_jar.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.cookie_jar.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "chocolate_chip_cookie": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chocolate_chip_cookie"
+          }
+        ]
+      }
+    },
+    "oatmeal_raisin_cookie": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:oatmeal_raisin_cookie"
+          }
+        ]
+      }
+    },
+    "sugar_cookie": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:sugar_cookie"
+          }
+        ]
+      }
+    },
+    "snickerdoodle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:snickerdoodle"
+          }
+        ]
+      }
+    },
+    "shortbread": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:shortbread"
+          }
+        ]
+      }
+    },
+    "gingerbread_cookie": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:gingerbread_cookie"
+          }
+        ]
+      }
+    },
+    "brownie": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:brownie"
+          }
+        ]
+      }
+    },
+    "blondie": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:blondie"
+          }
+        ]
+      }
+    },
+    "biscotti": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:biscotti"
+          }
+        ]
+      }
+    },
+    "honey_flapjack": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:honey_flapjack"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "chocolate_chip_cookie"
+    ],
+    [
+      "oatmeal_raisin_cookie"
+    ],
+    [
+      "sugar_cookie"
+    ],
+    [
+      "snickerdoodle"
+    ],
+    [
+      "shortbread"
+    ],
+    [
+      "gingerbread_cookie"
+    ],
+    [
+      "brownie"
+    ],
+    [
+      "blondie"
+    ],
+    [
+      "biscotti"
+    ],
+    [
+      "honey_flapjack"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/brick_oven"
+}

@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:precision_assembly",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:brass_gear"
+    },
+    {
+      "item": "createevenmorerecipes:brass_gear"
+    },
+    {
+      "item": "createevenmorerecipes:iron_gear"
+    },
+    {
+      "item": "createevenmorerecipes:iron_rod"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:planetary_gear_set",
+      "count": 1
+    }
+  ]
+}

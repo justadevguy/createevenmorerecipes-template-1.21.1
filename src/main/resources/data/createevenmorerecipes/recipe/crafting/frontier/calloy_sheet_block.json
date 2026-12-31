@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SSS",
+    "SSS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/calloy"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:calloy_sheet_block"
+  }
+}

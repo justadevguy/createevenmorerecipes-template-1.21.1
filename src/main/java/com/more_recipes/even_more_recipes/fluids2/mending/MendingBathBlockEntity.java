@@ -5,6 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.fluids2.Fluids2;
+import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.kinetics.belt.behaviour.DirectBeltInputBehaviour;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
@@ -78,7 +79,7 @@ public class MendingBathBlockEntity extends SmartBlockEntity implements IHaveGog
             markDirty();
         }
     };
-    private final IFluidHandler fluidHandler = new BathFluids();
+    private final IFluidHandler fluidHandler = OneTankFluidHandler.fillOnly(tank, CAPACITY);
     private final IItemHandler allItems = new BathItems(true, true);
     private final IItemHandler inOnly = new BathItems(true, false);
     private final IItemHandler outOnly = new BathItems(false, true);
@@ -253,43 +254,6 @@ public class MendingBathBlockEntity extends SmartBlockEntity implements IHaveGog
         return true;
     }
 
-    /** One tank, fill only (Liquid Experience). */
-    private class BathFluids implements IFluidHandler {
-        @Override
-        public int getTanks() {
-            return 1;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int index) {
-            return tank.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int index) {
-            return CAPACITY;
-        }
-
-        @Override
-        public boolean isFluidValid(int index, FluidStack stack) {
-            return tank.isFluidValid(stack);
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return tank.fill(resource, action);
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
-    }
 
     /** Slot 0 takes a damaged item or an XP item; slot 1 is the output (mended items, then Glass Bottles). */
     private class BathItems implements IItemHandler {

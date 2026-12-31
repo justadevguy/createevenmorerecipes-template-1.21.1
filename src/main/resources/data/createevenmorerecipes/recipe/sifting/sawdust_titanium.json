@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:sawdust"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:titanium_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:stick",
+      "chance": 0.91
+    },
+    {
+      "id": "createevenmorerecipes:bark",
+      "chance": 0.26
+    },
+    {
+      "id": "minecraft:oak_sapling",
+      "chance": 0.04
+    },
+    {
+      "id": "createevenmorerecipes:earthworm",
+      "chance": 0.08
+    }
+  ],
+  "processing_time": 15
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "createevenmorerecipes:block/frontier2/quarry_charge_side",
+    "top": "createevenmorerecipes:block/frontier2/quarry_charge_front",
+    "bottom": "createevenmorerecipes:block/frontier2/quarry_charge_back",
+    "particle": "createevenmorerecipes:block/frontier2/quarry_charge_side"
+  }
+}

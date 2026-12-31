@@ -1,0 +1,17 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:petroleum_coke"
+    },
+    {
+      "item": "createevenmorerecipes:petroleum_coke"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:graphite"
+    }
+  ]
+}

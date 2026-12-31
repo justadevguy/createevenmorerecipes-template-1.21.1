@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:press_drilling",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ground_cast_iron_housing"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sulfurized_cutting_oil",
+      "amount": 25
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:machined_cast_iron_housing"
+    }
+  ]
+}

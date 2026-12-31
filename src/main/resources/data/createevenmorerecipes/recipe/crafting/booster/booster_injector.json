@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "STS",
+    "PCP",
+    " N "
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "C": {
+      "item": "createevenmorerecipes:cryo_mechanism"
+    },
+    "N": {
+      "item": "createevenmorerecipes:ceramic_nozzle"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:booster_injector"
+  }
+}

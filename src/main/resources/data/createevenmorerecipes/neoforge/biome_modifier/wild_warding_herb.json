@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_forest",
+  "features": "createevenmorerecipes:wild_warding_herb",
+  "step": "vegetal_decoration"
+}

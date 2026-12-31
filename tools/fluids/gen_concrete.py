@@ -25,6 +25,10 @@ from workshop_common import ASSETS, CLIENT_JAR, ROOT, box, minecraft_texture, sa
 
 from PIL import Image  # noqa: E402
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 MOD = "createevenmorerecipes"
 DATA = ROOT / "src/main/resources/data" / MOD
 RECIPES = DATA / "recipe"
@@ -245,12 +249,12 @@ FORMWORK = {
     "block.%s.formwork.tooltip.summary" % MOD: "A wooden mould. Fill it with _250 mB of Liquid Concrete_ and it sets into Poured Concrete after 600 ticks.",
     "block.%s.formwork.tooltip.condition1" % MOD: "Dye in its slot",
     "block.%s.formwork.tooltip.behaviour1" % MOD: "The concrete takes the dye's colour and the dye is used up. Without a dye you get light gray Poured Concrete. Right-click with a dye to load it, with an empty hand to take it back.",
-    "block.%s.formwork.tooltip.condition2" % MOD: "Steel Rod (rebar) in its slot",
-    "block.%s.formwork.tooltip.behaviour2" % MOD: "The pour becomes Reinforced Concrete and the rod is used up; the dye is ignored. Right-click with a Steel Rod to load it.",
+    "block.%s.formwork.tooltip.condition2" % MOD: "Steel Rod or Rebar in its slot",
+    "block.%s.formwork.tooltip.behaviour2" % MOD: "The pour becomes Reinforced Concrete and the rod is used up; the dye is ignored. Right-click with a Steel Rod or Rebar to load it.",
     "%s.formwork.no_dye" % MOD: "No dye: light gray",
     "%s.formwork.no_rebar" % MOD: "No rebar",
     "%s.formwork.rebar" % MOD: "Rebar: %s (Reinforced Concrete)",
-    "%s.info.fluids.formwork" % MOD: "Fill a Formwork with 250 mB of Liquid Concrete from a Concrete Mixer (pipe, Spout or a fluid container). After 600 ticks it turns into light gray Poured Concrete, or into the colour of the dye in its slot (the dye is used up). A Steel Rod in the rebar slot makes Reinforced Concrete instead (the rod is used up, blast resistance 1200). Right-click with a dye or a rod to load it, empty-handed to take both back. A funnel or Mechanical Arm can load them.",
+    "%s.info.fluids.formwork" % MOD: "Fill a Formwork with 250 mB of Liquid Concrete from a Concrete Mixer (pipe, Spout or a fluid container). After 600 ticks it turns into light gray Poured Concrete, or into the colour of the dye in its slot (the dye is used up). A Steel Rod or a Rebar (Industry IV Rebar Mill, 4 per Steel Ingot) in the rebar slot makes Reinforced Concrete instead (it is used up, blast resistance 1200). Right-click with a dye, rod or rebar to load it, empty-handed to take both back. A funnel or Mechanical Arm can load them.",
 }
 
 

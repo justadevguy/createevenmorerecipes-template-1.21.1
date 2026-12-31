@@ -1,0 +1,80 @@
+{
+  "textures": {
+    "top": "createevenmorerecipes:block/culinary/red_velvet_cake_top",
+    "side": "createevenmorerecipes:block/culinary/red_velvet_cake_side",
+    "inside": "createevenmorerecipes:block/culinary/red_velvet_cake_inside",
+    "bottom": "createevenmorerecipes:block/culinary/red_velvet_cake_bottom",
+    "particle": "createevenmorerecipes:block/culinary/red_velvet_cake_side"
+  },
+  "elements": [
+    {
+      "name": "cake",
+      "from": [
+        9,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        8,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            8,
+            7,
+            16
+          ],
+          "texture": "#side"
+        },
+        "east": {
+          "uv": [
+            1,
+            8,
+            15,
+            16
+          ],
+          "texture": "#side"
+        },
+        "south": {
+          "uv": [
+            9,
+            8,
+            15,
+            16
+          ],
+          "texture": "#side"
+        },
+        "west": {
+          "uv": [
+            1,
+            8,
+            15,
+            16
+          ],
+          "texture": "#inside"
+        },
+        "up": {
+          "uv": [
+            9,
+            1,
+            15,
+            15
+          ],
+          "texture": "#top"
+        },
+        "down": {
+          "uv": [
+            9,
+            1,
+            15,
+            15
+          ],
+          "texture": "#bottom"
+        }
+      }
+    }
+  ]
+}

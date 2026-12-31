@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:calibrating",
+  "processing_time": 240,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:steel_ball_bearing"
+    },
+    {
+      "item": "createevenmorerecipes:ground_titanium_plate"
+    },
+    {
+      "item": "createevenmorerecipes:gauge_block"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:precision_bearing"
+    },
+    {
+      "id": "createevenmorerecipes:gauge_block",
+      "chance": 0.95
+    }
+  ]
+}

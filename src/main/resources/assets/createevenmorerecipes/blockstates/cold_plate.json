@@ -11,6 +11,9 @@
     },
     "cold=cryogenic": {
       "model": "createevenmorerecipes:block/cold_plate/cryogenic"
+    },
+    "cold=absolute": {
+      "model": "createevenmorerecipes:block/cold_plate/absolute"
     }
   }
 }

@@ -1,0 +1,8 @@
+{
+  "parent": "createevenmorerecipes:block/frontier2/curtain",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "curtain": "createevenmorerecipes:block/frontier2/black_curtain",
+    "particle": "createevenmorerecipes:block/frontier2/black_curtain"
+  }
+}

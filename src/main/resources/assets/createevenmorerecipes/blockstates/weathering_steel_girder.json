@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createevenmorerecipes:block/weathering_steel_girder/block",
+      "y": 90
+    },
+    "axis=y": {
+      "model": "createevenmorerecipes:block/weathering_steel_girder/block",
+      "x": 90
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/weathering_steel_girder/block"
+    }
+  }
+}

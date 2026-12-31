@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,sends_down=false": {
+      "model": "createevenmorerecipes:block/indlog/freight_lift_up"
+    },
+    "facing=east,sends_down=false": {
+      "model": "createevenmorerecipes:block/indlog/freight_lift_up",
+      "y": 90
+    },
+    "facing=south,sends_down=false": {
+      "model": "createevenmorerecipes:block/indlog/freight_lift_up",
+      "y": 180
+    },
+    "facing=west,sends_down=false": {
+      "model": "createevenmorerecipes:block/indlog/freight_lift_up",
+      "y": 270
+    },
+    "facing=north,sends_down=true": {
+      "model": "createevenmorerecipes:block/indlog/freight_lift_down"
+    },
+    "facing=east,sends_down=true": {
+      "model": "createevenmorerecipes:block/indlog/freight_lift_down",
+      "y": 90
+    },
+    "facing=south,sends_down=true": {
+      "model": "createevenmorerecipes:block/indlog/freight_lift_down",
+      "y": 180
+    },
+    "facing=west,sends_down=true": {
+      "model": "createevenmorerecipes:block/indlog/freight_lift_down",
+      "y": 270
+    }
+  }
+}

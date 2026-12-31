@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/iron_bars_cap",
+  "textures": {
+    "particle": "minecraft:block/birch_trapdoor",
+    "bars": "minecraft:block/birch_trapdoor",
+    "edge": "minecraft:block/birch_trapdoor"
+  },
+  "render_type": "minecraft:cutout"
+}

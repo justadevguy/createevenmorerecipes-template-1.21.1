@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:glassblowing",
+  "heat_requirement": "heated",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "create:polished_rose_quartz"
+    },
+    {
+      "item": "create:polished_rose_quartz"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_iron",
+      "amount": 90
+    }
+  ],
+  "results": [
+    {
+      "id": "create:electron_tube",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "food_factory",
+  "ingredients": [
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "createevenmorerecipes:butter"
+    },
+    {
+      "item": "createevenmorerecipes:butter"
+    },
+    {
+      "item": "createevenmorerecipes:butter"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:caramel",
+      "count": 6
+    }
+  ],
+  "processing_time": 120,
+  "heat_requirement": "heated"
+}

@@ -1,0 +1,67 @@
+{
+  "variants": {
+    "bites=0,tiers=1": {
+      "model": "createevenmorerecipes:block/culinary/cake/wedding_cake_1_0"
+    },
+    "bites=1,tiers=1": {
+      "model": "createevenmorerecipes:block/culinary/cake/wedding_cake_1_1"
+    },
+    "bites=2,tiers=1": {
+      "model": "createevenmorerecipes:block/culinary/cake/wedding_cake_1_2"
+    },
+    "bites=3,tiers=1": {
+      "model": "createevenmorerecipes:block/culinary/cake/wedding_cake_1_3"
+    },
+    "bites=4,tiers=1": {
+      "model": "createevenmorerecipes:block/culinary/cake/wedding_cake_1_4"
+    },
+    "bites=5,tiers=1": {
+      "model": "createevenmorerecipes:block/culinary/cake/wedding_cake_1_5"
+    },
+    "bites=6,tiers=1": {
+      "model": "createevenmorerecipes:block/culinary/cake/wedding_cake_1_6"
+    },
+    "bites=0,tiers=2": {
+      "model": "createevenmorerecipes:block/culinary/cake/wedding_cake_2_0"
+    },
+    "bites=1,tiers=2": {
+      "model": "createevenmorerecipes:block/culinary/cake/wedding_cake_2_1"
+    },
+    "bites=2,tiers=2": {
+      "model": "createevenmorerecipes:block/culinary/cake/wedding_cake_2_2"
+    },
+    "bites=3,tiers=2": {
+      "model": "createevenmorerecipes:block/culinary/cake/wedding_cake_2_3"
+    },
+    "bites=4,tiers=2": {
+      "model": "createevenmorerecipes:block/culinary/cake/wedding_cake_2_4"
+    },
+    "bites=5,tiers=2": {
+      "model": "createevenmorerecipes:block/culinary/cake/wedding_cake_2_5"
+    },
+    "bites=6,tiers=2": {
+      "model": "createevenmorerecipes:block/culinary/cake/wedding_cake_2_6"
+    },
+    "bites=0,tiers=3": {
+      "model": "createevenmorerecipes:block/culinary/cake/wedding_cake_3_0"
+    },
+    "bites=1,tiers=3": {
+      "model": "createevenmorerecipes:block/culinary/cake/wedding_cake_3_1"
+    },
+    "bites=2,tiers=3": {
+      "model": "createevenmorerecipes:block/culinary/cake/wedding_cake_3_2"
+    },
+    "bites=3,tiers=3": {
+      "model": "createevenmorerecipes:block/culinary/cake/wedding_cake_3_3"
+    },
+    "bites=4,tiers=3": {
+      "model": "createevenmorerecipes:block/culinary/cake/wedding_cake_3_4"
+    },
+    "bites=5,tiers=3": {
+      "model": "createevenmorerecipes:block/culinary/cake/wedding_cake_3_5"
+    },
+    "bites=6,tiers=3": {
+      "model": "createevenmorerecipes:block/culinary/cake/wedding_cake_3_6"
+    }
+  }
+}

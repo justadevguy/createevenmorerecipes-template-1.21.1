@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "water_treatment_tower",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:mineral_concentrate",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:salt",
+      "count": 2
+    },
+    {
+      "id": "minecraft:sand",
+      "count": 2
+    }
+  ]
+}

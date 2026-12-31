@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:conveyor_casting",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:housing_pattern"
+    },
+    {
+      "item": "createevenmorerecipes:sand_core"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_cast_iron",
+      "amount": 270
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cast_iron_housing"
+    },
+    {
+      "id": "createevenmorerecipes:spent_foundry_sand"
+    }
+  ]
+}

@@ -27,6 +27,12 @@ from pathlib import Path
 from _check_common import DATA, MOD, RES, ROOT, TOOLS, cli, own, walk
 from check_gates import item_tag_members
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / "culinary"))
+from culinary_table import CROPS as CULINARY_CROPS, PERENNIALS as CULINARY_PERENNIALS  # noqa: E402
+from culinary2_table import CROPS2 as CULINARY2_CROPS, PERENNIALS2 as CULINARY2_PERENNIALS, TREES2 as CULINARY2_TREES  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent / "tables"))
+from metals_table import METALS as TABLE_METALS  # noqa: E402
+
 NAME = "check_progression"
 PREFIXES = ("prog-",)
 
@@ -35,6 +41,46 @@ YIELD_CAP = 10.0
 
 # Vanilla / Create / TaCZ / worldgen / in-world-created items/fluids that are available without a recipe.
 OWN_NATURAL_SOURCES = {
+    MOD + ":banana",  # drops from jungle leaves (global loot modifier)
+    # Steel Variants: Weathering Steel Sheeting rusts into these in the world (oxidizables data map)
+    *[MOD + ":" + stage + "_weathering_steel_sheeting" + shape
+      for stage in ("exposed", "weathered", "oxidized") for shape in ("", "_slab", "_stairs")],
+    # Culinary II chat 6: given back by eating a plated meal (Industrial.onEaten), not by a recipe
+    MOD + ":dirty_plate",
+    # Pyro chat 1: caught by the Ash Pan from burning fuel (AshPanBlockEntity), not by a recipe
+    MOD + ":soot",
+    *(MOD + ":intel_" + n for n in ("flight_log", "manifest", "firing_orders", "timetable", "dispatch")),  # War Ruins II vaults
+    MOD + ":warband_war_banner",  # Village Siege: always in the Supply Depot vault
+    # War Ruins III: salvage, dropped by war machines and sieges only
+    MOD + ":salvaged_gearbox", MOD + ":salvaged_gun_tube", MOD + ":salvaged_optic",
+    MOD + ":salvaged_drill_bit", MOD + ":salvaged_lamp", MOD + ":salvaged_canister",  # War Ruins IV: from Legion diggers
+    MOD + ":salvaged_rotor", MOD + ":salvaged_wingcloth", MOD + ":salvaged_altimeter",  # War Ruins V: from flyers
+    MOD + ":warforged_plate", MOD + ":legion_insignia", MOD + ":warlord_sigil",  # War Ruins: loot only, from ruin chests, vaults, arenas and the Iron Marshal
+    MOD + ":steward_seal", MOD + ":executioner_edge",  # Dread Trials III: dropped by the Bastion's keepers
+    MOD + ":everfrost_shard",  # Frozen Vaults: loot only
+    MOD + ":dread_splinter",  # Dread incursions: loot only
+    MOD + ":overseer_key_fragment",  # Trial Chambers: loot only, from the new rooms (structures_table.py)
+    MOD + ":overseer_core",  # Trial Chambers: dropped by the Overseer
+    MOD + ":torn_court_page",  # Evoker's Court: dropped by the Court's people
+    MOD + ":court_shard", MOD + ":magister_signet", MOD + ":arch_sigil",  # Evoker's Court: mob, chest and boss loot
+    MOD + ":relic_seal",  # Evoker's Court: a war relic, loot only
+    *(MOD + ":relic_" + n for n in ("medal", "seal", "standard", "charm")),  # Court relics: loot only, from the ruins and trial rooms
+    MOD + ":rime_key_shard",  # Frozen Vaults: loot only
+    MOD + ":tide_key_shard", MOD + ":harbourmaster_core",  # Drowned Vaults: loot only
+    MOD + ":furnace_key_shard", MOD + ":forgemaster_core", MOD + ":forge_ember",  # Ember Foundry: loot only
+    MOD + ":crucible_heart", MOD + ":ember_idol", MOD + ":stoker_medal",  # Ember Foundry: the Crucible Engine and chamber finds
+    MOD + ":borer_scale", MOD + ":borer_heart", MOD + ":command_map_scrap", MOD + ":flight_map_scrap",  # War Underground: the Borer and the tunnel War Chests
+    MOD + ":tide_key_shard", MOD + ":harbourmaster_core", MOD + ":brine_pearl",  # Drowned Vaults: loot only
+    MOD + ":rimewarden_core",  # Frozen Vaults: dropped by the Rimewarden
+    MOD + ":toll_seal", MOD + ":beast_seal", MOD + ":pit_seal",  # Village Siege II: two captains drop one, the pit event gives one
+    MOD + ":usurpers_sigil",  # Village Siege II: dropped by the Usurper
+    MOD + ":hoarfrost_heart",  # Frozen Vaults: dropped by the Hoarfrost Engine
+    MOD + ":leviathan_heart",  # Drowned Vaults: dropped by the Clockwork Leviathan
+    # Dread trials: loot only, from Dread vaults and the Dread Guardian (tools/dread/gen_dread.py)
+    MOD + ":dreadite_shard",
+    MOD + ":rift_heart",  # Dread Trials II chat 3: loot only (the Rift and the Dread bosses)
+    MOD + ":champion_sigil",  # Dread Trials: loot only (the Dread vault and the Sovereign)
+    MOD + ":dread_key",  # champions drop it (dread/DreadMobs)
     # Worldgen / mining / oilworks
     MOD + ":tar_sand",
     MOD + ":oil_shale",
@@ -50,6 +96,8 @@ OWN_NATURAL_SOURCES = {
     MOD + ":saltpeter",
     MOD + ":graphite",
     MOD + ":oil_slick",
+    # Paid out by a Delivery Dock for a filled freight contract (supply/contracts)
+    MOD + ":freight_voucher",
     # In-world fluid / poured / corroded / mob / nature drops
     MOD + ":full_apiary_frame",
     MOD + ":corroded_pipe",
@@ -73,7 +121,38 @@ OWN_NATURAL_SOURCES = {
     MOD + ":coffee_cherries",
     MOD + ":epoxy_block",
 }
+# Culinary: grass drops and farmer trades give every seed; crops and bushes give the produce (tools/culinary/culinary_table.py).
+for _c in CULINARY_CROPS + CULINARY2_CROPS:  # + Culinary II (tools/culinary2/culinary2_table.py)
+    OWN_NATURAL_SOURCES.update(MOD + ":" + _i for _i in (_c[1], _c[2]))
+for _p in CULINARY_PERENNIALS + CULINARY2_PERENNIALS:
+    OWN_NATURAL_SOURCES.update(MOD + ":" + _i for _i in (_p[1], _p[2]))
 
+# Culinary II fruit trees: farmer and Wandering Trader trades give the saplings, the fruiting leaves give the fruit.
+for _t in CULINARY2_TREES:
+    OWN_NATURAL_SOURCES.update(MOD + ":" + _i for _i in (_t[0] + "_sapling", _t[0] + "_leaves", _t[2]))
+
+# Frontier + Workshop expansion: grass drops and farmer trades give the fibre seeds, the plants give the stalks (tools/frontier2/f2_table.py).
+sys.path.insert(0, str(Path(__file__).resolve().parent / "frontier2"))
+from f2_table import FIBRE_CROPS  # noqa: E402
+for _c in FIBRE_CROPS:
+    OWN_NATURAL_SOURCES.update(MOD + ":" + _i for _i in (_c[1], _c[2]))
+
+# Crops of tools/tables/crops_table.py: grass drops their seeds (tag culinary_seeds), trades sell them, the plants give the produce.
+sys.path.insert(0, str(Path(__file__).resolve().parent / "tables"))
+from crops_table import CROPS as TABLE_CROPS  # noqa: E402
+for _c in TABLE_CROPS:
+    OWN_NATURAL_SOURCES.update(MOD + ":" + _i for _i in (_c["seed"], _c["gives"]))
+
+# Farm machines of tools/tables/farm_table.py that gather from mobs give their products without a recipe.
+from farm_table import FARMS  # noqa: E402
+for _f in FARMS:
+    if _f["works"][0] in ("animals", "raiders"):
+        OWN_NATURAL_SOURCES.update(MOD + ":" + _i.rpartition("x ")[2] for _list in _f["works"][2:] for _i in _list
+                                   if ":" not in _i)
+
+for _m in TABLE_METALS:  # ores of tools/tables/metals_table.py
+    if "ore" in _m:
+        OWN_NATURAL_SOURCES.update(MOD + ":" + _i % _m["id"] for _i in ("%s_ore", "deepslate_%s_ore", "raw_%s"))
 OWN_NATURAL_FLUIDS = {
     MOD + ":crude_oil",
     MOD + ":heavy_crude",
@@ -89,11 +168,28 @@ OWN_NATURAL_FLUIDS = {
     MOD + ":sulfur_dioxide",
     MOD + ":compressed_air",
     MOD + ":spent_oil",
+    # Oil Expansion: the Rotary Table returns it from Drilling Mud
+    MOD + ":spent_mud",
+    # Oil Expansion: a drilled well's Pumpjack or Production Choke brings up the live stream; its water comes out of the
+    # Three-Phase Separator
+    MOD + ":live_crude", MOD + ":sour_live_crude",
+    # Fluid Expansion III: pumped by wells / collected by machines straight from the world (no recipe JSON)
+    MOD + ":rain_water", MOD + ":atmospheric_water", MOD + ":artesian_water", MOD + ":hard_water", MOD + ":warm_water",
+    MOD + ":deep_brine", MOD + ":sulfur_water", MOD + ":carbonic_water", MOD + ":geothermal_brine",
+    MOD + ":geothermal_steam", MOD + ":fumarole_gas", MOD + ":hot_spring_water", MOD + ":thermal_mud",
+    # Fluid Expansion III chat 2: made by the Ozone Generator BE from Oxygen / Compressed Air (no recipe JSON)
+    MOD + ":ozone",
+    # Revolution: made by the Producer Gasifier BE from coal (no recipe JSON); the Fischer-Tropsch Reactor consumes it
+    MOD + ":producer_gas",
+    MOD + ":charged_electrolyte",  # Redox Charger (no recipe)
+    MOD + ":dry_air",  # Fluid Expansion IV: Air Prepurifier BE (no recipe JSON)
+    MOD + ":silt_water",  # Fluid and Industry: collected by the River Intake BE (no recipe JSON)
+    MOD + ":high_pressure_water",  # Fluid Expansion V: made by the Intensifier Pump BE (no recipe JSON)
 }
 
 # Suffixes/prefixes for items that don't need a direct recipe or are handled by buckets/block-pouring/assembly.
 # whitewashed_/fireproofed_/sealed_: made in world by the Liquid Sprayer (Fluid Expansion II)
-NATURAL_PREFIXES = ("incomplete_", "whitewashed_", "fireproofed_", "sealed_")
+NATURAL_PREFIXES = ("incomplete_", "whitewashed_", "fireproofed_", "sealed_stone", "sealed_concrete")
 # *_painted_* / *_glossy_tile: coloured in world by the Spray Painter
 NATURAL_SUFFIXES = ("_poured_concrete", "_bucket", "_spawn_egg", "_glossy_tile", "_painted_brick", "_painted_planks", "_painted_plaster", "_painted_tile")
 
@@ -204,7 +300,7 @@ def parse_recipe_graph_entry(ctx, path, data):
             k = "item:" + r["id"]
             outputs[k] = outputs.get(k, 0.0) + float(r.get("count", 1)) * chance * mult
 
-    if rtype == "minecraft:crafting_shaped":
+    if rtype in ("minecraft:crafting_shaped", "create:mechanical_crafting"):
         pattern = data.get("pattern") or []
         counts = {}
         for row in pattern:
@@ -372,6 +468,23 @@ def check_global_ranks_and_yields(ctx, parsed_recipes):
         }
         alloy_families.append((aid, fam))
 
+    # Cryosteel (no ore line): the Blend is one step below the metal, so nothing may turn a Cryosteel item back into a Blend
+    alloy_families.append(("cryosteel", {
+        "item:" + MOD + ":cryosteel_blend": 8,
+        "fluid:" + MOD + ":molten_cryosteel": 9,
+        "item:" + MOD + ":cryosteel_ingot": 9,
+        "item:" + MOD + ":cryosteel_nugget": 9,
+        "item:" + MOD + ":cryosteel_sheet": 9,
+    }))
+
+    # Deep Freeze cold mechanisms: each is built on the one below (Thermal -> Chilled -> Frozen -> Ice), nothing may step back down
+    alloy_families.append(("cold_mechanism", {
+        "item:" + MOD + ":chilled_mechanism": 1,
+        "item:" + MOD + ":frozen_mechanism": 2,
+        "item:" + MOD + ":ice_mechanism": 3,
+        "item:" + MOD + ":cryo_mechanism": 4,
+    }))
+
     all_families = [(m[0], m[1]) for m in metal_families] + [(g[0], g[1]) for g in gem_families] + alloy_families
 
     # Check rank regressions across ALL non-crafting/stonecutting recipes (and even crafting if it makes dust/grit!)
@@ -477,6 +590,16 @@ def check_gate_bypasses(ctx, parsed_recipes):
         if bz_item in have_no_flux:
             ctx.error("prog-gate-bypass", "%s is still reachable even with all Bulk Fluxing recipes disabled" % bz_item)
 
+    # 1b. Cryosteel gate: with the Cryo Forge recipes removed, no Cryosteel may be reachable
+    forge_recipes = {p for p, rtype, _, _ in parsed_recipes if "grand_multiblock/cryo_forge/" in p.replace("\\", "/")}
+    if not forge_recipes:
+        ctx.error("prog-gate-bypass", "no Cryo Forge recipes found (recipe/grand_multiblock/cryo_forge/)")
+    have_no_forge = compute_reachable(parsed_recipes, blocked_recipes=forge_recipes)
+    for cs_item in ("item:" + MOD + ":cryosteel_ingot", "item:" + MOD + ":cryosteel_sheet", "item:" + MOD + ":cryosteel_sheet_block",
+                    "fluid:" + MOD + ":molten_cryosteel"):
+        if cs_item in have_no_forge:
+            ctx.error("prog-gate-bypass", "%s is still reachable even with all Cryo Forge recipes disabled" % cs_item)
+
     # 2. Galvanized Iron gate: if galvanizing recipes are removed, galvanized_iron_ingot must be unreachable
     galv_recipes = {p for p, rtype, _, _ in parsed_recipes if rtype == MOD + ":galvanizing"}
     have_no_galv = compute_reachable(parsed_recipes, blocked_recipes=galv_recipes)
@@ -499,8 +622,17 @@ def check_gate_bypasses(ctx, parsed_recipes):
             if rx.search(ident) and ("item:" + MOD + ":" + ident) in have_no_therm:
                 # ignore items that are natural or have no recipe anyway
                 if any("item:" + MOD + ":" + ident in outs for _, _, _, outs in parsed_recipes):
-                    ctx.warn("prog-gate-bypass", "%s is reachable without thermal_mechanism (check gate)" % ident)
+                    ctx.error("prog-gate-bypass", "%s is reachable without thermal_mechanism (check gate)" % ident)
                     break  # one sample per pattern to keep output concise
+
+    # 5. Cold gate (Deep Freeze): every rung needs the one below, so blocking a mechanism blocks everything above it
+    for blocked, above in (("thermal_mechanism", ("chilled_mechanism", "frozen_mechanism", "ice_mechanism")),
+                           ("chilled_mechanism", ("frozen_mechanism", "ice_mechanism")),
+                           ("frozen_mechanism", ("ice_mechanism",))):
+        reach = compute_reachable(parsed_recipes, blocked_items={"item:" + MOD + ":" + blocked})
+        for top in above:
+            if "item:" + MOD + ":" + top in reach:
+                ctx.error("prog-gate-bypass", "%s is still reachable with %s blocked (cold ladder broken)" % (top, blocked))
 
 
 def run(ctx):

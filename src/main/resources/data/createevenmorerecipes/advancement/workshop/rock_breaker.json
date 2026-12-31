@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:rock_breaker"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.workshop.rock_breaker.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.workshop.rock_breaker.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:workshop/sifter",
+  "criteria": {
+    "rock_breaker": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:rock_breaker"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "rock_breaker"
+    ]
+  ]
+}

@@ -11,5 +11,18 @@
   "tacz:scope_reap_ir",
   "createevenmorerecipes:steel_acog_scope",
   "createevenmorerecipes:tool_steel_dmr_scope",
-  "createevenmorerecipes:titanium_long_range_scope"
+  "createevenmorerecipes:titanium_long_range_scope",
+  "createevenmorerecipes:dread_scope",
+  "createevenmorerecipes:titanium_holo_sight",
+  "createevenmorerecipes:overseers_optic",
+  "createevenmorerecipes:titanium_thermal_scope",
+  "createevenmorerecipes:bronze_night_vision_scope",
+  "createevenmorerecipes:bronze_2x_scope",
+  "createevenmorerecipes:titanium_2x_scope",
+  "createevenmorerecipes:steel_4x_scope",
+  "createevenmorerecipes:blazesteel_4x_scope",
+  "createevenmorerecipes:hardened_steel_8x_scope",
+  "createevenmorerecipes:cryosteel_8x_scope",
+  "createevenmorerecipes:legion_marksman_scope",
+  "createevenmorerecipes:dreadnight_sight"
 ]

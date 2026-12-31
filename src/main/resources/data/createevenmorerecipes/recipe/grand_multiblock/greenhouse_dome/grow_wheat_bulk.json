@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "greenhouse_dome",
+  "ingredients": [
+    {
+      "item": "minecraft:wheat_seeds"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:liquid_fertilizer",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:wheat",
+      "count": 8
+    },
+    {
+      "id": "minecraft:wheat_seeds",
+      "count": 2
+    }
+  ],
+  "processing_time": 200,
+  "heat_requirement": "none"
+}

@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:boatbuilding",
+  "ingredients": [
+    {
+      "item": "minecraft:dark_oak_planks"
+    },
+    {
+      "item": "minecraft:dark_oak_planks"
+    },
+    {
+      "item": "minecraft:dark_oak_planks"
+    },
+    {
+      "item": "minecraft:dark_oak_planks"
+    },
+    {
+      "item": "createevenmorerecipes:tarred_rope"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:dark_oak_boat"
+    }
+  ],
+  "processing_time": 100
+}

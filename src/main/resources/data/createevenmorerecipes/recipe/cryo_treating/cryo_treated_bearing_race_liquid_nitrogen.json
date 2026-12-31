@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:cryo_treating",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:case_hardened_bearing_race"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:liquid_nitrogen",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cryo_treated_bearing_race"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:rider_switch"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.rider_switch.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.rider_switch.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/rider_trolleys",
+  "criteria": {
+    "rider_switch": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:rider_switch"
+          }
+        ]
+      }
+    },
+    "cable_junction": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cable_junction"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "rider_switch",
+      "cable_junction"
+    ]
+  ]
+}

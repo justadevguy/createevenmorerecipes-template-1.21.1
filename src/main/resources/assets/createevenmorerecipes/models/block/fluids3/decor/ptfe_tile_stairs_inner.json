@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/fluids3/decor/ptfe_tiles",
+    "top": "createevenmorerecipes:block/fluids3/decor/ptfe_tiles",
+    "side": "createevenmorerecipes:block/fluids3/decor/ptfe_tiles"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "PGP",
+    " C "
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    "M": {
+      "item": "createevenmorerecipes:aero_mechanism"
+    },
+    "C": {
+      "item": "createevenmorerecipes:titanium_casing"
+    },
+    "G": {
+      "item": "create:factory_gauge"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:titanium_factory_gauge",
+    "count": 1
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/fluid_industry/hand_transfer_pump"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/fluid_industry/hand_transfer_pump",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/fluid_industry/hand_transfer_pump",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/fluid_industry/hand_transfer_pump",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "createevenmorerecipes:block/fluid_industry/hand_transfer_pump",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "createevenmorerecipes:block/fluid_industry/hand_transfer_pump",
+      "x": 90
+    }
+  }
+}

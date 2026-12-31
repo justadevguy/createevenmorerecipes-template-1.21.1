@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:butchering",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:cod"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fish_fillet",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:dining_table"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.dining_decor.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.dining_decor.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "dining_table": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:dining_table"
+          }
+        ]
+      }
+    },
+    "dining_chair": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:dining_chair"
+          }
+        ]
+      }
+    },
+    "bar_stool": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bar_stool"
+          }
+        ]
+      }
+    },
+    "bistro_table": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bistro_table"
+          }
+        ]
+      }
+    },
+    "plate_setting": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:plate_setting"
+          }
+        ]
+      }
+    },
+    "bakery_counter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bakery_counter"
+          }
+        ]
+      }
+    },
+    "market_stall": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:market_stall"
+          }
+        ]
+      }
+    },
+    "striped_awning": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:striped_awning"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "dining_table",
+      "dining_chair",
+      "bar_stool",
+      "bistro_table",
+      "plate_setting",
+      "bakery_counter",
+      "market_stall",
+      "striped_awning"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/spice_rack"
+}

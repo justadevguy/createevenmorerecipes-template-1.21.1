@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:drop_pressing",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/armour_steel"
+    },
+    {
+      "item": "createevenmorerecipes:armour_steel_bolts"
+    },
+    {
+      "item": "createevenmorerecipes:armour_steel_bolts"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:blast_hinge"
+    }
+  ]
+}

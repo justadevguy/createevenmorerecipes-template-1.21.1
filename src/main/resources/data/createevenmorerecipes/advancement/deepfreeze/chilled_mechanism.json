@@ -1,0 +1,32 @@
+{
+  "parent": "createevenmorerecipes:cryosteel/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:chilled_mechanism"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.chilled_mechanism.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.chilled_mechanism.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:chilled_mechanism"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

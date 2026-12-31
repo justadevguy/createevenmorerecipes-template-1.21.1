@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:gear_shaping",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "c:ingots/brass"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:brass_helical_gear",
+      "count": 5
+    }
+  ]
+}

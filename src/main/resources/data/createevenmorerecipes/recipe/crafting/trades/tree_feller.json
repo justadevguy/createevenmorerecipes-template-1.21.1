@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PMP",
+    "SRS",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "C": {
+      "item": "createevenmorerecipes:bronze_casing"
+    },
+    "R": {
+      "item": "create:mechanical_saw"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:tree_feller"
+  }
+}

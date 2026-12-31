@@ -1,0 +1,16 @@
+{
+  "type": "createevenmorerecipes:baking",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:red_velvet_batter"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:red_velvet_sponge",
+      "count": 2
+    }
+  ]
+}

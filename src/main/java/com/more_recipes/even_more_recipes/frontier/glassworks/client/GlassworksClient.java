@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.frontier.glassworks.client;
 
+import com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -34,6 +35,7 @@ public final class GlassworksClient {
 
     public static final PartialModel WHEEL = SpinningPartRenderer.partial("glassworks/wheel");
     public static final PartialModel COMPRESSED_WHEEL = SpinningPartRenderer.partial("compressed_glassworks/wheel");
+    public static final PartialModel SUPER_WHEEL = SpinningPartRenderer.partial("supercompressed_glassworks/wheel");
 
     private GlassworksClient() {}
 
@@ -46,11 +48,13 @@ public final class GlassworksClient {
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(Glassworks.GLASSWORKS.type().get(), context -> new Renderer(context, WHEEL));
         event.registerBlockEntityRenderer(Glassworks.COMPRESSED_GLASSWORKS.type().get(), context -> new Renderer(context, COMPRESSED_WHEEL));
+        event.registerBlockEntityRenderer(SupercompressedMachines.GLASSWORKS.type().get(), context -> new Renderer(context, SUPER_WHEEL));
     }
 
     private static void registerVisuals(FMLClientSetupEvent event) {
         visual(Glassworks.GLASSWORKS.type().get(), WHEEL);
         visual(Glassworks.COMPRESSED_GLASSWORKS.type().get(), COMPRESSED_WHEEL);
+        visual(SupercompressedMachines.GLASSWORKS.type().get(), SUPER_WHEEL);
     }
 
     private static void visual(BlockEntityType<GlassworksBlockEntity> type, PartialModel part) {

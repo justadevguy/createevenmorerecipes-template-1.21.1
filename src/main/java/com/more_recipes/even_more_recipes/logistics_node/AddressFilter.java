@@ -36,15 +36,30 @@ import net.minecraft.world.item.ItemStack;
  *                      this item); empty for no rule
  * @param cost          Smart only: extra hops added to every route advertised across the link, so routes avoid it
  *                      when there is another way ({@link #MAX_COST} at most)
+ * @param role          what the node does besides filtering (Logistics II): a plain node, a Switch Node (the link only
+ *                      carries packages while redstone says so) or a Balancer Node (spreads packages over parallel links).
+ *                      Never stored on items: the item type says it ({@link LogisticsNodes#toItem})
+ * @param invert        Switch only: the link is open while its conveyors are NOT powered. Stored on the item
  */
-public record AddressFilter(boolean deny, List<String> addresses, String filterAddress, boolean smart, ItemStack contents, int cost) {
+public record AddressFilter(boolean deny, List<String> addresses, String filterAddress, boolean smart, ItemStack contents,
+                            int cost, Role role, boolean invert) {
+
+    /** The kinds of node besides Smart (which is its own flag, as it predates this). */
+    public enum Role {
+        NODE, SWITCH, BALANCER;
+
+        public static Role of(int ordinal) {
+            Role[] all = values();
+            return ordinal >= 0 && ordinal < all.length ? all[ordinal] : NODE;
+        }
+    }
 
     public static final int MAX_ADDRESSES = 8;
     public static final int MAX_ADDRESS_LENGTH = 25;
 
     public static final int MAX_COST = 16;
 
-    public static final AddressFilter EMPTY = new AddressFilter(false, List.of(), "", false, ItemStack.EMPTY, 0);
+    public static final AddressFilter EMPTY = new AddressFilter(false, List.of(), "", false, ItemStack.EMPTY, 0, Role.NODE, false);
 
     public static final Codec<AddressFilter> CODEC = RecordCodecBuilder.create(i -> i.group(
         Codec.BOOL.optionalFieldOf("deny", false).forGetter(AddressFilter::deny),
@@ -52,17 +67,36 @@ public record AddressFilter(boolean deny, List<String> addresses, String filterA
         Codec.STRING.optionalFieldOf("filter", "").forGetter(AddressFilter::filterAddress),
         Codec.BOOL.optionalFieldOf("smart", false).forGetter(AddressFilter::smart),
         ItemStack.OPTIONAL_CODEC.optionalFieldOf("contents", ItemStack.EMPTY).forGetter(AddressFilter::contents),
-        Codec.INT.optionalFieldOf("cost", 0).forGetter(AddressFilter::cost)
-    ).apply(i, AddressFilter::of));
+        Codec.INT.optionalFieldOf("cost", 0).forGetter(AddressFilter::cost),
+        Codec.INT.optionalFieldOf("role", 0).forGetter(f -> f.role().ordinal()),
+        Codec.BOOL.optionalFieldOf("invert", false).forGetter(AddressFilter::invert)
+    ).apply(i, (deny, addresses, filter, smart, contents, cost, role, invert) ->
+        of(deny, addresses, filter, smart, contents, cost, Role.of(role), invert)));
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, AddressFilter> STREAM_CODEC = StreamCodec.composite(
-        ByteBufCodecs.BOOL, AddressFilter::deny,
-        ByteBufCodecs.stringUtf8(MAX_ADDRESS_LENGTH * 4).apply(ByteBufCodecs.list(MAX_ADDRESSES)), AddressFilter::addresses,
-        ByteBufCodecs.stringUtf8(MAX_ADDRESS_LENGTH * 4), AddressFilter::filterAddress,
-        ByteBufCodecs.BOOL, AddressFilter::smart,
-        ItemStack.OPTIONAL_STREAM_CODEC, AddressFilter::contents,
-        ByteBufCodecs.VAR_INT, AddressFilter::cost,
-        AddressFilter::of);
+    private static final StreamCodec<ByteBuf, List<String>> ADDRESS_LIST =
+        ByteBufCodecs.stringUtf8(MAX_ADDRESS_LENGTH * 4).apply(ByteBufCodecs.list(MAX_ADDRESSES));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, AddressFilter> STREAM_CODEC = StreamCodec.of(
+        (buf, f) -> {
+            buf.writeBoolean(f.deny);
+            ADDRESS_LIST.encode(buf, f.addresses);
+            ByteBufCodecs.stringUtf8(MAX_ADDRESS_LENGTH * 4).encode(buf, f.filterAddress);
+            buf.writeBoolean(f.smart);
+            ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, f.contents);
+            ByteBufCodecs.VAR_INT.encode(buf, f.cost);
+            ByteBufCodecs.VAR_INT.encode(buf, f.role.ordinal());
+            buf.writeBoolean(f.invert);
+        },
+        buf -> {
+            boolean deny = buf.readBoolean();
+            List<String> addresses = ADDRESS_LIST.decode(buf);
+            String filter = ByteBufCodecs.stringUtf8(MAX_ADDRESS_LENGTH * 4).decode(buf);
+            boolean smart = buf.readBoolean();
+            ItemStack contents = ItemStack.OPTIONAL_STREAM_CODEC.decode(buf);
+            int cost = ByteBufCodecs.VAR_INT.decode(buf);
+            Role role = Role.of(ByteBufCodecs.VAR_INT.decode(buf));
+            return of(deny, addresses, filter, smart, contents, cost, role, buf.readBoolean());
+        });
 
     /** Trims, de-duplicates and limits the entries, so anything decoded or typed ends up valid. */
     public static AddressFilter of(boolean deny, List<String> addresses, String filterAddress) {
@@ -71,6 +105,11 @@ public record AddressFilter(boolean deny, List<String> addresses, String filterA
 
     public static AddressFilter of(boolean deny, List<String> addresses, String filterAddress, boolean smart,
                                    ItemStack contents, int cost) {
+        return of(deny, addresses, filterAddress, smart, contents, cost, Role.NODE, false);
+    }
+
+    public static AddressFilter of(boolean deny, List<String> addresses, String filterAddress, boolean smart,
+                                   ItemStack contents, int cost, Role role, boolean invert) {
         List<String> clean = new ArrayList<>();
         for (String a : addresses) {
             String trimmed = clip(a);
@@ -81,24 +120,49 @@ public record AddressFilter(boolean deny, List<String> addresses, String filterA
                 break;
         }
         return new AddressFilter(deny, List.copyOf(clean), clip(filterAddress), smart,
-            contents.isEmpty() ? ItemStack.EMPTY : contents.copyWithCount(1), Math.clamp(cost, 0, MAX_COST));
+            contents.isEmpty() ? ItemStack.EMPTY : contents.copyWithCount(1), Math.clamp(cost, 0, MAX_COST),
+            role, invert);
     }
 
     public AddressFilter withSmart(boolean smart) {
-        return of(deny, addresses, filterAddress, smart, contents, cost);
+        return of(deny, addresses, filterAddress, smart, contents, cost, role, invert);
+    }
+
+    /** The same settings as another kind of node ({@code invert} only means something on a Switch, and is stored on its item). */
+    public AddressFilter withRole(Role role, boolean invert) {
+        return of(deny, addresses, filterAddress, smart, contents, cost, role, invert);
+    }
+
+    /**
+     * A freshly placed Smart, Switch or Balancer node: one that has nothing set starts in block mode with nothing blocked,
+     * so it passes everything until set up (it is often placed for its other settings).
+     */
+    public AddressFilter orPassAll() {
+        if (deny || !entries().isEmpty() || !contents.isEmpty())
+            return this;
+        return of(true, addresses, filterAddress, smart, contents, cost, role, invert);
+    }
+
+    public boolean isSwitch() {
+        return role == Role.SWITCH;
+    }
+
+    public boolean isBalancer() {
+        return role == Role.BALANCER;
     }
 
     /** Records compare ItemStacks by identity; settings compare by value (item components need this). */
     @Override
     public boolean equals(Object o) {
         return o instanceof AddressFilter f && deny == f.deny && smart == f.smart && cost == f.cost
+            && role == f.role && invert == f.invert
             && addresses.equals(f.addresses) && filterAddress.equals(f.filterAddress)
             && ItemStack.matches(contents, f.contents);
     }
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(deny, addresses, filterAddress, smart, cost, ItemStack.hashItemAndComponents(contents));
+        return java.util.Objects.hash(deny, addresses, filterAddress, smart, cost, role, invert, ItemStack.hashItemAndComponents(contents));
     }
 
     private static String clip(String s) {
@@ -107,7 +171,7 @@ public record AddressFilter(boolean deny, List<String> addresses, String filterA
     }
 
     public boolean isEmpty() {
-        return !deny && addresses.isEmpty() && filterAddress.isEmpty() && contents.isEmpty() && cost == 0;
+        return !deny && addresses.isEmpty() && filterAddress.isEmpty() && contents.isEmpty() && cost == 0 && !invert;
     }
 
     /** Whether this package may travel the link: its address, and for a Smart node its contents. */
@@ -182,7 +246,7 @@ public record AddressFilter(boolean deny, List<String> addresses, String filterA
 
     /** Stores the data on the item; an empty filter removes it, so a cleared item stacks with blank ones. */
     public void applyTo(ItemStack stack) {
-        AddressFilter stored = withSmart(false);
+        AddressFilter stored = withSmart(false).withRole(Role.NODE, invert);
         if (stored.isEmpty())
             stack.remove(LogisticsNodes.ADDRESS_FILTER.get());
         else

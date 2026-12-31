@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/storage_blocks/carbon_steel"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:carbon_steel_ingot",
+    "count": 9
+  }
+}

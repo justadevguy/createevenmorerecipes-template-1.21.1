@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:bioplastic_polymerizer_body"
+    },
+    {
+      "item": "createevenmorerecipes:blazesteel_sheet_block"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:compressed_bioplastic_polymerizer_body",
+    "count": 1
+  }
+}

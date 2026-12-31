@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "createevenmorerecipes:blocks/range_hood",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "createevenmorerecipes:range_hood"
+        }
+      ]
+    }
+  ]
+}

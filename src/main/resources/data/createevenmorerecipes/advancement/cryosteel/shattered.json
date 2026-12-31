@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cryo_shatter_mill"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.cryosteel.shattered.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.cryosteel.shattered.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:cryosteel/cryo_mechanism",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:cryo_shatter_mill",
+              "createevenmorerecipes:compressed_cryo_shatter_mill"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

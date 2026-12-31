@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:mesh_weaving",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:blazesteel_mesh"
+    },
+    {
+      "item": "createevenmorerecipes:blazesteel_rod"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:blazesteel_mesh"
+    }
+  ]
+}

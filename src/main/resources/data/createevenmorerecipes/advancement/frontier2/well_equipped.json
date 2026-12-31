@@ -1,0 +1,61 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:waterskin"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.well_equipped.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.well_equipped.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "waterskin": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:waterskin"
+          }
+        ]
+      }
+    },
+    "satchel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:satchel"
+          }
+        ]
+      }
+    },
+    "quiver": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:quiver"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "waterskin"
+    ],
+    [
+      "satchel"
+    ],
+    [
+      "quiver"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/waterskin"
+}

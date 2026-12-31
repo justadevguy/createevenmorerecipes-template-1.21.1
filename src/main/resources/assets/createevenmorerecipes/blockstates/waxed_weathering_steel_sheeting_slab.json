@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/waxed_weathering_steel_sheeting_slab"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/waxed_weathering_steel_sheeting"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/waxed_weathering_steel_sheeting_slab_top"
+    }
+  }
+}

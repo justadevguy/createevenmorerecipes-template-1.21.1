@@ -13,6 +13,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -50,7 +51,7 @@ public abstract class PneumaticNodeBlockEntity extends SmartBlockEntity {
     }
 
     /** The cached network, or null when it is stale (no rebuild). */
-    PneumaticNetwork networkIfValid() {
+    protected PneumaticNetwork networkIfValid() {
         return network != null && network.valid ? network : null;
     }
 
@@ -79,9 +80,59 @@ public abstract class PneumaticNodeBlockEntity extends SmartBlockEntity {
     }
 
     /** Stacks held, counted into the network's in-flight total when it is built. */
-    int heldCount() {
+    protected int heldCount() {
         return items.size();
     }
+
+    // ---- Routing hooks (read by PneumaticNetwork#plan) ----------------------------------------------------------
+
+    /** Whether routes end here (an endpoint or port): the planner asks {@link #acceptedCount} and never passes through. */
+    protected boolean isTerminal() {
+        return false;
+    }
+
+    /** How many of {@code stack} this terminal would take now (0 = none). */
+    protected int acceptedCount(ItemStack stack) {
+        return 0;
+    }
+
+    /** Whether a terminal that does not take a stack lets it go on through (a station in the middle of a line). */
+    protected boolean passThrough() {
+        return false;
+    }
+
+    /** A terminal used only when no other terminal takes the stack. */
+    protected boolean isFallback() {
+        return false;
+    }
+
+    /** Bit mask of the sides {@code stack} may leave this part through; never back through {@code from} (null at the source). */
+    protected int exitMask(ItemStack stack, Direction from) {
+        return from == null ? 0b111111 : 0b111111 & ~(1 << from.get3DDataValue());
+    }
+
+    /** Whether {@code stack} may enter this part at all. */
+    protected boolean carries(ItemStack stack) {
+        return true;
+    }
+
+    /** Fastest a stack may move on a route through this part, in blocks per tick. */
+    protected float speedCap() {
+        return Float.MAX_VALUE;
+    }
+
+    /** Whether a stack's range starts again here (see {@code PneumaticNetwork.plan}). */
+    protected boolean resetsRange() {
+        return false;
+    }
+
+    /** Whether this part's round robin counter moves on when a route passes it (junctions). */
+    protected boolean advancesRoundRobin() {
+        return false;
+    }
+
+    /** A route that was just planned passes through this part (called once per planned route, for the parts on it; not for rejected searches). */
+    protected void onRouted() {}
 
     /** Whether the next part of a route may enter this part through its {@code side} face. */
     boolean acceptsFrom(Direction side) {
@@ -90,8 +141,33 @@ public abstract class PneumaticNodeBlockEntity extends SmartBlockEntity {
 
     // ---- Moving stacks ------------------------------------------------------------------------------------------
 
+    /**
+     * A stack has just been handed on into this part (not called at launch). A part may change {@code item.speed} (then
+     * {@link #resend}) or {@link #hold} the stack.
+     */
+    protected void onEnter(TubeItem item) {}
+
+    /** Whether a held stack may go on now (called every tick for each stack this part holds at speed 0). */
+    protected boolean canRelease(TubeItem item) {
+        return true;
+    }
+
+    /** Stops the stack where it is (its speed is kept in {@code cruise}); call from {@link #onEnter}. */
+    protected final void hold(TubeItem item) {
+        if (item.speed > 0) {
+            item.cruise = item.speed;
+            item.speed = 0;
+        }
+    }
+
+    /** Tells the clients the stack's speed changed (it is drawn from its record). */
+    protected final void resend(TubeItem item) {
+        if (level instanceof ServerLevel server)
+            PneumaticPackets.sendStart(server, item);
+    }
+
     /** Adds a stack launched from here (the source endpoint). */
-    void launch(TubeItem item) {
+    protected void launch(TubeItem item) {
         items.add(item);
         setChanged();
     }
@@ -111,6 +187,14 @@ public abstract class PneumaticNodeBlockEntity extends SmartBlockEntity {
             if (item.movedAt == now)
                 continue;
             item.movedAt = now;
+            if (item.speed <= 0) {
+                if (item.cruise > 0 && canRelease(item)) {
+                    item.speed = item.cruise;
+                    item.cruise = 0;
+                    resend(item);
+                }
+                continue;
+            }
             advance(item);
         }
     }
@@ -155,6 +239,14 @@ public abstract class PneumaticNodeBlockEntity extends SmartBlockEntity {
             holder = next;
             k++;
             item.movedAt = level.getGameTime();
+            next.onEnter(item);
+            if (item.speed <= 0) {
+                // Held at the edge of the part that stopped it.
+                item.d = k - 0.5f;
+                next.setChanged();
+                next.resend(item);
+                return;
+            }
         }
     }
 
@@ -166,7 +258,7 @@ public abstract class PneumaticNodeBlockEntity extends SmartBlockEntity {
     }
 
     /** Drops a flight as an item entity at its position (its route broke) and tells the clients it is gone. */
-    void dropFlight(TubeItem item) {
+    protected void dropFlight(TubeItem item) {
         if (!(level instanceof ServerLevel server))
             return;
         Vec3 at = item.position(Math.min(item.d, item.length()));
@@ -174,7 +266,7 @@ public abstract class PneumaticNodeBlockEntity extends SmartBlockEntity {
         PneumaticPackets.sendRemove(server, item);
         PneumaticNetwork valid = networkIfValid();
         if (valid != null)
-            valid.inFlight = Math.max(0, valid.inFlight - 1);
+            valid.addFlight(-1);
     }
 
     @Override
@@ -223,7 +315,7 @@ public abstract class PneumaticNodeBlockEntity extends SmartBlockEntity {
     }
 
     /** The block entity at {@code pos} if it is a part of the network (and loaded). */
-    static PneumaticNodeBlockEntity at(net.minecraft.world.level.Level level, BlockPos pos) {
+    public static PneumaticNodeBlockEntity at(net.minecraft.world.level.Level level, BlockPos pos) {
         if (!level.isLoaded(pos))
             return null;
         BlockEntity be = level.getBlockEntity(pos);

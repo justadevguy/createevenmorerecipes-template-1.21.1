@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "id": "tacz:attachment",
+      "components": {
+        "minecraft:custom_data": "{AttachmentId:\"createevenmorerecipes:bronze_dot_sight\"}"
+      }
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.tacz_mods.root.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.tacz_mods.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "minecraft:textures/block/smooth_stone.png"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:attachment"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

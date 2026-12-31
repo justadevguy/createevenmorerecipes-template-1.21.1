@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:fuel_blending",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:fuel_oil",
+      "amount": 750
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:asphalt_binder",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bunker_fuel",
+      "amount": 1000
+    }
+  ]
+}

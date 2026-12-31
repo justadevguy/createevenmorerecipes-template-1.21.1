@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WWW"
+  ],
+  "key": {
+    "W": {
+      "item": "createevenmorerecipes:wool_cloth"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:white_rug",
+    "count": 2
+  }
+}

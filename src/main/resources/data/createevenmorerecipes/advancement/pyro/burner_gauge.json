@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:burner_gauge"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.burner_gauge.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.burner_gauge.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "burner_gauge": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:burner_gauge"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "burner_gauge"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/root"
+}

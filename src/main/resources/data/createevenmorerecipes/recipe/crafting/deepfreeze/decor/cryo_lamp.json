@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:insulated_glass"
+    },
+    {
+      "item": "createevenmorerecipes:rime_crystal"
+    },
+    {
+      "item": "createevenmorerecipes:cryo_insulation_panel_block"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:cryo_lamp"
+  }
+}

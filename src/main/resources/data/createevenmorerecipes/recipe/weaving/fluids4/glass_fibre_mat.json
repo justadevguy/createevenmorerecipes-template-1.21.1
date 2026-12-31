@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:weaving",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:glass_filament"
+    },
+    {
+      "item": "createevenmorerecipes:glass_filament"
+    },
+    {
+      "item": "createevenmorerecipes:glass_filament"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:glass_fibre_mat",
+      "count": 2
+    }
+  ],
+  "processing_time": 40
+}

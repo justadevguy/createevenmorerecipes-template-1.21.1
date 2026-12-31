@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/fluid_industry/bucket_dredge"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/fluid_industry/bucket_dredge",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/fluid_industry/bucket_dredge",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/fluid_industry/bucket_dredge",
+      "y": 270
+    }
+  }
+}

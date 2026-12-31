@@ -1,0 +1,48 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:wooden_wheel"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.wheel_stock.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.wheel_stock.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "wooden_wheel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:wooden_wheel"
+          }
+        ]
+      }
+    },
+    "cart_wheel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cart_wheel"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "wooden_wheel"
+    ],
+    [
+      "cart_wheel"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/shod_wheel"
+}

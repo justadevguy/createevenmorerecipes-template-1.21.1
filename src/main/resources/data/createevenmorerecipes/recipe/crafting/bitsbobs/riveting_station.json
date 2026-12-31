@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PTP",
+    "HCH",
+    "PBP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "H": {
+      "item": "createevenmorerecipes:heavy_fastener_pack"
+    },
+    "C": {
+      "item": "createevenmorerecipes:steel_casing"
+    },
+    "B": {
+      "item": "create:mechanical_press"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:riveting_station",
+    "count": 1
+  }
+}

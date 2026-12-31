@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:threshing",
+  "ingredients": [
+    {
+      "item": "minecraft:dead_bush"
+    },
+    {
+      "item": "minecraft:dead_bush"
+    },
+    {
+      "item": "minecraft:dead_bush"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:straw",
+      "count": 2
+    }
+  ],
+  "processing_time": 50
+}

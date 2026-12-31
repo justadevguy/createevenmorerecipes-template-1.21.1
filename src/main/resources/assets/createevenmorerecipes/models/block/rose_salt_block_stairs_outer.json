@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/decor/rose_salt_block",
+    "side": "createevenmorerecipes:block/decor/rose_salt_block",
+    "top": "createevenmorerecipes:block/decor/rose_salt_block"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GMG",
+    "SXS",
+    "SBS"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:blazesteel_sheet_block"
+    },
+    "X": {
+      "item": "createevenmorerecipes:compressed_wire_drawing_bench"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/steel"
+    },
+    "B": {
+      "item": "createevenmorerecipes:fine_steel_wire"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:supercompressed_wire_drawing_bench"
+  }
+}

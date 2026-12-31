@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CTC",
+    "SXS",
+    "CHC"
+  ],
+  "key": {
+    "C": {
+      "item": "createevenmorerecipes:circuit_board"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "S": {
+      "item": "createevenmorerecipes:titanium_sheet_block"
+    },
+    "X": {
+      "item": "createevenmorerecipes:precision_assembler"
+    },
+    "H": {
+      "item": "createevenmorerecipes:servo_motor"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:compressed_precision_assembler",
+    "count": 1
+  }
+}

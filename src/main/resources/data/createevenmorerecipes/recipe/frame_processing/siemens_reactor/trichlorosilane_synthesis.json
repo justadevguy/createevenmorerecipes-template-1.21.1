@@ -1,0 +1,31 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "siemens_reactor",
+  "processing_time": 300,
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:silicon_lump"
+    },
+    {
+      "item": "createevenmorerecipes:silicon_lump"
+    },
+    {
+      "item": "createevenmorerecipes:silicon_lump"
+    },
+    {
+      "item": "createevenmorerecipes:silicon_lump"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:hydrochloric_acid",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:trichlorosilane",
+      "amount": 1000
+    }
+  ]
+}

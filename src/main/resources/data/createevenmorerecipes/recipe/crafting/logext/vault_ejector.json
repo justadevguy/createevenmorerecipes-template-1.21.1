@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:logistics_mechanism"
+    },
+    {
+      "item": "create:brass_casing"
+    },
+    {
+      "item": "minecraft:dropper"
+    },
+    {
+      "item": "create:chute"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:vault_ejector",
+    "count": 1
+  }
+}

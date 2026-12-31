@@ -39,6 +39,7 @@ public class AmalgamatingCategory extends CreateRecipeCategory<AmalgamatingRecip
             .addTypedRecipes(RedstoneSynthesis.AMALGAMATING)
             .catalyst(Amalgamators.AMALGAMATOR.block()::get)
             .catalyst(com.more_recipes.even_more_recipes.redstone.amalgamator.AmalgamatorTiers.COMPRESSED_AMALGAMATOR.block()::get)
+            .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines.AMALGAMATOR.block()::get)
             .catalyst(com.more_recipes.even_more_recipes.redstone.amalgamator.AmalgamatorTiers.PARALLEL_AMALGAMATOR.block()::get)
             .catalyst(com.more_recipes.even_more_recipes.redstone.amalgamator.AmalgamatorTiers.ROUTED_AMALGAMATOR.block()::get)
             .itemIcon(Amalgamators.AMALGAMATOR.block().get())

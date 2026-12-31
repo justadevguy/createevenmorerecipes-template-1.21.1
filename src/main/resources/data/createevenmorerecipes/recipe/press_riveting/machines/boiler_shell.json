@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:press_riveting",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:steel_curved_plate"
+    },
+    {
+      "item": "createevenmorerecipes:steel_curved_plate"
+    },
+    {
+      "item": "createevenmorerecipes:steel_rivets"
+    },
+    {
+      "item": "createevenmorerecipes:steel_rivets"
+    },
+    {
+      "item": "createevenmorerecipes:steel_rivets"
+    },
+    {
+      "item": "createevenmorerecipes:steel_rivets"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:boiler_shell"
+    }
+  ]
+}

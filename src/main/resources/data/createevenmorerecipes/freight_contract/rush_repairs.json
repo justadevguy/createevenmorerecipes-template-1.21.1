@@ -1,0 +1,16 @@
+{
+  "level": 2,
+  "vouchers": 18,
+  "reputation": 28,
+  "time": 900,
+  "items": [
+    {
+      "item": "minecraft:stone_bricks",
+      "count": 64
+    },
+    {
+      "item": "minecraft:glass",
+      "count": 32
+    }
+  ]
+}

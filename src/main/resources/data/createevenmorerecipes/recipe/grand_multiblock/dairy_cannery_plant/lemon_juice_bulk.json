@@ -1,0 +1,45 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "dairy_cannery_plant",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:lemon"
+    },
+    {
+      "item": "createevenmorerecipes:lemon"
+    },
+    {
+      "item": "createevenmorerecipes:lemon"
+    },
+    {
+      "item": "createevenmorerecipes:lemon"
+    },
+    {
+      "item": "createevenmorerecipes:lemon"
+    },
+    {
+      "item": "createevenmorerecipes:lemon"
+    },
+    {
+      "item": "createevenmorerecipes:lemon"
+    },
+    {
+      "item": "createevenmorerecipes:lemon"
+    },
+    {
+      "item": "createevenmorerecipes:lemon"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:citrus_zest",
+      "count": 3
+    },
+    {
+      "id": "createevenmorerecipes:lemon_juice",
+      "amount": 750
+    }
+  ],
+  "processing_time": 120,
+  "heat_requirement": "none"
+}

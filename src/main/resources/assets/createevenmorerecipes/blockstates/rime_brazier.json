@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "createevenmorerecipes:block/rime_brazier"
+    },
+    "lit=true": {
+      "model": "createevenmorerecipes:block/rime_brazier_lit"
+    }
+  }
+}

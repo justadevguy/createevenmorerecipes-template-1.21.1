@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:loading_station"
+    },
+    {
+      "item": "minecraft:comparator"
+    },
+    {
+      "item": "create:iron_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:andesite_mechanism"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:batch_station"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SPS",
+    " V ",
+    "SCS"
+  ],
+  "key": {
+    "S": {"tag": "createevenmorerecipes:gated/plates/calloy"},
+    "P": {"item": "createevenmorerecipes:calloy_mechanism"},
+    "V": {"item": "createevenmorerecipes:brass_item_vacuum"},
+    "C": {"item": "createevenmorerecipes:calloy_casing"}
+  },
+  "result": {"count": 1, "id": "createevenmorerecipes:calloy_item_vacuum"}
+}

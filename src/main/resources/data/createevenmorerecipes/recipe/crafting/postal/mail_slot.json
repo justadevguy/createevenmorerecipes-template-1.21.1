@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ICI",
+    "IFI"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "C": {
+      "item": "create:cardboard"
+    },
+    "F": {
+      "item": "create:package_filter"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:mail_slot"
+  }
+}

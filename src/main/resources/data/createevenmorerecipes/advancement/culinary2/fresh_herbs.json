@@ -1,0 +1,74 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:basil"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.fresh_herbs.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.fresh_herbs.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "basil": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:basil"
+          }
+        ]
+      }
+    },
+    "mint": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mint"
+          }
+        ]
+      }
+    },
+    "rosemary": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:rosemary"
+          }
+        ]
+      }
+    },
+    "thyme": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:thyme"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "basil"
+    ],
+    [
+      "mint"
+    ],
+    [
+      "rosemary"
+    ],
+    [
+      "thyme"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/herb_garden"
+}

@@ -32,6 +32,14 @@ METALS = [
     "ductile_iron",
     "gunmetal",
     "stainless_steel",
+    "carbon_steel",
+    "fortified_steel",
+    "cryosteel",
+    "electrical_steel",
+    "weathering_steel",
+    "armour_steel",
+    "white_iron",
+    "silal",
 ]
 
 
@@ -278,6 +286,22 @@ def generate_alloy_production():
             gated("ingots", "steel"), gated("ingots", "steel"),
             {"tag": "c:ingots/copper"}, {"tag": "c:ingots/zinc"},
         ], [], "superheated", 180, [result("stainless_steel_ingot", 4)]),
+        # Steel Variants: 3 + 1 -> 4 (never more ingots than go in; Nichrome stands in for Nickel, which the mod has no ingot of)
+        ("electrical_steel_ingot", [
+            gated("ingots", "steel"), gated("ingots", "steel"), gated("ingots", "steel"), gated("ingots", "ferrosilicon"),
+        ], [], "superheated", 180, [result("electrical_steel_ingot", 4)]),
+        ("weathering_steel_ingot", [
+            gated("ingots", "steel"), gated("ingots", "steel"), gated("ingots", "steel"), {"tag": "c:ingots/copper"},
+        ], [], "superheated", 180, [result("weathering_steel_ingot", 4)]),
+        ("armour_steel_ingot", [
+            gated("ingots", "steel"), gated("ingots", "steel"), gated("ingots", "steel"), gated("ingots", "nichrome"),
+        ], [], "superheated", 180, [result("armour_steel_ingot", 4)]),
+        ("white_iron_ingot", [
+            gated("ingots", "cast_iron"), gated("ingots", "cast_iron"), gated("ingots", "cast_iron"), gated("ingots", "nichrome"),
+        ], [], "superheated", 180, [result("white_iron_ingot", 4)]),
+        ("silal_ingot", [
+            gated("ingots", "cast_iron"), gated("ingots", "cast_iron"), gated("ingots", "cast_iron"), gated("ingots", "ferrosilicon"),
+        ], [], "superheated", 180, [result("silal_ingot", 4)]),
     ]
     for name, ings, fluids, heat, time, res in alloying:
         data = {
@@ -301,6 +325,9 @@ def generate_alloy_production():
          [{"type": "fluid_stack", "fluid": "minecraft:water", "amount": 250}], 160, [result("tool_steel_ingot", 2)]),
         ("titanium_carbide_ingot", [gated("ingots", "titanium"), item_ref("coke"), item_ref("coke"), {"item": "minecraft:netherite_scrap"}],
          [{"type": "fluid_stack", "fluid": f"{MOD}:coolant", "amount": 250}], 200, [result("titanium_carbide_ingot")]),
+        # Fortified Steel (gas nitriding): 1 Steel Ingot -> 1 ingot, never more; nothing turns it back into Steel.
+        ("fortified_steel_ingot", [gated("ingots", "steel"), item_ref("salt")],
+         [{"type": "fluid_stack", "fluid": f"{MOD}:ammonia", "amount": 250}], 140, [result("fortified_steel_ingot")]),
     ]
     for name, ings, fluids, time, res in tempering:
         write_json(RECIPES / f"tempering/{name}.json", {

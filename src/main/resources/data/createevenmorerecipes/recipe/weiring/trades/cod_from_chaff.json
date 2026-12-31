@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:weiring",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:chaff"
+    },
+    {
+      "item": "createevenmorerecipes:chaff"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:cod"
+    }
+  ],
+  "processing_time": 400
+}

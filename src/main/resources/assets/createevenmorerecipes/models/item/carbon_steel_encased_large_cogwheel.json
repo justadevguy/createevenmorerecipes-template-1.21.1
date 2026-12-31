@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/encased_large_cogwheel/item",
+  "textures": {
+    "1": "createevenmorerecipes:block/carbon_steel_casing_end",
+    "casing": "createevenmorerecipes:block/carbon_steel_casing",
+    "particle": "createevenmorerecipes:block/carbon_steel_casing",
+    "side": "createevenmorerecipes:block/carbon_steel_encased_cogwheel_side_connected"
+  }
+}

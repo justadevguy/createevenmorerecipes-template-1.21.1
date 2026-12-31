@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:proofing",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "create:dough"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:sweet_dough"
+    }
+  ]
+}

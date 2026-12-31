@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:baking",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:pizza_base"
+    },
+    {
+      "item": "createevenmorerecipes:tomato"
+    },
+    {
+      "item": "createevenmorerecipes:cheese"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pizza_margherita"
+    }
+  ]
+}

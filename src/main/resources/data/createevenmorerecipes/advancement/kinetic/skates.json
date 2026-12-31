@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:roller_skates"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.skates.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.skates.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/walkways",
+  "criteria": {
+    "roller_skates": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:roller_skates"
+          }
+        ]
+      }
+    },
+    "rail_grinders": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:rail_grinders"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "roller_skates",
+      "rail_grinders"
+    ]
+  ]
+}

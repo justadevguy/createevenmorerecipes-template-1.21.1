@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:drying",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:peach_jam"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fruit_leather"
+    }
+  ]
+}

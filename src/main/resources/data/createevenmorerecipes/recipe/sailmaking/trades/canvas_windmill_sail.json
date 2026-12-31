@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:sailmaking",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:canvas"
+    },
+    {
+      "item": "createevenmorerecipes:canvas"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:canvas_windmill_sail",
+      "count": 6
+    }
+  ],
+  "processing_time": 80
+}

@@ -1,0 +1,39 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:executioner_edge"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.dread.executioner.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.dread.executioner.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:dread/dread_bastion",
+  "criteria": {
+    "hollow_executioner": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:hollow_executioner"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hollow_executioner"
+    ]
+  ]
+}

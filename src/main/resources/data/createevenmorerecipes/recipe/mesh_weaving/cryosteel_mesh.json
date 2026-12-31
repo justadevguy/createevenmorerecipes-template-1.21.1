@@ -1,0 +1,32 @@
+{
+  "type": "createevenmorerecipes:mesh_weaving",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/wires/cryosteel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/wires/cryosteel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/wires/cryosteel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/wires/cryosteel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/rods/cryosteel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/rods/cryosteel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/rods/cryosteel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cryosteel_mesh"
+    }
+  ]
+}

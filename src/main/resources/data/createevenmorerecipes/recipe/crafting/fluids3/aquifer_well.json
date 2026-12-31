@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:fluid_tank"
+    },
+    {
+      "item": "create:mechanical_pump"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:aquifer_well",
+    "count": 1
+  }
+}

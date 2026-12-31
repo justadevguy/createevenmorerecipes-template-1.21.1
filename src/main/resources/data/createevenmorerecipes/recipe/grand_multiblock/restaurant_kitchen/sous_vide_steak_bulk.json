@@ -1,0 +1,46 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "restaurant_kitchen",
+  "ingredients": [
+    {
+      "item": "minecraft:beef"
+    },
+    {
+      "item": "minecraft:beef"
+    },
+    {
+      "item": "minecraft:beef"
+    },
+    {
+      "item": "createevenmorerecipes:rosemary"
+    },
+    {
+      "item": "createevenmorerecipes:rosemary"
+    },
+    {
+      "item": "createevenmorerecipes:rosemary"
+    },
+    {
+      "item": "createevenmorerecipes:butter"
+    },
+    {
+      "item": "createevenmorerecipes:butter"
+    },
+    {
+      "item": "createevenmorerecipes:butter"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 750
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:sous_vide_steak",
+      "count": 3
+    }
+  ],
+  "processing_time": 200,
+  "heat_requirement": "heated"
+}

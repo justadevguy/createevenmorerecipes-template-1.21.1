@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:tea_pressing",
+  "heat_requirement": "heated",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "createevenmorerecipes:vanilla_extract"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:milk",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:eggnog",
+      "amount": 250
+    }
+  ]
+}

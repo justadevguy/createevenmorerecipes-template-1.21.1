@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:griddling",
+  "heat_requirement": "heated",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ground_beef"
+    },
+    {
+      "item": "createevenmorerecipes:ground_beef"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:beef_patty",
+      "count": 2
+    }
+  ]
+}

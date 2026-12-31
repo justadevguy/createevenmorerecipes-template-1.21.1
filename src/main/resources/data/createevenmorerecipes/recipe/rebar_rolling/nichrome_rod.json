@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:rebar_rolling",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/nichrome"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:nichrome_rod",
+      "count": 3
+    }
+  ]
+}

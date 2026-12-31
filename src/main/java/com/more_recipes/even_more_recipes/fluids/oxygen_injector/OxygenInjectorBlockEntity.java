@@ -5,6 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.fluids.ExpansionFluids;
+import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -60,7 +61,7 @@ public class OxygenInjectorBlockEntity extends SmartBlockEntity implements IHave
                 setChanged();
             }
         };
-        fillOnly = new FillOnlyTank();
+        fillOnly = OneTankFluidHandler.fillOnly(tank, stack -> isOxygen(stack));
     }
 
     public static boolean isOxygen(FluidStack stack) {
@@ -176,43 +177,5 @@ public class OxygenInjectorBlockEntity extends SmartBlockEntity implements IHave
             tooltip.add(Component.literal("    ").append(Component.translatable(key + "idle").withStyle(ChatFormatting.GRAY)));
         containedFluidTooltip(tooltip, isPlayerSneaking, fillOnly);
         return true;
-    }
-
-    private final class FillOnlyTank implements IFluidHandler {
-
-        @Override
-        public int getTanks() {
-            return 1;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int t) {
-            return tank.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int t) {
-            return tank.getCapacity();
-        }
-
-        @Override
-        public boolean isFluidValid(int t, FluidStack stack) {
-            return isOxygen(stack);
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return tank.fill(resource, action);
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
     }
 }

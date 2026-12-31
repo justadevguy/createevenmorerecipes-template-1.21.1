@@ -1,0 +1,67 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:sworn_revenant"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.dread.garrison.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.dread.garrison.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:dread/key",
+  "criteria": {
+    "sworn_revenant": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:sworn_revenant"
+            ]
+          }
+        ]
+      }
+    },
+    "dread_arbalest": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:dread_arbalest"
+            ]
+          }
+        ]
+      }
+    },
+    "dread_pylon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:dread_pylon"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "sworn_revenant"
+    ],
+    [
+      "dread_arbalest"
+    ],
+    [
+      "dread_pylon"
+    ]
+  ]
+}

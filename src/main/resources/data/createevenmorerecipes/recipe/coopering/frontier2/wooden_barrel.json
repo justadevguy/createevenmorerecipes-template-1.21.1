@@ -1,0 +1,35 @@
+{
+  "type": "createevenmorerecipes:coopering",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:barrel_stave"
+    },
+    {
+      "item": "createevenmorerecipes:barrel_stave"
+    },
+    {
+      "item": "createevenmorerecipes:barrel_stave"
+    },
+    {
+      "item": "createevenmorerecipes:barrel_stave"
+    },
+    {
+      "item": "createevenmorerecipes:barrel_stave"
+    },
+    {
+      "item": "createevenmorerecipes:barrel_stave"
+    },
+    {
+      "item": "createevenmorerecipes:iron_hoop"
+    },
+    {
+      "item": "createevenmorerecipes:iron_hoop"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:wooden_barrel"
+    }
+  ],
+  "processing_time": 140
+}

@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:net_making",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:hemp_twine"
+    },
+    {
+      "item": "createevenmorerecipes:hemp_twine"
+    },
+    {
+      "item": "createevenmorerecipes:hemp_twine"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:netting",
+      "count": 4
+    }
+  ],
+  "processing_time": 60
+}

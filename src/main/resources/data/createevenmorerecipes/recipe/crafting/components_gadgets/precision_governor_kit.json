@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:governor_kit"
+    },
+    {
+      "item": "createevenmorerecipes:hall_sensor"
+    },
+    {
+      "item": "createevenmorerecipes:hall_sensor"
+    },
+    {
+      "item": "createevenmorerecipes:crystal_resonator"
+    },
+    {
+      "item": "createevenmorerecipes:stepper_motor"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:precision_governor_kit",
+    "count": 1
+  }
+}

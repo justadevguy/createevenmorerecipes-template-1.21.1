@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:andesite_casing"
+    },
+    {
+      "item": "create:precision_mechanism"
+    },
+    {
+      "item": "minecraft:glass_pane"
+    },
+    {
+      "item": "create:content_observer"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:item_totalizer"
+  }
+}

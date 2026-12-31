@@ -1,0 +1,35 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "desalination_plant",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:membrane"
+    },
+    {
+      "item": "createevenmorerecipes:membrane"
+    },
+    {
+      "item": "createevenmorerecipes:membrane"
+    },
+    {
+      "item": "createevenmorerecipes:membrane"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:seawater",
+      "amount": 4000
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:water",
+      "amount": 2400
+    },
+    {
+      "id": "createevenmorerecipes:brine",
+      "amount": 1600
+    }
+  ],
+  "processing_time": 300,
+  "heat_requirement": "none"
+}

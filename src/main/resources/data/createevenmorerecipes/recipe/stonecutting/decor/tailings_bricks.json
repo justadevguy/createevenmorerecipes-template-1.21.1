@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:gravel_tailings"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:tailings_bricks"
+  }
+}

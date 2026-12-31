@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:basket_weaving",
+  "ingredients": [
+    {
+      "item": "minecraft:bamboo"
+    },
+    {
+      "item": "minecraft:bamboo"
+    },
+    {
+      "item": "minecraft:bamboo"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:wicker_strip",
+      "count": 4
+    }
+  ],
+  "processing_time": 60
+}

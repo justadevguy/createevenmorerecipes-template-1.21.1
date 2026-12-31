@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:liquid_xenon_bucket"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids4.liquid_xenon.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids4.liquid_xenon.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "liquid_xenon_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:liquid_xenon_bucket"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "liquid_xenon_bucket"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids4/noble_gas_adsorber"
+}

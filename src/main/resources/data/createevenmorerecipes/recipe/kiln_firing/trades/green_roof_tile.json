@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:kiln_firing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:green_roof_tile"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:roof_tile"
+    }
+  ],
+  "processing_time": 100
+}

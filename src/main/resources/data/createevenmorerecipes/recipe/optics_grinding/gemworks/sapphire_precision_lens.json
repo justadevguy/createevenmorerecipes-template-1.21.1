@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:optics_grinding",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:sapphire_lens"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_glass",
+      "amount": 125
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:precision_lens",
+      "count": 2
+    }
+  ]
+}

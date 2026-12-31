@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WSW",
+    "SMS",
+    "WSW"
+  ],
+  "key": {
+    "W": {
+      "item": "createevenmorerecipes:kiln_brick_wall"
+    },
+    "S": {
+      "item": "minecraft:bricks"
+    },
+    "M": {
+      "item": "createevenmorerecipes:andesite_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:brick_lime_kiln_controller",
+    "count": 1
+  }
+}

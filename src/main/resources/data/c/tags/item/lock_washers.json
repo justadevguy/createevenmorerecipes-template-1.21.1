@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#c:lock_washers/iron",
+    "#c:lock_washers/brass",
+    "#c:lock_washers/bronze",
+    "#c:lock_washers/cast_iron",
+    "#c:lock_washers/steel",
+    "#c:lock_washers/stainless_steel",
+    "#c:lock_washers/titanium",
+    "#c:lock_washers/carbon_steel",
+    "#c:lock_washers/cryosteel"
+  ]
+}

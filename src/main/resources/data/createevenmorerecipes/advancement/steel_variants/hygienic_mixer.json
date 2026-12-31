@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:hygienic_mixer"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.hygienic_mixer.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.hygienic_mixer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "place": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:hygienic_mixer"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "place"
+    ]
+  ],
+  "parent": "createevenmorerecipes:steel_variants/pasteuriser"
+}

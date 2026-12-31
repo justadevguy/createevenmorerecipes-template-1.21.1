@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SB",
+    "BS"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:titanium_screen_panel"
+    },
+    "B": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:screening_plant_casing",
+    "count": 4
+  }
+}

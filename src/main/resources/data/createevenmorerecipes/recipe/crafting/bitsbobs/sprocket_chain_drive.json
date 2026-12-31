@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "STS",
+    "BCB"
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/sprockets/steel"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "B": {
+      "item": "createevenmorerecipes:steel_ball_bearing"
+    },
+    "C": {
+      "item": "minecraft:chain"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:sprocket_chain_drive"
+  }
+}

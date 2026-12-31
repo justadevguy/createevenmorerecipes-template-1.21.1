@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:dish_plating",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dinner_plate"
+    },
+    {
+      "item": "createevenmorerecipes:steamed_dumpling"
+    },
+    {
+      "item": "createevenmorerecipes:steamed_dumpling"
+    },
+    {
+      "item": "createevenmorerecipes:chili_powder"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:dumpling_platter"
+    }
+  ]
+}

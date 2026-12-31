@@ -1,0 +1,32 @@
+{
+  "type": "createevenmorerecipes:mesh_weaving",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:steel_wire"
+    },
+    {
+      "item": "createevenmorerecipes:steel_wire"
+    },
+    {
+      "item": "createevenmorerecipes:steel_wire"
+    },
+    {
+      "item": "createevenmorerecipes:steel_wire"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/rods/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/rods/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/rods/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:steel_mesh"
+    }
+  ]
+}

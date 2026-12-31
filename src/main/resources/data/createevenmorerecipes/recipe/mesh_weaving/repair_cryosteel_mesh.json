@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:mesh_weaving",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cryosteel_mesh"
+    },
+    {
+      "item": "createevenmorerecipes:cryosteel_wire"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cryosteel_mesh"
+    }
+  ]
+}

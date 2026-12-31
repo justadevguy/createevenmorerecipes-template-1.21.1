@@ -1,0 +1,24 @@
+{
+  "weight": 0.3,
+  "ads": {
+    "addend": 0.02
+  },
+  "damage": {
+    "multiplier": 0.85
+  },
+  "ammo_speed": {
+    "multiplier": 0.6
+  },
+  "recoil": {
+    "pitch": {
+      "multiplier": 0.75
+    },
+    "yaw": {
+      "multiplier": 0.75
+    }
+  },
+  "silence": {
+    "distance_addend": -20,
+    "use_silence_sound": true
+  }
+}

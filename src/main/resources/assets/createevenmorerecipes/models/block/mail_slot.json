@@ -1,0 +1,41 @@
+{
+  "textures": {
+    "front": "createevenmorerecipes:block/mail_slot_front",
+    "side": "createevenmorerecipes:block/mail_slot_side",
+    "particle": "createevenmorerecipes:block/mail_slot_side"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        4,
+        12
+      ],
+      "to": [
+        14,
+        12,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#front"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#side"
+        },
+        "down": {
+          "texture": "#side"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:wire_forming",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/titanium"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:titanium_hook_and_eye",
+      "count": 18
+    }
+  ]
+}

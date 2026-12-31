@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ATA",
+    "PMP",
+    "AKA"
+  ],
+  "key": {
+    "A": {
+      "item": "create:brass_sheet"
+    },
+    "T": {
+      "item": "minecraft:bowl"
+    },
+    "P": {
+      "item": "create:basin"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "K": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:rice_cooker"
+  }
+}

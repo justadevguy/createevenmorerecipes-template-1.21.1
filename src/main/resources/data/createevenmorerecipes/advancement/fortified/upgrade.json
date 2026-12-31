@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:fortified_steel_gearset"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fortified.upgrade.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fortified.upgrade.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:fortified_steel_bearing_kit",
+              "createevenmorerecipes:fortified_steel_gearset"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:fortified/root"
+}

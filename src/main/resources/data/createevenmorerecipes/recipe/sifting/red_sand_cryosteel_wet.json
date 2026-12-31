@@ -1,0 +1,81 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:sifting/red_sand"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:cryosteel_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:clay_ball",
+      "count": 3,
+      "chance": 0.75
+    },
+    {
+      "id": "minecraft:bone_meal",
+      "chance": 0.13
+    },
+    {
+      "id": "minecraft:dead_bush",
+      "chance": 0.2
+    },
+    {
+      "id": "minecraft:string",
+      "chance": 0.1
+    },
+    {
+      "id": "minecraft:stick",
+      "chance": 0.14
+    },
+    {
+      "id": "minecraft:short_grass",
+      "chance": 0.14
+    },
+    {
+      "id": "createevenmorerecipes:map_corner",
+      "chance": 0.004
+    },
+    {
+      "id": "minecraft:burn_pottery_sherd",
+      "chance": 0.007
+    },
+    {
+      "id": "minecraft:danger_pottery_sherd",
+      "chance": 0.007
+    },
+    {
+      "id": "minecraft:friend_pottery_sherd",
+      "chance": 0.007
+    },
+    {
+      "id": "minecraft:heart_pottery_sherd",
+      "chance": 0.007
+    },
+    {
+      "id": "minecraft:heartbreak_pottery_sherd",
+      "chance": 0.007
+    },
+    {
+      "id": "minecraft:howl_pottery_sherd",
+      "chance": 0.007
+    },
+    {
+      "id": "minecraft:sheaf_pottery_sherd",
+      "chance": 0.007
+    },
+    {
+      "id": "minecraft:gold_nugget",
+      "count": 2,
+      "chance": 0.512
+    }
+  ],
+  "processing_time": 15
+}

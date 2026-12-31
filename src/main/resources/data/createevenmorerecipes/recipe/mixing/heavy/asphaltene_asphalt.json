@@ -1,0 +1,27 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "tag": "c:gravels"
+    },
+    {
+      "tag": "c:gravels"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "createevenmorerecipes:asphaltene"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:asphalt",
+      "count": 5
+    }
+  ]
+}

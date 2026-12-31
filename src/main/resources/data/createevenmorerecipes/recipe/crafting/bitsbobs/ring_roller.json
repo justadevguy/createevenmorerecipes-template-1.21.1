@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PTP",
+    "SCS",
+    "DDD"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "S": {
+      "tag": "createevenmorerecipes:gated/studs/cast_iron"
+    },
+    "C": {
+      "item": "createevenmorerecipes:cast_iron_casing"
+    },
+    "D": {
+      "tag": "createevenmorerecipes:gated/gears/cast_iron"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:ring_roller"
+  }
+}

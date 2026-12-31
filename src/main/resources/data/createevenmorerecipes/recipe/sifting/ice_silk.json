@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "minecraft:ice"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:silk_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:cod",
+      "chance": 0.24
+    },
+    {
+      "id": "minecraft:salmon",
+      "chance": 0.18
+    },
+    {
+      "id": "minecraft:prismarine_shard",
+      "chance": 0.04
+    },
+    {
+      "id": "minecraft:packed_ice",
+      "chance": 0.18
+    }
+  ],
+  "processing_time": 100
+}

@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/piston_rings/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/piston_rings/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/piston_rings/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/piston_rings/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/piston_rings/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/piston_rings/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/piston_rings/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/piston_rings/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/piston_rings/steel"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:steel_piston_ring_keg",
+    "count": 1
+  }
+}

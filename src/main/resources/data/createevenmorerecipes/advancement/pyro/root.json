@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:flint_striker"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.root.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "minecraft:textures/block/bricks.png"
+  },
+  "criteria": {
+    "flint_striker": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:flint_striker"
+          }
+        ]
+      }
+    },
+    "tinderbox": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:tinderbox"
+          }
+        ]
+      }
+    },
+    "oil_lighter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:oil_lighter"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "flint_striker",
+      "tinderbox",
+      "oil_lighter"
+    ]
+  ]
+}

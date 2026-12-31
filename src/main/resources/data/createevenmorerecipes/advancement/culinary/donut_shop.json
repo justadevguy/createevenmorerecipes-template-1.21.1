@@ -1,0 +1,87 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:glazed_doughnut"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.donut_shop.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.donut_shop.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "glazed_doughnut": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:glazed_doughnut"
+          }
+        ]
+      }
+    },
+    "chocolate_doughnut": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chocolate_doughnut"
+          }
+        ]
+      }
+    },
+    "sprinkle_doughnut": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:sprinkle_doughnut"
+          }
+        ]
+      }
+    },
+    "caramel_doughnut": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:caramel_doughnut"
+          }
+        ]
+      }
+    },
+    "glazed_cinnamon_roll": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:glazed_cinnamon_roll"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "glazed_doughnut"
+    ],
+    [
+      "chocolate_doughnut"
+    ],
+    [
+      "sprinkle_doughnut"
+    ],
+    [
+      "caramel_doughnut"
+    ],
+    [
+      "glazed_cinnamon_roll"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/glazing_rack"
+}

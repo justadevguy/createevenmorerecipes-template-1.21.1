@@ -1,0 +1,38 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "boiler_shop",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:steel_curved_plate"
+    },
+    {
+      "item": "createevenmorerecipes:steel_curved_plate"
+    },
+    {
+      "item": "createevenmorerecipes:steel_curved_plate"
+    },
+    {
+      "item": "createevenmorerecipes:steel_curved_plate"
+    },
+    {
+      "item": "createevenmorerecipes:steel_rivets"
+    },
+    {
+      "item": "createevenmorerecipes:steel_rivets"
+    },
+    {
+      "item": "createevenmorerecipes:steel_rivets"
+    },
+    {
+      "item": "createevenmorerecipes:steel_rivets"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:boiler_shell",
+      "count": 2
+    }
+  ],
+  "processing_time": 160,
+  "heat_requirement": "none"
+}

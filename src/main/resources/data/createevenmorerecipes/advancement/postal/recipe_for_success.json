@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:recipe_card"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.postal.recipe_for_success.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.postal.recipe_for_success.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:postal/special_delivery",
+  "criteria": {
+    "recipe_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:recipe_card"
+          }
+        ]
+      }
+    },
+    "gauge_copier": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:gauge_copier"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "recipe_card",
+      "gauge_copier"
+    ]
+  ]
+}

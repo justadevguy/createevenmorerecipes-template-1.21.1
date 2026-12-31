@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:flash_freezing",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:honey_bottle"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:frozen_treat"
+    },
+    {
+      "id": "minecraft:glass_bottle"
+    }
+  ]
+}

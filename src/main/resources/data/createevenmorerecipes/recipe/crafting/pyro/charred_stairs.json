@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P  ",
+    "PP ",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "createevenmorerecipes:charred_planks"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:charred_stairs",
+    "count": 4
+  }
+}

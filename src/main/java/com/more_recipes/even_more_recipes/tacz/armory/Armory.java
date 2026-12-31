@@ -31,7 +31,7 @@ public final class Armory {
     private static final Map<ArmoryKind, Machine<ArmoryMachineBlock, ArmoryMachineBlockEntity>> COMPRESSED = new EnumMap<>(ArmoryKind.class);
 
     /** Tools by tier: uses are runs (the machine wears 1 per run). Any tier works every recipe. */
-    public static final int STEEL_USES = 512, TOOL_STEEL_USES = 1536, CARBIDE_USES = 4096;
+    public static final int STEEL_USES = 512, TOOL_STEEL_USES = 1536, CARBIDE_USES = 4096, CRYO_TREATED_USES = 8192;
 
     public static final TagKey<Item> RIFLING_DIES = itemTag("rifling_dies");
     public static final TagKey<Item> MILL_CUTTERS = itemTag("mill_cutters");
@@ -42,6 +42,9 @@ public final class Armory {
     public static final DeferredItem<Item> STEEL_END_MILL = tool("steel_end_mill", STEEL_USES, "steel");
     public static final DeferredItem<Item> TOOL_STEEL_END_MILL = tool("tool_steel_end_mill", TOOL_STEEL_USES, "tool_steel");
     public static final DeferredItem<Item> CARBIDE_END_MILL = tool("carbide_end_mill", CARBIDE_USES, "titanium_carbide");
+    /** Deep Freeze: a Carbide tool soaked in Liquid Nitrogen at the Cryogenic Treater (never crafted). */
+    public static final DeferredItem<Item> CRYO_TREATED_RIFLING_DIE = tool("cryo_treated_rifling_die", CRYO_TREATED_USES, "cryosteel");
+    public static final DeferredItem<Item> CRYO_TREATED_END_MILL = tool("cryo_treated_end_mill", CRYO_TREATED_USES, "cryosteel");
 
     /** The machine-made parts (plain items): their models, recipes and lang are generated; the generator checks this list. */
     public static final List<String> PART_IDS = List.of(
@@ -215,7 +218,7 @@ public final class Armory {
             items.add(COMPRESSED.get(kind).stack());
         }
         for (DeferredItem<Item> tool : List.of(STEEL_RIFLING_DIE, TOOL_STEEL_RIFLING_DIE, CARBIDE_RIFLING_DIE,
-            STEEL_END_MILL, TOOL_STEEL_END_MILL, CARBIDE_END_MILL))
+            STEEL_END_MILL, TOOL_STEEL_END_MILL, CARBIDE_END_MILL, CRYO_TREATED_RIFLING_DIE, CRYO_TREATED_END_MILL))
             items.add(tool.toStack());
         items.add(WEAPON_RACK_ITEM.toStack());
         items.add(ARMORY_WORKBENCH_ITEM.toStack());

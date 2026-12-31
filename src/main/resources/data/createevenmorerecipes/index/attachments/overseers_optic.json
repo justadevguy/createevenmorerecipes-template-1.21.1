@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.overseers_optic.name",
+  "display": "createevenmorerecipes:overseers_optic_display",
+  "data": "createevenmorerecipes:overseers_optic_data",
+  "tooltip": "createevenmorerecipes.attachment.overseers_optic.desc",
+  "type": "scope",
+  "sort": 156
+}

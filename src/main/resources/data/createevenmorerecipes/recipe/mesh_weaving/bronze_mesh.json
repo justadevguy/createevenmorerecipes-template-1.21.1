@@ -1,0 +1,32 @@
+{
+  "type": "createevenmorerecipes:mesh_weaving",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:bronze_rivets"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_rivets"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_rivets"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_rivets"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_rod"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_rod"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_rod"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bronze_mesh"
+    }
+  ]
+}

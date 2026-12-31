@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:baking",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:brioche_dough"
+    },
+    {
+      "item": "createevenmorerecipes:raisins"
+    },
+    {
+      "item": "createevenmorerecipes:cinnamon_sugar"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:stollen",
+      "count": 2
+    }
+  ]
+}

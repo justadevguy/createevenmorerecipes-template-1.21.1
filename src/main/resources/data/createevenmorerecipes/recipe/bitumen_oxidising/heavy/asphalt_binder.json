@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:bitumen_oxidising",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:asphalt_binder",
+      "amount": 1000
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:compressed_air",
+      "amount": 300
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:blown_bitumen",
+      "amount": 900
+    }
+  ]
+}

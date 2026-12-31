@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.infrastructure.signals;
 
+import com.more_recipes.even_more_recipes.util.Rotations;
 import com.mojang.serialization.MapCodec;
 import com.more_recipes.even_more_recipes.quartz.citrine.Citrine;
 import com.more_recipes.even_more_recipes.quartz.citrine.CitrineLensItem;
@@ -14,6 +15,8 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -55,6 +58,16 @@ public class FloodlightBlock extends DirectionalBlock implements EntityBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, LIT, POWERED);
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, Rotation rotation) {
+        return Rotations.facing(state, FACING, rotation);
+    }
+
+    @Override
+    public BlockState mirror(BlockState state, Mirror mirror) {
+        return Rotations.facing(state, FACING, mirror);
     }
 
     @Override

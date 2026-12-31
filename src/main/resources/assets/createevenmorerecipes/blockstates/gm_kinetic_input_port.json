@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "axis=x,tier=cast_iron": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_kinetic_input_port_cast_iron",
+      "x": 0,
+      "y": 90
+    },
+    "axis=y,tier=cast_iron": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_kinetic_input_port_cast_iron",
+      "x": 0,
+      "y": 0
+    },
+    "axis=z,tier=cast_iron": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_kinetic_input_port_cast_iron",
+      "x": 90,
+      "y": 0
+    },
+    "axis=x,tier=steel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_kinetic_input_port_steel",
+      "x": 0,
+      "y": 90
+    },
+    "axis=y,tier=steel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_kinetic_input_port_steel",
+      "x": 0,
+      "y": 0
+    },
+    "axis=z,tier=steel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_kinetic_input_port_steel",
+      "x": 90,
+      "y": 0
+    },
+    "axis=x,tier=titanium": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_kinetic_input_port_titanium",
+      "x": 0,
+      "y": 90
+    },
+    "axis=y,tier=titanium": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_kinetic_input_port_titanium",
+      "x": 0,
+      "y": 0
+    },
+    "axis=z,tier=titanium": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_kinetic_input_port_titanium",
+      "x": 90,
+      "y": 0
+    },
+    "axis=x,tier=carbon_steel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_kinetic_input_port_carbon_steel",
+      "x": 0,
+      "y": 90
+    },
+    "axis=y,tier=carbon_steel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_kinetic_input_port_carbon_steel",
+      "x": 0,
+      "y": 0
+    },
+    "axis=z,tier=carbon_steel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_kinetic_input_port_carbon_steel",
+      "x": 90,
+      "y": 0
+    },
+    "axis=x,tier=blazesteel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_kinetic_input_port_blazesteel",
+      "x": 0,
+      "y": 90
+    },
+    "axis=y,tier=blazesteel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_kinetic_input_port_blazesteel",
+      "x": 0,
+      "y": 0
+    },
+    "axis=z,tier=blazesteel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_kinetic_input_port_blazesteel",
+      "x": 90,
+      "y": 0
+    },
+    "axis=x,tier=cryosteel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_kinetic_input_port_cryosteel",
+      "x": 0,
+      "y": 90
+    },
+    "axis=y,tier=cryosteel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_kinetic_input_port_cryosteel",
+      "x": 0,
+      "y": 0
+    },
+    "axis=z,tier=cryosteel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_kinetic_input_port_cryosteel",
+      "x": 90,
+      "y": 0
+    }
+  }
+}

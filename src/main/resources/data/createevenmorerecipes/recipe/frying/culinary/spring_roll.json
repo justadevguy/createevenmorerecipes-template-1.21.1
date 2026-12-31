@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:frying",
+  "heat_requirement": "heated",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dumpling_wrapper"
+    },
+    {
+      "item": "createevenmorerecipes:lettuce"
+    },
+    {
+      "item": "minecraft:carrot"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:plant_oil",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:spring_roll",
+      "count": 2
+    }
+  ]
+}

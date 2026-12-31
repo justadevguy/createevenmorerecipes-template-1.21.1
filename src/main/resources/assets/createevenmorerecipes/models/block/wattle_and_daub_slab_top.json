@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/trades/wattle_and_daub",
+    "top": "createevenmorerecipes:block/trades/wattle_and_daub",
+    "side": "createevenmorerecipes:block/trades/wattle_and_daub"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:geothermal_brine_bucket"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids3.geothermal_brine.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids3.geothermal_brine.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "geothermal_brine_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:geothermal_brine_bucket"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "geothermal_brine_bucket"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids3/geothermal_well"
+}

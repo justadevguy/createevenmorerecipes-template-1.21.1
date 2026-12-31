@@ -31,6 +31,11 @@ public class AirCompressorBlock extends DirectionalKineticBlock implements IBE<A
         return super.getStateForPlacement(context);
     }
 
+    /** Whether this block powers the tube lane {@code lane} (see {@link PneumaticBlock#lane()}); compressors power lanes 0 and 1. */
+    public boolean powersLane(int lane) {
+        return lane != PneumaticBlock.TROLLEY_LANE;
+    }
+
     @Override
     public boolean hasShaftTowards(LevelReader level, BlockPos pos, BlockState state, Direction face) {
         return face == state.getValue(FACING).getOpposite();

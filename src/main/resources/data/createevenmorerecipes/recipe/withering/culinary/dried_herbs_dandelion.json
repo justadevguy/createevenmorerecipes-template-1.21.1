@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:withering",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "minecraft:dandelion"
+    },
+    {
+      "item": "minecraft:dandelion"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:dried_herbs",
+      "count": 2
+    }
+  ]
+}

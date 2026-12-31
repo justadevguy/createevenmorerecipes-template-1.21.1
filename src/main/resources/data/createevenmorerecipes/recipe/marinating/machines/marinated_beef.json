@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:marinating",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:beef_strips"
+    },
+    {
+      "item": "createevenmorerecipes:soy_sauce"
+    },
+    {
+      "item": "createevenmorerecipes:ginger_powder"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:marinated_beef"
+    }
+  ],
+  "cold": "chilled"
+}

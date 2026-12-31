@@ -1,0 +1,1115 @@
+{
+ "ammonite_fossil": {
+  "hash": "81cff7f0d012",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/ammonite_fossil.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/ammonite_fossil.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/ammonite_fossil_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/ammonite_fossil_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.ammonite_fossil",
+   "item.createevenmorerecipes.ammonite_fossil.tooltip.summary",
+   "item.createevenmorerecipes.ammonite_fossil.tooltip.condition1",
+   "item.createevenmorerecipes.ammonite_fossil.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.ammonite_fossil"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/ammonite_fossil_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/ammonite_fossil_1"
+   ]
+  ]
+ },
+ "trilobite_fossil": {
+  "hash": "50666a9c545b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/trilobite_fossil.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/trilobite_fossil.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/trilobite_fossil_0.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.trilobite_fossil",
+   "item.createevenmorerecipes.trilobite_fossil.tooltip.summary",
+   "item.createevenmorerecipes.trilobite_fossil.tooltip.condition1",
+   "item.createevenmorerecipes.trilobite_fossil.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.trilobite_fossil"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/trilobite_fossil_0"
+   ]
+  ]
+ },
+ "fern_fossil": {
+  "hash": "86140f95256f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/fern_fossil.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/fern_fossil.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.fern_fossil",
+   "item.createevenmorerecipes.fern_fossil.tooltip.summary",
+   "item.createevenmorerecipes.fern_fossil.tooltip.condition1",
+   "item.createevenmorerecipes.fern_fossil.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.fern_fossil"
+  ]
+ },
+ "raptor_bone": {
+  "hash": "2c7034e35752",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/raptor_bone.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/raptor_bone.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/raptor_bone_0.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.raptor_bone",
+   "item.createevenmorerecipes.raptor_bone.tooltip.summary",
+   "item.createevenmorerecipes.raptor_bone.tooltip.condition1",
+   "item.createevenmorerecipes.raptor_bone.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.raptor_bone"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/raptor_bone_0"
+   ]
+  ]
+ },
+ "clay_idol": {
+  "hash": "fe6be8ad2b1f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/clay_idol.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/clay_idol.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/clay_idol_0.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.clay_idol",
+   "item.createevenmorerecipes.clay_idol.tooltip.summary",
+   "item.createevenmorerecipes.clay_idol.tooltip.condition1",
+   "item.createevenmorerecipes.clay_idol.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.clay_idol"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/clay_idol_0"
+   ]
+  ]
+ },
+ "old_coin": {
+  "hash": "3782e0b6bff4",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/old_coin.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/old_coin.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/old_coin_0.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.old_coin",
+   "item.createevenmorerecipes.old_coin.tooltip.summary",
+   "item.createevenmorerecipes.old_coin.tooltip.condition1",
+   "item.createevenmorerecipes.old_coin.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.old_coin"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/old_coin_0"
+   ]
+  ]
+ },
+ "silver_coin": {
+  "hash": "27a3dd25bee7",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/silver_coin.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/silver_coin.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/silver_coin_0.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.silver_coin",
+   "item.createevenmorerecipes.silver_coin.tooltip.summary",
+   "item.createevenmorerecipes.silver_coin.tooltip.condition1",
+   "item.createevenmorerecipes.silver_coin.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.silver_coin"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/silver_coin_0"
+   ]
+  ]
+ },
+ "crown_coin": {
+  "hash": "aedf00f9f2aa",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/crown_coin.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/crown_coin.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/crown_coin_0.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.crown_coin",
+   "item.createevenmorerecipes.crown_coin.tooltip.summary",
+   "item.createevenmorerecipes.crown_coin.tooltip.condition1",
+   "item.createevenmorerecipes.crown_coin.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.crown_coin"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/crown_coin_0"
+   ]
+  ]
+ },
+ "rune_tablet": {
+  "hash": "ad6db5e9ff67",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/rune_tablet.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rune_tablet.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/rune_tablet_0.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.rune_tablet",
+   "item.createevenmorerecipes.rune_tablet.tooltip.summary",
+   "item.createevenmorerecipes.rune_tablet.tooltip.condition1",
+   "item.createevenmorerecipes.rune_tablet.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.rune_tablet"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/rune_tablet_0"
+   ]
+  ]
+ },
+ "crusted_relic": {
+  "hash": "eb6c83a56b31",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/crusted_relic.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/crusted_relic.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.crusted_relic",
+   "item.createevenmorerecipes.crusted_relic.tooltip.summary",
+   "item.createevenmorerecipes.crusted_relic.tooltip.condition1",
+   "item.createevenmorerecipes.crusted_relic.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.crusted_relic"
+  ]
+ },
+ "map_corner": {
+  "hash": "d6f45d1ff2eb",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/map_corner.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/map_corner.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/map_corner_0.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.map_corner",
+   "item.createevenmorerecipes.map_corner.tooltip.summary",
+   "item.createevenmorerecipes.map_corner.tooltip.condition1",
+   "item.createevenmorerecipes.map_corner.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.map_corner"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/map_corner_0"
+   ]
+  ]
+ },
+ "everfrost_shard": {
+  "hash": "3dc65c6fbeb3",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/everfrost_shard.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/everfrost_shard.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/everfrost_shard_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/everfrost_shard_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.everfrost_shard",
+   "item.createevenmorerecipes.everfrost_shard.tooltip.summary",
+   "item.createevenmorerecipes.everfrost_shard.tooltip.condition1",
+   "item.createevenmorerecipes.everfrost_shard.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.everfrost_shard"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/everfrost_shard_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/everfrost_shard_1"
+   ]
+  ]
+ },
+ "rime_amber": {
+  "hash": "191e8bfdddb1",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/rime_amber.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rime_amber.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/rime_amber_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/rime_amber_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.rime_amber",
+   "item.createevenmorerecipes.rime_amber.tooltip.summary",
+   "item.createevenmorerecipes.rime_amber.tooltip.condition1",
+   "item.createevenmorerecipes.rime_amber.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.rime_amber"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/rime_amber_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/rime_amber_1"
+   ]
+  ]
+ },
+ "frostbound_tablet": {
+  "hash": "aea0eb746e25",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/frostbound_tablet.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/frostbound_tablet.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/frostbound_tablet_0.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.frostbound_tablet",
+   "item.createevenmorerecipes.frostbound_tablet.tooltip.summary",
+   "item.createevenmorerecipes.frostbound_tablet.tooltip.condition1",
+   "item.createevenmorerecipes.frostbound_tablet.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.frostbound_tablet"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/frostbound_tablet_0"
+   ]
+  ]
+ },
+ "brine_pearl": {
+  "hash": "76a541d85d7d",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/brine_pearl.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/brine_pearl.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/brine_pearl_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/brine_pearl_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.brine_pearl",
+   "item.createevenmorerecipes.brine_pearl.tooltip.summary",
+   "item.createevenmorerecipes.brine_pearl.tooltip.condition1",
+   "item.createevenmorerecipes.brine_pearl.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.brine_pearl"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/brine_pearl_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/brine_pearl_1"
+   ]
+  ]
+ },
+ "village_deed": {
+  "hash": "0112579dd9d9",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/village_deed.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/village_deed.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/village_deed_0.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.village_deed",
+   "item.createevenmorerecipes.village_deed.tooltip.summary",
+   "item.createevenmorerecipes.village_deed.tooltip.condition1",
+   "item.createevenmorerecipes.village_deed.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.village_deed"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/village_deed_0"
+   ]
+  ]
+ },
+ "toll_coin": {
+  "hash": "d265a2ed71fc",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/toll_coin.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/toll_coin.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/toll_coin_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/toll_coin_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.toll_coin",
+   "item.createevenmorerecipes.toll_coin.tooltip.summary",
+   "item.createevenmorerecipes.toll_coin.tooltip.condition1",
+   "item.createevenmorerecipes.toll_coin.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.toll_coin"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/toll_coin_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/toll_coin_1"
+   ]
+  ]
+ },
+ "smugglers_ledger": {
+  "hash": "da72cb5c0533",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/smugglers_ledger.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/smugglers_ledger.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/smugglers_ledger_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/smugglers_ledger_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.smugglers_ledger",
+   "item.createevenmorerecipes.smugglers_ledger.tooltip.summary",
+   "item.createevenmorerecipes.smugglers_ledger.tooltip.condition1",
+   "item.createevenmorerecipes.smugglers_ledger.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.smugglers_ledger"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/smugglers_ledger_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/smugglers_ledger_1"
+   ]
+  ]
+ },
+ "pit_token": {
+  "hash": "a8d05d28a99a",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/pit_token.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/pit_token.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/pit_token_0.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.pit_token",
+   "item.createevenmorerecipes.pit_token.tooltip.summary",
+   "item.createevenmorerecipes.pit_token.tooltip.condition1",
+   "item.createevenmorerecipes.pit_token.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.pit_token"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/pit_token_0"
+   ]
+  ]
+ },
+ "dread_splinter": {
+  "hash": "7144c0b1776b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/dread_splinter.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_splinter.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/dread_splinter_0.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.dread_splinter",
+   "item.createevenmorerecipes.dread_splinter.tooltip.summary",
+   "item.createevenmorerecipes.dread_splinter.tooltip.condition1",
+   "item.createevenmorerecipes.dread_splinter.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.dread_splinter"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/dread_splinter_0"
+   ]
+  ]
+ },
+ "howler_horn": {
+  "hash": "21612d33c916",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/howler_horn.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/howler_horn.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/howler_horn_0.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.howler_horn",
+   "item.createevenmorerecipes.howler_horn.tooltip.summary",
+   "item.createevenmorerecipes.howler_horn.tooltip.condition1",
+   "item.createevenmorerecipes.howler_horn.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.howler_horn"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/howler_horn_0"
+   ]
+  ]
+ },
+ "hollow_idol": {
+  "hash": "d26b37e6b645",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/hollow_idol.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/hollow_idol.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/hollow_idol_0.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.hollow_idol",
+   "item.createevenmorerecipes.hollow_idol.tooltip.summary",
+   "item.createevenmorerecipes.hollow_idol.tooltip.condition1",
+   "item.createevenmorerecipes.hollow_idol.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.hollow_idol"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/hollow_idol_0"
+   ]
+  ]
+ },
+ "forge_ember": {
+  "hash": "2b597ec98b60",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/forge_ember.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/forge_ember.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/forge_ember_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/forge_ember_1.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/forge_ember_2.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/forge_ember_3.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/forge_ember_4.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.forge_ember",
+   "item.createevenmorerecipes.forge_ember.tooltip.summary",
+   "item.createevenmorerecipes.forge_ember.tooltip.condition1",
+   "item.createevenmorerecipes.forge_ember.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.forge_ember"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/forge_ember_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/forge_ember_1"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/forge_ember_2"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/forge_ember_3"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/forge_ember_4"
+   ]
+  ]
+ },
+ "ember_idol": {
+  "hash": "2c3e7ad7f2ad",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/ember_idol.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/ember_idol.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/ember_idol_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/ember_idol_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.ember_idol",
+   "item.createevenmorerecipes.ember_idol.tooltip.summary",
+   "item.createevenmorerecipes.ember_idol.tooltip.condition1",
+   "item.createevenmorerecipes.ember_idol.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.ember_idol"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/ember_idol_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/ember_idol_1"
+   ]
+  ]
+ },
+ "stoker_medal": {
+  "hash": "9545f79509be",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/stoker_medal.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/stoker_medal.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/stoker_medal_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/stoker_medal_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.stoker_medal",
+   "item.createevenmorerecipes.stoker_medal.tooltip.summary",
+   "item.createevenmorerecipes.stoker_medal.tooltip.condition1",
+   "item.createevenmorerecipes.stoker_medal.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.stoker_medal"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/stoker_medal_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/stoker_medal_1"
+   ]
+  ]
+ },
+ "salvaged_rotor": {
+  "hash": "94ae9e1cf4a6",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/salvaged_rotor.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/salvaged_rotor.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/salvaged_rotor_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/salvaged_rotor_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.salvaged_rotor",
+   "item.createevenmorerecipes.salvaged_rotor.tooltip.summary",
+   "item.createevenmorerecipes.salvaged_rotor.tooltip.condition1",
+   "item.createevenmorerecipes.salvaged_rotor.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.salvaged_rotor"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/salvaged_rotor_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/salvaged_rotor_1"
+   ]
+  ]
+ },
+ "salvaged_wingcloth": {
+  "hash": "a61f806c8592",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/salvaged_wingcloth.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/salvaged_wingcloth.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/salvaged_wingcloth_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/salvaged_wingcloth_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.salvaged_wingcloth",
+   "item.createevenmorerecipes.salvaged_wingcloth.tooltip.summary",
+   "item.createevenmorerecipes.salvaged_wingcloth.tooltip.condition1",
+   "item.createevenmorerecipes.salvaged_wingcloth.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.salvaged_wingcloth"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/salvaged_wingcloth_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/salvaged_wingcloth_1"
+   ]
+  ]
+ },
+ "salvaged_altimeter": {
+  "hash": "f192a9b04935",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/salvaged_altimeter.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/salvaged_altimeter.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/salvaged_altimeter_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/salvaged_altimeter_1.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/salvaged_altimeter_2.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.salvaged_altimeter",
+   "item.createevenmorerecipes.salvaged_altimeter.tooltip.summary",
+   "item.createevenmorerecipes.salvaged_altimeter.tooltip.condition1",
+   "item.createevenmorerecipes.salvaged_altimeter.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.salvaged_altimeter"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/salvaged_altimeter_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/salvaged_altimeter_1"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/salvaged_altimeter_2"
+   ]
+  ]
+ },
+ "usurpers_sigil": {
+  "hash": "3bb4841c8c2b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/usurpers_sigil.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/usurpers_sigil.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/usurpers_sigil_0.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.usurpers_sigil",
+   "item.createevenmorerecipes.usurpers_sigil.tooltip.summary",
+   "item.createevenmorerecipes.usurpers_sigil.tooltip.condition1",
+   "item.createevenmorerecipes.usurpers_sigil.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.usurpers_sigil"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/usurpers_sigil_0"
+   ]
+  ]
+ },
+ "create_shaft": {
+  "hash": "2249d77e6083",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_shaft_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_shaft_1.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_shaft_2.json"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.info.other.create.shaft"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/create_shaft_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/create_shaft_1"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/create_shaft_2"
+   ]
+  ]
+ },
+ "create_cogwheel": {
+  "hash": "28df1295da7a",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_cogwheel_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_cogwheel_1.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_cogwheel_2.json"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.info.other.create.cogwheel"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/create_cogwheel_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/create_cogwheel_1"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/create_cogwheel_2"
+   ]
+  ]
+ },
+ "create_large_cogwheel": {
+  "hash": "9e1f47593fe6",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_large_cogwheel_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_large_cogwheel_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.info.other.create.large_cogwheel"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/create_large_cogwheel_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/create_large_cogwheel_1"
+   ]
+  ]
+ },
+ "create_electron_tube": {
+  "hash": "ff63081bfe53",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_electron_tube_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_electron_tube_1.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_electron_tube_2.json"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.info.other.create.electron_tube"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/create_electron_tube_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/create_electron_tube_1"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/create_electron_tube_2"
+   ]
+  ]
+ },
+ "create_andesite_alloy": {
+  "hash": "8dd45757ae2a",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_andesite_alloy_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_andesite_alloy_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.info.other.create.andesite_alloy"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/create_andesite_alloy_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/create_andesite_alloy_1"
+   ]
+  ]
+ },
+ "create_belt_connector": {
+  "hash": "e4f2a8e9b476",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_belt_connector_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_belt_connector_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.info.other.create.belt_connector"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/create_belt_connector_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/create_belt_connector_1"
+   ]
+  ]
+ },
+ "create_super_glue": {
+  "hash": "43058367c605",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_super_glue_0.json"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.info.other.create.super_glue"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/create_super_glue_0"
+   ]
+  ]
+ },
+ "create_propeller": {
+  "hash": "1dc200cb89ab",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_propeller_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_propeller_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.info.other.create.propeller"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/create_propeller_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/create_propeller_1"
+   ]
+  ]
+ },
+ "create_whisk": {
+  "hash": "185b9f43066e",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_whisk_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_whisk_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.info.other.create.whisk"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/create_whisk_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/create_whisk_1"
+   ]
+  ]
+ },
+ "create_brass_hand": {
+  "hash": "e8e761628553",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_brass_hand_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_brass_hand_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.info.other.create.brass_hand"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/create_brass_hand_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/create_brass_hand_1"
+   ]
+  ]
+ },
+ "createevenmorerecipes_rally_flask": {
+  "hash": "e29170031315",
+  "files": [],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.info.other.createevenmorerecipes.rally_flask"
+  ]
+ },
+ "createevenmorerecipes_field_dressing": {
+  "hash": "b480b40ccde9",
+  "files": [],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.info.other.createevenmorerecipes.field_dressing"
+  ]
+ },
+ "createevenmorerecipes_peace_banner": {
+  "hash": "c8c83dea4eb0",
+  "files": [],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.info.other.createevenmorerecipes.peace_banner"
+  ]
+ },
+ "createevenmorerecipes_hamlet_bunting": {
+  "hash": "06ad92fec55c",
+  "files": [],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.info.other.createevenmorerecipes.hamlet_bunting"
+  ]
+ },
+ "createevenmorerecipes_furnace_key_shard": {
+  "hash": "71c8d2f8e4d8",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/createevenmorerecipes_furnace_key_shard_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/createevenmorerecipes_furnace_key_shard_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.info.other.createevenmorerecipes.furnace_key_shard"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/createevenmorerecipes_furnace_key_shard_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/createevenmorerecipes_furnace_key_shard_1"
+   ]
+  ]
+ },
+ "createevenmorerecipes_gatehouse_chart": {
+  "hash": "ad8b3d810127",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/createevenmorerecipes_gatehouse_chart_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/createevenmorerecipes_gatehouse_chart_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.info.other.createevenmorerecipes.gatehouse_chart"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/createevenmorerecipes_gatehouse_chart_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/createevenmorerecipes_gatehouse_chart_1"
+   ]
+  ]
+ },
+ "createevenmorerecipes_incursion_chart": {
+  "hash": "2e2ec3eeef09",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/createevenmorerecipes_incursion_chart_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/createevenmorerecipes_incursion_chart_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.info.other.createevenmorerecipes.incursion_chart"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/createevenmorerecipes_incursion_chart_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/createevenmorerecipes_incursion_chart_1"
+   ]
+  ]
+ },
+ "createevenmorerecipes_bastion_chart": {
+  "hash": "619401f90141",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/createevenmorerecipes_bastion_chart_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/createevenmorerecipes_bastion_chart_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.info.other.createevenmorerecipes.bastion_chart"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/createevenmorerecipes_bastion_chart_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/createevenmorerecipes_bastion_chart_1"
+   ]
+  ]
+ }
+}

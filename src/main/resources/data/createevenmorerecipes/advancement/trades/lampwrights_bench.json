@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:lampwrights_bench"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.lampwrights_bench.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.lampwrights_bench.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "lampwrights_bench": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:lampwrights_bench"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "lampwrights_bench"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

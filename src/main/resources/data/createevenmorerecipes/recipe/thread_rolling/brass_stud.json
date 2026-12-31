@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:thread_rolling",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "tag": "c:ingots/brass"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:brass_stud",
+      "count": 18
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:gin_bottle"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.mothers_ruin.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.mothers_ruin.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "gin_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:gin_bottle"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "gin_bottle"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/happy_hour"
+}

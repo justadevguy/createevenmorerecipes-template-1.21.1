@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.redstone.infuser.client;
 
+import com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines;
 import com.more_recipes.even_more_recipes.redstone.infuser.ChargeInfuserBlockEntity;
 import com.more_recipes.even_more_recipes.redstone.infuser.InfuserTiers;
 import com.more_recipes.even_more_recipes.workshop.client.SpinningPartRenderer;
@@ -34,6 +35,7 @@ public final class InfuserTiersClient {
     }
 
     private static final Armature COMPRESSED = Armature.of("compressed_charge_infuser");
+    private static final Armature SUPER = Armature.of("supercompressed_charge_infuser");
     private static final Armature PARALLEL = Armature.of("parallel_charge_infuser");
     private static final Armature ROUTED = Armature.of("routed_charge_infuser");
 
@@ -47,6 +49,7 @@ public final class InfuserTiersClient {
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         renderer(event, InfuserTiers.COMPRESSED.type().get(), COMPRESSED);
+        renderer(event, SupercompressedMachines.CHARGE_INFUSER.type().get(), SUPER);
         renderer(event, InfuserTiers.PARALLEL.type().get(), PARALLEL);
         renderer(event, InfuserTiers.PARALLEL_LANE.type().get(), PARALLEL);
         renderer(event, InfuserTiers.ROUTED.type().get(), ROUTED);
@@ -55,6 +58,7 @@ public final class InfuserTiersClient {
 
     private static void registerVisuals(FMLClientSetupEvent event) {
         visual(InfuserTiers.COMPRESSED.type().get(), COMPRESSED);
+        visual(SupercompressedMachines.CHARGE_INFUSER.type().get(), SUPER);
         visual(InfuserTiers.PARALLEL.type().get(), PARALLEL);
         visual(InfuserTiers.PARALLEL_LANE.type().get(), PARALLEL);
         visual(InfuserTiers.ROUTED.type().get(), ROUTED);

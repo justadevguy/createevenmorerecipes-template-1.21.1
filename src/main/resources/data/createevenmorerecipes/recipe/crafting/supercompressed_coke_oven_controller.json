@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "BXB",
+    "GTS"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:blazesteel_sheet_block"
+    },
+    "T": {
+      "tag": "createevenmorerecipes:gated/bolts/steel"
+    },
+    "B": {
+      "item": "createevenmorerecipes:compressed_coke_oven_bricks"
+    },
+    "X": {
+      "item": "createevenmorerecipes:compressed_coke_oven_controller"
+    },
+    "G": {
+      "item": "createevenmorerecipes:steel_gear"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:supercompressed_coke_oven_controller"
+  }
+}

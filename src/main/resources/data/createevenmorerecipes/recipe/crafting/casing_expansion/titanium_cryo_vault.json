@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PMP",
+    "CVC",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    "M": {
+      "item": "createevenmorerecipes:aero_mechanism"
+    },
+    "C": {
+      "item": "createevenmorerecipes:titanium_casing"
+    },
+    "V": {
+      "item": "create:item_vault"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:titanium_cryo_vault",
+    "count": 1
+  }
+}

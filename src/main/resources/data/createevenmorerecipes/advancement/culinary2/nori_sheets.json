@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:nori"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.nori_sheets.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.nori_sheets.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "nori": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:nori"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "nori"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/sushi_counter"
+}

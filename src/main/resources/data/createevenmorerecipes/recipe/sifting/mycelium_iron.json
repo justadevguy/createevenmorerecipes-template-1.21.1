@@ -10,6 +10,10 @@
   },
   "results": [
     {
+      "id": "createevenmorerecipes:grub",
+      "chance": 0.08
+    },
+    {
       "id": "minecraft:red_mushroom",
       "chance": 0.1
     },

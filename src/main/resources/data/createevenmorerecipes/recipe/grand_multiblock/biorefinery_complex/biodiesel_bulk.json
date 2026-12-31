@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "biorefinery_complex",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:oil_methoxide_mix",
+      "amount": 5200
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:biodiesel",
+      "amount": 3800
+    },
+    {
+      "id": "createevenmorerecipes:glycerin",
+      "amount": 700
+    }
+  ],
+  "processing_time": 300,
+  "heat_requirement": "heated"
+}

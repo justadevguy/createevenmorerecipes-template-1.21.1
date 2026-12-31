@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "STS",
+    "POP",
+    "SNS"
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "O": {
+      "item": "createevenmorerecipes:overdrive_coil"
+    },
+    "N": {
+      "item": "createevenmorerecipes:ceramic_nozzle"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:afterburner"
+  }
+}

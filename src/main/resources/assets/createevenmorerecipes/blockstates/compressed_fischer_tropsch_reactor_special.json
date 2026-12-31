@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/compressed_fischer_tropsch_reactor_special"
+    }
+  }
+}

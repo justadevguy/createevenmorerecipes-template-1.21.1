@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/trades/cob",
+    "top": "createevenmorerecipes:block/trades/cob",
+    "side": "createevenmorerecipes:block/trades/cob"
+  }
+}

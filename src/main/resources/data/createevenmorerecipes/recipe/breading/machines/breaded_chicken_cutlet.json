@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:breading",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "minecraft:chicken"
+    },
+    {
+      "item": "createevenmorerecipes:breadcrumbs"
+    },
+    {
+      "tag": "c:eggs"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:breaded_chicken_cutlet"
+    }
+  ]
+}

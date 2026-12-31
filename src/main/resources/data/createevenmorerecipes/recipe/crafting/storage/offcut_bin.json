@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P P",
+    "PCP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/galvanized_iron"
+    },
+    "C": {
+      "item": "createevenmorerecipes:galvanized_bracket"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:offcut_bin"
+  }
+}

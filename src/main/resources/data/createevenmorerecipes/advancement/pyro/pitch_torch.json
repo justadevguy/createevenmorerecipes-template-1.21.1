@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:pitch_torch"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.pitch_torch.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.pitch_torch.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "pitch_torch": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pitch_torch"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pitch_torch"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/root"
+}

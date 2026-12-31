@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PNP",
+    "NFN",
+    "PNP"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
+    "F": {
+      "item": "createevenmorerecipes:firelog"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:hand_warmer"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:silal_stovework"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:silal_stovework_stairs"
+  }
+}

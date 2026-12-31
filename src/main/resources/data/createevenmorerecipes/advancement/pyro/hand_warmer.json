@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:hand_warmer"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.hand_warmer.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.hand_warmer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hand_warmer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hand_warmer"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hand_warmer"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/root"
+}

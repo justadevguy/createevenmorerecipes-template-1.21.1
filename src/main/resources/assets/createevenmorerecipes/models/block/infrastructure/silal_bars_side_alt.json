@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/iron_bars_side_alt",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "particle": "createevenmorerecipes:block/infrastructure/silal_bars",
+    "bars": "createevenmorerecipes:block/infrastructure/silal_bars",
+    "edge": "createevenmorerecipes:block/infrastructure/silal_bars"
+  }
+}

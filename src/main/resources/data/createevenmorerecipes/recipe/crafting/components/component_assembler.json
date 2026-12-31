@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BPB",
+    "WCW",
+    "BRB"
+  ],
+  "key": {
+    "B": {
+      "tag": "c:plates/brass"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "W": {
+      "item": "createevenmorerecipes:copper_wire"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    },
+    "R": {
+      "item": "create:mechanical_press"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:component_assembler",
+    "count": 1
+  }
+}

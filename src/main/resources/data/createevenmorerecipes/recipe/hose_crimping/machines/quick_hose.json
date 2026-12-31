@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:hose_crimping",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:braided_hose"
+    },
+    {
+      "item": "createevenmorerecipes:braided_hose"
+    },
+    {
+      "item": "createevenmorerecipes:rubber_gasket"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:quick_hose",
+      "count": 3
+    }
+  ]
+}

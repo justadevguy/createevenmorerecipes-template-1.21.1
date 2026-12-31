@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:tree_feller"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.tree_feller.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.tree_feller.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tree_feller": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:tree_feller"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tree_feller"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

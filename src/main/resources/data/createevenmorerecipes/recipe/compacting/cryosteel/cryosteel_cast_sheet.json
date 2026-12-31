@@ -1,0 +1,21 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:sheet_mold"
+    },
+    {
+      "type": "fluid_stack",
+      "fluid": "createevenmorerecipes:molten_cryosteel",
+      "amount": 90
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cryosteel_sheet"
+    },
+    {
+      "id": "createevenmorerecipes:sheet_mold"
+    }
+  ]
+}

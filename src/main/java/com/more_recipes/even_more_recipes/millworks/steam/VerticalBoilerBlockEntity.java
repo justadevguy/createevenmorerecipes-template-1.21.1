@@ -5,6 +5,8 @@ import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.millworks.api.SteamConsumers;
+import com.more_recipes.even_more_recipes.util.InsertOnlyItemHandler;
+import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -27,7 +29,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -84,8 +85,8 @@ public class VerticalBoilerBlockEntity extends SmartBlockEntity implements IHave
                 setChanged();
             }
         };
-        itemHandler = new InsertOnlyItems();
-        fluidHandler = new FillOnlyTank();
+        itemHandler = new InsertOnlyItemHandler(fuel);
+        fluidHandler = OneTankFluidHandler.fillOnly(water);
     }
 
     @Override
@@ -263,75 +264,4 @@ public class VerticalBoilerBlockEntity extends SmartBlockEntity implements IHave
     }
 
     // ---- Capabilities -----------------------------------------------------------------------------------------
-
-    /** Fuel goes in from every side; nothing comes out. */
-    private class InsertOnlyItems implements IItemHandler {
-        @Override
-        public int getSlots() {
-            return 1;
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return fuel.getStackInSlot(slot);
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return fuel.insertItem(slot, stack, simulate);
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return ItemStack.EMPTY;
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return fuel.getSlotLimit(slot);
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return fuel.isItemValid(slot, stack);
-        }
-    }
-
-    /** Water goes in (pipes, from every side but the top); nothing is drained. */
-    private class FillOnlyTank implements IFluidHandler {
-        @Override
-        public int getTanks() {
-            return 1;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int tank) {
-            return water.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int tank) {
-            return water.getCapacity();
-        }
-
-        @Override
-        public boolean isFluidValid(int tank, FluidStack stack) {
-            return water.isFluidValid(stack);
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return water.fill(resource, action);
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
-    }
 }

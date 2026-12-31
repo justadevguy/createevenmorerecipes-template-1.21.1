@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:bakery_cooling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:biscotti"
+    },
+    {
+      "item": "createevenmorerecipes:biscotti"
+    },
+    {
+      "item": "createevenmorerecipes:biscotti"
+    },
+    {
+      "item": "createevenmorerecipes:biscotti"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:chocolate_ganache",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:chocolate_biscotti",
+      "count": 4
+    }
+  ]
+}

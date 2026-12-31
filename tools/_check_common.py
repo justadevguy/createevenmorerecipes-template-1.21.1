@@ -5,7 +5,7 @@ A check module defines NAME, a short DESCRIPTION and `run(ctx)`, and ends with
     if __name__ == "__main__":
         sys.exit(cli(NAME, run))
 
-`ctx` is a Ctx: it loads and caches the project's JSON / lang / Java text once (the full tree is ~12.5k JSON
+`ctx` is a Ctx: it loads and caches the project's JSON / lang / Java text once (the full tree is ~38k JSON
 files, so every check shares them) and collects findings:
 
     ctx.error("check-id", "message", file="path/relative/to/repo")   # exit 1
@@ -21,6 +21,7 @@ Deliberate exceptions live in tools/check_allow.json: {"<check-id>": ["glob", ..
 
 import fnmatch
 import json
+import os
 import re
 import subprocess
 import sys
@@ -36,7 +37,13 @@ TOOLS = ROOT / "tools"
 ALLOW_FILE = TOOLS / "check_allow.json"
 
 
+_ROOT_PREFIX = str(ROOT) + "/"
+
+
 def rel(path):
+    text = str(path)
+    if text.startswith(_ROOT_PREFIX) and "/../" not in text:  # the usual case, without a file system call per path
+        return text[len(_ROOT_PREFIX):]
     try:
         return Path(path).resolve().relative_to(ROOT).as_posix()
     except ValueError:
@@ -129,18 +136,76 @@ class Ctx:
             self._cache[name] = fn()
         return self._cache[name]
 
+    def _read_json(self, path):
+        """(data or None, text, problems) of a JSON file; problems: [(check id, message)] for check_json. Each file is read once."""
+        def go():
+            problems = []
+            try:
+                with open(path, "rb") as f:
+                    raw = f.read()
+            except OSError as e:
+                return None, "", [("json-parse", "not valid JSON: %s" % e)]
+            if raw.startswith(b"\xef\xbb\xbf"):
+                problems.append(("json-encoding", "starts with a UTF-8 BOM"))
+                raw = raw[3:]
+            try:
+                text = raw.decode("utf-8")
+            except UnicodeDecodeError as e:
+                problems.append(("json-encoding", "not UTF-8: %s" % e))
+                return None, raw.decode("utf-8", "replace"), problems
+            repeated = set()
+
+            def pairs(items):
+                obj = dict(items)
+                if len(obj) != len(items):
+                    seen = set()
+                    repeated.update(k for k, _ in items if k in seen or seen.add(k))
+                return obj
+
+            try:
+                data = json.loads(text, object_pairs_hook=pairs)
+            except ValueError as e:
+                problems.append(("json-parse", "not valid JSON: %s" % e))
+                return None, text, problems
+            if repeated:
+                problems.append(("json-duplicate", "duplicate key(s): %s" % ", ".join(sorted(repeated))[:300]))
+            return data, text, problems
+        return self._memo(("json", str(path)), go)
+
     def load(self, path):
         """Parsed JSON of a file, or None (a parse error is reported once, as check 'json')."""
         def go():
-            try:
-                return json.loads(Path(path).read_text(encoding="utf-8"))
-            except (OSError, ValueError) as e:
-                self.error("json", "not valid JSON: %s" % e, file=path)
+            data, _, problems = self._read_json(path)
+            bad = [msg for check, msg in problems if check != "json-duplicate"]
+            if bad:
+                self.error("json", bad[0], file=path)
                 return None
-        return self._memo(("json", str(path)), go)
+            return data
+        return self._memo(("load", str(path)), go)
+
+    def json_text(self, path):
+        """Raw text of a JSON file (undecodable bytes replaced)."""
+        return self._read_json(path)[1]
+
+    def json_problems(self, path):
+        return self._read_json(path)[2]
+
+    def resource_files(self):
+        """Every file under src/main/resources as a set of absolute path strings, from one directory walk."""
+        return self._memo("resource_files", lambda: {os.path.join(d, f) for d, _, names in os.walk(RES) for f in names})
+
+    def files(self, base, suffix, deep=True):
+        """Sorted Paths of the files in the resource directory `base` (deep: also below it) that end with `suffix`, without another walk."""
+        prefix = str(base) + "/"
+        found = [p for p in self.resource_files() if p.endswith(suffix) and p.startswith(prefix) and (deep or "/" not in p[len(prefix):])]
+        return [Path(p) for p in sorted(found, key=lambda p: p.split("/"))]  # the order sorted(Path) gives
+
+    def has_file(self, path):
+        """True when the resource file exists (a set lookup, not a file system call)."""
+        return str(path) in self.resource_files()
 
     def json_files(self):
-        return self._memo("json_files", lambda: sorted(RES.rglob("*.json")))
+        return self._memo("json_files", lambda: self.files(RES, ".json"))
 
     def lang(self):
         return self._memo("lang", lambda: self.load(ASSETS / "lang/en_us.json") or {})
@@ -163,6 +228,35 @@ class Ctx:
         """Every double-quoted string literal in the Java sources (a rough registry of dynamic names)."""
         return self._memo("java_literals", lambda: set(re.findall(r'"([A-Za-z0-9_./:\-]*)"', self.java_text())))
 
+    def kit_machines(self):
+        """[(id, recipe type, limits or None, file)] of every `MachineKit.machine("id", "type", MachineLayout.items(..)..., ...)`.
+        limits = (item in, item out, fluid in, fluid out, takes heat), as KitRecipe derives them; None when the layout is not inline."""
+        def go():
+            out = []
+            for path, text in self.java_files().items():
+                if "MachineKit.machine(" not in text:
+                    continue
+                code = re.sub(r"/\*.*?\*/|(?m:^\s*//.*$)", "", text, flags=re.S)
+                for m in re.finditer(r'MachineKit\s*\.machine\(\s*"([a-z0-9_]+)"\s*,\s*"([a-z0-9_]+)"\s*,([^;]*);', code):
+                    items = re.match(r"\s*MachineLayout\s*\.items\(\s*(\d+)", m.group(3))
+                    tanks = re.search(r"\.withOutputTanks\(\s*(\d+)", m.group(3))
+                    limits = items and (9 if int(items.group(1)) else 0, 4, (".withInputTank(" in m.group(3)) + (".withSecondTank(" in m.group(3)),
+                                        int(tanks.group(1)) if tanks else 0, ".withHeat()" in m.group(3))
+                    out.append((m.group(1), m.group(2), limits or None, path))
+            return out
+        return self._memo("kit_machines", go)
+
+    def kit_blocks(self):
+        """{id: file} of every `BlockKit.block("id", ...)` (all have a block entity)."""
+        def go():
+            out = {}
+            for path, text in self.java_files().items():
+                if "BlockKit" in text:
+                    code = re.sub(r"/\*.*?\*/|(?m:^\s*//.*$)", "", text, flags=re.S)
+                    out.update((i, path) for i in re.findall(r'\bBlockKit\s*\.\s*block\(\s*"([a-z0-9_]+)"', code))
+            return out
+        return self._memo("kit_blocks", go)
+
     def fluids(self):
         """Own fluid ids: `fluid_type.<mod>.<id>` lang keys (every registered fluid has one)."""
         prefix = "fluid_type.%s." % MOD
@@ -179,7 +273,7 @@ class Ctx:
         """[(repo-relative path, data)] of every own recipe that parsed."""
         def go():
             out = []
-            for p in sorted((DATA / "recipe").rglob("*.json")):
+            for p in self.files(DATA / "recipe", ".json"):
                 data = self.load(p)
                 if data is not None:
                     out.append((rel(p), data))

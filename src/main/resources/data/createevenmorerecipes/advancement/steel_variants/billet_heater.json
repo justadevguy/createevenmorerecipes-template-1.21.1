@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:induction_billet_heater"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.billet_heater.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.billet_heater.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:steel_variants/electrical_steel",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:induction_billet_heater"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

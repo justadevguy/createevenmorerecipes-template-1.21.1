@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:candle_dipping",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:paraffin_wax"
+    },
+    {
+      "item": "createevenmorerecipes:paraffin_wax"
+    },
+    {
+      "item": "minecraft:string"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:paraffin_candle",
+      "count": 9
+    }
+  ],
+  "processing_time": 100
+}

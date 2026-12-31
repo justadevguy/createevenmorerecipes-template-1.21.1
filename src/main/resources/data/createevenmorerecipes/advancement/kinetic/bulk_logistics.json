@@ -1,0 +1,79 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:tank_container"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.bulk_logistics.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.bulk_logistics.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/freight_logistics",
+  "criteria": {
+    "tank_container": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:tank_container"
+          }
+        ]
+      }
+    },
+    "canister_rack": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:canister_rack"
+          }
+        ]
+      }
+    },
+    "cylinder_rack": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cylinder_rack"
+          }
+        ]
+      }
+    },
+    "fluid_router": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fluid_router"
+          }
+        ]
+      }
+    },
+    "pumping_station": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pumping_station"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tank_container",
+      "canister_rack",
+      "cylinder_rack",
+      "fluid_router",
+      "pumping_station"
+    ]
+  ]
+}

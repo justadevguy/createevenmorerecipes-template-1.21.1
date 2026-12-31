@@ -8,7 +8,11 @@ import java.util.Map;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
+import java.util.function.Supplier;
+
+import com.more_recipes.even_more_recipes.workshop.gravel.GravelSupply;
 import com.more_recipes.even_more_recipes.workshop.loom.Looms;
+import com.more_recipes.even_more_recipes.workshop.meshes.MeshUpkeep;
 import com.more_recipes.even_more_recipes.workshop.loom.WeavingRecipe;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 import com.simibubi.create.content.processing.recipe.ProcessingOutput;
@@ -23,6 +27,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
 /**
@@ -32,8 +37,11 @@ import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 @ParametersAreNonnullByDefault
 public class WeavingCategory extends CreateRecipeCategory<WeavingRecipe> {
 
-    public WeavingCategory(Info<WeavingRecipe> info) {
+    private final Supplier<? extends Block> machine;
+
+    public WeavingCategory(Info<WeavingRecipe> info, Supplier<? extends Block> machine) {
         super(info);
+        this.machine = machine;
     }
 
     /** The category, registered by {@link WorkshopJEI}. */
@@ -43,7 +51,27 @@ public class WeavingCategory extends CreateRecipeCategory<WeavingRecipe> {
             .catalyst(Looms.LOOM.block()::get)
             .itemIcon(Looms.LOOM.block().get())
             .emptyBackground(190, 76)
-            .build(WorkshopJEI.id("weaving"), WeavingCategory::new);
+            .build(WorkshopJEI.id("weaving"), info -> new WeavingCategory(info, Looms.LOOM.block()::get));
+    }
+
+    /** The Mesh Loom's page: the same layout over its own recipe type. */
+    public static CreateRecipeCategory<WeavingRecipe> createMeshWeaving() {
+        return new CreateRecipeCategory.Builder<WeavingRecipe>(WeavingRecipe.class)
+            .addTypedRecipes(MeshUpkeep.MESH_WEAVING)
+            .catalyst(MeshUpkeep.LOOM.block()::get)
+            .itemIcon(MeshUpkeep.LOOM.block().get())
+            .emptyBackground(190, 76)
+            .build(WorkshopJEI.id("mesh_weaving"), info -> new WeavingCategory(info, MeshUpkeep.LOOM.block()::get));
+    }
+
+    /** The Rock Breaker's page. */
+    public static CreateRecipeCategory<WeavingRecipe> createRockBreaking() {
+        return new CreateRecipeCategory.Builder<WeavingRecipe>(WeavingRecipe.class)
+            .addTypedRecipes(GravelSupply.ROCK_BREAKING)
+            .catalyst(GravelSupply.BREAKER.block()::get)
+            .itemIcon(GravelSupply.BREAKER.block().get())
+            .emptyBackground(190, 76)
+            .build(WorkshopJEI.id("rock_breaking"), info -> new WeavingCategory(info, GravelSupply.BREAKER.block()::get));
     }
 
     /** The recipe's ingredients with equal ones merged: one stack list per distinct ingredient, sized to its count. */
@@ -88,7 +116,7 @@ public class WeavingCategory extends CreateRecipeCategory<WeavingRecipe> {
     protected void draw(WeavingRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics graphics, double mouseX, double mouseY) {
         AllGuiTextures.JEI_ARROW.render(graphics, 66, 32);
         AllGuiTextures.JEI_ARROW.render(graphics, 122, 32);
-        GuiGameElement.of(Looms.LOOM.block().get().asItem())
+        GuiGameElement.of(machine.get().asItem())
             .scale(1.6)
             .at(90, 6)
             .render(graphics);

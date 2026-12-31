@@ -1,0 +1,79 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:gm_supply_hatch"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.smart_factory.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.smart_factory.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/control_centre",
+  "criteria": {
+    "gm_supply_hatch": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:gm_supply_hatch"
+          }
+        ]
+      }
+    },
+    "gm_dispatch_hatch": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:gm_dispatch_hatch"
+          }
+        ]
+      }
+    },
+    "gm_fluid_supply_hatch": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:gm_fluid_supply_hatch"
+          }
+        ]
+      }
+    },
+    "gm_maintenance_bin": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:gm_maintenance_bin"
+          }
+        ]
+      }
+    },
+    "factory_floor_board": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:factory_floor_board"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "gm_supply_hatch",
+      "gm_dispatch_hatch",
+      "gm_fluid_supply_hatch",
+      "gm_maintenance_bin",
+      "factory_floor_board"
+    ]
+  ]
+}

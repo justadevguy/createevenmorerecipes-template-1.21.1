@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:stacking",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:brioche"
+    },
+    {
+      "item": "createevenmorerecipes:beef_patty"
+    },
+    {
+      "item": "createevenmorerecipes:bacon"
+    },
+    {
+      "item": "createevenmorerecipes:tomato"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bacon_burger"
+    }
+  ]
+}

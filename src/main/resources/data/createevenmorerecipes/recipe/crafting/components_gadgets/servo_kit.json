@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:servo_motor"
+    },
+    {
+      "item": "createevenmorerecipes:industrial_servo"
+    },
+    {
+      "item": "createevenmorerecipes:circuit_board"
+    },
+    {
+      "item": "create:brass_casing"
+    },
+    {
+      "tag": "c:plates/brass"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:servo_kit",
+    "count": 1
+  }
+}

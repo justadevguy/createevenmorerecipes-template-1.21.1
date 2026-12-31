@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:stone_button"
+    },
+    {
+      "item": "create:iron_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:andesite_mechanism"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:rail"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:rail_call_button"
+  }
+}

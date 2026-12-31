@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:scraped_hide"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.scraped_hide.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.scraped_hide.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "scraped_hide": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:scraped_hide"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "scraped_hide"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/hide_scraper"
+}

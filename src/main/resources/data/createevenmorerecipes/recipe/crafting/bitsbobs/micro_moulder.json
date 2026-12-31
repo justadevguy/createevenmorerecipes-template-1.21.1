@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BPB",
+    "FCD",
+    "BRB"
+  ],
+  "key": {
+    "B": {
+      "tag": "c:plates/brass"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "F": {
+      "item": "createevenmorerecipes:fastener_pack"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    },
+    "D": {
+      "item": "createevenmorerecipes:drive_pack"
+    },
+    "R": {
+      "item": "create:mechanical_press"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:micro_moulder"
+  }
+}

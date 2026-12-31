@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:dish_plating",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dinner_plate"
+    },
+    {
+      "item": "createevenmorerecipes:bacon"
+    },
+    {
+      "item": "createevenmorerecipes:fried_eggs"
+    },
+    {
+      "item": "createevenmorerecipes:hash_browns"
+    },
+    {
+      "item": "minecraft:bread"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:breakfast_platter"
+    }
+  ]
+}

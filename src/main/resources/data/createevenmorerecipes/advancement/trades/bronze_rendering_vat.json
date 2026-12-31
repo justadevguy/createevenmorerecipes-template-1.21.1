@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:bronze_rendering_vat"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.bronze_rendering_vat.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.bronze_rendering_vat.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "bronze_rendering_vat": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:bronze_rendering_vat"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bronze_rendering_vat"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

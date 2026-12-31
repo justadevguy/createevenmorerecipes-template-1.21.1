@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "FSF",
+    "S S",
+    "FSF"
+  ],
+  "key": {
+    "F": {
+      "item": "create:fluid_pipe"
+    },
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:process_pipework"
+  }
+}

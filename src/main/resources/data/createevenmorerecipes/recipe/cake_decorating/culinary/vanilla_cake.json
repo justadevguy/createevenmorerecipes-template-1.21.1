@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:cake_decorating",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:vanilla_sponge"
+    },
+    {
+      "item": "createevenmorerecipes:vanilla_sponge"
+    },
+    {
+      "item": "createevenmorerecipes:sprinkles"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:buttercream",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:vanilla_cake"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "level": 3,
+  "vouchers": 16,
+  "reputation": 30,
+  "items": [
+    {
+      "item": "create:brass_casing",
+      "count": 16
+    },
+    {
+      "item": "create:electron_tube",
+      "count": 16
+    }
+  ]
+}

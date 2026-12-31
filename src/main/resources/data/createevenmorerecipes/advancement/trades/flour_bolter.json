@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:flour_bolter"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.flour_bolter.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.flour_bolter.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "flour_bolter": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:flour_bolter"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "flour_bolter"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

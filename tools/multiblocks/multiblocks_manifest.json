@@ -1,0 +1,300 @@
+{
+ "petroleum_complex": {
+  "hash": "992a357dc47d",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/blockstates/petroleum_complex_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/petroleum_complex_controller.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/petroleum_complex_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/petroleum_complex_controller_active.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/petroleum_complex_controller_formed.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/petroleum_complex_controller_off.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/petroleum_complex_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/petroleum_complex_controller.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/petroleum_complex_casing.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/petroleum_complex_controller_active.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/petroleum_complex_controller_formed.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/petroleum_complex_controller_off.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/petroleum_complex_casing.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/petroleum_complex_controller.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/multiblocks/petroleum_complex_casing.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/multiblocks/petroleum_complex_controller.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/petroleum_complex/blended_cuts.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/petroleum_complex/crude_cuts.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:petroleum_complex_controller"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:petroleum_complex_casing"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.petroleum_complex_controller",
+   "createevenmorerecipes.info.gm.petroleum_complex",
+   "block.createevenmorerecipes.petroleum_complex_casing"
+  ]
+ },
+ "grand_screening_plant": {
+  "hash": "244e7c7919a2",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/blockstates/grand_screening_plant_controller.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/screening_plant_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/grand_screening_plant_controller_active.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/grand_screening_plant_controller_formed.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/grand_screening_plant_controller_off.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/screening_plant_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/grand_screening_plant_controller.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/screening_plant_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/grand_screening_plant_controller_active.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/grand_screening_plant_controller_formed.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/grand_screening_plant_controller_off.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/screening_plant_casing.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/grand_screening_plant_controller.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/screening_plant_casing.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/multiblocks/grand_screening_plant_controller.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/multiblocks/screening_plant_casing.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_screening_plant/break_stone_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_screening_plant/mix_spoil_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_screening_plant/screen_spoil_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_screening_plant/wash_gravel_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_screening_plant/wash_sand_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_screening_plant/wash_tailings_bulk.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:grand_screening_plant_controller"
+   ],
+   [
+    "minecraft:block/mineable/axe",
+    "createevenmorerecipes:screening_plant_casing"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.grand_screening_plant_controller",
+   "createevenmorerecipes.info.gm.grand_screening_plant",
+   "block.createevenmorerecipes.screening_plant_casing"
+  ]
+ },
+ "grand_alloy_works": {
+  "hash": "c5c34be5e8cc",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/blockstates/alloy_works_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/grand_alloy_works_controller.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/alloy_works_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/grand_alloy_works_controller_active.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/grand_alloy_works_controller_formed.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/grand_alloy_works_controller_off.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/alloy_works_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/grand_alloy_works_controller.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/alloy_works_casing.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/grand_alloy_works_controller_active.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/grand_alloy_works_controller_formed.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/grand_alloy_works_controller_off.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/alloy_works_casing.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/grand_alloy_works_controller.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/multiblocks/alloy_works_casing.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/multiblocks/grand_alloy_works_controller.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_alloy_works/armour_plate_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_alloy_works/armour_steel_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_alloy_works/electrical_lamination_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_alloy_works/electrical_steel_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_alloy_works/polished_stainless_sheet_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_alloy_works/silal_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_alloy_works/silal_grate_bar_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_alloy_works/stainless_steel_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_alloy_works/weathering_cladding_sheet_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_alloy_works/weathering_steel_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_alloy_works/white_iron_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_alloy_works/white_iron_grinding_ball_bulk.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:grand_alloy_works_controller"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:alloy_works_casing"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.grand_alloy_works_controller",
+   "createevenmorerecipes.info.gm.grand_alloy_works",
+   "block.createevenmorerecipes.alloy_works_casing"
+  ]
+ },
+ "boiler_shop": {
+  "hash": "1adcfbf6ff36",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/blockstates/boiler_shop_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/boiler_shop_controller.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/boiler_shop_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/boiler_shop_controller_active.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/boiler_shop_controller_formed.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/boiler_shop_controller_off.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/boiler_shop_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/boiler_shop_controller.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/boiler_shop_casing.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/boiler_shop_controller_active.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/boiler_shop_controller_formed.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/boiler_shop_controller_off.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/boiler_shop_casing.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/boiler_shop_controller.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/multiblocks/boiler_shop_casing.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/multiblocks/boiler_shop_controller.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/boiler_shop/boiler_drums_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/boiler_shop/boiler_ends_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/boiler_shop/boiler_rivets_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/boiler_shop/boiler_shells_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/boiler_shop/boiler_tanks_bulk.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:boiler_shop_controller"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:boiler_shop_casing"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.boiler_shop_controller",
+   "createevenmorerecipes.info.gm.boiler_shop",
+   "block.createevenmorerecipes.boiler_shop_casing"
+  ]
+ },
+ "restaurant_kitchen": {
+  "hash": "9d406fffb8f7",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/blockstates/restaurant_kitchen_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/restaurant_kitchen_controller.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/restaurant_kitchen_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/restaurant_kitchen_controller_active.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/restaurant_kitchen_controller_formed.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/restaurant_kitchen_controller_off.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/restaurant_kitchen_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/restaurant_kitchen_controller.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/restaurant_kitchen_casing.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/restaurant_kitchen_controller_active.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/restaurant_kitchen_controller_formed.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/restaurant_kitchen_controller_off.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/restaurant_kitchen_casing.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/restaurant_kitchen_controller.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/multiblocks/restaurant_kitchen_casing.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/multiblocks/restaurant_kitchen_controller.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/restaurant_kitchen/beef_pho_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/restaurant_kitchen/boeuf_bourguignon_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/restaurant_kitchen/mac_and_cheese_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/restaurant_kitchen/potato_gratin_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/restaurant_kitchen/risotto_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/restaurant_kitchen/rotisserie_chicken_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/restaurant_kitchen/sous_vide_steak_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/restaurant_kitchen/tonkotsu_ramen_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/restaurant_kitchen/yakitori_bulk.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:restaurant_kitchen_controller"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:restaurant_kitchen_casing"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.restaurant_kitchen_controller",
+   "createevenmorerecipes.info.gm.restaurant_kitchen",
+   "block.createevenmorerecipes.restaurant_kitchen_casing"
+  ]
+ },
+ "municipal_waterworks": {
+  "hash": "90d84b518cac",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/blockstates/municipal_waterworks_controller.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/waterworks_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/municipal_waterworks_controller_active.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/municipal_waterworks_controller_formed.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/municipal_waterworks_controller_off.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/waterworks_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/municipal_waterworks_controller.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/waterworks_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/municipal_waterworks_controller_active.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/municipal_waterworks_controller_formed.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/municipal_waterworks_controller_off.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/waterworks_casing.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/municipal_waterworks_controller.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/waterworks_casing.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/multiblocks/municipal_waterworks_controller.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/multiblocks/waterworks_casing.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/municipal_waterworks/brackish_water_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/municipal_waterworks/greywater_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/municipal_waterworks/potable.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/municipal_waterworks/sewage_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/municipal_waterworks/silt_water_bulk.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:municipal_waterworks_controller"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:waterworks_casing"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.municipal_waterworks_controller",
+   "createevenmorerecipes.info.gm.municipal_waterworks",
+   "block.createevenmorerecipes.waterworks_casing"
+  ]
+ },
+ "composite_works": {
+  "hash": "d7b04294c96b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/blockstates/composite_works_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/composite_works_controller.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/composite_works_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/composite_works_controller_active.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/composite_works_controller_formed.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/composite_works_controller_off.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/composite_works_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/composite_works_controller.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/composite_works_casing.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/composite_works_controller_active.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/composite_works_controller_formed.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/composite_works_controller_off.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/composite_works_casing.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/composite_works_controller.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/multiblocks/composite_works_casing.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/multiblocks/composite_works_controller.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/composite_works/carbon_tow_argon_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/composite_works/carbon_tow_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/composite_works/composite_sheet_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/composite_works/precursor_fibre_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/composite_works/tank_shell_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/composite_works/tube_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/composite_works/tube_winding_bulk.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:composite_works_controller"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:composite_works_casing"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.composite_works_controller",
+   "createevenmorerecipes.info.gm.composite_works",
+   "block.createevenmorerecipes.composite_works_casing"
+  ]
+ }
+}

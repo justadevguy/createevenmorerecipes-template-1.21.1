@@ -67,6 +67,7 @@ final class IndustryInfo {
         fluid(registration, IndustryFluids.KEROSENE, "kerosene");
         fluid(registration, IndustryFluids.FUEL_GAS, "fuel_gas");
         fluid(registration, IndustryFluids.GLYCERIN, "glycerin");
+        fluid(registration, IndustryFluids.BLACK_LIQUOR, "black_liquor");
 
         registration.addItemStackInfo(List.of(Paraffin.PARAFFIN_WAX.toStack(), Paraffin.PARAFFIN_BLOCK_ITEM.toStack()),
             Component.translatable(KEY + "paraffin_wax"));

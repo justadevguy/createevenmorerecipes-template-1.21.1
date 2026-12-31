@@ -1,0 +1,41 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "food_factory",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rice"
+    },
+    {
+      "item": "createevenmorerecipes:rice"
+    },
+    {
+      "item": "createevenmorerecipes:rice"
+    },
+    {
+      "item": "createevenmorerecipes:rice"
+    },
+    {
+      "item": "createevenmorerecipes:rice"
+    },
+    {
+      "item": "createevenmorerecipes:rice"
+    },
+    {
+      "item": "createevenmorerecipes:rice"
+    },
+    {
+      "item": "createevenmorerecipes:rice"
+    },
+    {
+      "item": "createevenmorerecipes:rice"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:raw_rice_noodles",
+      "count": 6
+    }
+  ],
+  "processing_time": 100,
+  "heat_requirement": "none"
+}

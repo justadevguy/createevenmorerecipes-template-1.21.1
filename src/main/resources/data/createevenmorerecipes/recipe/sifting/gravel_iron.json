@@ -50,6 +50,10 @@
       "chance": 0.1
     },
     {
+      "id": "createevenmorerecipes:crusted_relic",
+      "chance": 0.008
+    },
+    {
       "id": "minecraft:iron_nugget",
       "chance": 0.08
     },
@@ -60,6 +64,10 @@
     {
       "id": "create:zinc_nugget",
       "chance": 0.03
+    },
+    {
+      "id": "createevenmorerecipes:gravel_tailings",
+      "chance": 0.2
     }
   ],
   "processing_time": 60

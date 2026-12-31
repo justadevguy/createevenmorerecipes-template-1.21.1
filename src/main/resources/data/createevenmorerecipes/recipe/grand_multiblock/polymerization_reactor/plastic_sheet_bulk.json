@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "polymerization_reactor",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:ethylene",
+      "amount": 4000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:plastic_sheet",
+      "count": 32
+    }
+  ],
+  "processing_time": 240,
+  "heat_requirement": "heated"
+}

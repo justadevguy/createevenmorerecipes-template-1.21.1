@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.capacitor_rifle.name",
+  "display": "createevenmorerecipes:capacitor_rifle_display",
+  "data": "createevenmorerecipes:capacitor_rifle_data",
+  "tooltip": "createevenmorerecipes.gun.capacitor_rifle.desc",
+  "type": "rifle",
+  "item_type": "modern_kinetic",
+  "sort": 310
+}

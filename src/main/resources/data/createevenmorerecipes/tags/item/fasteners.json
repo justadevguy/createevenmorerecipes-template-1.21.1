@@ -18,6 +18,15 @@
     "createevenmorerecipes:titanium_carbide_bolts",
     "createevenmorerecipes:ductile_iron_bolts",
     "createevenmorerecipes:gunmetal_bolts",
-    "createevenmorerecipes:stainless_steel_bolts"
+    "createevenmorerecipes:stainless_steel_bolts",
+    "createevenmorerecipes:carbon_steel_bolts",
+    "createevenmorerecipes:fortified_steel_bolts",
+    "createevenmorerecipes:cryosteel_bolts",
+    "createevenmorerecipes:electrical_steel_bolts",
+    "createevenmorerecipes:weathering_steel_bolts",
+    "createevenmorerecipes:armour_steel_bolts",
+    "createevenmorerecipes:white_iron_bolts",
+    "createevenmorerecipes:silal_bolts",
+    "createevenmorerecipes:dreadite_bolts"
   ]
 }

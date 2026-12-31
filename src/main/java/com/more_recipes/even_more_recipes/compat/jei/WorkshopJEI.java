@@ -22,6 +22,8 @@ public final class WorkshopJEI {
         categories.add(OilPressingCategory.create());
         categories.add(SiftingCategory.create());
         categories.add(WeavingCategory.create());
+        categories.add(WeavingCategory.createMeshWeaving());
+        categories.add(WeavingCategory.createRockBreaking());
         categories.add(FanDryingCategory.create());
         categories.add(HoneyExtractingCategory.create());
         categories.add(HammeringCategory.create());
@@ -33,9 +35,11 @@ public final class WorkshopJEI {
     static void registerRecipes(IRecipeRegistration registration) {
         WorkshopInfo.register(registration);
         SifterInfo.register(registration);
+        GravelSupplyInfo.register(registration);
         LoomInfo.register(registration);
         HoneyInfo.register(registration);
         VacuumInfo.register(registration);
+        SupercompressedInfo.register(registration);
         TripHammerInfo.register(registration);
         ComposterInfo.register(registration);
         FisherInfo.register(registration);

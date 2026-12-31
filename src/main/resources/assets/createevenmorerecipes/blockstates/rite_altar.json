@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "on=false": {
+      "model": "createevenmorerecipes:block/rite_altar"
+    },
+    "on=true": {
+      "model": "createevenmorerecipes:block/rite_altar"
+    }
+  }
+}

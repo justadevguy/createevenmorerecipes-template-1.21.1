@@ -1,0 +1,358 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "name": "shaft",
+      "from": [
+        6,
+        4,
+        6
+      ],
+      "to": [
+        10,
+        6,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "east": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "south": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "west": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "up": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#axis_top"
+        },
+        "down": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#axis_top"
+        }
+      }
+    },
+    {
+      "name": "disc",
+      "from": [
+        2,
+        6,
+        2
+      ],
+      "to": [
+        14,
+        8,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            8,
+            14,
+            10
+          ],
+          "texture": "#iron"
+        },
+        "east": {
+          "uv": [
+            2,
+            8,
+            14,
+            10
+          ],
+          "texture": "#iron"
+        },
+        "south": {
+          "uv": [
+            2,
+            8,
+            14,
+            10
+          ],
+          "texture": "#iron"
+        },
+        "west": {
+          "uv": [
+            2,
+            8,
+            14,
+            10
+          ],
+          "texture": "#iron"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#iron"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "roll0",
+      "from": [
+        3,
+        8,
+        3
+      ],
+      "to": [
+        5,
+        14,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            2,
+            13,
+            8
+          ],
+          "texture": "#paper"
+        },
+        "east": {
+          "uv": [
+            3,
+            2,
+            13,
+            8
+          ],
+          "texture": "#paper"
+        },
+        "south": {
+          "uv": [
+            3,
+            2,
+            5,
+            8
+          ],
+          "texture": "#paper"
+        },
+        "west": {
+          "uv": [
+            3,
+            2,
+            13,
+            8
+          ],
+          "texture": "#paper"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            5,
+            13
+          ],
+          "texture": "#paper"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            5,
+            13
+          ],
+          "texture": "#paper"
+        }
+      }
+    },
+    {
+      "name": "roll1",
+      "from": [
+        7,
+        8,
+        3
+      ],
+      "to": [
+        9,
+        14,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            2,
+            9,
+            8
+          ],
+          "texture": "#red"
+        },
+        "east": {
+          "uv": [
+            3,
+            2,
+            13,
+            8
+          ],
+          "texture": "#red"
+        },
+        "south": {
+          "uv": [
+            7,
+            2,
+            9,
+            8
+          ],
+          "texture": "#red"
+        },
+        "west": {
+          "uv": [
+            3,
+            2,
+            13,
+            8
+          ],
+          "texture": "#red"
+        },
+        "up": {
+          "uv": [
+            7,
+            3,
+            9,
+            13
+          ],
+          "texture": "#red"
+        },
+        "down": {
+          "uv": [
+            7,
+            3,
+            9,
+            13
+          ],
+          "texture": "#red"
+        }
+      }
+    },
+    {
+      "name": "roll2",
+      "from": [
+        11,
+        8,
+        3
+      ],
+      "to": [
+        13,
+        14,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            2,
+            5,
+            8
+          ],
+          "texture": "#paper"
+        },
+        "east": {
+          "uv": [
+            3,
+            2,
+            13,
+            8
+          ],
+          "texture": "#paper"
+        },
+        "south": {
+          "uv": [
+            11,
+            2,
+            13,
+            8
+          ],
+          "texture": "#paper"
+        },
+        "west": {
+          "uv": [
+            3,
+            2,
+            13,
+            8
+          ],
+          "texture": "#paper"
+        },
+        "up": {
+          "uv": [
+            11,
+            3,
+            13,
+            13
+          ],
+          "texture": "#paper"
+        },
+        "down": {
+          "uv": [
+            11,
+            3,
+            13,
+            13
+          ],
+          "texture": "#paper"
+        }
+      }
+    }
+  ],
+  "textures": {
+    "axis": "create:block/axis",
+    "axis_top": "create:block/axis_top",
+    "iron": "createevenmorerecipes:block/pyro/tiers/compressed_dynamite_roller/minecraft_block_iron_block",
+    "paper": "createevenmorerecipes:block/pyro/tiers/compressed_dynamite_roller/minecraft_block_white_wool",
+    "red": "createevenmorerecipes:block/pyro/tiers/compressed_dynamite_roller/minecraft_block_red_concrete",
+    "particle": "createevenmorerecipes:block/pyro/tiers/compressed_dynamite_roller/create_block_brass_casing"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "values": [
+    "createevenmorerecipes:rain_water_bucket",
+    "createevenmorerecipes:atmospheric_water_bucket",
+    "createevenmorerecipes:artesian_water_bucket",
+    "createevenmorerecipes:hard_water_bucket",
+    "createevenmorerecipes:soft_water_bucket",
+    "createevenmorerecipes:boiler_feedwater_bucket",
+    "createevenmorerecipes:potable_water_bucket",
+    "createevenmorerecipes:warm_water_bucket",
+    "createevenmorerecipes:chilled_water_bucket",
+    "createevenmorerecipes:condensate_bucket",
+    "createevenmorerecipes:deep_brine_bucket",
+    "createevenmorerecipes:spent_brine_bucket",
+    "createevenmorerecipes:mineral_concentrate_bucket",
+    "createevenmorerecipes:scale_slurry_bucket",
+    "createevenmorerecipes:sulfur_water_bucket",
+    "createevenmorerecipes:carbonic_water_bucket",
+    "createevenmorerecipes:silica_sol_bucket",
+    "createevenmorerecipes:geothermal_brine_bucket",
+    "createevenmorerecipes:hot_spring_water_bucket",
+    "createevenmorerecipes:thermal_mud_bucket",
+    "createevenmorerecipes:hydrofluoric_acid_bucket",
+    "createevenmorerecipes:fluorosulfuric_acid_bucket",
+    "createevenmorerecipes:spent_superacid_bucket",
+    "createevenmorerecipes:chloroform_bucket",
+    "createevenmorerecipes:synthetic_crude_bucket",
+    "createevenmorerecipes:charged_electrolyte_bucket",
+    "createevenmorerecipes:discharged_electrolyte_bucket"
+  ]
+}

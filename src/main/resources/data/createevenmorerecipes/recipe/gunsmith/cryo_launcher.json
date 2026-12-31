@@ -1,0 +1,40 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "item": "createevenmorerecipes:rocket_mechanism"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:ice_mechanism"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:superconducting_magnet"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/plates/cryosteel"
+      },
+      "count": 4
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:cryo_insulation_panel"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "type": "gun",
+    "group": "rpg",
+    "id": "createevenmorerecipes:cryo_launcher"
+  }
+}

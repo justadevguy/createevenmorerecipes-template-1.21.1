@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:beeswax"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.beeswax.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.beeswax.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "beeswax": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:beeswax"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "beeswax"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/wax_press"
+}

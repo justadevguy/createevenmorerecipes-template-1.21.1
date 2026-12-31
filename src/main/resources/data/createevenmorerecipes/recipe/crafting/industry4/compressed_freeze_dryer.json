@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GMG",
+    "SXS",
+    "BSB"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:cryosteel_sheet_block"
+    },
+    "X": {
+      "item": "createevenmorerecipes:freeze_dryer"
+    },
+    "M": {
+      "item": "createevenmorerecipes:cryo_mechanism"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/cryosteel"
+    },
+    "B": {
+      "item": "createevenmorerecipes:cryo_insulation_panel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_freeze_dryer"
+  }
+}

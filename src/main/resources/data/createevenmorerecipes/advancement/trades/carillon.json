@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:carillon"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.carillon.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.carillon.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "carillon": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:carillon"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "carillon"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/jacquard_loom"
+}

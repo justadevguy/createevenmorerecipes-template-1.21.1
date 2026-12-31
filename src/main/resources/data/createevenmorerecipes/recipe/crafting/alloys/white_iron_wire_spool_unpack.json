@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:white_iron_wire_spool"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:white_iron_wire",
+    "count": 9
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:chocolate_tempering",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cocoa_butter"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:milk",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "amount": 1000,
+      "id": "createevenmorerecipes:tempered_ruby_chocolate"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:micro_moulding",
+  "processing_time": 40,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rubber"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:o_ring",
+      "count": 12
+    }
+  ]
+}

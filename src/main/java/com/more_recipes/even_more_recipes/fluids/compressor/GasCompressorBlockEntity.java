@@ -79,7 +79,7 @@ public class GasCompressorBlockEntity extends WorkshopMachineBlockEntity<GasComp
         if (cylinder.isEmpty() || !cylinder.is(GasCylinders.TAG))
             return;
         float speed = workingSpeed();
-        if (speed == 0 || speed < requiredRpm())
+        if (speed == 0 || speed < effectiveRequiredRpm())
             return;
         IFluidHandlerItem handler = cylinder.getCapability(Capabilities.FluidHandler.ITEM);
         if (handler == null)

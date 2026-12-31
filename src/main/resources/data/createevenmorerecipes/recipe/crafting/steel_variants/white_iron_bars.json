@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "createevenmorerecipes:gated/ingots/white_iron"
+    }
+  },
+  "result": {
+    "count": 16,
+    "id": "createevenmorerecipes:white_iron_bars"
+  }
+}

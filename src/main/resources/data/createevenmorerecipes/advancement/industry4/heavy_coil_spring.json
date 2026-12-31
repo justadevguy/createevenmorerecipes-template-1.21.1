@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:heavy_coil_spring"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry4.heavy_coil_spring.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry4.heavy_coil_spring.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:heavy_coil_spring"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:industry4/carbon_steel"
+}

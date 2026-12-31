@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:mosaic_cutting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ceramic_tesserae"
+    },
+    {
+      "item": "createevenmorerecipes:ceramic_tesserae"
+    },
+    {
+      "item": "createevenmorerecipes:smalti"
+    },
+    {
+      "item": "createevenmorerecipes:smalti"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:harlequin_mosaic",
+      "count": 2
+    }
+  ],
+  "processing_time": 100
+}

@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:cold_heading",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/bronze"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bronze_hex_nut",
+      "count": 21
+    }
+  ]
+}

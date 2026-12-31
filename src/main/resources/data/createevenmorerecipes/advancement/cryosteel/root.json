@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:rime_dust"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.cryosteel.root.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.cryosteel.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/blue_ice.png"
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:rime_dust"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

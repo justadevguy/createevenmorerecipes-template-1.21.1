@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:deployer"
+    },
+    {
+      "item": "create:brass_casing"
+    },
+    {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:deployer_extension",
+    "count": 1
+  }
+}

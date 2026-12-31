@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:weathering_steel_gear_crate"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:weathering_steel_gear",
+    "count": 9
+  }
+}

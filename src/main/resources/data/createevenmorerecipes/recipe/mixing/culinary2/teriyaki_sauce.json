@@ -1,0 +1,23 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:soy_sauce"
+    },
+    {
+      "item": "createevenmorerecipes:ginger_powder"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "createevenmorerecipes:rice_vinegar"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:teriyaki_sauce",
+      "count": 2
+    }
+  ]
+}

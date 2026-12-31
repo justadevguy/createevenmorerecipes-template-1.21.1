@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:tincture_pressing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:herbal_tincture"
+    },
+    {
+      "item": "createevenmorerecipes:rendered_tallow"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:herbal_poultice",
+      "count": 3
+    }
+  ],
+  "processing_time": 80
+}

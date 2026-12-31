@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:titanium_pressure_booster"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry.gas_extreme_pressure.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry.gas_extreme_pressure.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:industry/gas_pressure",
+  "criteria": {
+    "placed": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:titanium_pressure_booster"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "placed"
+    ]
+  ]
+}

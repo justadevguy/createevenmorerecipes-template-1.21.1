@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "createevenmorerecipes:block/infrastructure/weathering_steel_plating",
+    "particle": "createevenmorerecipes:block/infrastructure/weathering_steel_plating"
+  }
+}

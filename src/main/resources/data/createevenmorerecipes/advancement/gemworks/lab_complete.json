@@ -1,0 +1,82 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:verneuil_furnace"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.gemworks.lab_complete.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.gemworks.lab_complete.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:gemworks/lapidary_bench",
+  "criteria": {
+    "hpht_press": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:hpht_press"
+            ]
+          }
+        ]
+      }
+    },
+    "cvd_reactor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:cvd_reactor"
+            ]
+          }
+        ]
+      }
+    },
+    "verneuil_furnace": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:verneuil_furnace"
+            ]
+          }
+        ]
+      }
+    },
+    "lapidary_bench": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:lapidary_bench"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hpht_press"
+    ],
+    [
+      "cvd_reactor"
+    ],
+    [
+      "verneuil_furnace"
+    ],
+    [
+      "lapidary_bench"
+    ]
+  ]
+}

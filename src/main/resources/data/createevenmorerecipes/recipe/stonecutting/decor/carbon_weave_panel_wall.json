@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:carbon_weave_panel"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:carbon_weave_panel_wall"
+  }
+}

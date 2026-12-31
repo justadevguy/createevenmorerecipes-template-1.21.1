@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:mesh_weaving",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "items": "createevenmorerecipes:mesh_frame",
+      "components": {
+        "createevenmorerecipes:frame_of": "string"
+      },
+      "strict": false
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "minecraft:string"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:string_mesh"
+    }
+  ]
+}

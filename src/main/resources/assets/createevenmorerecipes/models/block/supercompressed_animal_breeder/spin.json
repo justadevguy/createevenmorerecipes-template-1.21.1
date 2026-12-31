@@ -1,0 +1,6 @@
+{
+  "parent": "createevenmorerecipes:block/animal_breeder/spin",
+  "textures": {
+    "particle": "createevenmorerecipes:block/supercompressed/titanium/compressed_animal_breeder_vessel"
+  }
+}

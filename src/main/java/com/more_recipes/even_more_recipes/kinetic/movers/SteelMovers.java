@@ -122,12 +122,15 @@ public final class SteelMovers {
 
     /** The pole limit for the piston in this state: Create's config value, doubled for a steel piston. */
     public static int maxPoles(BlockState pistonState, int createLimit) {
+        if (pistonState.getBlock() instanceof com.more_recipes.even_more_recipes.bitsbobs.ScrewJackBlock)
+            return createLimit * com.more_recipes.even_more_recipes.bitsbobs.BitsDrives.JACK_REACH;
         return isSteelPiston(pistonState) ? createLimit * REACH_MULTIPLIER : createLimit;
     }
 
     /** The longest a piston of any kind can be: how far a broken head or pole looks for the rest of its piston. */
     public static int maxPolesAnyPiston() {
-        return MechanicalPistonBlock.maxAllowedPistonPoles() * REACH_MULTIPLIER;
+        return MechanicalPistonBlock.maxAllowedPistonPoles()
+            * Math.max(REACH_MULTIPLIER, com.more_recipes.even_more_recipes.bitsbobs.BitsDrives.JACK_REACH);
     }
 
     /** Whether a gantry contraption is carried by a Steel Gantry Carriage (its anchor block, at local 0,0,0). */

@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:gear_shaping",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "c:ingots/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:iron_sprocket",
+      "count": 7
+    }
+  ]
+}

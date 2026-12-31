@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "createevenmorerecipes:block/multiblocks/annealing_hall_casing",
+    "front": "createevenmorerecipes:block/multiblocks/argon_annealing_hall_controller_active",
+    "side": "createevenmorerecipes:block/multiblocks/annealing_hall_casing"
+  }
+}

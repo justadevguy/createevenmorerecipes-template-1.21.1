@@ -103,6 +103,12 @@ public final class KineticPonderScenes {
         com.more_recipes.even_more_recipes.tacz.armory.ponder.ArmoryPonderScenes.register(helper);
         // The Hardware update's scenes (same plugin)
         com.more_recipes.even_more_recipes.hardware.ponder.HardwarePonderScenes.register(helper);
+        // The Bits & Bobs update's scenes (same plugin)
+        com.more_recipes.even_more_recipes.bitsbobs.ponder.BitsBobsPonderScenes.register(helper);
+        // The Small Items update's scenes (same plugin)
+        com.more_recipes.even_more_recipes.components.ponder.ComponentsPonderScenes.register(helper);
+        // The Industrial Logistics update's scenes (same plugin)
+        com.more_recipes.even_more_recipes.indlog.ponder.IndLogPonderScenes.register(helper);
         // The Foundry update's scenes (same plugin)
         com.more_recipes.even_more_recipes.foundry.ponder.FoundryPonderScenes.register(helper);
         // The Frontier update's scenes (same plugin)
@@ -113,18 +119,27 @@ public final class KineticPonderScenes {
         com.more_recipes.even_more_recipes.smart_pump.ponder.SmartPumpPonderScenes.register(helper);
         // Industry III's scenes (same plugin)
         com.more_recipes.even_more_recipes.industry3.ponder.Industry3PonderScenes.register(helper);
+        // The Grand Multiblocks' scenes (same plugin)
+        com.more_recipes.even_more_recipes.multiblocks.ponder.GrandPonderScenes.register(helper);
         // The Transportation and Storage update's scenes (same plugin)
         com.more_recipes.even_more_recipes.transport.ponder.TransportPonderScenes.register(helper);
+        // Industry IV's scenes (same plugin)
+        com.more_recipes.even_more_recipes.industry4.ponder.Industry4PonderScenes.register(helper);
+        com.more_recipes.even_more_recipes.fortified.ponder.FortifiedPonderScenes.register(helper);
         // The Lubrication update's scenes (same plugin)
         com.more_recipes.even_more_recipes.lubrication.ponder.LubricationPonderScenes.register(helper);
         com.more_recipes.even_more_recipes.maintenance.ponder.MaintenancePonderScenes.register(helper);
+        com.more_recipes.even_more_recipes.extension.ponder.ExtensionPonderScenes.register(helper);
         com.more_recipes.even_more_recipes.nature.ponder.NaturePonderScenes.register(helper);
+        com.more_recipes.even_more_recipes.deepfreeze.ponder.DeepFreezePonderScenes.register(helper);
         com.more_recipes.even_more_recipes.fluids2.ponder.BreweryPonderScenes.register(helper);
         com.more_recipes.even_more_recipes.fluids2.ponder.ChemistryPonderScenes.register(helper);
         com.more_recipes.even_more_recipes.fluids2.ponder.AgroPonderScenes.register(helper);
         com.more_recipes.even_more_recipes.redstone.ponder.RedstonePonderScenes.register(helper);
         // The Millworks update's scenes (same plugin)
         com.more_recipes.even_more_recipes.millworks.ponder.MillworksPonderScenes.register(helper);
+        com.more_recipes.even_more_recipes.fluidindustry.ponder.scenes.PlumbingScenes.register(helper);
+        com.more_recipes.even_more_recipes.fluidindustry.ponder.scenes.HeatLoopScenes.register(helper);
         // The Quartz update's growth scenes (same plugin)
         com.more_recipes.even_more_recipes.quartz.ponder.QuartzPonderScenes.register(helper);
         // The Quartz update's device scenes (same plugin)
@@ -135,5 +150,22 @@ public final class KineticPonderScenes {
         com.more_recipes.even_more_recipes.fluids.ponder.ChemPonderScenes.register(helper);
         // The Industrial Revolution update's scenes (same plugin)
         com.more_recipes.even_more_recipes.revolution.ponder.RevolutionPonderScenes.register(helper);
+        // The Fluid Expansion III update's scenes (same plugin)
+        com.more_recipes.even_more_recipes.fluids3.ponder.Fluids3PonderScenes.register(helper);
+        // The Fluid Expansion IV update's scenes (same plugin)
+        com.more_recipes.even_more_recipes.fluids4.ponder.Fluids4PonderScenes.register(helper);
+        // The Overhead Trolley update's scenes (same plugin)
+        com.more_recipes.even_more_recipes.trolley.ponder.TrolleyPonderScenes.register(helper);
+        // The Culinary update's scenes (same plugin)
+        com.more_recipes.even_more_recipes.culinary.ponder.CulinaryPonderScenes.register(helper);
+        com.more_recipes.even_more_recipes.postal.ponder.PostalPonderScenes.register(helper);
+        // The Frontier + Workshop expansion's scenes (same plugin)
+        com.more_recipes.even_more_recipes.frontier2.ponder.Frontier2PonderScenes.register(helper);
+        // The Logistics Extensions update's scenes (same plugin)
+        com.more_recipes.even_more_recipes.logext.ponder.LogExtPonderScenes.register(helper);
+        // The Gemworks update's scenes (same plugin)
+        com.more_recipes.even_more_recipes.gemworks.ponder.GemworksPonderScenes.register(helper);
+        com.more_recipes.even_more_recipes.trades.ponder.TradesPonderScenes.register(helper);
+        com.more_recipes.even_more_recipes.pyro.ponder.PyroPonderScenes.register(helper);
     }
 }

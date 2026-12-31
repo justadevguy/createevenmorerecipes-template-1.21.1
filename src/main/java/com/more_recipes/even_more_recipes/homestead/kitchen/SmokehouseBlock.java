@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.homestead.kitchen;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlock;
 
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -17,7 +18,7 @@ public class SmokehouseBlock extends WorkshopMachineBlock<SmokehouseBlockEntity>
 
     @Override
     public BlockEntityType<? extends SmokehouseBlockEntity> getBlockEntityType() {
-        return isCompressed() ? HomesteadKitchen.COMPRESSED_SMOKEHOUSE.type().get()
-                              : HomesteadKitchen.SMOKEHOUSE.type().get();
+        return WorkshopMachines.typeOf(this, isCompressed() ? HomesteadKitchen.COMPRESSED_SMOKEHOUSE.type().get()
+                              : HomesteadKitchen.SMOKEHOUSE.type().get());
     }
 }

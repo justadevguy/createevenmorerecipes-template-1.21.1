@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "ostwald_nitric_tower",
+  "processing_time": 200,
+  "heat_requirement": "superheated",
+  "min_weight": 2,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:ammonia",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:nitric_acid",
+      "amount": 900
+    }
+  ]
+}

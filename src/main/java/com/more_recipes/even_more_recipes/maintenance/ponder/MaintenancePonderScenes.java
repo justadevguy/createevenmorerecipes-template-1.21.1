@@ -17,5 +17,6 @@ public final class MaintenancePonderScenes {
 
     public static void register(PonderSceneRegistrationHelper<ResourceLocation> helper) {
         MaintenanceScenes.register(helper);
+        com.more_recipes.even_more_recipes.maintenance.ponder.scenes.BoosterScenes.register(helper);
     }
 }

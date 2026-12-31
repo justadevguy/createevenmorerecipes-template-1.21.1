@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PB",
+    "BP"
+  ],
+  "key": {
+    "P": {
+      "item": "createevenmorerecipes:mine_timber_planking"
+    },
+    "B": {
+      "item": "createevenmorerecipes:mine_timber_beam"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:mine_timber_brace",
+    "count": 2
+  }
+}

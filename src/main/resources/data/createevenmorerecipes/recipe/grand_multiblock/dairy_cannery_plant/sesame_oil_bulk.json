@@ -1,0 +1,41 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "dairy_cannery_plant",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:toasted_sesame"
+    },
+    {
+      "item": "createevenmorerecipes:toasted_sesame"
+    },
+    {
+      "item": "createevenmorerecipes:toasted_sesame"
+    },
+    {
+      "item": "createevenmorerecipes:toasted_sesame"
+    },
+    {
+      "item": "createevenmorerecipes:toasted_sesame"
+    },
+    {
+      "item": "createevenmorerecipes:toasted_sesame"
+    },
+    {
+      "item": "createevenmorerecipes:toasted_sesame"
+    },
+    {
+      "item": "createevenmorerecipes:toasted_sesame"
+    },
+    {
+      "item": "createevenmorerecipes:toasted_sesame"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:sesame_oil",
+      "amount": 750
+    }
+  ],
+  "processing_time": 120,
+  "heat_requirement": "none"
+}

@@ -1,0 +1,44 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:end_stone_gravel"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:titanium_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:chorus_fruit",
+      "chance": 0.29
+    },
+    {
+      "id": "minecraft:ender_pearl",
+      "chance": 0.019
+    },
+    {
+      "id": "minecraft:iron_nugget",
+      "chance": 0.075
+    },
+    {
+      "id": "minecraft:gold_nugget",
+      "chance": 0.075
+    },
+    {
+      "id": "createevenmorerecipes:gravel_tailings",
+      "chance": 0.2
+    }
+  ],
+  "tag_results": [
+    {
+      "tag": "c:nuggets/osmium",
+      "chance": 0.1
+    },
+    {
+      "tag": "c:nuggets/uranium",
+      "chance": 0.05
+    }
+  ],
+  "processing_time": 35
+}

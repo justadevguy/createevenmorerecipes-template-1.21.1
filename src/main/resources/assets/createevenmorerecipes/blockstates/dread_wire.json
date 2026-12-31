@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "on=false": {
+      "model": "createevenmorerecipes:block/dread_wire"
+    },
+    "on=true": {
+      "model": "createevenmorerecipes:block/dread_wire"
+    }
+  }
+}

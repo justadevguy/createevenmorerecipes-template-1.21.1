@@ -1,0 +1,43 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "wet_etch_bench",
+  "processing_time": 300,
+  "min_weight": 2,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:patterned_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:patterned_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:patterned_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:patterned_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:patterned_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:patterned_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:patterned_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:patterned_wafer"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:buffered_oxide_etch",
+      "amount": 400
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:etched_wafer",
+      "count": 8
+    }
+  ]
+}

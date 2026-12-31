@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:steel_grappling_hook"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.grapples.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.grapples.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/skates",
+  "criteria": {
+    "steel_grappling_hook": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:steel_grappling_hook"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "steel_grappling_hook"
+    ]
+  ]
+}

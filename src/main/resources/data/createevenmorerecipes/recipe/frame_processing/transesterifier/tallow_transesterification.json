@@ -1,0 +1,43 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "transesterifier",
+  "processing_time": 300,
+  "heat_requirement": "heated",
+  "min_weight": 2,
+  "special": 1,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:tallow"
+    },
+    {
+      "item": "createevenmorerecipes:tallow"
+    },
+    {
+      "item": "createevenmorerecipes:tallow"
+    },
+    {
+      "item": "createevenmorerecipes:tallow"
+    },
+    {
+      "item": "createevenmorerecipes:tallow"
+    },
+    {
+      "item": "createevenmorerecipes:tallow"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:methoxide_solution",
+      "amount": 300
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:crude_biodiesel",
+      "amount": 600
+    },
+    {
+      "id": "createevenmorerecipes:crude_glycerin",
+      "amount": 150
+    }
+  ]
+}

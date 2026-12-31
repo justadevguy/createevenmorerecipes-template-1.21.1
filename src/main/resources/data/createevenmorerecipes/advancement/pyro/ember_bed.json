@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:ember_bed"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.ember_bed.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.ember_bed.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "ember_bed": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:ember_bed"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ember_bed"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/fire_mechanism"
+}

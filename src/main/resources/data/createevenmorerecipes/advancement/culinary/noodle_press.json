@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:noodle_press"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.noodle_press.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.noodle_press.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "noodle_press": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:noodle_press"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "noodle_press"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/proofing_cabinet"
+}

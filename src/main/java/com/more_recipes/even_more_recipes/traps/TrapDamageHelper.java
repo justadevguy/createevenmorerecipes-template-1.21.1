@@ -59,5 +59,9 @@ public final class TrapDamageHelper {
         if (tier.fireproof) {
             target.igniteForSeconds(4);
         }
+        if (tier.isFreezing()) {
+            target.setTicksFrozen(Math.max(target.getTicksFrozen(), target.getTicksRequiredToFreeze() + 100));
+            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 1));
+        }
     }
 }

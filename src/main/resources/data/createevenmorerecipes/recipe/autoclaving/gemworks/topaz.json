@@ -1,0 +1,33 @@
+{
+  "type": "createevenmorerecipes:autoclaving",
+  "ultra": true,
+  "processing_time": 900,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:alumina"
+    },
+    {
+      "item": "createevenmorerecipes:alumina"
+    },
+    {
+      "item": "createevenmorerecipes:alumina"
+    },
+    {
+      "item": "createevenmorerecipes:topaz_dopant"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:fluorosilicate_solution",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:lab_rough_topaz"
+    },
+    {
+      "id": "createevenmorerecipes:flawless_lab_rough_topaz",
+      "chance": 0.08
+    }
+  ]
+}

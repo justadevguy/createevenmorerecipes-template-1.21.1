@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:hay_baling",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:straw"
+    },
+    {
+      "item": "createevenmorerecipes:straw"
+    },
+    {
+      "item": "createevenmorerecipes:straw"
+    },
+    {
+      "item": "createevenmorerecipes:straw"
+    },
+    {
+      "item": "createevenmorerecipes:wicker_strip"
+    },
+    {
+      "item": "createevenmorerecipes:wicker_strip"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:thatch",
+      "count": 4
+    }
+  ],
+  "processing_time": 100
+}

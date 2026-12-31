@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:gulab_jamun_bowl"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.jamun_bowl.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.jamun_bowl.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "gulab_jamun_bowl": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:gulab_jamun_bowl"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "gulab_jamun_bowl"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/gulab_jamun"
+}

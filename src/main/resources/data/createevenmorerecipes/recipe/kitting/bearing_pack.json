@@ -1,0 +1,36 @@
+{
+  "type": "createevenmorerecipes:kitting",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "tag": "c:roller_bearings/iron"
+    },
+    {
+      "tag": "c:roller_bearings/iron"
+    },
+    {
+      "tag": "c:roller_bearings/iron"
+    },
+    {
+      "tag": "c:thrust_bearings/iron"
+    },
+    {
+      "tag": "c:thrust_bearings/iron"
+    },
+    {
+      "tag": "c:thrust_bearings/iron"
+    },
+    {
+      "tag": "c:collars/iron"
+    },
+    {
+      "tag": "c:collars/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bearing_pack",
+      "count": 1
+    }
+  ]
+}

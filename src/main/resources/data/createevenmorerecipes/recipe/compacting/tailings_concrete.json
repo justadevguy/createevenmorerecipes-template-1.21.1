@@ -1,0 +1,28 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:gravel_tailings"
+    },
+    {
+      "item": "createevenmorerecipes:gravel_tailings"
+    },
+    {
+      "item": "createevenmorerecipes:gravel_tailings"
+    },
+    {
+      "item": "createevenmorerecipes:gravel_tailings"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:tailings_concrete",
+      "count": 2
+    }
+  ]
+}

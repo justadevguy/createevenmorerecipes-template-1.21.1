@@ -1,0 +1,100 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:old_fashioned_bottle"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.master_mixologist.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.master_mixologist.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "old_fashioned_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:old_fashioned_bottle"
+          }
+        ]
+      }
+    },
+    "bloody_mary_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bloody_mary_bottle"
+          }
+        ]
+      }
+    },
+    "white_russian_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:white_russian_bottle"
+          }
+        ]
+      }
+    },
+    "mug_of_irish_coffee": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mug_of_irish_coffee"
+          }
+        ]
+      }
+    },
+    "berry_daiquiri_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:berry_daiquiri_bottle"
+          }
+        ]
+      }
+    },
+    "apple_martini_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:apple_martini_bottle"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "old_fashioned_bottle"
+    ],
+    [
+      "bloody_mary_bottle"
+    ],
+    [
+      "white_russian_bottle"
+    ],
+    [
+      "mug_of_irish_coffee"
+    ],
+    [
+      "berry_daiquiri_bottle"
+    ],
+    [
+      "apple_martini_bottle"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/happy_hour"
+}

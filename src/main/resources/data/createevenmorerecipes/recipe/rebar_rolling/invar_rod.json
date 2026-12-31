@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:rebar_rolling",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/invar"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:invar_rod",
+      "count": 3
+    }
+  ]
+}

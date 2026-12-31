@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:mortar_mixing",
+  "ingredients": [
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:bone_meal"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:lime_mortar",
+      "count": 4
+    }
+  ],
+  "processing_time": 80
+}

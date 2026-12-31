@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:felt"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.felt.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.felt.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "felt": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:felt"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "felt"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/fulling_mill"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:pasteurising",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:milk",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pasteurised_milk",
+      "amount": 1000
+    }
+  ],
+  "processing_time": 200
+}

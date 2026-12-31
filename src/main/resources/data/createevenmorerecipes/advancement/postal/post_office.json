@@ -1,0 +1,112 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:pigeonholes"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.postal.post_office.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.postal.post_office.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:postal/special_delivery",
+  "criteria": {
+    "postal_counter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:postal_counter"
+          }
+        ]
+      }
+    },
+    "pigeonholes": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pigeonholes"
+          }
+        ]
+      }
+    },
+    "postal_sign": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:postal_sign"
+          }
+        ]
+      }
+    },
+    "sorting_table": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:sorting_table"
+          }
+        ]
+      }
+    },
+    "parcel_scale": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:parcel_scale"
+          }
+        ]
+      }
+    },
+    "postal_lamp_post": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:postal_lamp_post"
+          }
+        ]
+      }
+    },
+    "mail_sack": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mail_sack"
+          }
+        ]
+      }
+    },
+    "notice_board": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:notice_board"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "postal_counter",
+      "pigeonholes",
+      "postal_sign",
+      "sorting_table",
+      "parcel_scale",
+      "postal_lamp_post",
+      "mail_sack",
+      "notice_board"
+    ]
+  ]
+}

@@ -3,6 +3,8 @@ package com.more_recipes.even_more_recipes.industry2.castiron.sluice;
 import com.mojang.serialization.MapCodec;
 import com.simibubi.create.foundation.block.IBE;
 
+import com.more_recipes.even_more_recipes.util.ItemStackLists;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -26,7 +28,6 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
-import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
  * A sloped washing chute that runs down towards its {@code facing}. An item goes in by hand or hopper and water by
@@ -95,16 +96,7 @@ public class SluiceBlock extends HorizontalDirectionalBlock implements IBE<Sluic
                                                                    BlockHitResult hit) {
         if (level.isClientSide)
             return net.minecraft.world.InteractionResult.SUCCESS;
-        withBlockEntityDo(level, pos, sluice -> {
-            ItemStackHandler inv = sluice.outputInv;
-            for (int slot = 0; slot < inv.getSlots(); slot++) {
-                ItemStack inSlot = inv.getStackInSlot(slot);
-                if (inSlot.isEmpty())
-                    continue;
-                player.getInventory().placeItemBackInInventory(inSlot.copy());
-                inv.setStackInSlot(slot, ItemStack.EMPTY);
-            }
-        });
+        withBlockEntityDo(level, pos, sluice -> ItemStackLists.takeAll(sluice.outputInv, player));
         return net.minecraft.world.InteractionResult.SUCCESS;
     }
 

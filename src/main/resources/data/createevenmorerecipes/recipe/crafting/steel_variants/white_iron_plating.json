@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PB",
+    "BP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/white_iron"
+    },
+    "B": {
+      "item": "createevenmorerecipes:white_iron_bolts"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:white_iron_plating"
+  }
+}

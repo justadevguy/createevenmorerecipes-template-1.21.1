@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "blaze=none": {
+      "model": "createevenmorerecipes:block/exhaust_recuperator"
+    },
+    "blaze=smouldering": {
+      "model": "createevenmorerecipes:block/exhaust_recuperator"
+    },
+    "blaze=fading": {
+      "model": "createevenmorerecipes:block/exhaust_recuperator"
+    },
+    "blaze=kindled": {
+      "model": "createevenmorerecipes:block/exhaust_recuperator_lit"
+    },
+    "blaze=seething": {
+      "model": "createevenmorerecipes:block/exhaust_recuperator"
+    }
+  }
+}

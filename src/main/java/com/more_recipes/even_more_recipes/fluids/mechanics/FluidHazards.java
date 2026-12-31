@@ -27,11 +27,18 @@ public final class FluidHazards {
         return corrosionLevel(stack) > 0;
     }
 
-    /** 0 not corrosive, 1 mild, 2 strong. */
+    /** Corrosion level of superacids (Fluid Expansion III): only PTFE pipes and tanks resist it. */
+    public static final int SUPERACID = 3;
+
+    /** 0 not corrosive, 1 mild, 2 strong, 3 superacid. */
     public static int corrosionLevel(FluidStack stack) {
         ExpansionFluid f = expansion(stack.getFluid());
         if (f == null) return 0;
-        return f.has(Flag.CORROSIVE_2) ? 2 : f.has(Flag.CORROSIVE_1) ? 1 : 0;
+        return f.has(Flag.CORROSIVE_3) ? SUPERACID : f.has(Flag.CORROSIVE_2) ? 2 : f.has(Flag.CORROSIVE_1) ? 1 : 0;
+    }
+
+    public static boolean isSuperacid(FluidStack stack) {
+        return corrosionLevel(stack) >= SUPERACID;
     }
 
     /** How many times slower machines move this fluid (1 = normal). */

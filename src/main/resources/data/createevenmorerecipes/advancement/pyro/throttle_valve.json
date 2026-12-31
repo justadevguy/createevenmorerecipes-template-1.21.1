@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:throttle_valve"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.throttle_valve.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.throttle_valve.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "throttle_valve": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:throttle_valve"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "throttle_valve"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/gas_engine"
+}

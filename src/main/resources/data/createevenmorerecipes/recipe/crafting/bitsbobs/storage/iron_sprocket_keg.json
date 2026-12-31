@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "c:sprockets/iron"
+    },
+    {
+      "tag": "c:sprockets/iron"
+    },
+    {
+      "tag": "c:sprockets/iron"
+    },
+    {
+      "tag": "c:sprockets/iron"
+    },
+    {
+      "tag": "c:sprockets/iron"
+    },
+    {
+      "tag": "c:sprockets/iron"
+    },
+    {
+      "tag": "c:sprockets/iron"
+    },
+    {
+      "tag": "c:sprockets/iron"
+    },
+    {
+      "tag": "c:sprockets/iron"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:iron_sprocket_keg",
+    "count": 1
+  }
+}

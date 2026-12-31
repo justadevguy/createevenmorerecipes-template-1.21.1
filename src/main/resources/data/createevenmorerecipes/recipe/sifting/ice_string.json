@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "minecraft:ice"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:string_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:snowball",
+      "chance": 0.3
+    },
+    {
+      "id": "minecraft:cod",
+      "chance": 0.03
+    },
+    {
+      "id": "minecraft:salmon",
+      "chance": 0.02
+    },
+    {
+      "id": "minecraft:packed_ice",
+      "chance": 0.02
+    }
+  ],
+  "processing_time": 100
+}

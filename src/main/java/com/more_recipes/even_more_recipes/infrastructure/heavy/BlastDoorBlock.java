@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.infrastructure.heavy;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.util.Rotations;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 
 import net.minecraft.core.BlockPos;
@@ -20,6 +21,8 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -65,6 +68,18 @@ public class BlastDoorBlock extends Block implements EntityBlock, IWrenchable {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(PART, FACING, OPEN, MOVING);
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, Rotation rotation) {
+        return Rotations.facing(state, FACING, rotation);
+    }
+
+    @Override
+    public BlockState mirror(BlockState state, Mirror mirror) {
+        // The column counts from the viewer's left, which a mirror swaps.
+        int part = state.getValue(PART);
+        return Rotations.facing(state, FACING, mirror).setValue(PART, mirror == Mirror.NONE ? part : (2 - part / 3) * 3 + part % 3);
     }
 
     /** The direction of the viewer's right, seen from the front. */

@@ -191,11 +191,11 @@ public final class Transport {
         LOCKED_VAULT_ITEM = CreateEvenMoreRecipes.ITEMS.registerItem("locked_vault", p -> new TierVaultItem(LOCKED_VAULT.get(), p));
 
         VAULT_INTERFACE = CreateEvenMoreRecipes.BLOCKS.registerBlock("vault_interface", VaultInterfaceBlock::new,
-            TransportTier.STEEL.properties());
+            TransportTier.STEEL.properties().noOcclusion());
         VAULT_INTERFACE_BE = CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("vault_interface", () -> BlockEntityType.Builder.of(
             (pos, state) -> new VaultInterfaceBlockEntity(vaultInterfaceBe(), pos, state), VAULT_INTERFACE.get()).build(null));
         VAULT_INTERFACE_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(VAULT_INTERFACE);
-        VAULT_SORTER = CreateEvenMoreRecipes.BLOCKS.registerBlock("vault_sorter", VaultSorterBlock::new, TransportTier.STEEL.properties());
+        VAULT_SORTER = CreateEvenMoreRecipes.BLOCKS.registerBlock("vault_sorter", VaultSorterBlock::new, TransportTier.STEEL.properties().noOcclusion());
         VAULT_SORTER_BE = CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("vault_sorter", () -> BlockEntityType.Builder.of(
             (pos, state) -> new VaultSorterBlockEntity(vaultSorterBe(), pos, state), VAULT_SORTER.get()).build(null));
         VAULT_SORTER_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(VAULT_SORTER);
@@ -210,7 +210,7 @@ public final class Transport {
                 TransportTier.STEEL.properties().noOcclusion()));
             ROUTER_ITEMS.put(kind, CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(ROUTERS.get(kind)));
         }
-        STACK_SENSOR = CreateEvenMoreRecipes.BLOCKS.registerBlock("stack_counter_sensor", StackSensorBlock::new, TransportTier.STEEL.properties());
+        STACK_SENSOR = CreateEvenMoreRecipes.BLOCKS.registerBlock("stack_counter_sensor", StackSensorBlock::new, TransportTier.STEEL.properties().noOcclusion());
         STACK_SENSOR_BE = CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("stack_counter_sensor", () -> BlockEntityType.Builder.of(
             (pos, state) -> new StackSensorBlockEntity(stackSensorBe(), pos, state), STACK_SENSOR.get()).build(null));
         STACK_SENSOR_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(STACK_SENSOR);

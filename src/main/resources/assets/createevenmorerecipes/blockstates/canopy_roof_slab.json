@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/canopy_roof_slab"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/canopy_roof_slab_double"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/canopy_roof_slab_top"
+    }
+  }
+}

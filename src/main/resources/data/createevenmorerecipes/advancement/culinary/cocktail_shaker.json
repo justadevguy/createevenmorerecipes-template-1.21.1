@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cocktail_shaker"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.cocktail_shaker.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.cocktail_shaker.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "cocktail_shaker": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cocktail_shaker"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cocktail_shaker"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/espresso_machine"
+}

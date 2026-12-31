@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SK",
+    "KS"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:sand"
+    },
+    "K": {
+      "item": "minecraft:kelp"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:ocean_sand"
+  }
+}

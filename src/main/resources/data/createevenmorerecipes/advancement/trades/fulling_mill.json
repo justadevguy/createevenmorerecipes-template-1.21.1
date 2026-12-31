@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:fulling_mill"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.fulling_mill.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.fulling_mill.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fulling_mill": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:fulling_mill"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fulling_mill"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/wool_roving"
+}

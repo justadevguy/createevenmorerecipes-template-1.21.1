@@ -5,15 +5,15 @@
 - Rules (on top of CLAUDE.md "Rules that cross systems"): `21-22`, 0.1 KB
 - Shared infrastructure (F0): `30-31`, 0.0 KB
   - Fluid registration: `32-45`, 1.1 KB
-  - Fluid table: `54-122`, 5.6 KB
+  - Fluid table: `54-122`, 5.7 KB
   - Fluid properties used by the mechanics: `131-134`, 0.4 KB
 - Mechanics (F1; Opus writes the mixins): `135-136`, 0.0 KB
-  - Corrosion: `137-146`, 2.5 KB
-  - Viscosity: `151-155`, 0.8 KB
-    - Pipe Heater: `156-156`, 2.0 KB
-  - Gases: `157-160`, 0.7 KB
-  - Cold (new requirement, like heat): `163-166`, 1.1 KB
-- Oil deposits (F2, built; `fluids/crude/`, generator `tools/fluids/gen_oil_blocks.py`): `172-176`, 1.5 KB
+  - Corrosion: `137-147`, 2.7 KB
+  - Viscosity: `153-157`, 0.8 KB
+    - Pipe Heater: `158-158`, 2.0 KB
+  - Gases: `159-162`, 0.7 KB
+  - Cold (new requirement, like heat): `165-168`, 1.1 KB
+- Oil deposits (F2, built; `fluids/crude/`, generator `tools/fluids/gen_oil_blocks.py`): `174-178`, 1.5 KB
 <!-- /contents -->
 
 Part of `guide/systems/fluid-expansion.md` (the hub holds the TL;DR and the part list).
@@ -53,7 +53,7 @@ enum Flag { PLACEABLE, FLAMMABLE, CORROSIVE_1, CORROSIVE_2, TOXIC, HOT }
 
 ### Fluid table
 
-Flags: P placeable, F flammable, C1 / C2 corrosive (mild / strong), T toxic, V viscous (÷ flow), H hot. Tints are ARGB without the FF.
+Flags: P placeable, F flammable, C1 / C2 / C3 corrosive (mild / strong / superacid, C3 since Fluid Expansion III), T toxic, V viscous (÷ flow), H hot. Tints are ARGB without the FF.
 
 | id | Kind | Tint | Flags | Made by | Used by |
 |---|---|---|---|---|---|
@@ -144,6 +144,8 @@ Placeable effects (`ExpansionLiquidBlock`):
   - Stage 2 **Leaking**: fluid drips; any network whose path has a leaking block flows at half speed (`FluidViscosity`); a leaking TANK loses fluid on each random tick: a fluid with a world block and at least 1000 mB spills one source block next to it (horizontal, loaded, replaceable, no fluid there), drained from the tank, otherwise 250 mB is lost; a gas loses 10% and vents. Pipes only drip (they hold no fluid, so nothing is duplicated).
   - Stage 3 **Burst**: the block breaks (`destroyBlock(pos, false)`) and drops a **Corroded Pipe** (pipes, pumps, valves, smart pipes) or **Corroded Tank Plate** (a tank block; only that block of a multiblock tank breaks).
   - Chance per random tick: C1 1/3, C2 always (`FluidDecay.MILD_CORROSION_CHANCE`).
+  - **Armour** (Bits & Bobs): `CorrosionData.plated` (a saved long set) marks blocks armoured with a plated Ferrule / Collar; `FluidDecay.randomTick` skips the stage advance for them (melting still applies). See `bitsbobs.md`.
+- **Superacid (C3, Fluid Expansion III chat 2)**: `FluidTier.Material.corrosionResistance` (0 copper/iron/bronze, 2 every other metal and PVC, 3 PTFE) replaces the old boolean (`corrosionResistant` = resistance >= 2 is kept). A fluid corrodes when its level is above the resistance; C3 (Fluorine, Fluorosulfuric Acid) eats every metal tier and PVC at the C2 rate and resistance-0 blocks two stages per tick; only PTFE holds it. Fluid tag `corrosive_superacid`. Machine tanks, Canisters and the Hose are never affected.
 - **Pipe Patch** (`pipe_patch`; shapeless Rubber + Galvanized Iron Sheet -> 4): right-click a watched fluid block: a corroded one is reset (one patch used, "Patched (it was rusting/leaking)"), otherwise "No corrosion here". There is no wrench readout (the wrench keeps Create's behaviour).
 - Implementation (F1, built): `mixin/FluidDecayTickingMixin` (`@ModifyReturnValue` on `BlockBehaviour.isRandomlyTicking`: true for `FluidDecay.handles(block)` = Create's `FluidPipeBlock`, `EncasedPipeBlock`, `AxisPipeBlock` (glass pipes, Pipe Heater), `PumpBlock`, `SmartFluidPipeBlock`, `FluidValveBlock`, `FluidTankBlock` and subclasses; gated by `FluidDecay.active`, set in the mod constructor, because vanilla bakes the state caches earlier) and `mixin/FluidDecayRandomTickMixin` (HEAD of `BlockStateBase.randomTick` -> `FluidDecay.randomTick`). The material comes from `FluidTier.of(state)` (`Material.corrosionResistant`, `gasRated()`, `maxFluidTemperature`); Create's own untiered blocks count as copper; other untiered blocks are skipped. Creative Fluid Tanks are skipped. Toxic leaks poison living entities within 3 blocks (Sable-aware distance, `FluidDecay.poison`).
 - Corroded Pipe / Tank Plate salvage (Salvager) into Iron Nuggets worth less than the pipe cost (no loop).
@@ -162,7 +164,7 @@ Placeable effects (`ExpansionLiquidBlock`):
 
 ### Cold (new requirement, like heat)
 
-- `fluids/cold/ColdLevel`: NONE, CHILLED, FROZEN, CRYOGENIC. A **Cold Plate** (Steel) is the source: a block with a fill-only 4000 mB tank and blockstate `cold`. Coolant -> CHILLED (returns Spent Coolant 1:1 into its output tank), Chilled Brine -> FROZEN (returns Brine), Liquid Nitrogen -> CRYOGENIC (boils off into Nitrogen gas, 1:4). Drain: 10 mB per 20 ticks of work (only while a neighbour demands cold, like the Heat Exchanger's `HeatDemander`; add a `ColdDemander` interface).
+- `fluids/cold/ColdLevel`: NONE, CHILLED, FROZEN, CRYOGENIC, ABSOLUTE (Cryosteel chat 1: Liquid Helium; see `cryosteel.md`). A **Cold Plate** (Steel) is the source: a block with a fill-only 4000 mB tank and blockstate `cold`. Coolant -> CHILLED (returns Spent Coolant 1:1 into its output tank), Chilled Brine -> FROZEN (returns Brine), Liquid Nitrogen -> CRYOGENIC (boils off into Nitrogen gas, 1:4). Drain: 10 mB per 20 ticks of work (only while a neighbour demands cold, like the Heat Exchanger's `HeatDemander`; add a `ColdDemander` interface).
 - Machines read the best Cold Plate on any of the 6 sides (`ColdLevel.around(level,pos)`, cached on lazy tick / neighbour change). Readers (wired): the Electrolyzer (x1.5 at CHILLED+, `ElectrolyzerBlockEntity.COLD_BOOST`) and the Polymerizer (x1.25, `PolymerizerBlockEntity.COLD_BOOST`) cache `ColdLevel.around` on lazy tick. Spec readers: the Distillation Column (new `cold` recipe field, see below), the Cryo Chiller (new optional `cold` field on `chilling`), the Reactor, the Polymerizer and the Electrolyzer (cooling boosts).
 - **Distilling `cold`**: add `cold` (none/chilled/frozen/cryogenic) to `DistillingParams.Extras`, the network codec, `validate()` (a recipe may have heat OR cold, never both), `heatSatisfied` -> a new `conditionsSatisfied(heat, cold)`, `findRecipe` ranking, `heatDemand()` (NONE for cold recipes), the NEEDS_HEAT text ("Needs cold: Frozen"), goggles and `DistillingCategory` (a blue snowflake bar instead of the heat bar). The Column scans cold from its 4 horizontal sides and below.
 - **Built in F1b** (`fluids/cold/`): `ColdLevel` (enum NONE / CHILLED / FROZEN / CRYOGENIC, `satisfies`, `CODEC`, `of(BlockState)`, `around(level, pos[, sides])`, `byOrdinal`), `ColdDemander` (`coldDemand()`), `ColdPlates` (holder: block, item, BE type, Display Source `cold_plate`), `ColdPlateBlock` (blockstate `cold` = none / chilled / frozen / cryogenic; a container click fills the input or drains the output), `ColdPlateBlockEntity`, `ColdPlateDisplaySource`. The Cold Plate (crafting `recipe/crafting/fluids/cold_plate.json`: 4 `#c:plates/steel` in the corners, Fluid Tank, Thermal Mechanism, 2 Packed Ice, 1 Blue Ice) has a fill-only 4000 mB input tank (Coolant, Chilled Brine, Liquid Nitrogen: `ColdPlateBlockEntity.COOLINGS`) and a drain-only 4000 mB output tank. It asks its 6 neighbours for a `ColdDemander` every 5 ticks; while one demands cold the fluid gives, it drains 10 mB per 20 ticks of work and returns 10 mB Spent Coolant (Coolant), 10 mB Brine (Chilled Brine) or 40 mB Nitrogen gas (Liquid Nitrogen, 1:4). The `cold` state is the level of the input fluid (at least 10 mB) whether working or not, EXCEPT while the output is full: then the plate reports "Output full", stops, and its state drops to none so machines beside it wait (otherwise they would run free). Goggles and Display Source: cold level, status, both tanks.

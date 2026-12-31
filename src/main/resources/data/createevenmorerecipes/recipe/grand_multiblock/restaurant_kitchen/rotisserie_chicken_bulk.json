@@ -1,0 +1,38 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "restaurant_kitchen",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:marinated_chicken"
+    },
+    {
+      "item": "createevenmorerecipes:marinated_chicken"
+    },
+    {
+      "item": "createevenmorerecipes:marinated_chicken"
+    },
+    {
+      "item": "createevenmorerecipes:marinated_chicken"
+    },
+    {
+      "item": "createevenmorerecipes:paprika"
+    },
+    {
+      "item": "createevenmorerecipes:paprika"
+    },
+    {
+      "item": "createevenmorerecipes:paprika"
+    },
+    {
+      "item": "createevenmorerecipes:paprika"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rotisserie_chicken",
+      "count": 4
+    }
+  ],
+  "processing_time": 200,
+  "heat_requirement": "heated"
+}

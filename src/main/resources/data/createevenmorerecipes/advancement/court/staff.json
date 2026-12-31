@@ -1,0 +1,63 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:fang_staff"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.court.staff.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.court.staff.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:court/relic",
+  "criteria": {
+    "fang_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:fang_staff"
+            ]
+          }
+        ]
+      }
+    },
+    "ward_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:ward_staff"
+            ]
+          }
+        ]
+      }
+    },
+    "vex_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:vex_staff"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fang_staff",
+      "ward_staff",
+      "vex_staff"
+    ]
+  ]
+}

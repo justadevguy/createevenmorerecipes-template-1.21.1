@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bell"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "create:package_filter"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:delivery_bell"
+  }
+}

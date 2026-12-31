@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.maintenance.service;
 
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.lubrication.Lubricant;
 import com.more_recipes.even_more_recipes.lubrication.LubricationFluids;
 import com.more_recipes.even_more_recipes.lubrication.Lubrications;
@@ -30,10 +31,14 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  */
 public class ServiceBayMovementBehaviour implements MovementBehaviour {
 
-    private final boolean compressed;
+    private final CompressionTier tier;
 
     public ServiceBayMovementBehaviour(boolean compressed) {
-        this.compressed = compressed;
+        this(compressed ? CompressionTier.COMPRESSED : CompressionTier.NONE);
+    }
+
+    public ServiceBayMovementBehaviour(CompressionTier tier) {
+        this.tier = tier;
     }
 
     @Override
@@ -45,10 +50,10 @@ public class ServiceBayMovementBehaviour implements MovementBehaviour {
             return;
         HolderLookup.Provider registries = level.registryAccess();
         CompoundTag data = context.blockEntityData;
-        int capacity = ServiceBayBlockEntity.tankCapacity(compressed);
-        FluidTank spent = new FluidTank(ServiceBayBlockEntity.spentCapacity(compressed)).readFromNBT(registries, data.getCompound("Spent"));
+        int capacity = ServiceBayBlockEntity.tankCapacity(tier);
+        FluidTank spent = new FluidTank(ServiceBayBlockEntity.spentCapacity(tier)).readFromNBT(registries, data.getCompound("Spent"));
         float carry = data.getFloat("SpentCarry");
-        FluidTank returned = new FluidTank(ServiceBayBlockEntity.spentCapacity(compressed)).readFromNBT(registries, data.getCompound("Return"));
+        FluidTank returned = new FluidTank(ServiceBayBlockEntity.spentCapacity(tier)).readFromNBT(registries, data.getCompound("Return"));
         float returnCarry = data.getFloat("ReturnCarry");
         long now = level.getGameTime();
         boolean changed = false;

@@ -1,0 +1,32 @@
+{
+  "parent": "createevenmorerecipes:deepfreeze/frozen_mechanism",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cryosteel_saber"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.cryosteel_saber.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.cryosteel_saber.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_cryosteel_saber": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:cryosteel_saber"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

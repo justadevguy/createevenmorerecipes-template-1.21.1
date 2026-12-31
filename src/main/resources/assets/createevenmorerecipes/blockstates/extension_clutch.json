@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "stage=0": {
+      "model": "createevenmorerecipes:block/extension/clutch_stage0"
+    },
+    "stage=1": {
+      "model": "createevenmorerecipes:block/extension/clutch_stage1"
+    },
+    "stage=2": {
+      "model": "createevenmorerecipes:block/extension/clutch_stage2"
+    },
+    "stage=3": {
+      "model": "createevenmorerecipes:block/extension/clutch_stage3"
+    }
+  }
+}

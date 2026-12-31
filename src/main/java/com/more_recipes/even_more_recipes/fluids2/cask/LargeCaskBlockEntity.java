@@ -5,6 +5,7 @@ import org.jetbrains.annotations.Nullable;
 import com.simibubi.create.api.connectivity.ConnectivityHandler;
 import com.simibubi.create.foundation.blockEntity.IMultiBlockEntityContainer;
 
+import com.more_recipes.even_more_recipes.util.ControllerLookup;
 import net.createmod.catnip.nbt.NBTHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -104,15 +105,9 @@ public class LargeCaskBlockEntity extends CaskBlockEntity implements IMultiBlock
         return controller == null || worldPosition.equals(controller);
     }
 
-    @SuppressWarnings("unchecked")
     @Override
     public LargeCaskBlockEntity getControllerBE() {
-        if (isController())
-            return this;
-        if (level == null)
-            return null;
-        BlockEntity be = level.getBlockEntity(controller);
-        return be instanceof LargeCaskBlockEntity cask ? cask : null;
+        return ControllerLookup.of(this, isController(), controller, LargeCaskBlockEntity.class);
     }
 
     @Override

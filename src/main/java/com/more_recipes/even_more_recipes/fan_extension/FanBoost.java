@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.fan_extension;
 
+import com.more_recipes.even_more_recipes.extension.ExtensionBlock;
 import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import com.simibubi.create.content.kinetics.fan.EncasedFanBlock;
 import com.simibubi.create.content.kinetics.fan.EncasedFanBlockEntity;
@@ -94,7 +95,7 @@ public final class FanBoost {
             if (!level.isLoaded(pos))
                 continue;
             if (level.getBlockEntity(pos) instanceof FanExtensionBlockEntity extension
-                && extension.getBlockState().getValue(FanExtensionBlock.FACING) == side.getOpposite())
+                && extension.getBlockState().getValue(ExtensionBlock.FACING) == side.getOpposite())
                 best = Math.max(best, extension.getProcessingMultiplier());
         }
         // M10: an Industrial Fan processes 2x as fast by itself (multiplied with its extension).

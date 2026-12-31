@@ -26,8 +26,10 @@ public final class VacuumClient {
 
     public static final PartialModel ANDESITE_FAN = SpinningPartRenderer.partial("andesite_item_vacuum/fan");
     public static final PartialModel BRASS_FAN = SpinningPartRenderer.partial("brass_item_vacuum/fan");
+    public static final PartialModel CALLOY_FAN = SpinningPartRenderer.partial("calloy_item_vacuum/fan");
     public static final PartialModel GALVANIZED_FAN = SpinningPartRenderer.partial("galvanized_item_vacuum/fan");
     public static final PartialModel COMPRESSED_FAN = SpinningPartRenderer.partial("compressed_item_vacuum/fan");
+    public static final PartialModel SUPER_FAN = SpinningPartRenderer.partial("supercompressed_item_vacuum/fan");
 
     private VacuumClient() {}
 
@@ -35,8 +37,10 @@ public final class VacuumClient {
         return switch (tier) {
             case ANDESITE -> ANDESITE_FAN;
             case BRASS -> BRASS_FAN;
+            case CALLOY -> CALLOY_FAN;
             case GALVANIZED -> GALVANIZED_FAN;
             case COMPRESSED -> COMPRESSED_FAN;
+            case SUPER -> SUPER_FAN;
         };
     }
 

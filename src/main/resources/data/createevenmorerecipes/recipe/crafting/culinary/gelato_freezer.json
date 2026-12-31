@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BFB",
+    "TPT",
+    "CLC"
+  ],
+  "key": {
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "F": {
+      "item": "create:fluid_tank"
+    },
+    "T": {
+      "item": "minecraft:snow_block"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    },
+    "L": {
+      "item": "createevenmorerecipes:cold_plate"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:gelato_freezer"
+  }
+}

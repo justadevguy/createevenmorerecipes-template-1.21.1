@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HGH"
+  ],
+  "key": {
+    "H": {
+      "item": "createevenmorerecipes:braided_hose"
+    },
+    "G": {
+      "item": "createevenmorerecipes:rubber_gasket"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:quick_hose"
+  }
+}

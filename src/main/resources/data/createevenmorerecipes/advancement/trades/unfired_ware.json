@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:unfired_pot"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.unfired_ware.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.unfired_ware.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unfired_pot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:unfired_pot"
+          }
+        ]
+      }
+    },
+    "unfired_urn": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:unfired_urn"
+          }
+        ]
+      }
+    },
+    "unfired_jug": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:unfired_jug"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unfired_pot",
+      "unfired_urn",
+      "unfired_jug"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/potters_wheel"
+}

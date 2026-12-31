@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:punching",
+  "processing_time": 40,
+  "ingredients": [
+    {
+      "tag": "c:plates/brass"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:brass_washer",
+      "count": 27
+    }
+  ]
+}

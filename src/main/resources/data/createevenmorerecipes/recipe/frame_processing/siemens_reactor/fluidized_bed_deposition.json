@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "siemens_reactor",
+  "processing_time": 400,
+  "heat_requirement": "superheated",
+  "min_weight": 3,
+  "special": 1,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:trichlorosilane",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:polysilicon_rod",
+      "count": 3
+    },
+    {
+      "id": "createevenmorerecipes:hydrochloric_acid",
+      "amount": 500
+    }
+  ]
+}

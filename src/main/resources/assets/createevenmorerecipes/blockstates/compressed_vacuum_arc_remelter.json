@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/compressed_vacuum_arc_remelter/block"
+    }
+  }
+}

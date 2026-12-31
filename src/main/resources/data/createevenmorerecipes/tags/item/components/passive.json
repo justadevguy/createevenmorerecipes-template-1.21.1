@@ -1,0 +1,10 @@
+{
+  "values": [
+    "createevenmorerecipes:resistor",
+    "createevenmorerecipes:capacitor",
+    "createevenmorerecipes:inductor_coil",
+    "createevenmorerecipes:ferrite_magnet",
+    "createevenmorerecipes:fuse",
+    "createevenmorerecipes:bare_pcb"
+  ]
+}

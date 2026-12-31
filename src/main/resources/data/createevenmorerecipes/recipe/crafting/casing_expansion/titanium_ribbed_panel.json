@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PP",
+    "PC"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    "C": {
+      "item": "createevenmorerecipes:titanium_casing"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:titanium_ribbed_panel",
+    "count": 4
+  }
+}

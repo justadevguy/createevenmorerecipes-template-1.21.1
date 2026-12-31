@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:silal_gear_crate"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:silal_gear",
+    "count": 9
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "item": "createevenmorerecipes:shotgun_shell_pack"
+      },
+      "count": 6
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/rods/tool_steel"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "type": "ammo",
+    "group": "shotgun_shells",
+    "id": "createevenmorerecipes:armor_piercing_12g",
+    "count": 18
+  }
+}

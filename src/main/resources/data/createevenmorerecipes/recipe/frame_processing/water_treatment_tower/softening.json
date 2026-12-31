@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "water_treatment_tower",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:hard_water",
+      "amount": 2000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:soft_water",
+      "amount": 1800
+    },
+    {
+      "id": "createevenmorerecipes:scale_slurry",
+      "amount": 200
+    }
+  ]
+}

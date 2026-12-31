@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/armour_steel"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:armour_steel_nugget",
+    "count": 9
+  }
+}

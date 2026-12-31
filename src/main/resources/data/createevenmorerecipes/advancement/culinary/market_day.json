@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:market_stall"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.market_day.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.market_day.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "market_stall": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:market_stall"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "market_stall"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/dining_decor"
+}

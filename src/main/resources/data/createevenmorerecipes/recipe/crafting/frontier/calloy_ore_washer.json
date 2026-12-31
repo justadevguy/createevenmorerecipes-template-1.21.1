@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S S",
+    "SCS",
+    "BMB"
+  ],
+  "key": {
+    "S": {"tag": "createevenmorerecipes:gated/plates/calloy"},
+    "C": {"item": "createevenmorerecipes:calloy_casing"},
+    "B": {"item": "minecraft:bucket"},
+    "M": {"item": "createevenmorerecipes:calloy_mechanism"}
+  },
+  "result": {"count": 1, "id": "createevenmorerecipes:calloy_ore_washer"}
+}

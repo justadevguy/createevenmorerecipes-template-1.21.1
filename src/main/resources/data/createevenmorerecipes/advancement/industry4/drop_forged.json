@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:drop_forged_carbon_steel_blank"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry4.drop_forged.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry4.drop_forged.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:drop_forged_steel_blank",
+              "createevenmorerecipes:drop_forged_carbon_steel_blank"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:industry4/soaked"
+}

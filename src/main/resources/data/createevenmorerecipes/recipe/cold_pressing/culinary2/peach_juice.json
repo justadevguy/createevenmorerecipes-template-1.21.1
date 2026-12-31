@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:cold_pressing",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:peach"
+    },
+    {
+      "item": "createevenmorerecipes:peach"
+    },
+    {
+      "item": "createevenmorerecipes:peach"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:peach_juice",
+      "amount": 250
+    }
+  ]
+}

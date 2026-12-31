@@ -59,11 +59,21 @@ public final class RocketBehavior {
 
     /** Called when a TaCZ explosion starts: a Cluster Rocket sheds bomblets around the blast point. */
     public static void burst(Entity owner, Entity exploder, Vec3 pos) {
-        if (!(exploder instanceof EntityKineticBullet bullet) || !Rockets.CLUSTER_ROCKET.equals(bullet.getAmmoId())) {
+        if (!(exploder instanceof EntityKineticBullet bullet)) {
             return;
         }
         Level level = exploder.level();
         if (level.isClientSide()) {
+            return;
+        }
+        if (Rockets.CRYO_ROCKET.equals(bullet.getAmmoId())) {
+            if (level instanceof net.minecraft.server.level.ServerLevel server) {
+                com.more_recipes.even_more_recipes.deepfreeze.FreezeBurst.blast(server, pos,
+                    com.more_recipes.even_more_recipes.deepfreeze.DeepFreeze.CRYO_ROCKET_RADIUS, 360, 200, 6.0f);
+            }
+            return;
+        }
+        if (!Rockets.CLUSTER_ROCKET.equals(bullet.getAmmoId())) {
             return;
         }
         RandomSource random = level.getRandom();

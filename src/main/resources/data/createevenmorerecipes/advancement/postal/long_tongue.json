@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:titanium_long_tongue_frogport"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.postal.long_tongue.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.postal.long_tongue.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:postal/frog_chorus",
+  "criteria": {
+    "titanium_long_tongue_frogport": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:titanium_long_tongue_frogport"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "titanium_long_tongue_frogport"
+    ]
+  ]
+}

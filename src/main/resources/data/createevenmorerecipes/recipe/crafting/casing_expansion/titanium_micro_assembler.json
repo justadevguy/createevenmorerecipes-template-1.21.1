@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PMP",
+    "CTC",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    "M": {
+      "item": "createevenmorerecipes:aero_mechanism"
+    },
+    "C": {
+      "item": "createevenmorerecipes:titanium_casing"
+    },
+    "T": {
+      "item": "minecraft:crafting_table"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:titanium_micro_assembler",
+    "count": 1
+  }
+}

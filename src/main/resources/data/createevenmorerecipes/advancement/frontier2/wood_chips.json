@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:wood_chips"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.wood_chips.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.wood_chips.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "wood_chips": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:wood_chips",
+            "count": {
+              "min": 64
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "wood_chips"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/wood_chipper"
+}

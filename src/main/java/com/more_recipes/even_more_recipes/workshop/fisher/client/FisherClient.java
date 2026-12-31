@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.workshop.fisher.client;
 
+import com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines;
 import com.more_recipes.even_more_recipes.workshop.client.SpinningPartRenderer;
 import com.more_recipes.even_more_recipes.workshop.fisher.Fishers;
 
@@ -28,10 +29,11 @@ public final class FisherClient {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(Fishers.FISHER.type().get(), FisherRenderer::new);
         event.registerBlockEntityRenderer(Fishers.COMPRESSED_FISHER.type().get(), FisherRenderer::new);
+        event.registerBlockEntityRenderer(SupercompressedMachines.FISHER.type().get(), FisherRenderer::new);
     }
 
     public static void registerVisuals() {
-        for (var machine : java.util.List.of(Fishers.FISHER, Fishers.COMPRESSED_FISHER))
+        for (var machine : java.util.List.of(Fishers.FISHER, Fishers.COMPRESSED_FISHER, SupercompressedMachines.FISHER))
             SimpleBlockEntityVisualizer.builder(machine.type().get())
                 .factory(FisherRenderer.Visual::new)
                 .skipVanillaRender(be -> true)

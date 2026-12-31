@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "createevenmorerecipes:block/supercompressed/titanium/maintenance_compressed_coolant_jacket_side",
+    "top": "createevenmorerecipes:block/supercompressed/titanium/maintenance_compressed_coolant_jacket_top",
+    "bottom": "createevenmorerecipes:block/supercompressed/titanium/maintenance_compressed_coolant_jacket_top"
+  }
+}

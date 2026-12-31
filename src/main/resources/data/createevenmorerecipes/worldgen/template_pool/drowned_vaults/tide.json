@@ -1,0 +1,14 @@
+{
+  "fallback": "createevenmorerecipes:drowned_vaults/end",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "createevenmorerecipes:trial/tide_chamber",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

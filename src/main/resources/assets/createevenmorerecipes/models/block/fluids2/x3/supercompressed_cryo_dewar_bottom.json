@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "createevenmorerecipes:block/supercompressed/blazesteel/framed_fluids2_x3_compressed_cryo_dewar_side",
+    "bottom": "createevenmorerecipes:block/supercompressed/blazesteel/framed_fluids2_x3_compressed_cryo_dewar_cap",
+    "side": "createevenmorerecipes:block/supercompressed/blazesteel/framed_fluids2_x3_compressed_cryo_dewar_side"
+  }
+}

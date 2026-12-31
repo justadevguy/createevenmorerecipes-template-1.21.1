@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:griddling",
+  "heat_requirement": "heated",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:raw_hot_dog"
+    },
+    {
+      "item": "createevenmorerecipes:raw_hot_dog"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:hot_dog",
+      "count": 2
+    }
+  ]
+}

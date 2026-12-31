@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.fluids.extractor;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlock;
 
 import net.minecraft.core.BlockPos;
@@ -36,6 +37,6 @@ public class SolventExtractorBlock extends WorkshopMachineBlock<SolventExtractor
 
     @Override
     public BlockEntityType<? extends SolventExtractorBlockEntity> getBlockEntityType() {
-        return isCompressed() ? SolventExtractors.COMPRESSED_EXTRACTOR.type().get() : SolventExtractors.EXTRACTOR.type().get();
+        return WorkshopMachines.typeOf(this, isCompressed() ? SolventExtractors.COMPRESSED_EXTRACTOR.type().get() : SolventExtractors.EXTRACTOR.type().get());
     }
 }

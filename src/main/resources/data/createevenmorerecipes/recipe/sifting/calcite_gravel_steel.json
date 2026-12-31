@@ -14,12 +14,20 @@
       "chance": 0.22
     },
     {
+      "id": "createevenmorerecipes:silver_coin",
+      "chance": 0.003
+    },
+    {
       "id": "create:zinc_nugget",
       "chance": 0.16
     },
     {
       "id": "create:copper_nugget",
       "chance": 0.06
+    },
+    {
+      "id": "createevenmorerecipes:gravel_tailings",
+      "chance": 0.2
     }
   ],
   "tag_results": [

@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:punching",
+  "processing_time": 40,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bronze_lock_washer",
+      "count": 18
+    }
+  ]
+}

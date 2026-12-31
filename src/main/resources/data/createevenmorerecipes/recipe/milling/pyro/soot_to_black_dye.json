@@ -1,0 +1,15 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:soot"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:black_dye",
+      "count": 2
+    }
+  ],
+  "processing_time": 50
+}

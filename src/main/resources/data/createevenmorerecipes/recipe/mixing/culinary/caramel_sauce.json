@@ -1,0 +1,23 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:caramel"
+    },
+    {
+      "item": "createevenmorerecipes:caramel"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:cream",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:caramel_sauce",
+      "amount": 500
+    }
+  ]
+}

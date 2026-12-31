@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "PGP",
+    " C "
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "M": {
+      "item": "createevenmorerecipes:heavy_mechanism"
+    },
+    "C": {
+      "item": "createevenmorerecipes:cast_iron_casing"
+    },
+    "G": {
+      "item": "create:factory_gauge"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:cast_iron_factory_gauge",
+    "count": 1
+  }
+}

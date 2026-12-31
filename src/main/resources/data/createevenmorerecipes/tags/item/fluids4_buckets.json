@@ -1,0 +1,21 @@
+{
+  "values": [
+    "createevenmorerecipes:liquid_argon_bucket",
+    "createevenmorerecipes:liquid_neon_bucket",
+    "createevenmorerecipes:liquid_krypton_bucket",
+    "createevenmorerecipes:liquid_xenon_bucket",
+    "createevenmorerecipes:methoxide_solution_bucket",
+    "createevenmorerecipes:oil_methoxide_mix_bucket",
+    "createevenmorerecipes:crude_biodiesel_bucket",
+    "createevenmorerecipes:crude_glycerin_bucket",
+    "createevenmorerecipes:stillage_bucket",
+    "createevenmorerecipes:lactic_acid_bucket",
+    "createevenmorerecipes:trichlorosilane_bucket",
+    "createevenmorerecipes:photoresist_bucket",
+    "createevenmorerecipes:developer_solution_bucket",
+    "createevenmorerecipes:buffered_oxide_etch_bucket",
+    "createevenmorerecipes:porcelain_slip_bucket",
+    "createevenmorerecipes:glaze_slip_bucket",
+    "createevenmorerecipes:mordant_bucket"
+  ]
+}

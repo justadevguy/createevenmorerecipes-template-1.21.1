@@ -1,0 +1,21 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:lye",
+      "amount": 100
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:distilled_water",
+      "amount": 900
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:developer_solution",
+      "amount": 1000
+    }
+  ]
+}

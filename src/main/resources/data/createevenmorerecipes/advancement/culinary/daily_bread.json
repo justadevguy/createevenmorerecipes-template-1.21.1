@@ -1,0 +1,79 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:baguette"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.daily_bread.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.daily_bread.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "baguette": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:baguette"
+          }
+        ]
+      }
+    },
+    "croissant": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:croissant"
+          }
+        ]
+      }
+    },
+    "pretzel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pretzel"
+          }
+        ]
+      }
+    },
+    "flatbread": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:flatbread"
+          }
+        ]
+      }
+    },
+    "cornbread": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cornbread"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "baguette",
+      "croissant",
+      "pretzel",
+      "flatbread",
+      "cornbread"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/brick_oven"
+}

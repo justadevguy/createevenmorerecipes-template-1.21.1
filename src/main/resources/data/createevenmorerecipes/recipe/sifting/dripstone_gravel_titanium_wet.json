@@ -1,0 +1,36 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dripstone_gravel"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:titanium_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:clay_ball",
+      "chance": 0.59
+    },
+    {
+      "id": "minecraft:pointed_dripstone",
+      "chance": 0.08
+    },
+    {
+      "id": "create:copper_nugget",
+      "count": 2,
+      "chance": 0.25
+    },
+    {
+      "id": "createevenmorerecipes:gravel_tailings",
+      "chance": 0.2
+    }
+  ],
+  "processing_time": 25
+}

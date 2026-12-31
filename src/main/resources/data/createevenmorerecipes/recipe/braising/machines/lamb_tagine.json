@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:braising",
+  "heat_requirement": "heated",
+  "processing_time": 320,
+  "ingredients": [
+    {
+      "item": "minecraft:mutton"
+    },
+    {
+      "item": "createevenmorerecipes:lemon"
+    },
+    {
+      "item": "createevenmorerecipes:olives"
+    },
+    {
+      "item": "createevenmorerecipes:turmeric_powder"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:lamb_tagine"
+    }
+  ]
+}

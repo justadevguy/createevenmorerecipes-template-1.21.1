@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HHH",
+    "HHH"
+  ],
+  "key": {
+    "H": {
+      "item": "createevenmorerecipes:hemp_cloth"
+    }
+  },
+  "result": {
+    "count": 3,
+    "id": "create:belt_connector"
+  }
+}

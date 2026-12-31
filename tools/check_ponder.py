@@ -63,7 +63,9 @@ def run(ctx):
 
     # 3. Parse addStoryBoard("<nbt>", ...) / addStoryBoard(id, "<nbt>", ...) and forComponents(...)
     referenced_nbts = set()
-    sb_re = re.compile(r'\.addStoryBoard\(\s*(?:[^,"()]+(?:\([^)]*\))?\s*,\s*)?"([a-z0-9_/]+)"')
+    named = set()  # every quoted path in Ponder code: a structure held in a constant is used too
+    # `add(helper, "<nbt>", ...)` is a scene class's own shorthand for it.
+    sb_re = re.compile(r'(?:\.addStoryBoard\(\s*(?:[^,"()]+(?:\([^)]*\))?\s*,\s*)?|\badd\(\s*helper\s*,\s*)"([a-z0-9_/]+)"')
     fc_re = re.compile(r'\.forComponents\(([^;]+?)\)\s*\.', re.S)
     id_call_re = re.compile(r'\b(?:id|loc|ResourceLocation\.fromNamespaceAndPath\([^,]+,)\(\s*"([a-z0-9_]+)"\s*\)')
     # Also match simple id("foo")
@@ -72,6 +74,7 @@ def run(ctx):
     for path, txt in sorted(ctx.java_files().items()):
         if "/ponder/" not in path or not path.endswith(".java"):
             continue
+        named.update(re.findall(r'"([a-z0-9_]+(?:/[a-z0-9_]+)+)"', txt))
         for m in sb_re.finditer(txt):
             nbt_name = m.group(1)
             referenced_nbts.add(nbt_name)
@@ -93,7 +96,7 @@ def run(ctx):
             p.relative_to(PONDER_ASSETS).with_suffix("").as_posix(): p
             for p in sorted(PONDER_ASSETS.rglob("*.nbt"))
         }
-        unused = sorted(set(on_disk) - referenced_nbts)
+        unused = sorted(set(on_disk) - referenced_nbts - named)
         if len(unused) > 10:
             ctx.warn("ponder-unused-nbt", "%d unused Ponder .nbt structure(s) (e.g. %s)"
                      % (len(unused), ", ".join(unused[:5])), file=on_disk[unused[0]], key="ponder-unused")

@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:baking",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:meringue_mix"
+    },
+    {
+      "item": "createevenmorerecipes:matcha_powder"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:matcha_macaron",
+      "count": 3
+    }
+  ]
+}

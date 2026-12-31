@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PBP",
+    "BIB",
+    "PBP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "B": {
+      "item": "minecraft:brick"
+    },
+    "I": {
+      "tag": "createevenmorerecipes:gated/ingots/steel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:insulated_casing",
+    "count": 4
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PZP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "Z": {
+      "item": "create:fluid_pipe"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:trunk_pipe"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:fluorosulfuric_acid_bucket"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids3.superacid.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids3.superacid.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fluorosulfuric_acid_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fluorosulfuric_acid_bucket"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fluorosulfuric_acid_bucket"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids3/titanium_chemical_reactor"
+}

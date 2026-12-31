@@ -1,6 +1,14 @@
 name: Build
 
-on: [push, pull_request]
+# Cloud sessions publish through pull requests: building every branch push as well would run each PR twice.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -31,5 +39,9 @@ jobs:
 
       # Static safety checks (standard library only; the Create jar is in the Gradle cache after the build,
       # so the mixin target checks run too). check_generated.py (reruns every generator) is local only.
+      # check_numbers imports the ore generators, which draw with Pillow; without it that check is skipped
+      - name: Install Pillow
+        run: pip install pillow==11.3.0
+
       - name: Safety checks
         run: python3 tools/check_all.py --fast --no-warn

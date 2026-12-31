@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/fodder_bale_slab"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/fodder_bale"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/fodder_bale_slab_top"
+    }
+  }
+}

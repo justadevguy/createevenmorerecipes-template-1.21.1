@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:network_gateway"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.network_bridge.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.network_bridge.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/parcel_service",
+  "criteria": {
+    "network_gateway": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:network_gateway"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "network_gateway"
+    ]
+  ]
+}

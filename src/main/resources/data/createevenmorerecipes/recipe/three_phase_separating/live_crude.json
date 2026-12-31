@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:three_phase_separating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:live_crude",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:crude_oil",
+      "amount": 850
+    },
+    {
+      "id": "createevenmorerecipes:petroleum_gas",
+      "amount": 200
+    },
+    {
+      "id": "createevenmorerecipes:produced_water",
+      "amount": 250
+    }
+  ]
+}

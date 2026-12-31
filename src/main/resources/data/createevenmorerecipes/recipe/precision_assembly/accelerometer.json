@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:precision_assembly",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:piezo_element"
+    },
+    {
+      "item": "createevenmorerecipes:governor_weight"
+    },
+    {
+      "item": "createevenmorerecipes:silicon_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:gold_wire"
+    },
+    {
+      "item": "createevenmorerecipes:gold_wire"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:accelerometer",
+      "count": 2
+    }
+  ]
+}

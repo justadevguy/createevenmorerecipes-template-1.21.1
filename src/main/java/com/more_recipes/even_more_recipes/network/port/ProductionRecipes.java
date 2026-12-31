@@ -5,11 +5,20 @@ import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.bulk_processing.BulkRecipeTypes;
+import com.more_recipes.even_more_recipes.industry3.frame.FrameControllerBlockEntity;
+import com.more_recipes.even_more_recipes.industry3.frame.FrameRecipe;
+import com.more_recipes.even_more_recipes.industry3.frame.Frames;
+import com.more_recipes.even_more_recipes.multiblocks.GrandMultiblockRecipe;
+import com.more_recipes.even_more_recipes.multiblocks.GrandMultiblocks;
+import com.more_recipes.even_more_recipes.multiblocks.HatchRole;
+import com.more_recipes.even_more_recipes.multiblocks.MultiblockControllerBlockEntity;
+import com.more_recipes.even_more_recipes.multiblocks.MultiblockHatchBlockEntity;
 import com.more_recipes.even_more_recipes.ore_processing.centrifuge.CentrifugeBlockEntity;
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveBlockEntity;
 import com.more_recipes.even_more_recipes.ore_processing.flotation.FlotationCellBlockEntity;
@@ -39,6 +48,7 @@ import net.minecraft.world.level.block.entity.BlastFurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.SmokerBlockEntity;
+import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
 /**
  * Which recipes the machine behind a Production Port can run. Create's machines (and ours, which subclass them)
@@ -53,7 +63,8 @@ public final class ProductionRecipes {
     public record Need(Ingredient ingredient, int count) {}
 
     /** A recipe that makes the port's target, with its item needs per craft and every item it can output. */
-    public record Candidate(ResourceLocation id, RecipeType<?> type, List<Need> needs, List<ItemStack> outputs) {
+    public record Candidate(ResourceLocation id, RecipeType<?> type, List<Need> needs, List<ItemStack> outputs,
+                            List<SizedFluidIngredient> fluidNeeds) {
 
         public boolean isOutput(ItemStack stack) {
             for (ItemStack output : outputs)
@@ -122,6 +133,41 @@ public final class ProductionRecipes {
             .toList();
     }
 
+    /**
+     * What a port can run at a block: the recipe types, a filter within them (Frame and Grand Multiblock recipes share
+     * one type and name their machine) and whether the block takes ingredients (a Grand output hatch only gives items).
+     */
+    public record Resolved(List<RecipeType<?>> types, Predicate<Recipe<?>> filter, boolean takesInput) {
+        public static final Resolved NONE = new Resolved(List.of(), r -> false, true);
+    }
+
+    /**
+     * {@link #typesFor} and, when {@code extended} (a Line Feeder), the framework machines too: a Frame controller
+     * (Industry III) runs its own {@code frame_processing} recipes, and a Grand Multiblock item hatch stands for its
+     * controller's {@code grand_multiblock} recipes (an output hatch only gives items). Industry IV machines are
+     * Workshop machines and need nothing extra.
+     */
+    public static Resolved resolve(Level level, BlockPos pos, boolean extended) {
+        if (extended) {
+            BlockEntity be = level.getBlockEntity(pos);
+            if (be instanceof FrameControllerBlockEntity frame) {
+                String machine = frame.machine().id();
+                return new Resolved(List.of(Frames.PROCESSING.getType()),
+                    r -> r instanceof FrameRecipe recipe && recipe.machine().equals(machine), true);
+            }
+            if (be instanceof MultiblockHatchBlockEntity hatch && hatch.role.acceptsItems()) {
+                MultiblockControllerBlockEntity controller = hatch.controller();
+                if (controller == null || !controller.isFormed())
+                    return Resolved.NONE;
+                String machine = controller.def().id;
+                return new Resolved(List.of(GrandMultiblocks.RECIPE_TYPE.getType()),
+                    r -> r instanceof GrandMultiblockRecipe recipe && recipe.machine().equals(machine),
+                    hatch.role == HatchRole.ITEM_INPUT);
+            }
+        }
+        return new Resolved(typesFor(level, pos), r -> true, true);
+    }
+
     /** The machine two blocks above a basin or depot (a Parallel machine's side lane resolves to its master). */
     @Nullable
     private static BlockEntity operator(Level level, BlockPos pos) {
@@ -131,18 +177,28 @@ public final class ProductionRecipes {
 
     /** Every recipe of {@code types} with {@code target} among its outputs, by type then id. */
     public static List<Candidate> candidates(Level level, List<RecipeType<?>> types, ItemStack target) {
+        return candidates(level, types, r -> true, target);
+    }
+
+    /** As above, keeping only the recipes {@code filter} accepts. */
+    public static List<Candidate> candidates(Level level, List<RecipeType<?>> types, Predicate<Recipe<?>> filter,
+                                             ItemStack target) {
         List<Candidate> result = new ArrayList<>();
         if (target.isEmpty())
             return result;
         for (RecipeType<?> type : types) {
             List<Candidate> ofType = new ArrayList<>();
             for (RecipeHolder<?> holder : allOf(level, type)) {
+                if (!filter.test(holder.value()))
+                    continue;
                 List<ItemStack> outputs = outputs(level, holder.value());
                 if (outputs.stream().noneMatch(o -> ItemStack.isSameItem(o, target)))
                     continue;
                 // No item ingredients (a Centrifuge recipe is fluid only) is fine: the port orders nothing and
                 // only packs the outputs.
-                ofType.add(new Candidate(holder.id(), type, needs(holder.value()), outputs));
+                List<SizedFluidIngredient> fluids = holder.value() instanceof ProcessingRecipe<?, ?> processing
+                    ? List.copyOf(processing.getFluidIngredients()) : List.of();
+                ofType.add(new Candidate(holder.id(), type, needs(holder.value()), outputs, fluids));
             }
             ofType.sort(Comparator.comparing(Candidate::id));
             result.addAll(ofType);

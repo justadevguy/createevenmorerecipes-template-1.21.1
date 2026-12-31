@@ -1,0 +1,17 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:naphthalene"
+    },
+    {
+      "item": "createevenmorerecipes:naphthalene"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:mothballs",
+      "count": 2
+    }
+  ]
+}

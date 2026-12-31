@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/archimedes_screw"
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/archimedes_screw"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/archimedes_screw",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/archimedes_screw",
+      "y": 90
+    }
+  }
+}

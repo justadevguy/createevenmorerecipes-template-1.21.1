@@ -1,0 +1,286 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "steel": "createevenmorerecipes:block/steel_variants/weathering_girder",
+    "sheet": "createevenmorerecipes:block/weathering_steel_sheet_block",
+    "particle": "createevenmorerecipes:block/steel_variants/weathering_girder"
+  },
+  "elements": [
+    {
+      "name": "foot",
+      "from": [
+        3,
+        0,
+        6
+      ],
+      "to": [
+        13,
+        2,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            14,
+            13,
+            16
+          ],
+          "texture": "#sheet"
+        },
+        "east": {
+          "uv": [
+            6,
+            14,
+            10,
+            16
+          ],
+          "texture": "#sheet"
+        },
+        "south": {
+          "uv": [
+            3,
+            14,
+            13,
+            16
+          ],
+          "texture": "#sheet"
+        },
+        "west": {
+          "uv": [
+            6,
+            14,
+            10,
+            16
+          ],
+          "texture": "#sheet"
+        },
+        "up": {
+          "uv": [
+            3,
+            6,
+            13,
+            10
+          ],
+          "texture": "#sheet"
+        },
+        "down": {
+          "uv": [
+            3,
+            6,
+            13,
+            10
+          ],
+          "texture": "#sheet"
+        }
+      }
+    },
+    {
+      "name": "lower",
+      "from": [
+        4,
+        2,
+        7
+      ],
+      "to": [
+        10,
+        8,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            8,
+            12,
+            14
+          ],
+          "texture": "#steel"
+        },
+        "east": {
+          "uv": [
+            7,
+            8,
+            9,
+            14
+          ],
+          "texture": "#steel"
+        },
+        "south": {
+          "uv": [
+            4,
+            8,
+            10,
+            14
+          ],
+          "texture": "#steel"
+        },
+        "west": {
+          "uv": [
+            7,
+            8,
+            9,
+            14
+          ],
+          "texture": "#steel"
+        },
+        "up": {
+          "uv": [
+            4,
+            7,
+            10,
+            9
+          ],
+          "texture": "#steel"
+        },
+        "down": {
+          "uv": [
+            4,
+            7,
+            10,
+            9
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "middle",
+      "from": [
+        6,
+        8,
+        7
+      ],
+      "to": [
+        12,
+        12,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4,
+            10,
+            8
+          ],
+          "texture": "#steel"
+        },
+        "east": {
+          "uv": [
+            7,
+            4,
+            9,
+            8
+          ],
+          "texture": "#steel"
+        },
+        "south": {
+          "uv": [
+            6,
+            4,
+            12,
+            8
+          ],
+          "texture": "#steel"
+        },
+        "west": {
+          "uv": [
+            7,
+            4,
+            9,
+            8
+          ],
+          "texture": "#steel"
+        },
+        "up": {
+          "uv": [
+            6,
+            7,
+            12,
+            9
+          ],
+          "texture": "#steel"
+        },
+        "down": {
+          "uv": [
+            6,
+            7,
+            12,
+            9
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "upper",
+      "from": [
+        5,
+        12,
+        7
+      ],
+      "to": [
+        9,
+        16,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0,
+            11,
+            4
+          ],
+          "texture": "#steel"
+        },
+        "east": {
+          "uv": [
+            7,
+            0,
+            9,
+            4
+          ],
+          "texture": "#steel"
+        },
+        "south": {
+          "uv": [
+            5,
+            0,
+            9,
+            4
+          ],
+          "texture": "#steel"
+        },
+        "west": {
+          "uv": [
+            7,
+            0,
+            9,
+            4
+          ],
+          "texture": "#steel"
+        },
+        "up": {
+          "uv": [
+            5,
+            7,
+            9,
+            9
+          ],
+          "texture": "#steel"
+        },
+        "down": {
+          "uv": [
+            5,
+            7,
+            9,
+            9
+          ],
+          "texture": "#steel"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R ",
+    "WCH",
+    " P "
+  ],
+  "key": {
+    "R": {
+      "item": "createevenmorerecipes:war_rotor"
+    },
+    "W": {
+      "item": "minecraft:chain"
+    },
+    "C": {
+      "item": "createevenmorerecipes:combustion_mechanism"
+    },
+    "H": {
+      "item": "minecraft:tripwire_hook"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:harpoon_winch"
+  }
+}

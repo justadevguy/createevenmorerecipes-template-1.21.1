@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TLT"
+  ],
+  "key": {
+    "T": {
+      "item": "createevenmorerecipes:hemp_twine"
+    },
+    "L": {
+      "item": "createevenmorerecipes:linen_cloth"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:bunting",
+    "count": 2
+  }
+}

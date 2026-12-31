@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "createevenmorerecipes:block/dye_vat_controller_front",
+    "side": "createevenmorerecipes:block/dye_vat_controller",
+    "top": "createevenmorerecipes:block/dye_vat_controller"
+  }
+}

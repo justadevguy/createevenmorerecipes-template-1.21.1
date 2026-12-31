@@ -1,0 +1,32 @@
+{
+  "type": "createevenmorerecipes:appraising",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:crusted_relic"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:old_coin",
+      "chance": 0.4
+    },
+    {
+      "id": "createevenmorerecipes:clay_idol",
+      "chance": 0.2
+    },
+    {
+      "id": "createevenmorerecipes:silver_coin",
+      "chance": 0.1
+    },
+    {
+      "id": "createevenmorerecipes:map_corner",
+      "chance": 0.2
+    }
+  ]
+}

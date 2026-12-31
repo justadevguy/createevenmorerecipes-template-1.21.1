@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:hygienic_mixing",
+  "ingredients": [
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:pasteurised_milk",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:khoa",
+      "count": 2
+    }
+  ],
+  "processing_time": 120
+}

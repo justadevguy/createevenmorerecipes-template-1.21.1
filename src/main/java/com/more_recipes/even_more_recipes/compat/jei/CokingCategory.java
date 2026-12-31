@@ -34,6 +34,7 @@ public class CokingCategory extends CreateRecipeCategory<CokingRecipe> {
             .addTypedRecipes(CokeOvens.COKING)
             .catalyst(CokeOvens.CONTROLLER.block()::get)
             .catalyst(CokeOvens.COMPRESSED_CONTROLLER.block()::get)
+            .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines4.COKE_OVEN_CONTROLLER.block()::get)
             .itemIcon(CokeOvens.CONTROLLER.block().get())
             .emptyBackground(200, 78)
             .build(WorkshopJEI.id("coking"), CokingCategory::new);

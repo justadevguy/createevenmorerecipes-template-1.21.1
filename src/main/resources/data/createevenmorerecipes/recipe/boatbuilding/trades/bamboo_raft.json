@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:boatbuilding",
+  "ingredients": [
+    {
+      "item": "minecraft:bamboo_planks"
+    },
+    {
+      "item": "minecraft:bamboo_planks"
+    },
+    {
+      "item": "minecraft:bamboo_planks"
+    },
+    {
+      "item": "minecraft:bamboo_planks"
+    },
+    {
+      "item": "createevenmorerecipes:tarred_rope"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:bamboo_raft"
+    }
+  ],
+  "processing_time": 100
+}

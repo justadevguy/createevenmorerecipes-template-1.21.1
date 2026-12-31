@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "SPS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:cryosteel_spikes"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/cryosteel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:compressed_cryosteel_spikes",
+    "count": 1
+  }
+}

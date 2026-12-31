@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:watchmaking",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:brass_gear"
+    },
+    {
+      "item": "createevenmorerecipes:brass_gear"
+    },
+    {
+      "item": "create:brass_nugget"
+    },
+    {
+      "item": "create:brass_nugget"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:watch_movement"
+    }
+  ],
+  "processing_time": 160
+}

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:molten_tallow_bucket"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.molten_tallow.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.molten_tallow.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "molten_tallow_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:molten_tallow_bucket"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "molten_tallow_bucket"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/linseed_oil"
+}

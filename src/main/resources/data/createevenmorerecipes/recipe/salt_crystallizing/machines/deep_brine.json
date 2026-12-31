@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:salt_crystallizing",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:deep_brine",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:epsom_salt",
+      "count": 2
+    },
+    {
+      "id": "createevenmorerecipes:halite_crystal",
+      "chance": 0.25
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:governor_weight"
+    },
+    {
+      "item": "createevenmorerecipes:governor_weight"
+    },
+    {
+      "item": "createevenmorerecipes:escapement"
+    },
+    {
+      "item": "createevenmorerecipes:ratchet"
+    },
+    {
+      "item": "create:brass_casing"
+    },
+    {
+      "tag": "c:plates/brass"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:governor_kit",
+    "count": 1
+  }
+}

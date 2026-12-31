@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "part=single": {
+      "model": "createevenmorerecipes:block/floating_roof_tank/single"
+    },
+    "part=bottom": {
+      "model": "createevenmorerecipes:block/floating_roof_tank/bottom"
+    },
+    "part=middle": {
+      "model": "createevenmorerecipes:block/floating_roof_tank/middle"
+    },
+    "part=top": {
+      "model": "createevenmorerecipes:block/floating_roof_tank/top"
+    }
+  }
+}

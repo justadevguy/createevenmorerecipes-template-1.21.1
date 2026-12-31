@@ -1,0 +1,2019 @@
+{
+ "legion_grenadier": {
+  "hash": "8ceee414bb09",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/legion_grenadier.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/legion_grenadier.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/legion_grenadier_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:legion_grenadier"
+   ],
+   [
+    "minecraft:entity_type/raiders",
+    "createevenmorerecipes:legion_grenadier"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.legion_grenadier",
+   "item.createevenmorerecipes.legion_grenadier_spawn_egg",
+   "createevenmorerecipes.info.item.legion_grenadier_spawn_egg"
+  ]
+ },
+ "legion_marksman": {
+  "hash": "a2904ccdbb35",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/legion_marksman.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/legion_marksman.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/legion_marksman_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:legion_marksman"
+   ],
+   [
+    "minecraft:entity_type/raiders",
+    "createevenmorerecipes:legion_marksman"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.legion_marksman",
+   "item.createevenmorerecipes.legion_marksman_spawn_egg",
+   "createevenmorerecipes.info.item.legion_marksman_spawn_egg"
+  ]
+ },
+ "legion_hookman": {
+  "hash": "c5aa90259c08",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/legion_hookman.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/legion_hookman.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/legion_hookman_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:legion_hookman"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.legion_hookman",
+   "item.createevenmorerecipes.legion_hookman_spawn_egg",
+   "createevenmorerecipes.info.item.legion_hookman_spawn_egg"
+  ]
+ },
+ "war_hound": {
+  "hash": "71bf7092c9ec",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/war_hound.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/war_hound.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/war_hound_spawn_egg.json"
+  ],
+  "tags": [],
+  "lang": [
+   "entity.createevenmorerecipes.war_hound",
+   "item.createevenmorerecipes.war_hound_spawn_egg",
+   "createevenmorerecipes.info.item.war_hound_spawn_egg"
+  ]
+ },
+ "standard_bearer": {
+  "hash": "93afe919ed36",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/standard_bearer.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/standard_bearer.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/standard_bearer_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:standard_bearer"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.standard_bearer",
+   "item.createevenmorerecipes.standard_bearer_spawn_egg",
+   "createevenmorerecipes.info.item.standard_bearer_spawn_egg"
+  ]
+ },
+ "sentry_turret": {
+  "hash": "4f76325665fe",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/sentry_turret.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/sentry_turret.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/sentry_turret_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:sentry_turret"
+   ],
+   [
+    "createevenmorerecipes:entity_type/war_machines",
+    "createevenmorerecipes:sentry_turret"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.sentry_turret",
+   "item.createevenmorerecipes.sentry_turret_spawn_egg",
+   "createevenmorerecipes.info.item.sentry_turret_spawn_egg"
+  ]
+ },
+ "siege_walker": {
+  "hash": "8bc1404936ab",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/siege_walker.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/siege_walker.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/siege_walker_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:siege_walker"
+   ],
+   [
+    "createevenmorerecipes:entity_type/war_machines",
+    "createevenmorerecipes:siege_walker"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.siege_walker",
+   "item.createevenmorerecipes.siege_walker_spawn_egg",
+   "createevenmorerecipes.info.item.siege_walker_spawn_egg"
+  ]
+ },
+ "legion_warlord": {
+  "hash": "130bd19f7885",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/legion_warlord.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/legion_warlord.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/legion_warlord_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:legion_warlord"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.legion_warlord",
+   "item.createevenmorerecipes.legion_warlord_spawn_egg",
+   "createevenmorerecipes.info.item.legion_warlord_spawn_egg"
+  ]
+ },
+ "copper_sentry": {
+  "hash": "fe23c01ba9d3",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/copper_sentry.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/copper_sentry_shield.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/copper_sentry.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/copper_sentry_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:copper_sentry"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.copper_sentry",
+   "item.createevenmorerecipes.copper_sentry_spawn_egg",
+   "createevenmorerecipes.info.item.copper_sentry_spawn_egg"
+  ]
+ },
+ "rust_crawler": {
+  "hash": "71e4ab3fc5e8",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/rust_crawler.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/rust_crawler.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rust_crawler_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/arthropod",
+    "createevenmorerecipes:rust_crawler"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.rust_crawler",
+   "item.createevenmorerecipes.rust_crawler_spawn_egg",
+   "createevenmorerecipes.info.item.rust_crawler_spawn_egg"
+  ]
+ },
+ "gale_shade": {
+  "hash": "19d7326ae849",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/gale_shade.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/gale_shade.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/gale_shade_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/skeletons",
+    "createevenmorerecipes:gale_shade"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.gale_shade",
+   "item.createevenmorerecipes.gale_shade_spawn_egg",
+   "createevenmorerecipes.info.item.gale_shade_spawn_egg"
+  ]
+ },
+ "overseer": {
+  "hash": "8c0b09334380",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/overseer.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/overseer.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/overseer_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:overseer"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.overseer",
+   "item.createevenmorerecipes.overseer_spawn_egg",
+   "createevenmorerecipes.info.item.overseer_spawn_egg"
+  ]
+ },
+ "rime_husk": {
+  "hash": "6195577f3b7c",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/rime_husk.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/rime_husk.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rime_husk_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/zombies",
+    "createevenmorerecipes:rime_husk"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.rime_husk",
+   "item.createevenmorerecipes.rime_husk_spawn_egg",
+   "createevenmorerecipes.info.item.rime_husk_spawn_egg"
+  ]
+ },
+ "icebound_sentry": {
+  "hash": "753acf079906",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/icebound_sentry.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/icebound_sentry_shield.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/icebound_sentry.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/icebound_sentry_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:icebound_sentry"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.icebound_sentry",
+   "item.createevenmorerecipes.icebound_sentry_spawn_egg",
+   "createevenmorerecipes.info.item.icebound_sentry_spawn_egg"
+  ]
+ },
+ "frost_weaver": {
+  "hash": "a23123e3092c",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/frost_weaver.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/frost_weaver.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/frost_weaver_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/arthropod",
+    "createevenmorerecipes:frost_weaver"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.frost_weaver",
+   "item.createevenmorerecipes.frost_weaver_spawn_egg",
+   "createevenmorerecipes.info.item.frost_weaver_spawn_egg"
+  ]
+ },
+ "sleet_breeze": {
+  "hash": "d8974afe09ab",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/sleet_breeze.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/sleet_breeze.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/sleet_breeze_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/deflects_projectiles",
+    "createevenmorerecipes:sleet_breeze"
+   ],
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:sleet_breeze"
+   ],
+   [
+    "minecraft:entity_type/no_anger_from_wind_charge",
+    "createevenmorerecipes:sleet_breeze"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.sleet_breeze",
+   "item.createevenmorerecipes.sleet_breeze_spawn_egg",
+   "createevenmorerecipes.info.item.sleet_breeze_spawn_egg"
+  ]
+ },
+ "rimewarden": {
+  "hash": "1e6058b8dd42",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/rimewarden.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/rimewarden.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rimewarden_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:rimewarden"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.rimewarden",
+   "item.createevenmorerecipes.rimewarden_spawn_egg",
+   "createevenmorerecipes.info.item.rimewarden_spawn_egg"
+  ]
+ },
+ "hoarfrost_engine": {
+  "hash": "55d294f5f2d2",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/hoarfrost_engine.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/hoarfrost_engine.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/hoarfrost_engine_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:hoarfrost_engine"
+   ],
+   [
+    "createevenmorerecipes:entity_type/war_machines",
+    "createevenmorerecipes:hoarfrost_engine"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.hoarfrost_engine",
+   "item.createevenmorerecipes.hoarfrost_engine_spawn_egg",
+   "createevenmorerecipes.info.item.hoarfrost_engine_spawn_egg"
+  ]
+ },
+ "hex_acolyte": {
+  "hash": "5e1bfa503508",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/hex_acolyte.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/hex_acolyte.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/hex_acolyte_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:hex_acolyte"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.hex_acolyte",
+   "item.createevenmorerecipes.hex_acolyte_spawn_egg",
+   "createevenmorerecipes.info.item.hex_acolyte_spawn_egg"
+  ]
+ },
+ "dug_up_soldier": {
+  "hash": "8e964714f127",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dug_up_soldier.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/dug_up_soldier.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dug_up_soldier_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/skeletons",
+    "createevenmorerecipes:dug_up_soldier"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.dug_up_soldier",
+   "item.createevenmorerecipes.dug_up_soldier_spawn_egg",
+   "createevenmorerecipes.info.item.dug_up_soldier_spawn_egg"
+  ]
+ },
+ "bone_binder": {
+  "hash": "a3635c67f89a",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/bone_binder.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/bone_binder.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/bone_binder_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:bone_binder"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.bone_binder",
+   "item.createevenmorerecipes.bone_binder_spawn_egg",
+   "createevenmorerecipes.info.item.bone_binder_spawn_egg"
+  ]
+ },
+ "lantern_keeper": {
+  "hash": "fb8c6957b00b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/lantern_keeper.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/lantern_keeper.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/lantern_keeper_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:lantern_keeper"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.lantern_keeper",
+   "item.createevenmorerecipes.lantern_keeper_spawn_egg",
+   "createevenmorerecipes.info.item.lantern_keeper_spawn_egg"
+  ]
+ },
+ "relic_delver": {
+  "hash": "24de5d47eb88",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/relic_delver.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/relic_delver.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/relic_delver_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:relic_delver"
+   ],
+   [
+    "minecraft:entity_type/raiders",
+    "createevenmorerecipes:relic_delver"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.relic_delver",
+   "item.createevenmorerecipes.relic_delver_spawn_egg",
+   "createevenmorerecipes.info.item.relic_delver_spawn_egg"
+  ]
+ },
+ "mirror_illusionist": {
+  "hash": "ba867ad76eff",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/mirror_illusionist.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/mirror_illusionist.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/mirror_illusionist_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:mirror_illusionist"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.mirror_illusionist",
+   "item.createevenmorerecipes.mirror_illusionist_spawn_egg",
+   "createevenmorerecipes.info.item.mirror_illusionist_spawn_egg"
+  ]
+ },
+ "court_guard": {
+  "hash": "061eac232c6b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/court_guard.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/court_guard_shield.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/court_guard.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/court_guard_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:court_guard"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.court_guard",
+   "item.createevenmorerecipes.court_guard_spawn_egg",
+   "createevenmorerecipes.info.item.court_guard_spawn_egg"
+  ]
+ },
+ "relic_beast": {
+  "hash": "9fef6993a7a0",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/relic_beast.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/relic_beast.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/relic_beast_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/raiders",
+    "createevenmorerecipes:relic_beast"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.relic_beast",
+   "item.createevenmorerecipes.relic_beast_spawn_egg",
+   "createevenmorerecipes.info.item.relic_beast_spawn_egg"
+  ]
+ },
+ "court_magister": {
+  "hash": "5951683e241f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/court_magister.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/court_magister.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/court_magister_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:court_magister"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.court_magister",
+   "item.createevenmorerecipes.court_magister_spawn_egg",
+   "createevenmorerecipes.info.item.court_magister_spawn_egg",
+   "createevenmorerecipes.phase.court_magister.0",
+   "createevenmorerecipes.phase.court_magister.1"
+  ]
+ },
+ "burrower": {
+  "hash": "59762d2de17b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/burrower.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/burrower.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/burrower_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/arthropod",
+    "createevenmorerecipes:burrower"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.burrower",
+   "item.createevenmorerecipes.burrower_spawn_egg",
+   "createevenmorerecipes.info.item.burrower_spawn_egg"
+  ]
+ },
+ "flame_strider": {
+  "hash": "666410f993bc",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/flame_strider.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/flame_strider.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/flame_strider_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:flame_strider"
+   ],
+   [
+    "createevenmorerecipes:entity_type/war_machines",
+    "createevenmorerecipes:flame_strider"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.flame_strider",
+   "item.createevenmorerecipes.flame_strider_spawn_egg",
+   "createevenmorerecipes.info.item.flame_strider_spawn_egg"
+  ]
+ },
+ "aegis_drone": {
+  "hash": "5c04aec3c119",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/aegis_drone.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/aegis_drone.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/aegis_drone_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:aegis_drone"
+   ],
+   [
+    "createevenmorerecipes:entity_type/war_machines",
+    "createevenmorerecipes:aegis_drone"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.aegis_drone",
+   "item.createevenmorerecipes.aegis_drone_spawn_egg",
+   "createevenmorerecipes.info.item.aegis_drone_spawn_egg"
+  ]
+ },
+ "repair_drone": {
+  "hash": "23631ee58aca",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/repair_drone.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/repair_drone.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/repair_drone_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:repair_drone"
+   ],
+   [
+    "createevenmorerecipes:entity_type/war_machines",
+    "createevenmorerecipes:repair_drone"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.repair_drone",
+   "item.createevenmorerecipes.repair_drone_spawn_egg",
+   "createevenmorerecipes.info.item.repair_drone_spawn_egg"
+  ]
+ },
+ "mine_layer": {
+  "hash": "2025d3b84c21",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/mine_layer.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/mine_layer.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/mine_layer_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:mine_layer"
+   ],
+   [
+    "createevenmorerecipes:entity_type/war_machines",
+    "createevenmorerecipes:mine_layer"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.mine_layer",
+   "item.createevenmorerecipes.mine_layer_spawn_egg",
+   "createevenmorerecipes.info.item.mine_layer_spawn_egg"
+  ]
+ },
+ "colossus": {
+  "hash": "5dc3b8fe3696",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/colossus.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/colossus.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/colossus_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:colossus"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.colossus",
+   "item.createevenmorerecipes.colossus_spawn_egg",
+   "createevenmorerecipes.info.item.colossus_spawn_egg"
+  ]
+ },
+ "court_herald": {
+  "hash": "8135f6cc990f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/court_herald.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/court_herald.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/court_herald_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:court_herald"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.court_herald",
+   "item.createevenmorerecipes.court_herald_spawn_egg",
+   "createevenmorerecipes.info.item.court_herald_spawn_egg",
+   "createevenmorerecipes.phase.court_herald.0"
+  ]
+ },
+ "arch_evoker": {
+  "hash": "1212c4eadaac",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/arch_evoker.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/arch_evoker.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/arch_evoker_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:arch_evoker"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.arch_evoker",
+   "item.createevenmorerecipes.arch_evoker_spawn_egg",
+   "createevenmorerecipes.info.item.arch_evoker_spawn_egg",
+   "createevenmorerecipes.phase.arch_evoker.0",
+   "createevenmorerecipes.phase.arch_evoker.1"
+  ]
+ },
+ "dread_stalker": {
+  "hash": "cf2e4601f4c6",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_stalker.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_stalker.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_stalker_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/zombies",
+    "createevenmorerecipes:dread_stalker"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.dread_stalker",
+   "item.createevenmorerecipes.dread_stalker_spawn_egg",
+   "createevenmorerecipes.info.item.dread_stalker_spawn_egg"
+  ]
+ },
+ "dread_arbalist": {
+  "hash": "2d7de8b116ec",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_arbalist.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_arbalist.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_arbalist_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:dread_arbalist"
+   ],
+   [
+    "minecraft:entity_type/raiders",
+    "createevenmorerecipes:dread_arbalist"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.dread_arbalist",
+   "item.createevenmorerecipes.dread_arbalist_spawn_egg",
+   "createevenmorerecipes.info.item.dread_arbalist_spawn_egg"
+  ]
+ },
+ "dread_brute": {
+  "hash": "1f16381b12ab",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_brute.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_brute.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_brute_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:dread_brute"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.dread_brute",
+   "item.createevenmorerecipes.dread_brute_spawn_egg",
+   "createevenmorerecipes.info.item.dread_brute_spawn_egg"
+  ]
+ },
+ "warband_skirmisher": {
+  "hash": "2e280fb5d4b0",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/warband_skirmisher.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/warband_skirmisher.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warband_skirmisher_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:warband_skirmisher"
+   ],
+   [
+    "minecraft:entity_type/raiders",
+    "createevenmorerecipes:warband_skirmisher"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.warband_skirmisher",
+   "item.createevenmorerecipes.warband_skirmisher_spawn_egg",
+   "createevenmorerecipes.info.item.warband_skirmisher_spawn_egg"
+  ]
+ },
+ "warband_shield_bearer": {
+  "hash": "eda19c92855d",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/warband_shield_bearer.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/warband_shield_bearer_shield.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/warband_shield_bearer.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warband_shield_bearer_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:warband_shield_bearer"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.warband_shield_bearer",
+   "item.createevenmorerecipes.warband_shield_bearer_spawn_egg",
+   "createevenmorerecipes.info.item.warband_shield_bearer_spawn_egg"
+  ]
+ },
+ "warband_brute": {
+  "hash": "4c1f5d8d89ff",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/warband_brute.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/warband_brute.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warband_brute_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:warband_brute"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.warband_brute",
+   "item.createevenmorerecipes.warband_brute_spawn_egg",
+   "createevenmorerecipes.info.item.warband_brute_spawn_egg"
+  ]
+ },
+ "war_drummer": {
+  "hash": "a60224e35a96",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/war_drummer.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/war_drummer.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/war_drummer_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:war_drummer"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.war_drummer",
+   "item.createevenmorerecipes.war_drummer_spawn_egg",
+   "createevenmorerecipes.info.item.war_drummer_spawn_egg"
+  ]
+ },
+ "warband_houndmaster": {
+  "hash": "c259eb079eca",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/warband_houndmaster.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/warband_houndmaster.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warband_houndmaster_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:warband_houndmaster"
+   ],
+   [
+    "minecraft:entity_type/raiders",
+    "createevenmorerecipes:warband_houndmaster"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.warband_houndmaster",
+   "item.createevenmorerecipes.warband_houndmaster_spawn_egg",
+   "createevenmorerecipes.info.item.warband_houndmaster_spawn_egg"
+  ]
+ },
+ "warband_hound": {
+  "hash": "db4e33ecab7f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/warband_hound.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/warband_hound.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warband_hound_spawn_egg.json"
+  ],
+  "tags": [],
+  "lang": [
+   "entity.createevenmorerecipes.warband_hound",
+   "item.createevenmorerecipes.warband_hound_spawn_egg",
+   "createevenmorerecipes.info.item.warband_hound_spawn_egg"
+  ]
+ },
+ "chain_warden": {
+  "hash": "d86755118263",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/chain_warden.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/chain_warden.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/chain_warden_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:chain_warden"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.chain_warden",
+   "item.createevenmorerecipes.chain_warden_spawn_egg",
+   "createevenmorerecipes.info.item.chain_warden_spawn_egg",
+   "createevenmorerecipes.phase.chain_warden.0"
+  ]
+ },
+ "dread_sovereign": {
+  "hash": "3d79f56efea4",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_sovereign.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_sovereign.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_sovereign_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:dread_sovereign"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.dread_sovereign",
+   "item.createevenmorerecipes.dread_sovereign_spawn_egg",
+   "createevenmorerecipes.info.item.dread_sovereign_spawn_egg",
+   "createevenmorerecipes.phase.dread_sovereign.0",
+   "createevenmorerecipes.phase.dread_sovereign.1",
+   "createevenmorerecipes.body.dread_sovereign.0",
+   "createevenmorerecipes.body.dread_sovereign.1"
+  ]
+ },
+ "legion_tunneler": {
+  "hash": "71cbb33312a0",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/legion_tunneler.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/legion_tunneler.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/legion_tunneler_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:legion_tunneler"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.legion_tunneler",
+   "item.createevenmorerecipes.legion_tunneler_spawn_egg",
+   "createevenmorerecipes.info.item.legion_tunneler_spawn_egg"
+  ]
+ },
+ "legion_gas_trooper": {
+  "hash": "dc290e883c96",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/legion_gas_trooper.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/legion_gas_trooper.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/legion_gas_trooper_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:legion_gas_trooper"
+   ],
+   [
+    "minecraft:entity_type/raiders",
+    "createevenmorerecipes:legion_gas_trooper"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.legion_gas_trooper",
+   "item.createevenmorerecipes.legion_gas_trooper_spawn_egg",
+   "createevenmorerecipes.info.item.legion_gas_trooper_spawn_egg"
+  ]
+ },
+ "legion_powder_sapper": {
+  "hash": "0920dbb4929f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/legion_powder_sapper.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/legion_powder_sapper.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/legion_powder_sapper_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:legion_powder_sapper"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.legion_powder_sapper",
+   "item.createevenmorerecipes.legion_powder_sapper_spawn_egg",
+   "createevenmorerecipes.info.item.legion_powder_sapper_spawn_egg"
+  ]
+ },
+ "legion_lurker": {
+  "hash": "a86a4c09f24a",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/legion_lurker.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/legion_lurker.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/legion_lurker_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/zombies",
+    "createevenmorerecipes:legion_lurker"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.legion_lurker",
+   "item.createevenmorerecipes.legion_lurker_spawn_egg",
+   "createevenmorerecipes.info.item.legion_lurker_spawn_egg"
+  ]
+ },
+ "drill_crawler": {
+  "hash": "9eae8974b601",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/drill_crawler.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/drill_crawler.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/drill_crawler_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:drill_crawler"
+   ],
+   [
+    "createevenmorerecipes:entity_type/war_machines",
+    "createevenmorerecipes:drill_crawler"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.drill_crawler",
+   "item.createevenmorerecipes.drill_crawler_spawn_egg",
+   "createevenmorerecipes.info.item.drill_crawler_spawn_egg",
+   "createevenmorerecipes.body.drill_crawler.0",
+   "createevenmorerecipes.body.drill_crawler.1"
+  ]
+ },
+ "legion_foreman": {
+  "hash": "9d82eca19901",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/legion_foreman.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/legion_foreman.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/legion_foreman_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:legion_foreman"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.legion_foreman",
+   "item.createevenmorerecipes.legion_foreman_spawn_egg",
+   "createevenmorerecipes.info.item.legion_foreman_spawn_egg"
+  ]
+ },
+ "brine_husk": {
+  "hash": "2dda7b150eee",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/brine_husk.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/brine_husk.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/brine_husk_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/zombies",
+    "createevenmorerecipes:brine_husk"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.brine_husk",
+   "item.createevenmorerecipes.brine_husk_spawn_egg",
+   "createevenmorerecipes.info.item.brine_husk_spawn_egg"
+  ]
+ },
+ "sluice_sentry": {
+  "hash": "2a8e8798e4aa",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/sluice_sentry.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/sluice_sentry_shield.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/sluice_sentry.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/sluice_sentry_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:sluice_sentry"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.sluice_sentry",
+   "item.createevenmorerecipes.sluice_sentry_spawn_egg",
+   "createevenmorerecipes.info.item.sluice_sentry_spawn_egg"
+  ]
+ },
+ "kelp_weaver": {
+  "hash": "33a6a6440ddd",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/kelp_weaver.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/kelp_weaver.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/kelp_weaver_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/arthropod",
+    "createevenmorerecipes:kelp_weaver"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.kelp_weaver",
+   "item.createevenmorerecipes.kelp_weaver_spawn_egg",
+   "createevenmorerecipes.info.item.kelp_weaver_spawn_egg"
+  ]
+ },
+ "riptide_breeze": {
+  "hash": "17988a8c252d",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/riptide_breeze.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/riptide_breeze.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/riptide_breeze_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/deflects_projectiles",
+    "createevenmorerecipes:riptide_breeze"
+   ],
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:riptide_breeze"
+   ],
+   [
+    "minecraft:entity_type/no_anger_from_wind_charge",
+    "createevenmorerecipes:riptide_breeze"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.riptide_breeze",
+   "item.createevenmorerecipes.riptide_breeze_spawn_egg",
+   "createevenmorerecipes.info.item.riptide_breeze_spawn_egg"
+  ]
+ },
+ "drowned_harbourmaster": {
+  "hash": "a8d32c95e164",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/drowned_harbourmaster.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/drowned_harbourmaster.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/drowned_harbourmaster_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:drowned_harbourmaster"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.drowned_harbourmaster",
+   "item.createevenmorerecipes.drowned_harbourmaster_spawn_egg",
+   "createevenmorerecipes.info.item.drowned_harbourmaster_spawn_egg",
+   "createevenmorerecipes.phase.drowned_harbourmaster.0",
+   "createevenmorerecipes.phase.drowned_harbourmaster.1",
+   "createevenmorerecipes.body.drowned_harbourmaster.0",
+   "createevenmorerecipes.body.drowned_harbourmaster.1"
+  ]
+ },
+ "clockwork_leviathan": {
+  "hash": "e59328f75301",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/clockwork_leviathan.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/clockwork_leviathan.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/clockwork_leviathan_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:clockwork_leviathan"
+   ],
+   [
+    "createevenmorerecipes:entity_type/war_machines",
+    "createevenmorerecipes:clockwork_leviathan"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.clockwork_leviathan",
+   "item.createevenmorerecipes.clockwork_leviathan_spawn_egg",
+   "createevenmorerecipes.info.item.clockwork_leviathan_spawn_egg",
+   "createevenmorerecipes.phase.clockwork_leviathan.0",
+   "createevenmorerecipes.phase.clockwork_leviathan.1",
+   "createevenmorerecipes.body.clockwork_leviathan.0",
+   "createevenmorerecipes.body.clockwork_leviathan.1",
+   "createevenmorerecipes.body.clockwork_leviathan.2"
+  ]
+ },
+ "warband_captain": {
+  "hash": "edaa27139583",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/warband_captain.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/warband_captain.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warband_captain_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:warband_captain"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.warband_captain",
+   "item.createevenmorerecipes.warband_captain_spawn_egg",
+   "createevenmorerecipes.info.item.warband_captain_spawn_egg"
+  ]
+ },
+ "borer": {
+  "hash": "c39eca218289",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/borer.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/borer.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/borer_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:borer"
+   ],
+   [
+    "createevenmorerecipes:entity_type/war_machines",
+    "createevenmorerecipes:borer"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.borer",
+   "item.createevenmorerecipes.borer_spawn_egg",
+   "createevenmorerecipes.info.item.borer_spawn_egg",
+   "createevenmorerecipes.phase.borer.0",
+   "createevenmorerecipes.phase.borer.1",
+   "createevenmorerecipes.body.borer.0",
+   "createevenmorerecipes.body.borer.1",
+   "createevenmorerecipes.body.borer.2",
+   "createevenmorerecipes.body.borer.3",
+   "createevenmorerecipes.body.borer.4"
+  ]
+ },
+ "dread_warlord": {
+  "hash": "bdac8ec00b44",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_warlord.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_warlord.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_warlord_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:dread_warlord"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.dread_warlord",
+   "item.createevenmorerecipes.dread_warlord_spawn_egg",
+   "createevenmorerecipes.info.item.dread_warlord_spawn_egg"
+  ]
+ },
+ "dread_rimewarden": {
+  "hash": "37ca5453bf78",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_rimewarden.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_rimewarden.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_rimewarden_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:dread_rimewarden"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.dread_rimewarden",
+   "item.createevenmorerecipes.dread_rimewarden_spawn_egg",
+   "createevenmorerecipes.info.item.dread_rimewarden_spawn_egg"
+  ]
+ },
+ "dread_archevoker": {
+  "hash": "6d456f236545",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_archevoker.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_archevoker.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_archevoker_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:dread_archevoker"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.dread_archevoker",
+   "item.createevenmorerecipes.dread_archevoker_spawn_egg",
+   "createevenmorerecipes.info.item.dread_archevoker_spawn_egg"
+  ]
+ },
+ "ascended_guardian": {
+  "hash": "8e935c073b0a",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/ascended_guardian.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/ascended_guardian.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/ascended_guardian_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/skeletons",
+    "createevenmorerecipes:ascended_guardian"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.ascended_guardian",
+   "item.createevenmorerecipes.ascended_guardian_spawn_egg",
+   "createevenmorerecipes.info.item.ascended_guardian_spawn_egg"
+  ]
+ },
+ "siege_ram": {
+  "hash": "020272c0f920",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/siege_ram.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/siege_ram.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/siege_ram_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:siege_ram"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.siege_ram",
+   "item.createevenmorerecipes.siege_ram_spawn_egg",
+   "createevenmorerecipes.info.item.siege_ram_spawn_egg",
+   "createevenmorerecipes.body.siege_ram.0",
+   "createevenmorerecipes.body.siege_ram.1"
+  ]
+ },
+ "field_catapult": {
+  "hash": "fbe13117b82c",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/field_catapult.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/field_catapult.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/field_catapult_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:field_catapult"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.field_catapult",
+   "item.createevenmorerecipes.field_catapult_spawn_egg",
+   "createevenmorerecipes.info.item.field_catapult_spawn_egg",
+   "createevenmorerecipes.body.field_catapult.0"
+  ]
+ },
+ "warband_warlord": {
+  "hash": "89b387ca8b9f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/warband_warlord.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/warband_warlord.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warband_warlord_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:warband_warlord"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.warband_warlord",
+   "item.createevenmorerecipes.warband_warlord_spawn_egg",
+   "createevenmorerecipes.info.item.warband_warlord_spawn_egg",
+   "createevenmorerecipes.phase.warband_warlord.0",
+   "createevenmorerecipes.phase.warband_warlord.1",
+   "createevenmorerecipes.body.warband_warlord.0",
+   "createevenmorerecipes.body.warband_warlord.1"
+  ]
+ },
+ "dread_sapper": {
+  "hash": "f181bca8f84a",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_sapper.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_sapper.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_sapper_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/zombies",
+    "createevenmorerecipes:dread_sapper"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.dread_sapper",
+   "item.createevenmorerecipes.dread_sapper_spawn_egg",
+   "createevenmorerecipes.info.item.dread_sapper_spawn_egg"
+  ]
+ },
+ "dread_howler": {
+  "hash": "f050a6afd585",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_howler.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_howler.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_howler_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/zombies",
+    "createevenmorerecipes:dread_howler"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.dread_howler",
+   "item.createevenmorerecipes.dread_howler_spawn_egg",
+   "createevenmorerecipes.info.item.dread_howler_spawn_egg"
+  ]
+ },
+ "dread_priest": {
+  "hash": "69b40de9ee06",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_priest.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_priest.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_priest_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:dread_priest"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.dread_priest",
+   "item.createevenmorerecipes.dread_priest_spawn_egg",
+   "createevenmorerecipes.info.item.dread_priest_spawn_egg"
+  ]
+ },
+ "dread_hound": {
+  "hash": "d18708d0cc20",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_hound.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_hound.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_hound_spawn_egg.json"
+  ],
+  "tags": [],
+  "lang": [
+   "entity.createevenmorerecipes.dread_hound",
+   "item.createevenmorerecipes.dread_hound_spawn_egg",
+   "createevenmorerecipes.info.item.dread_hound_spawn_egg"
+  ]
+ },
+ "dread_rift_marshal": {
+  "hash": "f3095f6949ce",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_rift_marshal.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_rift_marshal.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_rift_marshal_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:dread_rift_marshal"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.dread_rift_marshal",
+   "item.createevenmorerecipes.dread_rift_marshal_spawn_egg",
+   "createevenmorerecipes.info.item.dread_rift_marshal_spawn_egg",
+   "createevenmorerecipes.phase.dread_rift_marshal.0",
+   "createevenmorerecipes.phase.dread_rift_marshal.1"
+  ]
+ },
+ "dread_tear_caller": {
+  "hash": "b2d6bfe85d61",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_tear_caller.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_tear_caller.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_tear_caller_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:dread_tear_caller"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.dread_tear_caller",
+   "item.createevenmorerecipes.dread_tear_caller_spawn_egg",
+   "createevenmorerecipes.info.item.dread_tear_caller_spawn_egg",
+   "createevenmorerecipes.phase.dread_tear_caller.0",
+   "createevenmorerecipes.phase.dread_tear_caller.1"
+  ]
+ },
+ "dread_siege_brute": {
+  "hash": "a0ec37c42340",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_siege_brute.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_siege_brute.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_siege_brute_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/raiders",
+    "createevenmorerecipes:dread_siege_brute"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.dread_siege_brute",
+   "item.createevenmorerecipes.dread_siege_brute_spawn_egg",
+   "createevenmorerecipes.info.item.dread_siege_brute_spawn_egg",
+   "createevenmorerecipes.phase.dread_siege_brute.0",
+   "createevenmorerecipes.phase.dread_siege_brute.1"
+  ]
+ },
+ "warband_sergeant": {
+  "hash": "d8c576c3dcb8",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/warband_sergeant.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/warband_sergeant.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warband_sergeant_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:warband_sergeant"
+   ],
+   [
+    "minecraft:entity_type/raiders",
+    "createevenmorerecipes:warband_sergeant"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.warband_sergeant",
+   "item.createevenmorerecipes.warband_sergeant_spawn_egg",
+   "createevenmorerecipes.info.item.warband_sergeant_spawn_egg"
+  ]
+ },
+ "warband_torchbearer": {
+  "hash": "fdbd205a193f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/warband_torchbearer.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/warband_torchbearer.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warband_torchbearer_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:warband_torchbearer"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.warband_torchbearer",
+   "item.createevenmorerecipes.warband_torchbearer_spawn_egg",
+   "createevenmorerecipes.info.item.warband_torchbearer_spawn_egg"
+  ]
+ },
+ "cinder_husk": {
+  "hash": "5abd4f7b4128",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/cinder_husk.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/cinder_husk.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/cinder_husk_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/zombies",
+    "createevenmorerecipes:cinder_husk"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.cinder_husk",
+   "item.createevenmorerecipes.cinder_husk_spawn_egg",
+   "createevenmorerecipes.info.item.cinder_husk_spawn_egg"
+  ]
+ },
+ "forge_sentry": {
+  "hash": "6d0f1504754c",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/forge_sentry.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/forge_sentry_shield.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/forge_sentry.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/forge_sentry_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:forge_sentry"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.forge_sentry",
+   "item.createevenmorerecipes.forge_sentry_spawn_egg",
+   "createevenmorerecipes.info.item.forge_sentry_spawn_egg"
+  ]
+ },
+ "soot_weaver": {
+  "hash": "00c07fe4c3c8",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/soot_weaver.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/soot_weaver.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/soot_weaver_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/arthropod",
+    "createevenmorerecipes:soot_weaver"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.soot_weaver",
+   "item.createevenmorerecipes.soot_weaver_spawn_egg",
+   "createevenmorerecipes.info.item.soot_weaver_spawn_egg"
+  ]
+ },
+ "ember_breeze": {
+  "hash": "56f7387a0593",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/ember_breeze.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/ember_breeze.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/ember_breeze_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/deflects_projectiles",
+    "createevenmorerecipes:ember_breeze"
+   ],
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:ember_breeze"
+   ],
+   [
+    "minecraft:entity_type/no_anger_from_wind_charge",
+    "createevenmorerecipes:ember_breeze"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.ember_breeze",
+   "item.createevenmorerecipes.ember_breeze_spawn_egg",
+   "createevenmorerecipes.info.item.ember_breeze_spawn_egg"
+  ]
+ },
+ "forgemaster": {
+  "hash": "1c756ca9974d",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/forgemaster.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/forgemaster.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/forgemaster_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:forgemaster"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.forgemaster",
+   "item.createevenmorerecipes.forgemaster_spawn_egg",
+   "createevenmorerecipes.info.item.forgemaster_spawn_egg",
+   "createevenmorerecipes.phase.forgemaster.0",
+   "createevenmorerecipes.phase.forgemaster.1",
+   "createevenmorerecipes.body.forgemaster.0",
+   "createevenmorerecipes.body.forgemaster.1"
+  ]
+ },
+ "warband_quartermaster": {
+  "hash": "a8b21d79771a",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/warband_quartermaster.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/warband_quartermaster.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warband_quartermaster_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:warband_quartermaster"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.warband_quartermaster",
+   "item.createevenmorerecipes.warband_quartermaster_spawn_egg",
+   "createevenmorerecipes.info.item.warband_quartermaster_spawn_egg",
+   "createevenmorerecipes.phase.warband_quartermaster.0",
+   "createevenmorerecipes.phase.warband_quartermaster.1"
+  ]
+ },
+ "warband_beastmaster": {
+  "hash": "e5fe44ca2d96",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/warband_beastmaster.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/warband_beastmaster.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warband_beastmaster_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:warband_beastmaster"
+   ],
+   [
+    "minecraft:entity_type/raiders",
+    "createevenmorerecipes:warband_beastmaster"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.warband_beastmaster",
+   "item.createevenmorerecipes.warband_beastmaster_spawn_egg",
+   "createevenmorerecipes.info.item.warband_beastmaster_spawn_egg",
+   "createevenmorerecipes.phase.warband_beastmaster.0"
+  ]
+ },
+ "war_wagon": {
+  "hash": "84498e421aca",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/war_wagon.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/war_wagon.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/war_wagon_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:war_wagon"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.war_wagon",
+   "item.createevenmorerecipes.war_wagon_spawn_egg",
+   "createevenmorerecipes.info.item.war_wagon_spawn_egg",
+   "createevenmorerecipes.body.war_wagon.0",
+   "createevenmorerecipes.body.war_wagon.1",
+   "createevenmorerecipes.body.war_wagon.2"
+  ]
+ },
+ "usurper": {
+  "hash": "c1abe0452870",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/usurper.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/usurper.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/usurper_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:usurper"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.usurper",
+   "item.createevenmorerecipes.usurper_spawn_egg",
+   "createevenmorerecipes.info.item.usurper_spawn_egg",
+   "createevenmorerecipes.phase.usurper.0",
+   "createevenmorerecipes.phase.usurper.1",
+   "createevenmorerecipes.body.usurper.0",
+   "createevenmorerecipes.body.usurper.1"
+  ]
+ },
+ "scout_kite": {
+  "hash": "22710d64e487",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/scout_kite.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/scout_kite.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/scout_kite_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:scout_kite"
+   ],
+   [
+    "createevenmorerecipes:entity_type/war_machines",
+    "createevenmorerecipes:scout_kite"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.scout_kite",
+   "item.createevenmorerecipes.scout_kite_spawn_egg",
+   "createevenmorerecipes.info.item.scout_kite_spawn_egg"
+  ]
+ },
+ "legion_bomber": {
+  "hash": "2a788ae0eff2",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/legion_bomber.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/legion_bomber.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/legion_bomber_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:legion_bomber"
+   ],
+   [
+    "createevenmorerecipes:entity_type/war_machines",
+    "createevenmorerecipes:legion_bomber"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.legion_bomber",
+   "item.createevenmorerecipes.legion_bomber_spawn_egg",
+   "createevenmorerecipes.info.item.legion_bomber_spawn_egg",
+   "createevenmorerecipes.body.legion_bomber.0"
+  ]
+ },
+ "gunship_drone": {
+  "hash": "ce96cf883566",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/gunship_drone.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/gunship_drone.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/gunship_drone_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:gunship_drone"
+   ],
+   [
+    "createevenmorerecipes:entity_type/war_machines",
+    "createevenmorerecipes:gunship_drone"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.gunship_drone",
+   "item.createevenmorerecipes.gunship_drone_spawn_egg",
+   "createevenmorerecipes.info.item.gunship_drone_spawn_egg"
+  ]
+ },
+ "paratrooper": {
+  "hash": "ccafdb0efd6d",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/paratrooper.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/paratrooper.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/paratrooper_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:paratrooper"
+   ],
+   [
+    "minecraft:entity_type/raiders",
+    "createevenmorerecipes:paratrooper"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.paratrooper",
+   "item.createevenmorerecipes.paratrooper_spawn_egg",
+   "createevenmorerecipes.info.item.paratrooper_spawn_egg"
+  ]
+ },
+ "rocket_trooper": {
+  "hash": "95648c770004",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/rocket_trooper.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/rocket_trooper.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rocket_trooper_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:rocket_trooper"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.rocket_trooper",
+   "item.createevenmorerecipes.rocket_trooper_spawn_egg",
+   "createevenmorerecipes.info.item.rocket_trooper_spawn_egg"
+  ]
+ },
+ "balloon_spotter": {
+  "hash": "f08cb1461ca2",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/balloon_spotter.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/balloon_spotter.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/balloon_spotter_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:balloon_spotter"
+   ],
+   [
+    "createevenmorerecipes:entity_type/war_machines",
+    "createevenmorerecipes:balloon_spotter"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.balloon_spotter",
+   "item.createevenmorerecipes.balloon_spotter_spawn_egg",
+   "createevenmorerecipes.info.item.balloon_spotter_spawn_egg",
+   "createevenmorerecipes.body.balloon_spotter.0"
+  ]
+ },
+ "air_marshal": {
+  "hash": "c7e1e12c92c9",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/air_marshal.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/air_marshal.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/air_marshal_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:air_marshal"
+   ],
+   [
+    "createevenmorerecipes:entity_type/war_machines",
+    "createevenmorerecipes:air_marshal"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.air_marshal",
+   "item.createevenmorerecipes.air_marshal_spawn_egg",
+   "createevenmorerecipes.info.item.air_marshal_spawn_egg",
+   "createevenmorerecipes.phase.air_marshal.0",
+   "createevenmorerecipes.phase.air_marshal.1",
+   "createevenmorerecipes.body.air_marshal.0",
+   "createevenmorerecipes.body.air_marshal.1",
+   "createevenmorerecipes.body.air_marshal.2"
+  ]
+ },
+ "crucible_engine": {
+  "hash": "4fefe9e43357",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/crucible_engine.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/crucible_engine.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/crucible_engine_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:crucible_engine"
+   ],
+   [
+    "createevenmorerecipes:entity_type/war_machines",
+    "createevenmorerecipes:crucible_engine"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.crucible_engine",
+   "item.createevenmorerecipes.crucible_engine_spawn_egg",
+   "createevenmorerecipes.info.item.crucible_engine_spawn_egg",
+   "createevenmorerecipes.phase.crucible_engine.0",
+   "createevenmorerecipes.phase.crucible_engine.1",
+   "createevenmorerecipes.body.crucible_engine.0",
+   "createevenmorerecipes.body.crucible_engine.1"
+  ]
+ },
+ "hollow_steward": {
+  "hash": "81e8df1ed278",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/hollow_steward.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/hollow_steward.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/hollow_steward_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:hollow_steward"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.hollow_steward",
+   "item.createevenmorerecipes.hollow_steward_spawn_egg",
+   "createevenmorerecipes.info.item.hollow_steward_spawn_egg",
+   "createevenmorerecipes.body.hollow_steward.0"
+  ]
+ },
+ "hollow_executioner": {
+  "hash": "d92ef82c7cf4",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/hollow_executioner.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/hollow_executioner.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/hollow_executioner_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:hollow_executioner"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.hollow_executioner",
+   "item.createevenmorerecipes.hollow_executioner_spawn_egg",
+   "createevenmorerecipes.info.item.hollow_executioner_spawn_egg",
+   "createevenmorerecipes.body.hollow_executioner.0"
+  ]
+ },
+ "hollow_king": {
+  "hash": "2375c7b3a3fd",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/hollow_king.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/hollow_king.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/hollow_king_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:hollow_king"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.hollow_king",
+   "item.createevenmorerecipes.hollow_king_spawn_egg",
+   "createevenmorerecipes.info.item.hollow_king_spawn_egg",
+   "createevenmorerecipes.phase.hollow_king.0",
+   "createevenmorerecipes.phase.hollow_king.1",
+   "createevenmorerecipes.phase.hollow_king.2",
+   "createevenmorerecipes.body.hollow_king.0",
+   "createevenmorerecipes.body.hollow_king.1",
+   "createevenmorerecipes.body.hollow_king.2"
+  ]
+ }
+}

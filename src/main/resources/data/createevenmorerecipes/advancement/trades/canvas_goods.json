@@ -1,0 +1,79 @@
+{
+  "display": {
+    "icon": {
+      "id": "create:white_sail"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.canvas_goods.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.canvas_goods.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "create:white_sail": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create:white_sail"
+          }
+        ]
+      }
+    },
+    "canvas_tent": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:canvas_tent"
+          }
+        ]
+      }
+    },
+    "canvas_awning": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:canvas_awning"
+          }
+        ]
+      }
+    },
+    "canvas_windmill_sail": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:canvas_windmill_sail"
+          }
+        ]
+      }
+    },
+    "canvas_tarp": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:canvas_tarp"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "create:white_sail",
+      "canvas_tent",
+      "canvas_awning",
+      "canvas_windmill_sail",
+      "canvas_tarp"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/sailmakers_bench"
+}

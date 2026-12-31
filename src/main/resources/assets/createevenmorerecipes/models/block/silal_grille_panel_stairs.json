@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/decor/silal_grille_panel_stairs",
+    "side": "createevenmorerecipes:block/decor/silal_grille_panel_stairs",
+    "top": "createevenmorerecipes:block/decor/silal_grille_panel_stairs"
+  }
+}

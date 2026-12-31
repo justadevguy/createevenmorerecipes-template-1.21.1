@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "W": {
+      "item": "createevenmorerecipes:thermal_oil_heater"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "pattern": [
+    "CMC",
+    "CWC",
+    "CMC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_thermal_oil_heater"
+  },
+  "show_notification": false
+}

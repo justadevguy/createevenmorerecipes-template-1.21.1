@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:sauce_milling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:zucchini"
+    },
+    {
+      "item": "createevenmorerecipes:lemon"
+    },
+    {
+      "item": "createevenmorerecipes:onion"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:guacamole",
+      "count": 2
+    }
+  ]
+}

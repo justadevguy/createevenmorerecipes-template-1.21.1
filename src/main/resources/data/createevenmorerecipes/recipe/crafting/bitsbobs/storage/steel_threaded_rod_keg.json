@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/threaded_rods/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/threaded_rods/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/threaded_rods/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/threaded_rods/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/threaded_rods/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/threaded_rods/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/threaded_rods/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/threaded_rods/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/threaded_rods/steel"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:steel_threaded_rod_keg",
+    "count": 1
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "casing": "createevenmorerecipes:block/electrical_steel_casing",
+    "dark": "minecraft:block/deepslate_bricks",
+    "red": "minecraft:block/red_concrete",
+    "blue": "minecraft:block/blue_concrete",
+    "particle": "createevenmorerecipes:block/electrical_steel_sheet_block"
+  },
+  "elements": [
+    {
+      "name": "body",
+      "from": [
+        0,
+        7,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "port",
+      "from": [
+        4,
+        9,
+        -0.25
+      ],
+      "to": [
+        12,
+        14,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            2,
+            12,
+            7
+          ],
+          "texture": "#dark"
+        },
+        "east": {
+          "uv": [
+            16,
+            2,
+            16.25,
+            7
+          ],
+          "texture": "#dark"
+        },
+        "south": {
+          "uv": [
+            4,
+            2,
+            12,
+            7
+          ],
+          "texture": "#dark"
+        },
+        "west": {
+          "uv": [
+            -0.25,
+            2,
+            0,
+            7
+          ],
+          "texture": "#dark"
+        },
+        "up": {
+          "uv": [
+            4,
+            -0.25,
+            12,
+            0
+          ],
+          "texture": "#dark"
+        },
+        "down": {
+          "uv": [
+            4,
+            16,
+            12,
+            16.25
+          ],
+          "texture": "#dark"
+        }
+      }
+    },
+    {
+      "name": "pole_n",
+      "from": [
+        2,
+        4,
+        2
+      ],
+      "to": [
+        7,
+        7,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            9,
+            14,
+            12
+          ],
+          "texture": "#red"
+        },
+        "east": {
+          "uv": [
+            2,
+            9,
+            14,
+            12
+          ],
+          "texture": "#red"
+        },
+        "south": {
+          "uv": [
+            2,
+            9,
+            7,
+            12
+          ],
+          "texture": "#red"
+        },
+        "west": {
+          "uv": [
+            2,
+            9,
+            14,
+            12
+          ],
+          "texture": "#red"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            7,
+            14
+          ],
+          "texture": "#red"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            7,
+            14
+          ],
+          "texture": "#red"
+        }
+      }
+    },
+    {
+      "name": "pole_s",
+      "from": [
+        9,
+        4,
+        2
+      ],
+      "to": [
+        14,
+        7,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            9,
+            7,
+            12
+          ],
+          "texture": "#blue"
+        },
+        "east": {
+          "uv": [
+            2,
+            9,
+            14,
+            12
+          ],
+          "texture": "#blue"
+        },
+        "south": {
+          "uv": [
+            9,
+            9,
+            14,
+            12
+          ],
+          "texture": "#blue"
+        },
+        "west": {
+          "uv": [
+            2,
+            9,
+            14,
+            12
+          ],
+          "texture": "#blue"
+        },
+        "up": {
+          "uv": [
+            9,
+            2,
+            14,
+            14
+          ],
+          "texture": "#blue"
+        },
+        "down": {
+          "uv": [
+            9,
+            2,
+            14,
+            14
+          ],
+          "texture": "#blue"
+        }
+      }
+    }
+  ]
+}

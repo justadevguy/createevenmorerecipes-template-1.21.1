@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:ash_pan"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.ash_pan.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.ash_pan.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "ash_pan": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:ash_pan"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ash_pan"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/root"
+}

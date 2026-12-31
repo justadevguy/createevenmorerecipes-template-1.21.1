@@ -1,0 +1,15 @@
+{
+  "level": 3,
+  "vouchers": 18,
+  "reputation": 8,
+  "items": [
+    {
+      "item": "createevenmorerecipes:clay_idol",
+      "count": 2
+    },
+    {
+      "item": "createevenmorerecipes:crown_coin",
+      "count": 1
+    }
+  ]
+}

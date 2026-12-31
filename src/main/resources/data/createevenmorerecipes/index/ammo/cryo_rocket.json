@@ -1,0 +1,6 @@
+{
+  "name": "createevenmorerecipes.ammo.cryo_rocket.name",
+  "display": "createevenmorerecipes:cryo_rocket_display",
+  "stack_size": 6,
+  "sort": 110
+}

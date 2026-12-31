@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:steel_rotor"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry5.fit_rotor.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry5.fit_rotor.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:industry5/balancing_machine",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

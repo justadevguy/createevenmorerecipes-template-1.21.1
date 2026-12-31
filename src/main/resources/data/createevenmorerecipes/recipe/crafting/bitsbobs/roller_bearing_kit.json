@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RTR",
+    "TKT",
+    "RTR"
+  ],
+  "key": {
+    "R": {
+      "tag": "createevenmorerecipes:gated/roller_bearings/steel"
+    },
+    "T": {
+      "tag": "createevenmorerecipes:gated/thrust_bearings/steel"
+    },
+    "K": {
+      "item": "createevenmorerecipes:steel_bearing_kit"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:roller_bearing_kit"
+  }
+}

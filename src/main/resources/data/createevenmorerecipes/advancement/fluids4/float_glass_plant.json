@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:float_glass_plant_controller"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids4.float_glass_plant.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids4.float_glass_plant.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "float_glass_plant_controller": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:float_glass_plant_controller"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "float_glass_plant_controller"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids4/glassworks"
+}

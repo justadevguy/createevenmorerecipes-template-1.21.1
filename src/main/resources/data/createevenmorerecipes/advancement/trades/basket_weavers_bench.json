@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:basket_weavers_bench"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.basket_weavers_bench.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.basket_weavers_bench.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "basket_weavers_bench": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:basket_weavers_bench"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "basket_weavers_bench"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

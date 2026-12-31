@@ -2,6 +2,8 @@ package com.more_recipes.even_more_recipes.nature.farm;
 
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -23,11 +25,16 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.items.IItemHandler;
 
 /**
- * The Milker: milks Cows, Mooshrooms and Goats in reach into a {@value #CAPACITY} mB tank (Compressed 8x) of milk, pipes
+ * The Milker: milks Cows, Mooshrooms and Goats in reach into a {@value #CAPACITY} mB tank (Compressed 8x, Supercompressed 32x) of milk, pipes
  * drain it. Each adult gives {@value #PER_MILKING} mB every {@value #ANIMAL_COOLDOWN} ticks (its own cooldown kept in the
  * animal); one milking is one job. A full tank stops it. No item handler.
  */
 public class MilkerBlockEntity extends CropAreaBlockEntity {
+
+    @Override
+    public boolean isAnimalMachine() {
+        return true;
+    }
 
     public static final int CAPACITY = 8000, PER_MILKING = 250, ANIMAL_COOLDOWN = 1200;
     private static final String KEY = "cemr_milked_until";
@@ -37,48 +44,13 @@ public class MilkerBlockEntity extends CropAreaBlockEntity {
 
     public MilkerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
         super(type, pos, state, compressed);
-        tank = new FluidTank(compressed ? CAPACITY * 8 : CAPACITY, stack -> stack.getFluid() == NeoForgeMod.MILK.get()) {
+        tank = new FluidTank(compressed ? tier.tanks(CAPACITY * 8) : CAPACITY, stack -> stack.getFluid() == NeoForgeMod.MILK.get()) {
             @Override
             protected void onContentsChanged() {
                 setChanged();
             }
         };
-        drainOnly = new IFluidHandler() {
-            @Override
-            public int getTanks() {
-                return 1;
-            }
-
-            @Override
-            public FluidStack getFluidInTank(int index) {
-                return tank.getFluid();
-            }
-
-            @Override
-            public int getTankCapacity(int index) {
-                return tank.getCapacity();
-            }
-
-            @Override
-            public boolean isFluidValid(int index, FluidStack stack) {
-                return false;
-            }
-
-            @Override
-            public int fill(FluidStack resource, FluidAction action) {
-                return 0;
-            }
-
-            @Override
-            public FluidStack drain(FluidStack resource, FluidAction action) {
-                return tank.drain(resource, action);
-            }
-
-            @Override
-            public FluidStack drain(int maxDrain, FluidAction action) {
-                return tank.drain(maxDrain, action);
-            }
-        };
+        drainOnly = OneTankFluidHandler.drainOnly(tank);
     }
 
     @Override

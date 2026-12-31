@@ -1,0 +1,20 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:carbon_black"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_black"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_black"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:graphite"
+    }
+  ]
+}

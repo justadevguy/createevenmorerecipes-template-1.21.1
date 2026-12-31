@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:kiln_firing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:unfired_jug"
+    },
+    {
+      "item": "createevenmorerecipes:glaze_ash"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ash_jug"
+    }
+  ],
+  "processing_time": 100
+}

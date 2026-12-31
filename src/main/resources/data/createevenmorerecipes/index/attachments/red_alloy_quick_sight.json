@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.red_alloy_quick_sight.name",
+  "display": "createevenmorerecipes:red_alloy_quick_sight_display",
+  "data": "createevenmorerecipes:red_alloy_quick_sight_data",
+  "tooltip": "createevenmorerecipes.attachment.red_alloy_quick_sight.desc",
+  "type": "scope",
+  "sort": 239
+}

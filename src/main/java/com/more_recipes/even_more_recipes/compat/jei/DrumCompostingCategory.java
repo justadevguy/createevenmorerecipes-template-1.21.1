@@ -42,6 +42,7 @@ public class DrumCompostingCategory extends CreateRecipeCategory<DrumCompostingR
             .addTypedRecipes(ComposterDrums.DRUM_COMPOSTING)
             .catalyst(ComposterDrums.DRUM.block()::get)
             .catalyst(ComposterDrums.COMPRESSED_DRUM.block()::get)
+            .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines.COMPOSTER_DRUM.block()::get)
             .itemIcon(ComposterDrums.DRUM.block().get())
             .emptyBackground(210, 76)
             .build(WorkshopJEI.id("drum_composting"), DrumCompostingCategory::new);

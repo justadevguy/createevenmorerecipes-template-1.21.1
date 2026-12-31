@@ -1,0 +1,50 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:flak_turret"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.flak.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.flak.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:war_ruins/air_salvage",
+  "criteria": {
+    "flak_turret": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:flak_turret"
+            ]
+          }
+        ]
+      }
+    },
+    "flak_cannon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:flak_cannon"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "flak_turret",
+      "flak_cannon"
+    ]
+  ]
+}

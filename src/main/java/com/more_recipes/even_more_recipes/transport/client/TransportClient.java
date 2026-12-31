@@ -46,6 +46,29 @@ public final class TransportClient {
             event.registerBlockEntityRenderer(Transport.FUNNEL_BES.get(tier).get(), FunnelRenderer::new);
             event.registerBlockEntityRenderer(Transport.TUNNEL_BES.get(tier).get(), BeltTunnelRenderer::new);
         }
+        for (var kind : com.more_recipes.even_more_recipes.transport.router.RouterKind.values())
+            if (kind.hasFlaps())
+                event.registerBlockEntityRenderer(Transport.ROUTER_BES.get(kind).get(), RouterRenderer::new);
+    }
+
+    /**
+     * Cutout layer for the blocks whose models have see-through texels (the funnel and tunnel openings, the chute holes), as Create
+     * gives its own funnels and chutes. Without it the holes render solid black and hide the flaps' backing.
+     * In {@code FMLClientSetupEvent}'s {@code enqueueWork}.
+     */
+    public static void registerRenderLayers() {
+        var cutout = net.minecraft.client.renderer.RenderType.cutoutMipped();
+        for (TransportTier tier : TransportTier.values()) {
+            net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(Transport.FUNNELS.get(tier).get(), cutout);
+            net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(Transport.BELT_FUNNELS.get(tier).get(), cutout);
+            net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(Transport.TUNNELS.get(tier).get(), cutout);
+            var chute = Transport.CHUTES.get(tier);
+            if (chute != null) net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(chute.get(), cutout);
+            var smartChute = Transport.SMART_CHUTES.get(tier);
+            if (smartChute != null) net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(smartChute.get(), cutout);
+        }
+        for (var router : Transport.ROUTERS.values())
+            net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(router.get(), cutout);
     }
 
     /** In {@code FMLClientSetupEvent}'s {@code enqueueWork}. */
@@ -56,5 +79,9 @@ public final class TransportClient {
             SimpleBlockEntityVisualizer.builder(Transport.TUNNEL_BES.get(tier).get()).factory(BeltTunnelVisual::new)
                 .skipVanillaRender(be -> false).apply();
         }
+        for (var kind : com.more_recipes.even_more_recipes.transport.router.RouterKind.values())
+            if (kind.hasFlaps())
+                SimpleBlockEntityVisualizer.builder(Transport.ROUTER_BES.get(kind).get()).factory(RouterVisual::new)
+                    .skipVanillaRender(be -> false).apply();
     }
 }

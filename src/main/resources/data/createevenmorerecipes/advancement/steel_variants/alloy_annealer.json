@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:alloy_annealer"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.alloy_annealer.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.alloy_annealer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "place": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:alloy_annealer"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "place"
+    ]
+  ],
+  "parent": "createevenmorerecipes:steel_variants/root"
+}

@@ -1,0 +1,19 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {"tag": "createevenmorerecipes:gated/ingots/calloy"},
+    {"tag": "createevenmorerecipes:gated/ingots/calloy"},
+    {"tag": "createevenmorerecipes:gated/ingots/calloy"},
+    {"tag": "createevenmorerecipes:gated/ingots/calloy"},
+    {"tag": "createevenmorerecipes:gated/ingots/calloy"},
+    {"tag": "createevenmorerecipes:gated/ingots/calloy"},
+    {"tag": "createevenmorerecipes:gated/ingots/calloy"},
+    {"tag": "createevenmorerecipes:gated/ingots/calloy"},
+    {"tag": "createevenmorerecipes:gated/ingots/calloy"}
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:calloy_block"
+    }
+  ]
+}

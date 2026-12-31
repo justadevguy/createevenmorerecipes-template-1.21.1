@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/washers/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/washers/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/washers/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/washers/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/washers/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/washers/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/washers/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/washers/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/washers/steel"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:steel_washer_keg",
+    "count": 1
+  }
+}

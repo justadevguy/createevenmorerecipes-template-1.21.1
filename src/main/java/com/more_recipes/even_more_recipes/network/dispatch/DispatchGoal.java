@@ -1,6 +1,11 @@
 package com.more_recipes.even_more_recipes.network.dispatch;
 
+import com.more_recipes.even_more_recipes.canister.CanisterItem;
+import com.more_recipes.even_more_recipes.logistics2.fluid.CanisterStock;
+
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
@@ -25,5 +30,20 @@ public record DispatchGoal(ItemStack stack, int target) {
 
     public boolean isEmpty() {
         return stack.isEmpty();
+    }
+
+    /**
+     * A filled Canister as the goal means a fluid: its target is in buckets of that fluid, counted over every canister
+     * of the network (any size). Nothing makes canisters, so such a goal only reports (Satisfied or Low).
+     */
+    public boolean isFluid() {
+        return CanisterStock.isFilledCanister(stack);
+    }
+
+    /** "Lava (buckets)" for a fluid goal, else the item's name. */
+    public MutableComponent label() {
+        if (isFluid())
+            return Component.translatable("createevenmorerecipes.dispatch_core.fluid_goal", CanisterItem.contents(stack).getHoverName());
+        return stack.getHoverName().copy();
     }
 }

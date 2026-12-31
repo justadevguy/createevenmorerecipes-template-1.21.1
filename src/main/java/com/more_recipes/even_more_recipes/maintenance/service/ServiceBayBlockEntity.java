@@ -4,6 +4,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.lubrication.GreaseItem;
 import com.more_recipes.even_more_recipes.lubrication.Lubricant;
 import com.more_recipes.even_more_recipes.lubrication.LubricationFluids;
@@ -13,6 +14,7 @@ import com.more_recipes.even_more_recipes.maintenance.BuffGrade;
 import com.more_recipes.even_more_recipes.maintenance.BuffGrades;
 import com.more_recipes.even_more_recipes.maintenance.BuffReturns;
 import com.more_recipes.even_more_recipes.maintenance.BuffItem;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import com.simibubi.create.content.kinetics.KineticNetwork;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
@@ -41,6 +43,8 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * out ({@link MachineBuffs#wantsItem}). Oil and cutting fluid give half back as Spent Oil; a full Spent Oil tank stops
  * those two. Coolant gives back what {@link BuffReturns} says (Spent Coolant, Brine, Nitrogen) into the return tank,
  * which stops it the same way. The Compressed one has {@value #COMPRESSED_FACTOR}x tanks, 27 slots, twice the range and machines.
+ * The Supercompressed one has 4x the Compressed tanks, 54 slots, twice the machines again and a pass every
+ * {@value #SUPER_PASS_TICKS} ticks (1.5x as often); the range stays.
  * Tanks are saved under {@code Lube}, {@code Cool}, {@code Cut}, {@code Spent}, {@code SpentCarry}, {@code Return},
  * {@code ReturnCarry}, which the mounted
  * behaviour ({@link ServiceBayMovementBehaviour}) reads too.
@@ -53,11 +57,14 @@ public class ServiceBayBlockEntity extends KineticBlockEntity {
     public static final int SLOTS = 9;
     public static final int COMPRESSED_SLOTS = 27;
     public static final int PASS_TICKS = 40;
+    /** Ticks between passes of a Supercompressed bay ({@link #PASS_TICKS} / 1.5, rounded). */
+    public static final int SUPER_PASS_TICKS = 27;
     public static final int RANGE = 16;
     public static final int MAX_MACHINES = 64;
 
     // Assigned after super(): Create's constructor runs before this class's fields exist.
     private final boolean compressed;
+    private final CompressionTier tier;
     private final FluidTank lubeTank;
     private final FluidTank coolTank;
     private final FluidTank cutTank;
@@ -74,13 +81,14 @@ public class ServiceBayBlockEntity extends KineticBlockEntity {
     public ServiceBayBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
         super(type, pos, state);
         this.compressed = compressed;
-        int tank = tankCapacity(compressed);
+        this.tier = WorkshopMachines.tierOf(compressed, state);
+        int tank = tankCapacity(tier);
         lubeTank = tank(tank, Lubricant::isLubricant);
         coolTank = tank(tank, stack -> channelOf(stack) == BuffChannel.COOLING);
         cutTank = tank(tank, stack -> channelOf(stack) == BuffChannel.CUTTING);
-        spentTank = tank(spentCapacity(compressed), stack -> stack.getFluid() == LubricationFluids.SPENT_OIL.source().get());
-        returnTank = tank(spentCapacity(compressed), stack -> BuffReturns.isReturnFluid(stack.getFluid()));
-        items = new ItemStackHandler(compressed ? COMPRESSED_SLOTS : SLOTS) {
+        spentTank = tank(spentCapacity(tier), stack -> stack.getFluid() == LubricationFluids.SPENT_OIL.source().get());
+        returnTank = tank(spentCapacity(tier), stack -> BuffReturns.isReturnFluid(stack.getFluid()));
+        items = new ItemStackHandler(compressed ? tier.slots(COMPRESSED_SLOTS) : SLOTS) {
             @Override
             public boolean isItemValid(int slot, ItemStack stack) {
                 return isServiceItem(stack);
@@ -95,12 +103,12 @@ public class ServiceBayBlockEntity extends KineticBlockEntity {
         fluidHandler = new Tanks();
     }
 
-    public static int tankCapacity(boolean compressed) {
-        return TANK_CAPACITY * (compressed ? COMPRESSED_FACTOR : 1);
+    public static int tankCapacity(CompressionTier tier) {
+        return TANK_CAPACITY * (tier.isCompressed() ? tier.tanks(COMPRESSED_FACTOR) : 1);
     }
 
-    public static int spentCapacity(boolean compressed) {
-        return SPENT_CAPACITY * (compressed ? COMPRESSED_FACTOR : 1);
+    public static int spentCapacity(CompressionTier tier) {
+        return SPENT_CAPACITY * (tier.isCompressed() ? tier.tanks(COMPRESSED_FACTOR) : 1);
     }
 
     private FluidTank tank(int capacity, java.util.function.Predicate<FluidStack> valid) {
@@ -129,12 +137,16 @@ public class ServiceBayBlockEntity extends KineticBlockEntity {
         return compressed;
     }
 
+    public CompressionTier tier() {
+        return tier;
+    }
+
     public int range() {
         return compressed ? RANGE * 2 : RANGE;
     }
 
     public int maxMachines() {
-        return compressed ? MAX_MACHINES * 2 : MAX_MACHINES;
+        return compressed ? tier.batch(MAX_MACHINES * 2) : MAX_MACHINES;
     }
 
     public FluidTank lubeTank() {
@@ -177,7 +189,7 @@ public class ServiceBayBlockEntity extends KineticBlockEntity {
         if (level == null || level.isClientSide)
             return;
         long now = level.getGameTime();
-        if (Math.floorMod(now + worldPosition.hashCode(), PASS_TICKS) == 0)
+        if (Math.floorMod(now + worldPosition.hashCode(), tier == CompressionTier.SUPER ? SUPER_PASS_TICKS : PASS_TICKS) == 0)
             servicePass();
         if (dirty && now % 10 == 0) {
             dirty = false;
@@ -187,26 +199,35 @@ public class ServiceBayBlockEntity extends KineticBlockEntity {
 
     /** One pass over the network: returns how many machines got something. */
     public int servicePass() {
-        if (getSpeed() == 0 || isOverStressed() || !hasNetwork()) {
-            setServiced(0);
+        int count = walkNetwork(this, range(), maxMachines(), this::service);
+        setServiced(count);
+        return count;
+    }
+
+    /**
+     * Walks {@code bay}'s kinetic network and calls {@code service} once per distinct machine (proxies resolved) within
+     * {@code range} blocks, at most {@code maxMachines} of them; returns how many it reported as serviced. 0 when the bay
+     * stands still, is overstressed or has no network. Shared with the Booster Bay.
+     */
+    public static int walkNetwork(KineticBlockEntity bay, int range, int maxMachines,
+                                  java.util.function.Predicate<BlockEntity> service) {
+        if (bay.getSpeed() == 0 || bay.isOverStressed() || !bay.hasNetwork())
             return 0;
-        }
-        KineticNetwork network = getOrCreateNetwork();
+        KineticNetwork network = bay.getOrCreateNetwork();
         Set<BlockEntity> seen = new HashSet<>();
-        long range = (long) range() * range();
+        long limit = (long) range * range;
         int count = 0;
         for (KineticBlockEntity member : network.members.keySet()) {
-            if (seen.size() >= maxMachines())
+            if (seen.size() >= maxMachines)
                 break;
-            if (member == null || member == this || member.isRemoved() || member.getBlockPos().distSqr(worldPosition) > range)
+            if (member == null || member == bay || member.isRemoved() || member.getBlockPos().distSqr(bay.getBlockPos()) > limit)
                 continue;
             BlockEntity machine = Lubrications.resolve(member);
             if (machine == null || !seen.add(machine))
                 continue;
-            if (service(machine))
+            if (service.test(machine))
                 count++;
         }
-        setServiced(count);
         return count;
     }
 
@@ -359,6 +380,7 @@ public class ServiceBayBlockEntity extends KineticBlockEntity {
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
+        tier.addGoggleLine(tooltip);
         tooltip.add(Component.literal("    ").append(Component.translatable(KEY + "serviced", serviced, range()))
             .withStyle(serviced > 0 ? ChatFormatting.GOLD : ChatFormatting.DARK_GRAY));
         int count = 0;

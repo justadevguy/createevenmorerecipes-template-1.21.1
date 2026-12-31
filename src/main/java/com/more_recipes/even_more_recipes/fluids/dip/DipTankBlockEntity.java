@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.fluids.dip;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
@@ -61,6 +63,7 @@ public class DipTankBlockEntity extends SmartBlockEntity implements CompressedMa
     public enum State { IDLE, DIPPING, STALLED, MISSING_FLUID }
 
     private final boolean compressed;
+    private final CompressionTier compressionTier;
     public final FluidTank tank;
     public final ItemStackHandler inputInv;
     public final ItemStackHandler outputInv;
@@ -81,8 +84,10 @@ public class DipTankBlockEntity extends SmartBlockEntity implements CompressedMa
     public DipTankBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState blockState, boolean compressed) {
         super(type, pos, blockState);
         this.compressed = compressed;
+        this.compressionTier = WorkshopMachines.tierOf(compressed, blockState);
         setLazyTickRate(10);
-        tank = new FluidTank(CAPACITY * (compressed ? COMPRESSED_FACTOR : 1), this::isRecipeFluid) {
+        tank = new FluidTank(CAPACITY * (compressed ? COMPRESSED_FACTOR : 1)
+            * (compressionTier == CompressionTier.SUPER ? CompressionTier.SUPER_TANK_FACTOR : 1), this::isRecipeFluid) {
             @Override
             protected void onContentsChanged() {
                 markDirty();
@@ -115,6 +120,11 @@ public class DipTankBlockEntity extends SmartBlockEntity implements CompressedMa
     @Override
     public boolean isCompressed() {
         return compressed;
+    }
+
+    @Override
+    public CompressionTier compressionTier() {
+        return compressionTier;
     }
 
     // ---- Recipes ------------------------------------------------------------------------------------------------
@@ -219,7 +229,7 @@ public class DipTankBlockEntity extends SmartBlockEntity implements CompressedMa
         if (level.isClientSide) {
             fluidLevel.tickChaser();
             if (state == State.DIPPING && progress < time)
-                progress += compressed ? SPEED_MULTIPLIER : 1;
+                progress += (int) compressionTier.speedFactor();
             return;
         }
         if (dirty && level.getGameTime() % 5 == 0) {
@@ -268,7 +278,7 @@ public class DipTankBlockEntity extends SmartBlockEntity implements CompressedMa
         }
         time = recipe.time();
         if (progress < time) {
-            progress += compressed ? SPEED_MULTIPLIER : 1;
+            progress += (int) compressionTier.speedFactor();
             setState(State.DIPPING);
             if (level.getGameTime() % 10 == 0)
                 dirty = true;
@@ -371,6 +381,7 @@ public class DipTankBlockEntity extends SmartBlockEntity implements CompressedMa
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
+        compressionTier.addGoggleLine(tooltip);
         Component status = Component.translatable("createevenmorerecipes.dip_tank.state." + state.name().toLowerCase(),
             Math.round(dipProgress() * 100));
         tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.dip_tank.state", status))

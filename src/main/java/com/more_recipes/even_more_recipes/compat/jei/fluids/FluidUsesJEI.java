@@ -64,6 +64,7 @@ public final class FluidUsesJEI {
 
     public static void registerCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalyst(Reformers.COMPRESSED_ITEM.toStack(), REFORMING_TYPE);
+        registration.addRecipeCatalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.CATALYTIC_REFORMER.stack(), REFORMING_TYPE);
     }
 
     public static void register(IRecipeRegistration registration) {
@@ -113,6 +114,7 @@ public final class FluidUsesJEI {
                 .addTypedRecipes(AcidEtchers.ACID_ETCHING)
                 .catalyst(AcidEtchers.ACID_ETCHER::get)
                 .catalyst(AcidEtchers.COMPRESSED_ACID_ETCHER::get)
+                .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.ACID_ETCHER.block()::get)
                 .catalyst(AcidEtcherTiers.PARALLEL.master()::get)
                 .catalyst(AcidEtcherTiers.ROUTED.master()::get)
                 .itemIcon(AcidEtchers.ACID_ETCHER.get())
@@ -126,6 +128,7 @@ public final class FluidUsesJEI {
                 .addTypedRecipes(CryoQuenches.CRYO_QUENCHING)
                 .catalyst(CryoQuenches.CHAMBER.block()::get)
                 .catalyst(CryoQuenches.COMPRESSED_CHAMBER.block()::get)
+                .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines.CRYO_QUENCH_CHAMBER.block()::get)
                 .catalyst(ColdPlates.COLD_PLATE::get)
                 .itemIcon(CryoQuenches.CHAMBER.block().get())
                 .emptyBackground(178, 86)
@@ -138,6 +141,7 @@ public final class FluidUsesJEI {
                 .addTypedRecipes(SolventExtractors.SOLVENT_EXTRACTING)
                 .catalyst(SolventExtractors.EXTRACTOR.block()::get)
                 .catalyst(SolventExtractors.COMPRESSED_EXTRACTOR.block()::get)
+                .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines.SOLVENT_EXTRACTOR.block()::get)
                 .catalyst(SolventExtractorTiers.PARALLEL.master()::get)
                 .catalyst(SolventExtractorTiers.ROUTED.master()::get)
                 .itemIcon(SolventExtractors.EXTRACTOR.block().get())

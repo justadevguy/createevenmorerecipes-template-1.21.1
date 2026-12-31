@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:ice_packing",
+  "ingredients": [
+    {
+      "item": "minecraft:ice"
+    },
+    {
+      "item": "minecraft:ice"
+    },
+    {
+      "item": "minecraft:ice"
+    },
+    {
+      "item": "minecraft:ice"
+    },
+    {
+      "item": "createevenmorerecipes:straw"
+    },
+    {
+      "item": "createevenmorerecipes:straw"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:packed_ice"
+    }
+  ],
+  "processing_time": 120
+}

@@ -40,7 +40,9 @@ public class GrenadeItem extends Item {
         ACID("acid_grenade", 40, 1.35f),
         FLARE("flare_grenade", 20, 1.3f),
         THROWING_KNIFE("throwing_knife", 200, 1.8f),
-        CALTROPS("caltrop_pouch", 30, 1.2f);
+        CALTROPS("caltrop_pouch", 30, 1.2f),
+        // Deep Freeze: deepfreeze/DeepFreeze (appended: ordinals are saved)
+        CRYO("cryo_grenade", 40, 1.35f);
 
         public final String id;
         public final int defaultFuse;

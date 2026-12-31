@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [" B ", "B B", " B "],
+  "key": {"B": {"item": "createevenmorerecipes:calloy_bars"}},
+  "result": {"count": 4, "id": "createevenmorerecipes:calloy_grate"}
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "createevenmorerecipes:block/bitsbobs/parts_cabinet_front",
+    "side": "createevenmorerecipes:block/bitsbobs/parts_cabinet_side",
+    "top": "createevenmorerecipes:block/bitsbobs/parts_cabinet_top",
+    "particle": "createevenmorerecipes:block/bitsbobs/parts_cabinet_side"
+  }
+}

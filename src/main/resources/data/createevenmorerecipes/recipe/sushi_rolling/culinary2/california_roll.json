@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:sushi_rolling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:nori"
+    },
+    {
+      "item": "createevenmorerecipes:cooked_rice"
+    },
+    {
+      "item": "createevenmorerecipes:cucumber"
+    },
+    {
+      "item": "minecraft:carrot"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:california_roll",
+      "count": 2
+    }
+  ]
+}

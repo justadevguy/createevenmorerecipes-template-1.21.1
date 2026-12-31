@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:logistics_mechanism"
+    },
+    {
+      "item": "create:factory_gauge"
+    },
+    {
+      "item": "create:clipboard"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:gauge_copier"
+  }
+}

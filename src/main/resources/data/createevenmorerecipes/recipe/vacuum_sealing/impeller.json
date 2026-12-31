@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:vacuum_sealing",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "create:brass_sheet"
+    },
+    {
+      "item": "create:brass_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:iron_rod"
+    },
+    {
+      "item": "createevenmorerecipes:rubber"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:impeller",
+      "count": 2
+    }
+  ]
+}

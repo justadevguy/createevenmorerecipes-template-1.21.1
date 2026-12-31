@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:express_gondola"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.express_ropeway.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.express_ropeway.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/ropeways",
+  "criteria": {
+    "express_gondola": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:express_gondola"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "express_gondola"
+    ]
+  ]
+}

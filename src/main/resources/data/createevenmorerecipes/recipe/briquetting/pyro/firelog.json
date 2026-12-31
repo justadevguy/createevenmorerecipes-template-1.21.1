@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:briquetting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:wood_chips"
+    },
+    {
+      "item": "createevenmorerecipes:wood_chips"
+    },
+    {
+      "item": "createevenmorerecipes:wood_chips"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:pine_pitch",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:firelog"
+    }
+  ],
+  "processing_time": 80
+}

@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:ship_bell"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.cast_bells.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.cast_bells.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "ship_bell": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ship_bell"
+          }
+        ]
+      }
+    },
+    "church_bell": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:church_bell"
+          }
+        ]
+      }
+    },
+    "gong": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:gong"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ship_bell",
+      "church_bell",
+      "gong"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/bell_foundry"
+}

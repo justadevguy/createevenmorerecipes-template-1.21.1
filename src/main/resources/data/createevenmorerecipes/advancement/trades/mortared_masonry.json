@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:mortared_bricks"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.mortared_masonry.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.mortared_masonry.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "mortared_bricks": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mortared_bricks"
+          }
+        ]
+      }
+    },
+    "mortared_stone": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mortared_stone"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "mortared_bricks",
+      "mortared_stone"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/mortar_mixer"
+}

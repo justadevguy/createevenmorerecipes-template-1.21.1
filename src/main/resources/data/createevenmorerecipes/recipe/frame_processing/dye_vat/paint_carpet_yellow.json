@@ -1,0 +1,44 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "dye_vat",
+  "processing_time": 200,
+  "min_weight": 2,
+  "special": 1,
+  "ingredients": [
+    {
+      "item": "minecraft:white_carpet"
+    },
+    {
+      "item": "minecraft:white_carpet"
+    },
+    {
+      "item": "minecraft:white_carpet"
+    },
+    {
+      "item": "minecraft:white_carpet"
+    },
+    {
+      "item": "minecraft:white_carpet"
+    },
+    {
+      "item": "minecraft:white_carpet"
+    },
+    {
+      "item": "minecraft:white_carpet"
+    },
+    {
+      "item": "minecraft:white_carpet"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:yellow_paint",
+      "amount": 300
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:yellow_carpet",
+      "count": 8
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:laminated_dough"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.laminated.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.laminated.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "laminated_dough": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:laminated_dough"
+          }
+        ]
+      }
+    },
+    "danish_dough": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:danish_dough"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "laminated_dough",
+      "danish_dough"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/pastry_sheeter"
+}

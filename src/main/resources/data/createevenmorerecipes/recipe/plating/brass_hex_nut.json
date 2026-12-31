@@ -1,0 +1,42 @@
+{
+  "type": "createevenmorerecipes:plating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "c:hex_nuts/brass"
+    },
+    {
+      "tag": "c:hex_nuts/brass"
+    },
+    {
+      "tag": "c:hex_nuts/brass"
+    },
+    {
+      "tag": "c:hex_nuts/brass"
+    },
+    {
+      "tag": "c:hex_nuts/brass"
+    },
+    {
+      "tag": "c:hex_nuts/brass"
+    },
+    {
+      "tag": "c:hex_nuts/brass"
+    },
+    {
+      "tag": "c:hex_nuts/brass"
+    },
+    {
+      "tag": "c:nuggets/zinc"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:brass_hex_nut",
+      "count": 8,
+      "components": {
+        "createevenmorerecipes:plated": true
+      }
+    }
+  ]
+}

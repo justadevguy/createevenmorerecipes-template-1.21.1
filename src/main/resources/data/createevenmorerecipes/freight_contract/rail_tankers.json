@@ -1,0 +1,16 @@
+{
+  "level": 4,
+  "vouchers": 50,
+  "reputation": 90,
+  "freight": true,
+  "fluids": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 128000
+    },
+    {
+      "fluid": "minecraft:lava",
+      "amount": 32000
+    }
+  ]
+}

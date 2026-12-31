@@ -1,0 +1,230 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:white_curtain"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.window_dresser.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.window_dresser.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "white_curtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:white_curtain"
+          }
+        ]
+      }
+    },
+    "orange_curtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:orange_curtain"
+          }
+        ]
+      }
+    },
+    "magenta_curtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:magenta_curtain"
+          }
+        ]
+      }
+    },
+    "light_blue_curtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:light_blue_curtain"
+          }
+        ]
+      }
+    },
+    "yellow_curtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:yellow_curtain"
+          }
+        ]
+      }
+    },
+    "lime_curtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:lime_curtain"
+          }
+        ]
+      }
+    },
+    "pink_curtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pink_curtain"
+          }
+        ]
+      }
+    },
+    "gray_curtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:gray_curtain"
+          }
+        ]
+      }
+    },
+    "light_gray_curtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:light_gray_curtain"
+          }
+        ]
+      }
+    },
+    "cyan_curtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cyan_curtain"
+          }
+        ]
+      }
+    },
+    "purple_curtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:purple_curtain"
+          }
+        ]
+      }
+    },
+    "blue_curtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:blue_curtain"
+          }
+        ]
+      }
+    },
+    "brown_curtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:brown_curtain"
+          }
+        ]
+      }
+    },
+    "green_curtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:green_curtain"
+          }
+        ]
+      }
+    },
+    "red_curtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:red_curtain"
+          }
+        ]
+      }
+    },
+    "black_curtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:black_curtain"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "white_curtain"
+    ],
+    [
+      "orange_curtain"
+    ],
+    [
+      "magenta_curtain"
+    ],
+    [
+      "light_blue_curtain"
+    ],
+    [
+      "yellow_curtain"
+    ],
+    [
+      "lime_curtain"
+    ],
+    [
+      "pink_curtain"
+    ],
+    [
+      "gray_curtain"
+    ],
+    [
+      "light_gray_curtain"
+    ],
+    [
+      "cyan_curtain"
+    ],
+    [
+      "purple_curtain"
+    ],
+    [
+      "blue_curtain"
+    ],
+    [
+      "brown_curtain"
+    ],
+    [
+      "green_curtain"
+    ],
+    [
+      "red_curtain"
+    ],
+    [
+      "black_curtain"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/curtains"
+}

@@ -1,0 +1,26 @@
+{
+  "values": [
+    "createevenmorerecipes:rain_water",
+    "createevenmorerecipes:flowing_rain_water",
+    "createevenmorerecipes:atmospheric_water",
+    "createevenmorerecipes:flowing_atmospheric_water",
+    "createevenmorerecipes:artesian_water",
+    "createevenmorerecipes:flowing_artesian_water",
+    "createevenmorerecipes:hard_water",
+    "createevenmorerecipes:flowing_hard_water",
+    "createevenmorerecipes:soft_water",
+    "createevenmorerecipes:flowing_soft_water",
+    "createevenmorerecipes:boiler_feedwater",
+    "createevenmorerecipes:flowing_boiler_feedwater",
+    "createevenmorerecipes:potable_water",
+    "createevenmorerecipes:flowing_potable_water",
+    "createevenmorerecipes:warm_water",
+    "createevenmorerecipes:flowing_warm_water",
+    "createevenmorerecipes:chilled_water",
+    "createevenmorerecipes:flowing_chilled_water",
+    "createevenmorerecipes:condensate",
+    "createevenmorerecipes:flowing_condensate",
+    "createevenmorerecipes:hot_spring_water",
+    "createevenmorerecipes:flowing_hot_spring_water"
+  ]
+}

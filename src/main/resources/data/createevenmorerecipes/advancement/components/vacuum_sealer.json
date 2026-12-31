@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:vacuum_sealer"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.components.vacuum_sealer.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.components.vacuum_sealer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "got_it": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:vacuum_sealer"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ],
+  "parent": "createevenmorerecipes:components/precision_assembler"
+}

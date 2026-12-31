@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.industry.chiller;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.quartz.frost.FrostMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlock;
 
@@ -35,6 +36,6 @@ public class ChillerBlock extends WorkshopMachineBlock<ChillerBlockEntity> {
 
     @Override
     public BlockEntityType<? extends ChillerBlockEntity> getBlockEntityType() {
-        return isCompressed() ? FrostMachines.COMPRESSED_CHILLER.type().get() : Chillers.CHILLER.type().get();
+        return WorkshopMachines.typeOf(this, isCompressed() ? FrostMachines.COMPRESSED_CHILLER.type().get() : Chillers.CHILLER.type().get());
     }
 }

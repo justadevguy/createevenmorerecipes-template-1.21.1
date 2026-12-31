@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " P ",
+    "PCP",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "C": {
+      "item": "createevenmorerecipes:cast_iron_casing"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:cast_iron_steam_manifold",
+    "count": 1
+  }
+}

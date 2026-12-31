@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:wheel_pressing",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:quartz_grit"
+    },
+    {
+      "item": "createevenmorerecipes:quartz_grit"
+    },
+    {
+      "item": "createevenmorerecipes:quartz_grit"
+    },
+    {
+      "item": "createevenmorerecipes:quartz_grit"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:quartz_abrasive_wheel"
+    }
+  ]
+}

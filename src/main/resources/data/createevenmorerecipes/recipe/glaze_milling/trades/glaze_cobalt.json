@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:glaze_milling",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:glass_frit"
+    },
+    {
+      "item": "createevenmorerecipes:glass_frit"
+    },
+    {
+      "item": "minecraft:lapis_lazuli"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:glaze_cobalt",
+      "count": 4
+    }
+  ],
+  "processing_time": 100
+}

@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:hay_baling",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:fodder"
+    },
+    {
+      "item": "createevenmorerecipes:fodder"
+    },
+    {
+      "item": "createevenmorerecipes:fodder"
+    },
+    {
+      "item": "createevenmorerecipes:fodder"
+    },
+    {
+      "item": "createevenmorerecipes:fodder"
+    },
+    {
+      "item": "createevenmorerecipes:fodder"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fodder_bale"
+    }
+  ],
+  "processing_time": 80
+}

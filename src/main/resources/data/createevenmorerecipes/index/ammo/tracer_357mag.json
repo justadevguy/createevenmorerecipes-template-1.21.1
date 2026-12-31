@@ -1,0 +1,7 @@
+{
+  "name": "createevenmorerecipes.ammo.tracer_357mag.name",
+  "display": "createevenmorerecipes:tracer_357mag_display",
+  "stack_size": 48,
+  "tooltip": "createevenmorerecipes.ammo.round.tracer.desc",
+  "sort": 444
+}

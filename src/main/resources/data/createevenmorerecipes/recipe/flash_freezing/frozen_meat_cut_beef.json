@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:flash_freezing",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "minecraft:beef"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:frozen_meat_cut"
+    }
+  ]
+}

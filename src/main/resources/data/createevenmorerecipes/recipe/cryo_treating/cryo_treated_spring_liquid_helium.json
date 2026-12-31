@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:cryo_treating",
+  "processing_time": 180,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:heavy_coil_spring"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:liquid_helium",
+      "amount": 25
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cryo_treated_spring"
+    }
+  ]
+}

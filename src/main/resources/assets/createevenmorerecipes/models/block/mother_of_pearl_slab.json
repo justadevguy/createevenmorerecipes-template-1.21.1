@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/decor/mother_of_pearl",
+    "side": "createevenmorerecipes:block/decor/mother_of_pearl",
+    "top": "createevenmorerecipes:block/decor/mother_of_pearl"
+  }
+}

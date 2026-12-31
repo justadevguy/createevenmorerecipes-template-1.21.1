@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:sailmaking",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:waterproof_canvas"
+    },
+    {
+      "item": "createevenmorerecipes:waterproof_canvas"
+    },
+    {
+      "item": "createevenmorerecipes:waterproof_canvas"
+    },
+    {
+      "item": "createevenmorerecipes:waterproof_canvas"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:canvas_tent",
+      "count": 4
+    }
+  ],
+  "processing_time": 120
+}

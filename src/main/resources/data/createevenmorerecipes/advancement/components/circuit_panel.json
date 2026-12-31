@@ -1,0 +1,79 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:circuit_panel"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.components.circuit_panel.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.components.circuit_panel.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "circuit_panel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:circuit_panel"
+          }
+        ]
+      }
+    },
+    "circuit_panel_stairs": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:circuit_panel_stairs"
+          }
+        ]
+      }
+    },
+    "circuit_panel_slab": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:circuit_panel_slab"
+          }
+        ]
+      }
+    },
+    "circuit_panel_tiles": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:circuit_panel_tiles"
+          }
+        ]
+      }
+    },
+    "fibre_lamp": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fibre_lamp"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "circuit_panel",
+      "circuit_panel_stairs",
+      "circuit_panel_slab",
+      "circuit_panel_tiles",
+      "fibre_lamp"
+    ]
+  ],
+  "parent": "createevenmorerecipes:components/circuit_board"
+}

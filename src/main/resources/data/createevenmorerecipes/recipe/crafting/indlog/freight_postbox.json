@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SNS",
+    "SXS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/blazesteel"
+    },
+    "X": {
+      "item": "createevenmorerecipes:cargo_postbox"
+    },
+    "N": {
+      "item": "createevenmorerecipes:network_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:freight_postbox"
+  }
+}

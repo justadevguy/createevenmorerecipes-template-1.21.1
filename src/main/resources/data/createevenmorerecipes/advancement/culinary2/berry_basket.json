@@ -1,0 +1,61 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:strawberry"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.berry_basket.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.berry_basket.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "strawberry": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:strawberry"
+          }
+        ]
+      }
+    },
+    "blueberries": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:blueberries"
+          }
+        ]
+      }
+    },
+    "raspberries": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:raspberries"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "strawberry"
+    ],
+    [
+      "blueberries"
+    ],
+    [
+      "raspberries"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/berry_patch"
+}

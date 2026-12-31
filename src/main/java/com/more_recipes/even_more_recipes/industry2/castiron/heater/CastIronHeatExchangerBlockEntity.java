@@ -5,6 +5,7 @@ import java.util.List;
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander;
 import com.more_recipes.even_more_recipes.thermal.HeatDemand;
+import com.more_recipes.even_more_recipes.util.InsertOnlyItemHandler;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
@@ -62,7 +63,8 @@ public class CastIronHeatExchangerBlockEntity extends SmartBlockEntity implement
                 sendData();
         }
     };
-    private final IItemHandler insertOnly = new InsertOnly();
+    /** The buffer: fuel in, nothing out. */
+    private final IItemHandler insertOnly = new InsertOnlyItemHandler(fuelInv);
 
     private int burnLeft;
     private int burnTotal;
@@ -198,38 +200,5 @@ public class CastIronHeatExchangerBlockEntity extends SmartBlockEntity implement
             tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.cast_iron_heat_exchanger.blocked"))
                 .withStyle(ChatFormatting.YELLOW));
         return true;
-    }
-
-    /** The buffer: fuel in, nothing out. */
-    private class InsertOnly implements IItemHandler {
-        @Override
-        public int getSlots() {
-            return fuelInv.getSlots();
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return fuelInv.getStackInSlot(slot);
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return fuelInv.insertItem(slot, stack, simulate);
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return ItemStack.EMPTY;
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return fuelInv.getSlotLimit(slot);
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return fuelInv.isItemValid(slot, stack);
-        }
     }
 }

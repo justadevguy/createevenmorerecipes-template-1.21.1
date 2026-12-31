@@ -33,6 +33,10 @@
       "chance": 0.06
     },
     {
+      "id": "createevenmorerecipes:map_corner",
+      "chance": 0.002
+    },
+    {
       "id": "minecraft:gold_nugget",
       "count": 2,
       "chance": 0.08

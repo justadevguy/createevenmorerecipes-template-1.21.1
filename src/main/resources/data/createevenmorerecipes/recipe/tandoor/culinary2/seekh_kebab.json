@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:tandoor",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ground_lamb"
+    },
+    {
+      "item": "createevenmorerecipes:ground_lamb"
+    },
+    {
+      "item": "createevenmorerecipes:curry_powder"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:seekh_kebab",
+      "count": 2
+    }
+  ]
+}

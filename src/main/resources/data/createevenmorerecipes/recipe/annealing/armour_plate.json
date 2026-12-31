@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:annealing",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/armour_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/armour_steel"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:armour_plate"
+    }
+  ],
+  "processing_time": 80
+}

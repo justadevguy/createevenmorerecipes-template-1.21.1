@@ -44,6 +44,9 @@ public class SiftingCategory extends CreateRecipeCategory<SiftingRecipe> {
             .addTypedRecipes(Sifters.SIFTING)
             .catalyst(Sifters.SIFTER.block()::get)
             .catalyst(Sifters.COMPRESSED_SIFTER.block()::get)
+            .catalyst(com.more_recipes.even_more_recipes.workshop.screening.Screening.DECK_SIFTER.block()::get)
+            .catalyst(com.more_recipes.even_more_recipes.workshop.screening.Screening.COMPRESSED_DECK_SIFTER.block()::get)
+            .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines.SIFTER.block()::get)
             .itemIcon(Sifters.SIFTER.block().get())
             .emptyBackground(204, 96)
             .build(WorkshopJEI.id("sifting"), SiftingCategory::new);

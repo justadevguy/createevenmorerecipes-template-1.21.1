@@ -67,6 +67,14 @@ def main():
         "ductile_iron": "Tough Cast Iron alloyed with Copper in the Alloy Hearth. For pressure pipes, radiators and heavy hardware.",
         "gunmetal": "Bronze and Zinc alloy from the Alloy Hearth. For bearings, valves and firearm parts.",
         "stainless_steel": "Corrosion-proof Steel alloyed with Copper and Zinc in a superheated Alloy Hearth. For chemical vessels and pressure hardware.",
+        "carbon_steel": "Industry IV's metal between Titanium and Blazesteel: a Steel Ingot degassed in a Vacuum Arc Remelter, carburized in a Cementation Furnace and hardened in a Quench & Temper Line (1 Steel Ingot makes 1 Carbon Steel Ingot). Four go into every Blazesteel Blend.",
+        "fortified_steel": "The metal between Steel and Titanium: a Steel Ingot nitrided in a Tempering Bath with Salt and 250 mB of Ammonia (1 Steel Ingot makes 1 Fortified Steel Ingot). Hard-skinned hardware for heavy machines; nothing turns it back.",
+        "cryosteel": "The metal above Blazesteel, forged at absolute cold: only the Cryo Forge turns a Cryosteel Blend (4 Blazesteel Ingots, a Cryo Core, Rime Dust and Frost Quartz) into 4 Cryosteel Ingots, with Liquid Helium Cold Plates on it. Nothing turns it back into Blazesteel.",
+        "electrical_steel": "Steel alloyed with Ferrosilicon (3 to 1) in a superheated Alloy Hearth: the magnetic side-grade. Anneal a Sheet into 2 Electrical Laminations.",
+        "weathering_steel": "Steel alloyed with Copper (3 to 1) in a superheated Alloy Hearth: builds its own patina, for outdoor work. Anneal a Sheet into a Weathering Cladding Sheet.",
+        "armour_steel": "Steel alloyed with Nichrome (3 to 1) in a superheated Alloy Hearth: shrugs off shock and blast. Anneal 2 Sheets into an Armour Plate.",
+        "white_iron": "Cast Iron alloyed with Nichrome (3 to 1) in a superheated Alloy Hearth: very hard against abrasion, for grinding and crushing. Anneal an Ingot into 4 Grinding Balls.",
+        "silal": "Cast Iron alloyed with Ferrosilicon (3 to 1) in a superheated Alloy Hearth: holds heat without scaling. Anneal an Ingot into 2 Grate Bars.",
     }
     for m, txt in metal_info.items():
         lang[f"{MOD}.info.utility_alloys.metal.{m}"] = txt

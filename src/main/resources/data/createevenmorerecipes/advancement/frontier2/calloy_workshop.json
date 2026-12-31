@@ -1,0 +1,68 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:calloy_seed_oil_press"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.calloy_workshop.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.calloy_workshop.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "calloy_seed_oil_press": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:calloy_seed_oil_press"
+          }
+        ]
+      }
+    },
+    "calloy_composter_drum": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:calloy_composter_drum"
+          }
+        ]
+      }
+    },
+    "calloy_mechanical_loom": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:calloy_mechanical_loom"
+          }
+        ]
+      }
+    },
+    "calloy_honey_extractor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:calloy_honey_extractor"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "calloy_seed_oil_press",
+      "calloy_composter_drum",
+      "calloy_mechanical_loom",
+      "calloy_honey_extractor"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/stone_dresser"
+}

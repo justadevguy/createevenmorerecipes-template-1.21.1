@@ -1,0 +1,24 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cast_iron_scrap_bale"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_scrap_bale"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_scrap_bale"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_scrap_bale"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cast_iron_ingot",
+      "count": 3
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:gargoyle"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.gargoyle.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.gargoyle.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "gargoyle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:gargoyle"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "gargoyle"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/stone_carver"
+}

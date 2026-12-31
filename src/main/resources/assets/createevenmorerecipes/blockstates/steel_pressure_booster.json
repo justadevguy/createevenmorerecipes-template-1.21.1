@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "createevenmorerecipes:block/steel_pressure_booster/block"
+    },
+    "active=true": {
+      "model": "createevenmorerecipes:block/steel_pressure_booster/active"
+    }
+  }
+}

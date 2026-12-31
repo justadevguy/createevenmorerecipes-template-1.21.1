@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "water_treatment_tower",
+  "processing_time": 300,
+  "min_weight": 2,
+  "special": 1,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:fumarole_gas",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:hydrogen_sulfide",
+      "amount": 300
+    },
+    {
+      "id": "createevenmorerecipes:carbon_dioxide",
+      "amount": 400
+    }
+  ]
+}

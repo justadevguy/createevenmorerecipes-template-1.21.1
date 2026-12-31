@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/decor/tailings_bricks",
+    "side": "createevenmorerecipes:block/decor/tailings_bricks",
+    "top": "createevenmorerecipes:block/decor/tailings_bricks"
+  }
+}

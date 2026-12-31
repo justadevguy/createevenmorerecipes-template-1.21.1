@@ -1,7 +1,10 @@
 package com.more_recipes.even_more_recipes.fluids.pyrolysis;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
+
+import com.more_recipes.even_more_recipes.util.ItemStackLists;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
@@ -14,7 +17,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.items.ItemStackHandler;
 
 /** Pyrolysis Retort: a closed vessel heated from below; an empty hand takes the item output buffer. */
 public class PyrolysisRetortBlock extends Block implements IBE<PyrolysisRetortBlockEntity>, IWrenchable {
@@ -37,16 +39,7 @@ public class PyrolysisRetortBlock extends Block implements IBE<PyrolysisRetortBl
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide)
             return ItemInteractionResult.SUCCESS;
-        withBlockEntityDo(level, pos, retort -> {
-            ItemStackHandler inv = retort.outputInv;
-            for (int slot = 0; slot < inv.getSlots(); slot++) {
-                ItemStack inSlot = inv.getStackInSlot(slot);
-                if (inSlot.isEmpty())
-                    continue;
-                player.getInventory().placeItemBackInInventory(inSlot.copy());
-                inv.setStackInSlot(slot, ItemStack.EMPTY);
-            }
-        });
+        withBlockEntityDo(level, pos, retort -> ItemStackLists.takeAll(retort.outputInv, player));
         return ItemInteractionResult.SUCCESS;
     }
 
@@ -69,7 +62,7 @@ public class PyrolysisRetortBlock extends Block implements IBE<PyrolysisRetortBl
 
     @Override
     public BlockEntityType<? extends PyrolysisRetortBlockEntity> getBlockEntityType() {
-        return compressed ? Pyrolysis.COMPRESSED_RETORT_BE.get() : Pyrolysis.RETORT_BE.get();
+        return WorkshopMachines.typeOf(this, compressed ? Pyrolysis.COMPRESSED_RETORT_BE.get() : Pyrolysis.RETORT_BE.get());
     }
 
     @Override

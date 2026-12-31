@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:moving_walkway"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.walkways.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.walkways.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/rider_trolleys",
+  "criteria": {
+    "moving_walkway": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:moving_walkway"
+          }
+        ]
+      }
+    },
+    "escalator": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:escalator"
+          }
+        ]
+      }
+    },
+    "paternoster_lift": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:paternoster_lift"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "moving_walkway",
+      "escalator",
+      "paternoster_lift"
+    ]
+  ]
+}

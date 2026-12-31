@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:stacking",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rye_bread"
+    },
+    {
+      "item": "createevenmorerecipes:salami"
+    },
+    {
+      "item": "createevenmorerecipes:sauerkraut"
+    },
+    {
+      "item": "createevenmorerecipes:cheese"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:reuben"
+    }
+  ]
+}

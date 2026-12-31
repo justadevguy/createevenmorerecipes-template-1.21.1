@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:crucible_alloying",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/galvanized_iron"
+    },
+    {
+      "item": "create:andesite_alloy"
+    },
+    {
+      "item": "create:andesite_alloy"
+    }
+  ],
+  "processing_time": 400,
+  "results": [
+    {
+      "count": 2,
+      "id": "createevenmorerecipes:calloy_ingot"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:sauce_milling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:basil"
+    },
+    {
+      "item": "createevenmorerecipes:basil"
+    },
+    {
+      "item": "createevenmorerecipes:garlic"
+    },
+    {
+      "item": "createevenmorerecipes:olives"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pesto",
+      "count": 2
+    }
+  ]
+}

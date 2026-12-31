@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:tyre_pressing",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rubber_compound"
+    },
+    {
+      "item": "createevenmorerecipes:rubber_compound"
+    },
+    {
+      "item": "createevenmorerecipes:tyre_cord"
+    },
+    {
+      "item": "minecraft:string"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:small_tyre"
+    }
+  ]
+}

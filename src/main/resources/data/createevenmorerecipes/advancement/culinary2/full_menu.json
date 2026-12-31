@@ -1,0 +1,347 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:beef_taco"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.full_menu.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.full_menu.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "beef_taco": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:beef_taco"
+          }
+        ]
+      }
+    },
+    "fish_taco": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fish_taco"
+          }
+        ]
+      }
+    },
+    "chicken_burrito": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chicken_burrito"
+          }
+        ]
+      }
+    },
+    "veggie_burrito": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:veggie_burrito"
+          }
+        ]
+      }
+    },
+    "nachos": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:nachos"
+          }
+        ]
+      }
+    },
+    "enchiladas": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:enchiladas"
+          }
+        ]
+      }
+    },
+    "chicken_tostada": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chicken_tostada"
+          }
+        ]
+      }
+    },
+    "butter_chicken": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:butter_chicken"
+          }
+        ]
+      }
+    },
+    "kebab_platter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:kebab_platter"
+          }
+        ]
+      }
+    },
+    "biryani": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:biryani"
+          }
+        ]
+      }
+    },
+    "tandoori_feast": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:tandoori_feast"
+          }
+        ]
+      }
+    },
+    "sushi_combo": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:sushi_combo"
+          }
+        ]
+      }
+    },
+    "chirashi_bowl": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chirashi_bowl"
+          }
+        ]
+      }
+    },
+    "poke_bowl": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:poke_bowl"
+          }
+        ]
+      }
+    },
+    "bento_box": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bento_box"
+          }
+        ]
+      }
+    },
+    "dim_sum_basket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:dim_sum_basket"
+          }
+        ]
+      }
+    },
+    "teriyaki_bowl": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:teriyaki_bowl"
+          }
+        ]
+      }
+    },
+    "mapo_rice": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mapo_rice"
+          }
+        ]
+      }
+    },
+    "bbq_platter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bbq_platter"
+          }
+        ]
+      }
+    },
+    "bangers_and_mash": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bangers_and_mash"
+          }
+        ]
+      }
+    },
+    "steak_frites": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:steak_frites"
+          }
+        ]
+      }
+    },
+    "breakfast_platter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:breakfast_platter"
+          }
+        ]
+      }
+    },
+    "cobb_salad": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cobb_salad"
+          }
+        ]
+      }
+    },
+    "chili_cheese_fries": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chili_cheese_fries"
+          }
+        ]
+      }
+    },
+    "loaded_hash": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:loaded_hash"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "beef_taco"
+    ],
+    [
+      "fish_taco"
+    ],
+    [
+      "chicken_burrito"
+    ],
+    [
+      "veggie_burrito"
+    ],
+    [
+      "nachos"
+    ],
+    [
+      "enchiladas"
+    ],
+    [
+      "chicken_tostada"
+    ],
+    [
+      "butter_chicken"
+    ],
+    [
+      "kebab_platter"
+    ],
+    [
+      "biryani"
+    ],
+    [
+      "tandoori_feast"
+    ],
+    [
+      "sushi_combo"
+    ],
+    [
+      "chirashi_bowl"
+    ],
+    [
+      "poke_bowl"
+    ],
+    [
+      "bento_box"
+    ],
+    [
+      "dim_sum_basket"
+    ],
+    [
+      "teriyaki_bowl"
+    ],
+    [
+      "mapo_rice"
+    ],
+    [
+      "bbq_platter"
+    ],
+    [
+      "bangers_and_mash"
+    ],
+    [
+      "steak_frites"
+    ],
+    [
+      "breakfast_platter"
+    ],
+    [
+      "cobb_salad"
+    ],
+    [
+      "chili_cheese_fries"
+    ],
+    [
+      "loaded_hash"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/around_the_world"
+}

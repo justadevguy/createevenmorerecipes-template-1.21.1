@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "blaze=none": {
+      "model": "createevenmorerecipes:block/storage_heater"
+    },
+    "blaze=smouldering": {
+      "model": "createevenmorerecipes:block/storage_heater"
+    },
+    "blaze=fading": {
+      "model": "createevenmorerecipes:block/storage_heater"
+    },
+    "blaze=kindled": {
+      "model": "createevenmorerecipes:block/storage_heater_lit"
+    },
+    "blaze=seething": {
+      "model": "createevenmorerecipes:block/storage_heater"
+    }
+  }
+}

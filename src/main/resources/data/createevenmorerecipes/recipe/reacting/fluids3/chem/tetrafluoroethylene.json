@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:reacting",
+  "heat_requirement": "superheated",
+  "processing_time": 300,
+  "titanium": true,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:chlorodifluoromethane",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:tetrafluoroethylene",
+      "amount": 500
+    },
+    {
+      "id": "createevenmorerecipes:hydrochloric_acid",
+      "amount": 500
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:espresso_machine"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.espresso_machine.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.espresso_machine.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "espresso_machine": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:espresso_machine"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "espresso_machine"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/coffee_roaster"
+}

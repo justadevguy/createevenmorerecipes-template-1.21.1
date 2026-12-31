@@ -1,0 +1,12 @@
+{
+  "level": 2,
+  "vouchers": 6,
+  "reputation": 8,
+  "standing": true,
+  "items": [
+    {
+      "item": "minecraft:wheat",
+      "count": 128
+    }
+  ]
+}

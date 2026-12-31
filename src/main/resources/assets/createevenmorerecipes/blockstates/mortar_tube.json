@@ -1,0 +1,17 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "createevenmorerecipes:block/mortar_tube"
+      }
+    },
+    {
+      "when": {
+        "s0": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/mortar_tube_shell"
+      }
+    }
+  ]
+}

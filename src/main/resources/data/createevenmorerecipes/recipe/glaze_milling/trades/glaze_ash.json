@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:glaze_milling",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:glass_frit"
+    },
+    {
+      "item": "createevenmorerecipes:glass_frit"
+    },
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:glaze_ash",
+      "count": 4
+    }
+  ],
+  "processing_time": 100
+}

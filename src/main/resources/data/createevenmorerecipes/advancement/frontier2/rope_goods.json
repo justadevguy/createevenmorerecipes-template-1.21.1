@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:rope_coil"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.rope_goods.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.rope_goods.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "rope_coil": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:rope_coil"
+          }
+        ]
+      }
+    },
+    "tarred_rope": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:tarred_rope"
+          }
+        ]
+      }
+    },
+    "rope_ladder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:rope_ladder"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "rope_coil",
+      "tarred_rope",
+      "rope_ladder"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/rope_walk"
+}

@@ -1,0 +1,165 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:waffle"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.world_tour.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.world_tour.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "waffle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:waffle"
+          }
+        ]
+      }
+    },
+    "crepe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:crepe"
+          }
+        ]
+      }
+    },
+    "mochi": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mochi"
+          }
+        ]
+      }
+    },
+    "dango": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:dango"
+          }
+        ]
+      }
+    },
+    "dorayaki": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:dorayaki"
+          }
+        ]
+      }
+    },
+    "daifuku": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:daifuku"
+          }
+        ]
+      }
+    },
+    "kulfi": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:kulfi"
+          }
+        ]
+      }
+    },
+    "funnel_cake": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:funnel_cake"
+          }
+        ]
+      }
+    },
+    "banana_fritter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:banana_fritter"
+          }
+        ]
+      }
+    },
+    "fried_ice_cream": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fried_ice_cream"
+          }
+        ]
+      }
+    },
+    "chocolate_churro": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chocolate_churro"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "waffle"
+    ],
+    [
+      "crepe"
+    ],
+    [
+      "mochi"
+    ],
+    [
+      "dango"
+    ],
+    [
+      "dorayaki"
+    ],
+    [
+      "daifuku"
+    ],
+    [
+      "kulfi"
+    ],
+    [
+      "funnel_cake"
+    ],
+    [
+      "banana_fritter"
+    ],
+    [
+      "fried_ice_cream"
+    ],
+    [
+      "chocolate_churro"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/mochi_mortar"
+}

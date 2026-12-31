@@ -6,6 +6,12 @@
     "createevenmorerecipes:bronze_mesh",
     "createevenmorerecipes:cast_iron_mesh",
     "createevenmorerecipes:steel_mesh",
-    "createevenmorerecipes:blazesteel_mesh"
+    "createevenmorerecipes:blazesteel_mesh",
+    "createevenmorerecipes:titanium_mesh",
+    "createevenmorerecipes:cryosteel_mesh",
+    "createevenmorerecipes:coarse_mesh",
+    "createevenmorerecipes:fine_mesh",
+    "createevenmorerecipes:magnetic_mesh",
+    "createevenmorerecipes:silk_mesh"
   ]
 }

@@ -1,0 +1,8 @@
+{
+  "parent": "createevenmorerecipes:block/cane_cutter/block",
+  "textures": {
+    "casing": "createevenmorerecipes:block/supercompressed/titanium/compressed_cane_cutter_casing",
+    "vessel": "createevenmorerecipes:block/supercompressed/titanium/compressed_cane_cutter_vessel",
+    "particle": "createevenmorerecipes:block/supercompressed/titanium/compressed_cane_cutter_vessel"
+  }
+}

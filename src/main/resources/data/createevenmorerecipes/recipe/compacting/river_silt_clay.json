@@ -1,0 +1,27 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:river_silt"
+    },
+    {
+      "item": "createevenmorerecipes:river_silt"
+    },
+    {
+      "item": "createevenmorerecipes:river_silt"
+    },
+    {
+      "item": "createevenmorerecipes:river_silt"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:clay"
+    }
+  ]
+}

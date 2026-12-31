@@ -1,0 +1,27 @@
+{
+  "values": [
+    "minecraft:cobblestone",
+    "minecraft:cobbled_deepslate",
+    "minecraft:stone",
+    "minecraft:basalt",
+    "#minecraft:logs",
+    "#minecraft:saplings",
+    "minecraft:stick",
+    "minecraft:apple",
+    "minecraft:wheat",
+    "minecraft:wheat_seeds",
+    "minecraft:carrot",
+    "minecraft:potato",
+    "minecraft:beetroot",
+    "minecraft:beetroot_seeds",
+    "minecraft:sugar_cane",
+    "minecraft:bamboo",
+    "minecraft:cactus",
+    "minecraft:pumpkin",
+    "minecraft:melon_slice",
+    "minecraft:nether_wart",
+    "minecraft:sweet_berries",
+    "minecraft:kelp",
+    "minecraft:cocoa_beans"
+  ]
+}

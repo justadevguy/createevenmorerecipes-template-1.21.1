@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:permafrost"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:permafrost_wall"
+  }
+}

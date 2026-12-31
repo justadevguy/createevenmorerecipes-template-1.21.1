@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:wedding_cake"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.wedding_cake.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.wedding_cake.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "wedding_cake": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:wedding_cake"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "wedding_cake"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/first_cake"
+}

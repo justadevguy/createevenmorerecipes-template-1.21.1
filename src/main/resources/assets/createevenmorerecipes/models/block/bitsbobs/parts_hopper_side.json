@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/hopper_side",
+  "textures": {
+    "particle": "createevenmorerecipes:block/bitsbobs/parts_hopper_side",
+    "top": "createevenmorerecipes:block/bitsbobs/parts_hopper_top",
+    "side": "createevenmorerecipes:block/bitsbobs/parts_hopper_side",
+    "inside": "createevenmorerecipes:block/bitsbobs/parts_hopper_inside"
+  }
+}

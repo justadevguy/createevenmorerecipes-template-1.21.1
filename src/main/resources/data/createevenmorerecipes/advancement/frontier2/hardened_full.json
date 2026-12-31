@@ -1,0 +1,74 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:hardened_leather_helmet"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.hardened_full.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.hardened_full.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hardened_leather_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hardened_leather_helmet"
+          }
+        ]
+      }
+    },
+    "hardened_leather_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hardened_leather_chestplate"
+          }
+        ]
+      }
+    },
+    "hardened_leather_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hardened_leather_leggings"
+          }
+        ]
+      }
+    },
+    "hardened_leather_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hardened_leather_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hardened_leather_helmet"
+    ],
+    [
+      "hardened_leather_chestplate"
+    ],
+    [
+      "hardened_leather_leggings"
+    ],
+    [
+      "hardened_leather_boots"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/hardened_armor"
+}

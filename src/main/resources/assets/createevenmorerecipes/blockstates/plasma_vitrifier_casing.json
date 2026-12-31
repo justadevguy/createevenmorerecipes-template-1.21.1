@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/multiblocks/plasma_vitrifier_casing"
+    }
+  }
+}

@@ -40,6 +40,22 @@
       "chance": 0.09
     },
     {
+      "id": "createevenmorerecipes:raptor_bone",
+      "chance": 0.0014
+    },
+    {
+      "id": "createevenmorerecipes:old_coin",
+      "chance": 0.0042
+    },
+    {
+      "id": "createevenmorerecipes:crusted_relic",
+      "chance": 0.0112
+    },
+    {
+      "id": "createevenmorerecipes:map_corner",
+      "chance": 0.0028
+    },
+    {
       "id": "create:copper_nugget",
       "chance": 0.056
     },

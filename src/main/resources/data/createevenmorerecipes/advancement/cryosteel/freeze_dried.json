@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:freeze_dryer"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.cryosteel.freeze_dried.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.cryosteel.freeze_dried.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:cryosteel/cryo_mechanism",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:freeze_dryer",
+              "createevenmorerecipes:compressed_freeze_dryer",
+              "createevenmorerecipes:cryo_insulation_panel"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

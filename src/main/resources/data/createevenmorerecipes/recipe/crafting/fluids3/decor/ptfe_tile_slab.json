@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "createevenmorerecipes:ptfe_tiles"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:ptfe_tile_slab"
+  }
+}

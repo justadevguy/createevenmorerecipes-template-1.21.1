@@ -1,0 +1,20 @@
+{
+  "type": "create:compacting",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:crepe"
+    },
+    {
+      "tag": "createevenmorerecipes:bananas"
+    },
+    {
+      "item": "createevenmorerecipes:caramel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:banana_crepe"
+    }
+  ]
+}

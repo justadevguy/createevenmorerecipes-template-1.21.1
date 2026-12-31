@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.fluids2.juicing;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlock;
 
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -18,6 +19,6 @@ public class JuicePressBlock extends WorkshopMachineBlock<JuicePressBlockEntity>
 
     @Override
     public BlockEntityType<? extends JuicePressBlockEntity> getBlockEntityType() {
-        return isCompressed() ? Juicing.COMPRESSED_PRESS.type().get() : Juicing.PRESS.type().get();
+        return WorkshopMachines.typeOf(this, isCompressed() ? Juicing.COMPRESSED_PRESS.type().get() : Juicing.PRESS.type().get());
     }
 }

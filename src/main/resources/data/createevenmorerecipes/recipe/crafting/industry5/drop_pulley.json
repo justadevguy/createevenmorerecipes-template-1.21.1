@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BPB",
+    " S "
+  ],
+  "key": {
+    "B": {
+      "item": "create:belt_connector"
+    },
+    "P": {
+      "item": "createevenmorerecipes:steel_curved_plate"
+    },
+    "S": {
+      "item": "createevenmorerecipes:line_shaft"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:drop_pulley"
+  }
+}

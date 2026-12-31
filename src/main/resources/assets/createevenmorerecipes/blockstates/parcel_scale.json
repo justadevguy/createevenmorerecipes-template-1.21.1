@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/parcel_scale"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/parcel_scale",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/parcel_scale",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/parcel_scale",
+      "y": 270
+    }
+  }
+}

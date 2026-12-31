@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:rocket_rolling",
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:brick"
+    },
+    {
+      "item": "createevenmorerecipes:black_powder"
+    },
+    {
+      "item": "createevenmorerecipes:coal_brick"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:aerial_shell_3"
+    }
+  ],
+  "processing_time": 160
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RFR",
+    "BPB",
+    "RTR"
+  ],
+  "key": {
+    "R": {
+      "tag": "createevenmorerecipes:gated/threaded_rods/steel"
+    },
+    "F": {
+      "item": "createevenmorerecipes:reinforced_frame"
+    },
+    "B": {
+      "tag": "createevenmorerecipes:gated/roller_bearings/steel"
+    },
+    "P": {
+      "item": "createevenmorerecipes:steel_mechanical_piston"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:screw_jack",
+    "count": 1
+  }
+}

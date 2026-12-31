@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:water_treatment_tower_controller"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids3.water_treatment_tower.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids3.water_treatment_tower.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "water_treatment_tower_controller": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:water_treatment_tower_controller"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "water_treatment_tower_controller"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids3/root"
+}

@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:redox_discharger"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids3.redox_discharger.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids3.redox_discharger.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "redox_discharger": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:redox_discharger"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "redox_discharger"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids3/redox_charger"
+}

@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.revolution.steel;
 import java.util.List;
 import java.util.Optional;
 
+import com.more_recipes.even_more_recipes.util.SyncedItemHandler;
 import com.more_recipes.even_more_recipes.industry.IndustryFluids;
 import com.more_recipes.even_more_recipes.maintenance.CuttingMachine;
 import com.more_recipes.even_more_recipes.revolution.RevolutionFluids;
@@ -10,6 +11,8 @@ import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.saw.CuttingRecipe;
 import com.simibubi.create.foundation.fluid.SmartFluidTank;
+
+import com.more_recipes.even_more_recipes.revolution.ManualMachine;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -35,24 +38,12 @@ import net.neoforged.neoforge.items.wrapper.RecipeWrapper;
 /**
  * Laser / Plasma Cutter BE: processes Create cutting recipes at 3x speed when supplied with Fuel Gas / Producer Gas.
  */
-public class PlasmaCutterBlockEntity extends KineticBlockEntity implements CuttingMachine {
+public class PlasmaCutterBlockEntity extends KineticBlockEntity implements CuttingMachine, ManualMachine {
 
     public static final double STRESS_IMPACT = 10.0;
 
-    private final ItemStackHandler input = new ItemStackHandler(1) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-            sendData();
-        }
-    };
-    private final ItemStackHandler output = new ItemStackHandler(2) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-            sendData();
-        }
-    };
+    private final ItemStackHandler input = new SyncedItemHandler(1, this);
+    private final ItemStackHandler output = new SyncedItemHandler(2, this);
     private final IItemHandler combined = new CombinedInvWrapper(input, output) {
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {

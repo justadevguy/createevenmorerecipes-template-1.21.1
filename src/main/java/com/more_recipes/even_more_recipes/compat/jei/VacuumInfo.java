@@ -16,6 +16,7 @@ final class VacuumInfo {
     static void register(IRecipeRegistration registration) {
         registration.addItemStackInfo(ItemVacuums.ANDESITE.stack(), Component.translatable("createevenmorerecipes.info.workshop.andesite_item_vacuum"));
         registration.addItemStackInfo(ItemVacuums.BRASS.stack(), Component.translatable("createevenmorerecipes.info.workshop.brass_item_vacuum"));
+        registration.addItemStackInfo(ItemVacuums.CALLOY.stack(), Component.translatable("createevenmorerecipes.info.workshop.calloy_item_vacuum"));
         registration.addItemStackInfo(ItemVacuums.GALVANIZED.stack(), Component.translatable("createevenmorerecipes.info.workshop.galvanized_item_vacuum"));
         registration.addItemStackInfo(ItemVacuums.COMPRESSED.stack(), Component.translatable("createevenmorerecipes.info.workshop.compressed_item_vacuum"));
     }

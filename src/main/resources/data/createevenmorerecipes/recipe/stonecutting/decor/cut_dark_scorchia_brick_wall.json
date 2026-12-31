@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:cut_dark_scorchia_bricks"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:cut_dark_scorchia_brick_wall"
+  }
+}

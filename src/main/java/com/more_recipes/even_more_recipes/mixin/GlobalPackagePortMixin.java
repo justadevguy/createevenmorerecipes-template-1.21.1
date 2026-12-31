@@ -13,6 +13,19 @@ public abstract class GlobalPackagePortMixin implements CargoPortFlag {
     @Unique
     private boolean createevenmorerecipes$cargo;
 
+    @Unique
+    private boolean createevenmorerecipes$freight;
+
+    @Override
+    public boolean createevenmorerecipes$isFreight() {
+        return createevenmorerecipes$freight;
+    }
+
+    @Override
+    public void createevenmorerecipes$setFreight(boolean freight) {
+        createevenmorerecipes$freight = freight;
+    }
+
     @Override
     public boolean createevenmorerecipes$isCargo() {
         return createevenmorerecipes$cargo;

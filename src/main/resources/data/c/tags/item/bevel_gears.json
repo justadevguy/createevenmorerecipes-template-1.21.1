@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#c:bevel_gears/iron",
+    "#c:bevel_gears/brass",
+    "#c:bevel_gears/bronze",
+    "#c:bevel_gears/cast_iron",
+    "#c:bevel_gears/steel",
+    "#c:bevel_gears/stainless_steel",
+    "#c:bevel_gears/titanium",
+    "#c:bevel_gears/carbon_steel",
+    "#c:bevel_gears/cryosteel"
+  ]
+}

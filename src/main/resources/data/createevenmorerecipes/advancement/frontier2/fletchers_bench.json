@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:fletchers_bench"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.fletchers_bench.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.fletchers_bench.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fletchers_bench": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:fletchers_bench"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fletchers_bench"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/cobbler_bench"
+}

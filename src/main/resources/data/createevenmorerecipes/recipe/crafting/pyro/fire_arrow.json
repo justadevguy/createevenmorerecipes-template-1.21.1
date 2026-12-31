@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:pitch_arrow"
+    },
+    {
+      "item": "createevenmorerecipes:pitch_arrow"
+    },
+    {
+      "item": "createevenmorerecipes:pitch_arrow"
+    },
+    {
+      "item": "createevenmorerecipes:pitch_arrow"
+    },
+    {
+      "item": "minecraft:gunpowder"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:fire_arrow",
+    "count": 4
+  }
+}

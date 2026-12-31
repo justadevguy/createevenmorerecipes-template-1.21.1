@@ -186,7 +186,7 @@ def make_chute():
         parent = jar_json("assets/create/models/block/chute/%s.json" % name)
         textures = {k: CHUTE_MAP[v] for k, v in parent["textures"].items()}
         write_model("block/millworks/steel_chute/" + name,
-                    {"parent": "create:block/chute/" + name, "textures": textures})
+                    {"parent": "create:block/chute/" + name, "render_type": "minecraft:cutout_mipped", "textures": textures})
     state = json.dumps(jar_json("assets/create/blockstates/chute.json"))
     state = state.replace("create:block/chute/", "%s:block/millworks/steel_chute/" % MOD)
     write_json(ASSETS / "blockstates/steel_chute.json", json.loads(state))

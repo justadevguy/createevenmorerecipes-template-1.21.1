@@ -1,0 +1,11 @@
+{
+  "level": 2,
+  "vouchers": 8,
+  "reputation": 16,
+  "items": [
+    {
+      "item": "create:cardboard",
+      "count": 32
+    }
+  ]
+}

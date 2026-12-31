@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:knitting_frame"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.knitting_frame.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.knitting_frame.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "knitting_frame": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:knitting_frame"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "knitting_frame"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/felt"
+}

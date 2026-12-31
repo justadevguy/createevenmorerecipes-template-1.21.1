@@ -6,6 +6,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander;
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveHeat;
+import com.more_recipes.even_more_recipes.util.InsertOnlyItemHandler;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
@@ -42,7 +43,7 @@ public class CupolaFurnaceBlockEntity extends SmartBlockEntity implements IHaveG
     public final ItemStackHandler inputInv;
     public final FluidTank tank;
     private final IFluidHandler fluidHandler = new DrainOnly();
-    private final IItemHandler itemHandler = new FurnaceItems();
+    private final IItemHandler itemHandler;
 
     private float progress;
     private int recipeTime;
@@ -73,6 +74,7 @@ public class CupolaFurnaceBlockEntity extends SmartBlockEntity implements IHaveG
                 setChanged();
             }
         };
+        itemHandler = new InsertOnlyItemHandler(inputInv);
         tank = new FluidTank(TANK_CAPACITY) {
             @Override
             protected void onContentsChanged() {
@@ -293,38 +295,6 @@ public class CupolaFurnaceBlockEntity extends SmartBlockEntity implements IHaveG
         @Override
         public FluidStack drain(int maxDrain, FluidAction action) {
             return tank.drain(maxDrain, action);
-        }
-    }
-
-    private final class FurnaceItems implements IItemHandler {
-        @Override
-        public int getSlots() {
-            return inputInv.getSlots();
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return inputInv.getStackInSlot(slot);
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return inputInv.insertItem(slot, stack, simulate);
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return ItemStack.EMPTY;
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return inputInv.getSlotLimit(slot);
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return inputInv.isItemValid(slot, stack);
         }
     }
 }

@@ -1,0 +1,87 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:brass_sword"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.brass_toolkit.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.brass_toolkit.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "brass_sword": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:brass_sword"
+          }
+        ]
+      }
+    },
+    "brass_pickaxe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:brass_pickaxe"
+          }
+        ]
+      }
+    },
+    "brass_axe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:brass_axe"
+          }
+        ]
+      }
+    },
+    "brass_shovel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:brass_shovel"
+          }
+        ]
+      }
+    },
+    "brass_hoe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:brass_hoe"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "brass_sword"
+    ],
+    [
+      "brass_pickaxe"
+    ],
+    [
+      "brass_axe"
+    ],
+    [
+      "brass_shovel"
+    ],
+    [
+      "brass_hoe"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/brass_gear"
+}

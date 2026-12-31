@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:float_pane"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids4.glassworks.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids4.glassworks.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "float_pane": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:float_pane"
+          }
+        ]
+      }
+    },
+    "ceramic_tile": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ceramic_tile"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "float_pane",
+      "ceramic_tile"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids4/root"
+}

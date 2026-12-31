@@ -1,0 +1,165 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "createevenmorerecipes:block/logistics2/tube/package_tube_junction_core"
+      }
+    },
+    {
+      "when": {
+        "output": "north",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/logistics2/tube/package_tube_junction_output_north"
+      }
+    },
+    {
+      "when": {
+        "output": "north",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/logistics2/tube/package_tube_junction_closed_north"
+      }
+    },
+    {
+      "when": {
+        "output": "east",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/logistics2/tube/package_tube_junction_output_east"
+      }
+    },
+    {
+      "when": {
+        "output": "east",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/logistics2/tube/package_tube_junction_closed_east"
+      }
+    },
+    {
+      "when": {
+        "output": "south",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/logistics2/tube/package_tube_junction_output_south"
+      }
+    },
+    {
+      "when": {
+        "output": "south",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/logistics2/tube/package_tube_junction_closed_south"
+      }
+    },
+    {
+      "when": {
+        "output": "west",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/logistics2/tube/package_tube_junction_output_west"
+      }
+    },
+    {
+      "when": {
+        "output": "west",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/logistics2/tube/package_tube_junction_closed_west"
+      }
+    },
+    {
+      "when": {
+        "output": "up",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/logistics2/tube/package_tube_junction_output_up"
+      }
+    },
+    {
+      "when": {
+        "output": "up",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/logistics2/tube/package_tube_junction_closed_up"
+      }
+    },
+    {
+      "when": {
+        "output": "down",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/logistics2/tube/package_tube_junction_output_down"
+      }
+    },
+    {
+      "when": {
+        "output": "down",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/logistics2/tube/package_tube_junction_closed_down"
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/logistics2/tube/package_tube_arm_north"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/logistics2/tube/package_tube_arm_east"
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/logistics2/tube/package_tube_arm_south"
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/logistics2/tube/package_tube_arm_west"
+      }
+    },
+    {
+      "when": {
+        "up": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/logistics2/tube/package_tube_arm_up"
+      }
+    },
+    {
+      "when": {
+        "down": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/logistics2/tube/package_tube_arm_down"
+      }
+    }
+  ]
+}

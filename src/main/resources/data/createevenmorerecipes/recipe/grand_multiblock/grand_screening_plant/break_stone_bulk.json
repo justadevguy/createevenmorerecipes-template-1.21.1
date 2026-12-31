@@ -1,0 +1,44 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "grand_screening_plant",
+  "ingredients": [
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "item": "minecraft:cobblestone"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:gravel",
+      "count": 9
+    },
+    {
+      "id": "minecraft:flint"
+    }
+  ],
+  "processing_time": 160,
+  "heat_requirement": "none"
+}

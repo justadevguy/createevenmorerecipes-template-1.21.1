@@ -1,0 +1,13 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:wrapped_fodder_bale"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:silage_bale"
+    }
+  ]
+}

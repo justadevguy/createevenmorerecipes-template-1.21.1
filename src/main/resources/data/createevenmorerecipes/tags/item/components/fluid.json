@@ -1,0 +1,11 @@
+{
+  "values": [
+    "createevenmorerecipes:check_valve",
+    "createevenmorerecipes:diaphragm",
+    "createevenmorerecipes:nozzle_tip",
+    "createevenmorerecipes:impeller",
+    "createevenmorerecipes:filter_element",
+    "createevenmorerecipes:heating_element",
+    "createevenmorerecipes:pressure_sensor"
+  ]
+}

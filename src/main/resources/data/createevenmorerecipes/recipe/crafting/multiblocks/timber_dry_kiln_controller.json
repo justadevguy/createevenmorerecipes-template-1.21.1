@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WSW",
+    "SMS",
+    "WSW"
+  ],
+  "key": {
+    "W": {
+      "item": "createevenmorerecipes:slatted_timber_wall"
+    },
+    "S": {
+      "item": "minecraft:bricks"
+    },
+    "M": {
+      "item": "createevenmorerecipes:andesite_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:timber_dry_kiln_controller",
+    "count": 1
+  }
+}

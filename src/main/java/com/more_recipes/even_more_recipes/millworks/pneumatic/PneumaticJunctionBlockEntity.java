@@ -35,6 +35,21 @@ public class PneumaticJunctionBlockEntity extends PneumaticNodeBlockEntity {
         return filtering != null && filtering.test(stack);
     }
 
+    /** A matching stack leaves through {@code output} only, the others through every side but {@code output}. */
+    @Override
+    protected int exitMask(ItemStack stack, Direction from) {
+        int mask = super.exitMask(stack, from);
+        if (!hasFilter())
+            return mask;
+        int output = 1 << getBlockState().getValue(PneumaticJunctionBlock.OUTPUT).get3DDataValue();
+        return matches(stack) ? mask & output : mask & ~output;
+    }
+
+    @Override
+    protected boolean advancesRoundRobin() {
+        return true;
+    }
+
     public ItemStack filter() {
         return filtering == null ? ItemStack.EMPTY : filtering.getFilter();
     }

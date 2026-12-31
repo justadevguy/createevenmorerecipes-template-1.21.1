@@ -1,0 +1,32 @@
+{
+  "type": "createevenmorerecipes:bronze_rendering",
+  "ingredients": [
+    {
+      "item": "minecraft:bone"
+    },
+    {
+      "item": "minecraft:bone"
+    },
+    {
+      "item": "minecraft:bone"
+    },
+    {
+      "item": "minecraft:bone"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:tallow",
+      "count": 3
+    },
+    {
+      "id": "createevenmorerecipes:bone_glue"
+    }
+  ],
+  "processing_time": 120
+}

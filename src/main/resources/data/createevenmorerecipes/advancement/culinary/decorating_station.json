@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:decorating_station"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.decorating_station.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.decorating_station.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "decorating_station": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:decorating_station"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "decorating_station"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/brick_oven"
+}

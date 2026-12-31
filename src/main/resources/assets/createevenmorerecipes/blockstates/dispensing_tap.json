@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/dispensing_tap/block"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/dispensing_tap/block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/dispensing_tap/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/dispensing_tap/block",
+      "y": 270
+    }
+  }
+}

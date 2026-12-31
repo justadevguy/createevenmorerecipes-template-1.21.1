@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "createevenmorerecipes:block/deepfreeze_decor/insulated_glass_pane"
+  }
+}

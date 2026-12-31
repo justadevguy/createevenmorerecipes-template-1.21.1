@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:rotary_engine"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.rotary_engine.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.rotary_engine.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "rotary_engine": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:rotary_engine"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "rotary_engine"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/gas_engine"
+}

@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:trolley_painter"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_painting.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_painting.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/rail_tiers",
+  "criteria": {
+    "trolley_painter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:trolley_painter"
+          }
+        ]
+      }
+    },
+    "colour_sorter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:colour_sorter"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "trolley_painter",
+      "colour_sorter"
+    ]
+  ]
+}

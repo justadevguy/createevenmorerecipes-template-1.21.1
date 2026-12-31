@@ -1,0 +1,74 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "tread": "createevenmorerecipes:block/oil_expansion/tyre_tread",
+    "wall": "createevenmorerecipes:block/oil_expansion/tyre_wall",
+    "particle": "createevenmorerecipes:block/oil_expansion/tyre_tread"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        2.0,
+        0
+      ],
+      "to": [
+        13,
+        14.0,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tread"
+        },
+        "south": {
+          "texture": "#tread"
+        },
+        "east": {
+          "texture": "#tread"
+        },
+        "west": {
+          "texture": "#tread"
+        },
+        "up": {
+          "texture": "#wall"
+        },
+        "down": {
+          "texture": "#wall"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        2.0,
+        3
+      ],
+      "to": [
+        16,
+        14.0,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tread"
+        },
+        "south": {
+          "texture": "#tread"
+        },
+        "east": {
+          "texture": "#tread"
+        },
+        "west": {
+          "texture": "#tread"
+        },
+        "up": {
+          "texture": "#wall"
+        },
+        "down": {
+          "texture": "#wall"
+        }
+      }
+    }
+  ]
+}

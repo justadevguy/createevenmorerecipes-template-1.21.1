@@ -1,0 +1,76 @@
+{
+  "textures": {
+    "particle": "createevenmorerecipes:block/measuring/lamp",
+    "lamp": "createevenmorerecipes:block/measuring/lamp"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        -0.2
+      ],
+      "to": [
+        6,
+        3,
+        -0.05
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#lamp"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#lamp"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#lamp"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#lamp"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#lamp"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#lamp"
+        }
+      }
+    }
+  ]
+}

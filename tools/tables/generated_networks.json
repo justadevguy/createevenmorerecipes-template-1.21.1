@@ -1,0 +1,48 @@
+{
+ "water_main": {
+  "hash": "57b3f061a51f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/networks/water_main_pipe.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/networks/water_main_joint.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/networks/water_main_in.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/networks/water_main_out.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/networks/water_main/core.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/networks/water_main/arm.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/networks/water_main/item.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/water_main.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/water_main.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/water_main.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/networks/water_main/port_in.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/networks/water_main/port_out.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/water_main_port.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/water_main_port.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/water_main_port.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/networks/water_main.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/networks/water_main_port.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:water_main"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:water_main_port"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.water_main",
+   "block.createevenmorerecipes.water_main_port",
+   "block.createevenmorerecipes.water_main.tooltip.summary",
+   "block.createevenmorerecipes.water_main.tooltip.condition1",
+   "block.createevenmorerecipes.water_main.tooltip.behaviour1",
+   "block.createevenmorerecipes.water_main_port.tooltip.summary",
+   "block.createevenmorerecipes.water_main_port.tooltip.condition1",
+   "block.createevenmorerecipes.water_main_port.tooltip.behaviour1",
+   "block.createevenmorerecipes.water_main_port.tooltip.condition2",
+   "block.createevenmorerecipes.water_main_port.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.water_main",
+   "createevenmorerecipes.info.item.water_main_port"
+  ]
+ }
+}

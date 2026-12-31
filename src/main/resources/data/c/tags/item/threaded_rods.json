@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#c:threaded_rods/iron",
+    "#c:threaded_rods/brass",
+    "#c:threaded_rods/bronze",
+    "#c:threaded_rods/cast_iron",
+    "#c:threaded_rods/steel",
+    "#c:threaded_rods/stainless_steel",
+    "#c:threaded_rods/titanium",
+    "#c:threaded_rods/carbon_steel",
+    "#c:threaded_rods/cryosteel"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:cake_decorating",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:chocolate_sponge"
+    },
+    {
+      "item": "createevenmorerecipes:chocolate_sponge"
+    },
+    {
+      "item": "createevenmorerecipes:candied_berry"
+    },
+    {
+      "item": "createevenmorerecipes:chocolate_shavings"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:whipped_cream",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:black_forest_cake"
+    }
+  ]
+}

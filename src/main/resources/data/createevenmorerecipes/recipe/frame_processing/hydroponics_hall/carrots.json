@@ -1,0 +1,31 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "hydroponics_hall",
+  "processing_time": 400,
+  "min_weight": 2,
+  "ingredients": [
+    {
+      "item": "minecraft:carrot"
+    },
+    {
+      "item": "minecraft:carrot"
+    },
+    {
+      "item": "minecraft:carrot"
+    },
+    {
+      "item": "minecraft:carrot"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:liquid_fertilizer",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:carrot",
+      "count": 12
+    }
+  ]
+}

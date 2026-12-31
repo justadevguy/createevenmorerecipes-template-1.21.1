@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "create:chain_conveyor"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:large_cogwheel",
+      "chance": 0.375
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:sifting/sand"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:titanium_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:clay_ball",
+      "count": 2,
+      "chance": 0.91
+    },
+    {
+      "id": "minecraft:bone_meal",
+      "chance": 0.1
+    },
+    {
+      "id": "minecraft:dead_bush",
+      "chance": 0.08
+    },
+    {
+      "id": "minecraft:string",
+      "chance": 0.08
+    },
+    {
+      "id": "minecraft:stick",
+      "chance": 0.12
+    },
+    {
+      "id": "minecraft:short_grass",
+      "chance": 0.12
+    },
+    {
+      "id": "createevenmorerecipes:raptor_bone",
+      "chance": 0.002
+    },
+    {
+      "id": "createevenmorerecipes:old_coin",
+      "chance": 0.005
+    },
+    {
+      "id": "createevenmorerecipes:crusted_relic",
+      "chance": 0.015
+    },
+    {
+      "id": "createevenmorerecipes:map_corner",
+      "chance": 0.004
+    },
+    {
+      "id": "minecraft:archer_pottery_sherd",
+      "chance": 0.004
+    },
+    {
+      "id": "minecraft:miner_pottery_sherd",
+      "chance": 0.004
+    },
+    {
+      "id": "minecraft:prize_pottery_sherd",
+      "chance": 0.004
+    },
+    {
+      "id": "minecraft:skull_pottery_sherd",
+      "chance": 0.004
+    },
+    {
+      "id": "minecraft:arms_up_pottery_sherd",
+      "chance": 0.004
+    },
+    {
+      "id": "minecraft:brewer_pottery_sherd",
+      "chance": 0.004
+    },
+    {
+      "id": "create:copper_nugget",
+      "chance": 0.094
+    },
+    {
+      "id": "create:zinc_nugget",
+      "chance": 0.062
+    }
+  ],
+  "processing_time": 25
+}

@@ -1,0 +1,35 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "minecraft:ice"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:cryosteel_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:snowball",
+      "count": 2,
+      "chance": 0.56
+    },
+    {
+      "id": "minecraft:cod",
+      "chance": 0.13
+    },
+    {
+      "id": "minecraft:salmon",
+      "chance": 0.1
+    },
+    {
+      "id": "minecraft:prismarine_shard",
+      "chance": 0.02
+    },
+    {
+      "id": "minecraft:packed_ice",
+      "chance": 0.1
+    }
+  ],
+  "processing_time": 15
+}

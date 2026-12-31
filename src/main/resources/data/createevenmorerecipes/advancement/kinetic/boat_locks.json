@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:lock_pump"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.boat_locks.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.boat_locks.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/water_routes",
+  "criteria": {
+    "lock_pump": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:lock_pump"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "lock_pump"
+    ]
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:wheelwrighting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:shod_wheel"
+    },
+    {
+      "tag": "c:plates/iron"
+    },
+    {
+      "tag": "c:plates/iron"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:wheelbarrow"
+    }
+  ],
+  "processing_time": 140
+}

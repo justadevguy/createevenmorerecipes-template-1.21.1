@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:wicker_weave"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.wicker_goods.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.wicker_goods.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "wicker_weave": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:wicker_weave"
+          }
+        ]
+      }
+    },
+    "wicker_basket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:wicker_basket"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "wicker_weave",
+      "wicker_basket"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/wicker"
+}

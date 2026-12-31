@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:bakery_cooling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:vanilla_sponge"
+    },
+    {
+      "item": "createevenmorerecipes:vanilla_sponge"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:fondant",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:petit_four",
+      "count": 6
+    }
+  ]
+}

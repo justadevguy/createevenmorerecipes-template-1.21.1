@@ -72,6 +72,7 @@ public class BrewingCategory extends CreateRecipeCategory<BrewingRecipe> {
             .addTypedRecipes(Brewing.BREWING)
             .catalyst(Brewing.KETTLE::get)
             .catalyst(Brewing.COMPRESSED_KETTLE::get)
+            .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.BREWING_KETTLE.block()::get)
             .catalyst(() -> BrewingTiers.PARALLEL.master().get())
             .catalyst(() -> BrewingTiers.ROUTED.master().get())
             .catalyst(AllBlocks.BLAZE_BURNER::get)

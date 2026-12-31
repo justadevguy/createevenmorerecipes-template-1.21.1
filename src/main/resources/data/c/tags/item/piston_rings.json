@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#c:piston_rings/iron",
+    "#c:piston_rings/brass",
+    "#c:piston_rings/bronze",
+    "#c:piston_rings/cast_iron",
+    "#c:piston_rings/steel",
+    "#c:piston_rings/stainless_steel",
+    "#c:piston_rings/titanium",
+    "#c:piston_rings/carbon_steel",
+    "#c:piston_rings/cryosteel"
+  ]
+}

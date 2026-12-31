@@ -1,0 +1,102 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:armour_flywheel_kit"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.alloy_tools.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.alloy_tools.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:steel_variants/armour_steel",
+  "criteria": {
+    "stainless_kit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:stainless_kit"
+            ]
+          }
+        ]
+      }
+    },
+    "electrical_lens_kit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:electrical_lens_kit"
+            ]
+          }
+        ]
+      }
+    },
+    "weathering_seal_kit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:weathering_seal_kit"
+            ]
+          }
+        ]
+      }
+    },
+    "armour_flywheel_kit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:armour_flywheel_kit"
+            ]
+          }
+        ]
+      }
+    },
+    "white_iron_gear_kit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:white_iron_gear_kit"
+            ]
+          }
+        ]
+      }
+    },
+    "silal_bearing_kit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:silal_bearing_kit"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "stainless_kit",
+      "electrical_lens_kit",
+      "weathering_seal_kit",
+      "armour_flywheel_kit",
+      "white_iron_gear_kit",
+      "silal_bearing_kit"
+    ]
+  ]
+}

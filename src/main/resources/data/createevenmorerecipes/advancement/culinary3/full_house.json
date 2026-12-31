@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:mixed_grill_platter"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary3.full_house.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary3.full_house.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:culinary/root",
+  "criteria": {
+    "mixed_grill_platter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:mixed_grill_platter"
+            ]
+          }
+        ]
+      }
+    },
+    "bistro_platter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:bistro_platter"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "mixed_grill_platter"
+    ],
+    [
+      "bistro_platter"
+    ]
+  ]
+}

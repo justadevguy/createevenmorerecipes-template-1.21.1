@@ -1,0 +1,68 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:firelog"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.dense_fuel.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.dense_fuel.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "firelog": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:firelog"
+          }
+        ]
+      }
+    },
+    "pitch_brand": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pitch_brand"
+          }
+        ]
+      }
+    },
+    "coal_brick": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:coal_brick"
+          }
+        ]
+      }
+    },
+    "fuel_pellet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fuel_pellet"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "firelog",
+      "pitch_brand",
+      "coal_brick",
+      "fuel_pellet"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/fuel_briquette_press"
+}

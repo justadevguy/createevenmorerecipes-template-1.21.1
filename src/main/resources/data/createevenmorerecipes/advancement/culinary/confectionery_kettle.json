@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:confectionery_kettle"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.confectionery_kettle.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.confectionery_kettle.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "confectionery_kettle": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:confectionery_kettle"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "confectionery_kettle"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/brick_oven"
+}

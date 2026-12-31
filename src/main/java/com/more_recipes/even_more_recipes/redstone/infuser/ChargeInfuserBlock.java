@@ -35,7 +35,7 @@ public class ChargeInfuserBlock extends WorkshopMachineBlock<ChargeInfuserBlockE
     }
 
     /** A tier (Compressed, Parallel, Routed and the lanes): the block entity type is passed in. */
-    protected ChargeInfuserBlock(Properties properties, boolean compressed,
+    public ChargeInfuserBlock(Properties properties, boolean compressed,
                                  Supplier<? extends BlockEntityType<? extends ChargeInfuserBlockEntity>> type) {
         super(properties, compressed);
         this.type = type;

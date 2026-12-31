@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "createevenmorerecipes:block/multiblocks/kiln_brick_wall",
+    "front": "createevenmorerecipes:block/multiblocks/charcoal_pit_mound_controller_active",
+    "side": "createevenmorerecipes:block/multiblocks/kiln_brick_wall"
+  }
+}

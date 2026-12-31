@@ -1,0 +1,15 @@
+{
+  "level": 3,
+  "vouchers": 22,
+  "reputation": 9,
+  "items": [
+    {
+      "item": "createevenmorerecipes:pearl",
+      "count": 4
+    },
+    {
+      "item": "createevenmorerecipes:black_pearl",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:anodized_titanium_sheet"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry4.anodized.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry4.anodized.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:anodized_titanium_sheet",
+              "createevenmorerecipes:anodized_titanium_tube"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:industry4/titanium_forging"
+}

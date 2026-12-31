@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PP",
+    "PP"
+  ],
+  "key": {
+    "P": {
+      "item": "createevenmorerecipes:phosphated_steel_plate"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:dark_steel_plating"
+  }
+}

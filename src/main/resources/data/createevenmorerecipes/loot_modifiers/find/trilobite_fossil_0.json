@@ -1,0 +1,16 @@
+{
+  "type": "createevenmorerecipes:find",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:blocks/deepslate"
+    },
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.002
+    }
+  ],
+  "item": "createevenmorerecipes:trilobite_fossil",
+  "max": 1,
+  "replace": false
+}

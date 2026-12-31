@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "desalination_plant",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:seawater",
+      "amount": 4000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:salt",
+      "count": 4
+    },
+    {
+      "id": "minecraft:water",
+      "amount": 1200
+    }
+  ],
+  "processing_time": 400,
+  "heat_requirement": "none"
+}

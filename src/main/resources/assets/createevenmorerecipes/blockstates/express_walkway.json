@@ -1,0 +1,48 @@
+{
+  "variants": {
+    "facing=north,flow=still": {
+      "model": "createevenmorerecipes:block/express_walkway/block"
+    },
+    "facing=north,flow=forward": {
+      "model": "createevenmorerecipes:block/express_walkway/moving"
+    },
+    "facing=north,flow=back": {
+      "model": "createevenmorerecipes:block/express_walkway/moving",
+      "y": 180
+    },
+    "facing=east,flow=still": {
+      "model": "createevenmorerecipes:block/express_walkway/block",
+      "y": 270
+    },
+    "facing=east,flow=forward": {
+      "model": "createevenmorerecipes:block/express_walkway/moving",
+      "y": 270
+    },
+    "facing=east,flow=back": {
+      "model": "createevenmorerecipes:block/express_walkway/moving",
+      "y": 90
+    },
+    "facing=south,flow=still": {
+      "model": "createevenmorerecipes:block/express_walkway/block"
+    },
+    "facing=south,flow=forward": {
+      "model": "createevenmorerecipes:block/express_walkway/moving"
+    },
+    "facing=south,flow=back": {
+      "model": "createevenmorerecipes:block/express_walkway/moving",
+      "y": 180
+    },
+    "facing=west,flow=still": {
+      "model": "createevenmorerecipes:block/express_walkway/block",
+      "y": 270
+    },
+    "facing=west,flow=forward": {
+      "model": "createevenmorerecipes:block/express_walkway/moving",
+      "y": 270
+    },
+    "facing=west,flow=back": {
+      "model": "createevenmorerecipes:block/express_walkway/moving",
+      "y": 90
+    }
+  }
+}

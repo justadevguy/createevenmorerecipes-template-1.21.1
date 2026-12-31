@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:optics_grinding",
+  "processing_time": 240,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ruby_flawless_brilliant"
+    },
+    {
+      "item": "createevenmorerecipes:optic_lens"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_glass",
+      "amount": 125
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ruby_lens"
+    }
+  ]
+}

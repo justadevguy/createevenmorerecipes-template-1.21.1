@@ -12,6 +12,9 @@
     {
       "id": "createevenmorerecipes:bark",
       "count": 2
+    },
+    {
+      "id": "createevenmorerecipes:cinnamon_stick"
     }
   ],
   "processing_time": 60

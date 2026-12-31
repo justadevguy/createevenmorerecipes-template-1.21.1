@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "createevenmorerecipes:block/straw_bale"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/straw_bale_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "createevenmorerecipes:block/straw_bale_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

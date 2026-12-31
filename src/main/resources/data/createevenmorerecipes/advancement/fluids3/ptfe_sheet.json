@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:ptfe_sheet"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids3.ptfe_sheet.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids3.ptfe_sheet.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "ptfe_sheet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ptfe_sheet"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ptfe_sheet"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids3/titanium_chemical_reactor"
+}

@@ -1,0 +1,78 @@
+{
+  "textures": {
+    "side": "createevenmorerecipes:block/fluids3/heat_pump_side",
+    "top": "createevenmorerecipes:block/fluids3/heat_pump_top",
+    "end": "createevenmorerecipes:block/fluids3/heat_pump_end",
+    "particle": "createevenmorerecipes:block/fluids3/heat_pump_side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        2
+      ],
+      "to": [
+        16,
+        16,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#end"
+        },
+        "east": {
+          "uv": [
+            2,
+            0,
+            14,
+            16
+          ],
+          "texture": "#side"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#end"
+        },
+        "west": {
+          "uv": [
+            2,
+            0,
+            14,
+            16
+          ],
+          "texture": "#side"
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            16,
+            14
+          ],
+          "texture": "#top"
+        },
+        "down": {
+          "uv": [
+            0,
+            2,
+            16,
+            14
+          ],
+          "texture": "#top"
+        }
+      }
+    }
+  ]
+}

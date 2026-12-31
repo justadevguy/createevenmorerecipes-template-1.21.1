@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PGP",
+    "GMG",
+    "PGP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "M": {
+      "item": "createevenmorerecipes:logistics_mechanism"
+    }
+  },
+  "result": {
+    "count": 8,
+    "id": "createevenmorerecipes:titanium_package_tube"
+  }
+}

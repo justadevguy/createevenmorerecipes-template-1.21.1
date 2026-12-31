@@ -9,6 +9,7 @@ import com.simibubi.create.foundation.utility.CreateLang;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 
 import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
+import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -26,7 +27,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
@@ -50,7 +50,7 @@ public class PotionFountainBlockEntity extends SmartBlockEntity implements IHave
             setChanged();
         }
     };
-    private final IFluidHandler handler = new FillOnly();
+    private final IFluidHandler handler = OneTankFluidHandler.fillOnly(tank, CAPACITY);
     private boolean dirty;
     private int timer;
 
@@ -128,43 +128,5 @@ public class PotionFountainBlockEntity extends SmartBlockEntity implements IHave
             tooltip.add(Component.literal("    ")
                 .append(Component.translatable("createevenmorerecipes.millworks.potion_fountain.empty").withStyle(ChatFormatting.GRAY)));
         return true;
-    }
-
-    /** A tank that pipes can fill with potions and nothing can drain. */
-    private final class FillOnly implements IFluidHandler {
-        @Override
-        public int getTanks() {
-            return 1;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int index) {
-            return tank.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int index) {
-            return CAPACITY;
-        }
-
-        @Override
-        public boolean isFluidValid(int index, FluidStack stack) {
-            return tank.isFluidValid(stack);
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return tank.fill(resource, action);
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
     }
 }

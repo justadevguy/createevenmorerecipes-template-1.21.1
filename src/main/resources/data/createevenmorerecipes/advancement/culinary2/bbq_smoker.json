@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:bbq_smoker"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.bbq_smoker.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.bbq_smoker.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "bbq_smoker": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:bbq_smoker"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bbq_smoker"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/butchers_block"
+}

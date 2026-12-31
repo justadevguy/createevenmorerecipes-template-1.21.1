@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:large_tyre"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.oil_expansion.where_the_rubber_meets.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.oil_expansion.where_the_rubber_meets.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:oil_expansion/compound_interest",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:large_tyre"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

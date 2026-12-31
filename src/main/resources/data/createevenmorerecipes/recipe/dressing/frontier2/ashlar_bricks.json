@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:dressing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ashlar"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ashlar_bricks"
+    }
+  ],
+  "processing_time": 60
+}

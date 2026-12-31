@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:weaving",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:polyester_filament"
+    },
+    {
+      "item": "createevenmorerecipes:polyester_filament"
+    },
+    {
+      "item": "createevenmorerecipes:polyester_filament"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:polyester_cloth",
+      "count": 2
+    }
+  ],
+  "processing_time": 40
+}

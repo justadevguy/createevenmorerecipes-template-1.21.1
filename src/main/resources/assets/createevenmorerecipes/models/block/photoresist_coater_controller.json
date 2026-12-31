@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "createevenmorerecipes:block/photoresist_coater_controller_front",
+    "side": "createevenmorerecipes:block/photoresist_coater_controller",
+    "top": "createevenmorerecipes:block/photoresist_coater_controller"
+  }
+}

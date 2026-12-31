@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SZ",
+    "BS"
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "B": {
+      "item": "minecraft:bricks"
+    },
+    "Z": {
+      "item": "minecraft:clay_ball"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:waterworks_casing",
+    "count": 4
+  }
+}

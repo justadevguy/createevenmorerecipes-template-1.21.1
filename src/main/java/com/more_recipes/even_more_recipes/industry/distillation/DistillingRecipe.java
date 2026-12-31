@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.mojang.serialization.MapCodec;
 import com.more_recipes.even_more_recipes.fluids.cold.ColdLevel;
+import com.more_recipes.even_more_recipes.gasworks.pressure.PressureLevel;
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveHeat;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
@@ -107,6 +108,16 @@ public class DistillingRecipe extends ProcessingRecipe<SingleRecipeInput, Distil
         return params.vacuum;
     }
 
+    /** The pressure the recipe needs from a booster beside the column, or NONE. */
+    public PressureLevel pressure() {
+        return params.pressure;
+    }
+
+    /** True if the heat, cold, vacuum and pressure are enough to run the recipe. */
+    public boolean conditionsSatisfied(AutoclaveHeat heat, ColdLevel cold, boolean vacuumActive, PressureLevel pressure) {
+        return pressure.satisfies(params.pressure) && conditionsSatisfied(heat, cold, vacuumActive);
+    }
+
     /** True if the heat, cold and vacuum are enough to run the recipe. */
     public boolean conditionsSatisfied(AutoclaveHeat heat, ColdLevel cold, boolean vacuumActive) {
         return (!params.vacuum || vacuumActive) && conditionsSatisfied(heat, cold);
@@ -119,7 +130,8 @@ public class DistillingRecipe extends ProcessingRecipe<SingleRecipeInput, Distil
 
     /** How demanding the recipe is, for preferring the most demanding one that is satisfied: heat rank, or the cold level for a cold recipe. */
     public int rank() {
-        return (isCold() ? params.cold.ordinal() : heatRank()) * 2 + (params.vacuum ? 1 : 0);
+        return ((isCold() ? params.cold.ordinal() : heatRank()) * 2 + (params.vacuum ? 1 : 0)) * PressureLevel.values().length
+            + params.pressure.ordinal();
     }
 
     /** True if the burner heat under the column is enough to run the recipe. */

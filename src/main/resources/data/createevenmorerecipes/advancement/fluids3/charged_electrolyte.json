@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:charged_electrolyte_bucket"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids3.charged_electrolyte.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids3.charged_electrolyte.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "charged_electrolyte_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:charged_electrolyte_bucket"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "charged_electrolyte_bucket"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids3/redox_charger"
+}

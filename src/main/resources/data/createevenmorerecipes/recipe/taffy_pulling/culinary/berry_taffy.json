@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:taffy_pulling",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:caramel"
+    },
+    {
+      "item": "createevenmorerecipes:butter"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:berry_taffy",
+      "count": 3
+    }
+  ]
+}

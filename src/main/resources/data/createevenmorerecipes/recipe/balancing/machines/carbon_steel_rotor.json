@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:balancing",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:unbalanced_carbon_steel_rotor"
+    },
+    {
+      "item": "createevenmorerecipes:balance_weight"
+    },
+    {
+      "item": "createevenmorerecipes:balance_weight"
+    },
+    {
+      "item": "createevenmorerecipes:balance_weight"
+    },
+    {
+      "item": "createevenmorerecipes:balance_weight"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:carbon_steel_rotor"
+    }
+  ]
+}

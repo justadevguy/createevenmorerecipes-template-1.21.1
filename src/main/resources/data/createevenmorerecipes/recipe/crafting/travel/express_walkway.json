@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:moving_walkway"
+    },
+    {
+      "item": "createevenmorerecipes:moving_walkway"
+    },
+    {
+      "item": "createevenmorerecipes:moving_walkway"
+    },
+    {
+      "item": "createevenmorerecipes:moving_walkway"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:express_walkway"
+  }
+}

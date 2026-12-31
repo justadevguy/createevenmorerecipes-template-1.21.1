@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:crude_assaying",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:crude_oil",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:synthetic_crude",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:blended_crude",
+      "amount": 1000
+    }
+  ]
+}

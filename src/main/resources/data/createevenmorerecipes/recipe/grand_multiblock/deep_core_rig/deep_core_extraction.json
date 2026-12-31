@@ -1,0 +1,37 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "deep_core_rig",
+  "ingredients": [
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:coolant",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:deepslate",
+      "count": 4
+    },
+    {
+      "id": "createevenmorerecipes:slag",
+      "count": 2
+    },
+    {
+      "id": "createevenmorerecipes:crude_oil",
+      "amount": 250
+    },
+    {
+      "id": "createevenmorerecipes:brine",
+      "amount": 250
+    }
+  ],
+  "processing_time": 200,
+  "heat_requirement": "none"
+}

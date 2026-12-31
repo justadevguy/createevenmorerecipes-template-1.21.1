@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:stacking",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:bagel"
+    },
+    {
+      "item": "createevenmorerecipes:scrambled_eggs"
+    },
+    {
+      "item": "createevenmorerecipes:bacon"
+    },
+    {
+      "item": "createevenmorerecipes:cheese"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:breakfast_sandwich"
+    }
+  ]
+}

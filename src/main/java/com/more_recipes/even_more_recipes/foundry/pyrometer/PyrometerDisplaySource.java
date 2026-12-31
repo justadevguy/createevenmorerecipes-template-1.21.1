@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.foundry.pyrometer;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.foundry.heat.TemperatureSource;
+import com.more_recipes.even_more_recipes.util.DisplayModes;
 import com.simibubi.create.api.behaviour.display.DisplaySource;
 import com.simibubi.create.content.redstone.displayLink.DisplayLinkContext;
 import com.simibubi.create.content.redstone.displayLink.target.DisplayTargetStats;
@@ -42,11 +43,6 @@ public class PyrometerDisplaySource extends DisplaySource {
     @Override
     @OnlyIn(Dist.CLIENT)
     public void initConfigurationWidgets(DisplayLinkContext context, ModularGuiLineBuilder builder, boolean isFirstLine) {
-        if (isFirstLine)
-            return;
-        builder.addSelectionScrollInput(0, 120, (si, label) -> si
-            .forOptions(List.of(Component.translatable(KEY + "mode.temperature"), Component.translatable(KEY + "mode.band"),
-                Component.translatable(KEY + "mode.both")))
-            .titled(Component.translatable(KEY + "mode")), "Mode");
+        DisplayModes.addModeInput(builder, isFirstLine, KEY, "temperature", "band", "both");
     }
 }

@@ -1,0 +1,22 @@
+{
+  "weight": 0.4,
+  "ads": {
+    "addend": 0.03
+  },
+  "melee": {
+    "distance": 3.0,
+    "range_angle": 40,
+    "cooldown": 0.6,
+    "damage": 9,
+    "knockback": 0.6,
+    "prep": 0.1,
+    "effects": [
+      {
+        "id": "wither",
+        "time": 4,
+        "amplifier": 1,
+        "hide_particles": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:dressing",
+  "ingredients": [
+    {
+      "tag": "c:cobblestones"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ashlar"
+    }
+  ],
+  "processing_time": 100
+}

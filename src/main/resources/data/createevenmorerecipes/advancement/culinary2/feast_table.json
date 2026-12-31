@@ -1,0 +1,96 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:roast_turkey"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.feast_table.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.feast_table.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "roast_turkey": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:roast_turkey"
+          }
+        ]
+      }
+    },
+    "pot_roast": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:pot_roast"
+          }
+        ]
+      }
+    },
+    "paella_pan": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:paella_pan"
+          }
+        ]
+      }
+    },
+    "hot_pot": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:hot_pot"
+          }
+        ]
+      }
+    },
+    "fondue_set": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:fondue_set"
+          }
+        ]
+      }
+    },
+    "sushi_boat": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:sushi_boat"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "roast_turkey",
+      "pot_roast",
+      "paella_pan",
+      "hot_pot",
+      "fondue_set",
+      "sushi_boat"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/root"
+}

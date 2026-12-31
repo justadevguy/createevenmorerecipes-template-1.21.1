@@ -1,0 +1,60 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:copper_candelabra"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.candelabra.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.candelabra.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "copper_candelabra": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:copper_candelabra"
+          }
+        ]
+      }
+    },
+    "iron_candelabra": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:iron_candelabra"
+          }
+        ]
+      }
+    },
+    "gold_candelabra": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:gold_candelabra"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "copper_candelabra",
+      "iron_candelabra",
+      "gold_candelabra"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

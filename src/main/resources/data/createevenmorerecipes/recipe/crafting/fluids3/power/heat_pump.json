@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PCP",
+    "UMU",
+    "PHP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "C": {
+      "item": "createevenmorerecipes:cold_plate"
+    },
+    "U": {
+      "item": "create:mechanical_pump"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "H": {
+      "item": "createevenmorerecipes:heat_exchanger"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:heat_pump"
+  }
+}

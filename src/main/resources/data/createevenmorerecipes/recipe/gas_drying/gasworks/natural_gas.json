@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:gas_drying",
+  "heat_requirement": "heated",
+  "catalyst": {
+    "item": "createevenmorerecipes:zeolite_catalyst"
+  },
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:natural_gas",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:dry_natural_gas",
+      "amount": 950
+    },
+    {
+      "id": "minecraft:water",
+      "amount": 50
+    }
+  ],
+  "processing_time": 200
+}

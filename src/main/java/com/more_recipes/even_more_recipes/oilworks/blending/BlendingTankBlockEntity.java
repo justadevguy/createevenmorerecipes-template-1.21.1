@@ -23,8 +23,8 @@ public class BlendingTankBlockEntity extends ChemKineticBlockEntity implements C
     private final boolean compressed;
 
     public BlendingTankBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
-        super(type, pos, state, ChemRecipe.Kind.FUEL_BLENDING, compressed ? COMPRESSED_LAYOUT : LAYOUT,
-            compressed ? CompressedMachine.SPEED_MULTIPLIER : 1f);
+        super(type, pos, state, ChemRecipe.Kind.FUEL_BLENDING, ChemCore.layout(compressed, state, LAYOUT, COMPRESSED_LAYOUT),
+            ChemCore.speed(compressed, state));
         this.compressed = compressed;
     }
 

@@ -93,17 +93,23 @@ public final class KineticPonderTags {
         com.more_recipes.even_more_recipes.fabrication.ponder.FabricationPonderTags.register(helper);
         com.more_recipes.even_more_recipes.tacz.armory.ponder.ArmoryPonderTags.register(helper);
         com.more_recipes.even_more_recipes.hardware.ponder.HardwarePonderTags.register(helper);
+        com.more_recipes.even_more_recipes.bitsbobs.ponder.BitsBobsPonderTags.register(helper);
+        com.more_recipes.even_more_recipes.components.ponder.ComponentsPonderTags.register(helper);
+        com.more_recipes.even_more_recipes.indlog.ponder.IndLogPonderTags.register(helper);
         com.more_recipes.even_more_recipes.foundry.ponder.FoundryPonderTags.register(helper);
         com.more_recipes.even_more_recipes.frontier.ponder.FrontierPonderTags.register(helper);
         com.more_recipes.even_more_recipes.infrastructure.ponder.InfrastructurePonderTags.register(helper);
         com.more_recipes.even_more_recipes.lubrication.ponder.LubricationPonderTags.register(helper);
         com.more_recipes.even_more_recipes.maintenance.ponder.MaintenancePonderTags.register(helper);
+        com.more_recipes.even_more_recipes.extension.ponder.ExtensionPonderTags.register(helper);
         com.more_recipes.even_more_recipes.nature.ponder.NaturePonderTags.register(helper);
+        com.more_recipes.even_more_recipes.deepfreeze.ponder.DeepFreezePonderTags.register(helper);
         com.more_recipes.even_more_recipes.fluids2.ponder.BreweryPonderTags.register(helper);
         com.more_recipes.even_more_recipes.fluids2.ponder.ChemistryPonderTags.register(helper);
         com.more_recipes.even_more_recipes.fluids2.ponder.AgroPonderTags.register(helper);
         com.more_recipes.even_more_recipes.redstone.ponder.RedstonePonderTags.register(helper);
         com.more_recipes.even_more_recipes.millworks.ponder.MillworksPonderTags.register(helper);
+        com.more_recipes.even_more_recipes.fluidindustry.ponder.FluidIndustryPonderTags.register(helper);
         // The Quartz update's growth scenes (same plugin)
         com.more_recipes.even_more_recipes.quartz.ponder.QuartzPonderTags.register(helper);
         // The Quartz update's device scenes (same plugin)
@@ -114,5 +120,23 @@ public final class KineticPonderTags {
         com.more_recipes.even_more_recipes.fluids.ponder.ChemPonderTags.register(helper);
         com.more_recipes.even_more_recipes.fluids.ponder.OilWorksPonderTags.register(helper);
         com.more_recipes.even_more_recipes.revolution.ponder.RevolutionPonderTags.register(helper);
+        // The Fluid Expansion III update's scenes (same plugin)
+        com.more_recipes.even_more_recipes.fluids3.ponder.Fluids3PonderTags.register(helper);
+        // The Fluid Expansion IV update's tag (same plugin)
+        com.more_recipes.even_more_recipes.fluids4.ponder.Fluids4PonderTags.register(helper);
+        // The Overhead Trolley update's tag (same plugin)
+        com.more_recipes.even_more_recipes.trolley.ponder.TrolleyPonderTags.register(helper);
+        // The Culinary update's tag (same plugin)
+        com.more_recipes.even_more_recipes.culinary.ponder.CulinaryPonderTags.register(helper);
+        // The Postal update's tag (same plugin)
+        com.more_recipes.even_more_recipes.postal.ponder.PostalPonderTags.register(helper);
+        // The Logistics Extensions update's tag (same plugin)
+        com.more_recipes.even_more_recipes.logext.ponder.LogExtPonderTags.register(helper);
+        // The Frontier + Workshop expansion's tag (same plugin)
+        com.more_recipes.even_more_recipes.frontier2.ponder.Frontier2PonderTags.register(helper);
+        // The Gemworks update's tag (same plugin)
+        com.more_recipes.even_more_recipes.gemworks.ponder.GemworksPonderTags.register(helper);
+        com.more_recipes.even_more_recipes.trades.ponder.TradesPonderTags.register(helper);
+        com.more_recipes.even_more_recipes.pyro.ponder.PyroPonderTags.register(helper);
     }
 }

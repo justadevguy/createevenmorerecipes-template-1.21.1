@@ -1,0 +1,23 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:peanuts"
+    },
+    {
+      "item": "createevenmorerecipes:peanuts"
+    },
+    {
+      "item": "createevenmorerecipes:peanuts"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:peanut_butter",
+      "count": 2
+    }
+  ]
+}

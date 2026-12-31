@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:booster_injector"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.booster.root.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.booster.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/smooth_stone.png"
+  },
+  "criteria": {
+    "injector": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:booster_injector"
+          }
+        ]
+      }
+    },
+    "compressed": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_booster_injector"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "injector",
+      "compressed"
+    ]
+  ]
+}

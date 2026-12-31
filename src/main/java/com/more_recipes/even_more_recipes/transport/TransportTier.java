@@ -7,7 +7,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
 /**
- * The five metal tiers of the Transportation and Storage update (Bronze, Cast Iron, Steel, Titanium, Blazesteel) and every number
+ * The metal tiers of the Transportation and Storage update (Bronze, Cast Iron, Steel, Titanium, Blazesteel, Cryosteel, plus the Stainless side-grade) and every number
  * that scales with them. The lang text and {@code guide/systems/transport.md} quote these numbers: change them together.
  */
 public enum TransportTier {
@@ -16,7 +16,24 @@ public enum TransportTier {
     CAST_IRON("cast_iron", "Cast Iron", 2.5f, 48, 5, 16, 6, 1.5f, 4, 12, 22, 4, 2f),
     STEEL("steel", "Steel", 4f, 64, 4, 32, 5, 1.75f, 5, 15, 24, 8, 2.5f),
     TITANIUM("titanium", "Titanium", 6f, 64, 3, 48, 3, 2f, 6, 18, 28, 12, 3f),
-    BLAZESTEEL("blazesteel", "Blazesteel", 9f, 64, 2, 64, 2, 2.5f, 7, 21, 32, 16, 4f);
+    BLAZESTEEL("blazesteel", "Blazesteel", 9f, 64, 2, 64, 2, 2.5f, 7, 21, 32, 16, 4f),
+    CRYOSTEEL("cryosteel", "Cryosteel", 12f, 64, 1, 64, 1, 3f, 8, 24, 36, 20, 4f),
+    // Side-grade with Steel's numbers. Keep it last: belts save the tier's ordinal.
+    STAINLESS("stainless_steel", "Stainless Steel", 4f, 64, 4, 32, 5, 1.75f, 5, 15, 24, 8, 2.5f),
+    // Appended by tools/tables/gen_transport_sets.py from transport_sets_table.py: never edit between the marks.
+    // <table>
+    ELECTRICAL_STEEL("electrical_steel", "Electrical Steel", 4f, 64, 6, 32, 5, 1.15f, 5, 15, 24, 8, 2.5f,
+        MapColor.METAL, 5f, DyeColor.LIGHT_BLUE),
+    WEATHERING_STEEL("weathering_steel", "Weathering Steel", 4f, 64, 4, 32, 5, 1.75f, 5, 15, 24, 8, 2.5f,
+        MapColor.METAL, 5f, DyeColor.ORANGE),
+    ARMOUR_STEEL("armour_steel", "Armour Steel", 4f, 64, 4, 32, 5, 1.75f, 5, 15, 40, 8, 2.5f,
+        MapColor.METAL, 5f, DyeColor.GREEN),
+    WHITE_IRON("white_iron", "White Iron", 4f, 80, 4, 32, 5, 1.75f, 5, 15, 24, 8, 2.5f,
+        MapColor.METAL, 5f, DyeColor.WHITE),
+    SILAL("silal", "Silal", 4f, 64, 4, 32, 5, 1.75f, 5, 15, 24, 8, 2.5f,
+        MapColor.METAL, 5f, DyeColor.BROWN),
+    // </table>
+    ;
 
     public final String id;
     public final String displayName;
@@ -40,6 +57,21 @@ public enum TransportTier {
     public final int depotStacks;
     /** Depot: how fast an item settles in the middle where it can be processed or passed on (Create's depot: 1; 4 or more is instant). */
     public final float depotSpeed;
+
+    private MapColor mapColor = MapColor.METAL;
+    private float hardness = 4f;
+    private DyeColor dye = DyeColor.LIGHT_GRAY;
+
+    /** A table tier: also its map colour, hardness and belt colour. */
+    TransportTier(String id, String displayName, float chuteMotion, int chuteExtract, int funnelCooldown, int funnelAmount,
+                  int tunnelTimer, float beltSpeed, int vaultWidth, int vaultLength, int vaultSlots, int depotStacks, float depotSpeed,
+                  MapColor mapColor, float hardness, DyeColor dye) {
+        this(id, displayName, chuteMotion, chuteExtract, funnelCooldown, funnelAmount, tunnelTimer, beltSpeed, vaultWidth, vaultLength,
+            vaultSlots, depotStacks, depotSpeed);
+        this.mapColor = mapColor;
+        this.hardness = hardness;
+        this.dye = dye;
+    }
 
     TransportTier(String id, String displayName, float chuteMotion, int chuteExtract, int funnelCooldown, int funnelAmount,
                   int tunnelTimer, float beltSpeed, int vaultWidth, int vaultLength, int vaultSlots, int depotStacks, float depotSpeed) {
@@ -84,6 +116,9 @@ public enum TransportTier {
             case STEEL -> base.mapColor(MapColor.COLOR_GRAY).strength(4.0f, 6.0f);
             case TITANIUM -> base.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(4.5f, 7.0f);
             case BLAZESTEEL -> base.mapColor(MapColor.COLOR_ORANGE).strength(5.0f, 8.0f);
+            case CRYOSTEEL -> base.mapColor(MapColor.ICE).strength(5.5f, 9.0f);
+            case STAINLESS -> base.mapColor(MapColor.METAL).strength(4.0f, 6.0f);
+            default -> base.mapColor(mapColor).strength(hardness, hardness * 1.5f);
         };
     }
 
@@ -95,6 +130,9 @@ public enum TransportTier {
             case STEEL -> DyeColor.GRAY;
             case TITANIUM -> DyeColor.LIGHT_BLUE;
             case BLAZESTEEL -> DyeColor.ORANGE;
+            case CRYOSTEEL -> DyeColor.CYAN;
+            case STAINLESS -> DyeColor.LIGHT_GRAY;
+            default -> dye;
         };
     }
 

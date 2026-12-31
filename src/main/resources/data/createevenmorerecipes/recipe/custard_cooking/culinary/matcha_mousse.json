@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:custard_cooking",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:matcha_powder"
+    },
+    {
+      "tag": "c:eggs"
+    },
+    {
+      "item": "createevenmorerecipes:cream_dollop"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:milk",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:matcha_mousse"
+    }
+  ]
+}

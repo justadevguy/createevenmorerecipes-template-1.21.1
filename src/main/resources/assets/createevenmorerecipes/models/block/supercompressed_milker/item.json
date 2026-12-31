@@ -1,0 +1,8 @@
+{
+  "parent": "createevenmorerecipes:block/milker/item",
+  "textures": {
+    "casing": "createevenmorerecipes:block/supercompressed/titanium/compressed_milker_casing",
+    "vessel": "createevenmorerecipes:block/supercompressed/titanium/compressed_milker_vessel",
+    "particle": "createevenmorerecipes:block/supercompressed/titanium/compressed_milker_vessel"
+  }
+}

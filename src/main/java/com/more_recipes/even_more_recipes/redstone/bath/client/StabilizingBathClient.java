@@ -32,6 +32,7 @@ public final class StabilizingBathClient {
         event.registerBlockEntityRenderer(StabilizingBaths.BATH_BE.get(), BathRenderer::new);
         for (var type : BathTiers.types())
             event.registerBlockEntityRenderer(type, BathRenderer::new);
+        event.registerBlockEntityRenderer(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.STABILIZING_BATH.type().get(), BathRenderer::new);
     }
 
     public static class BathRenderer extends SafeBlockEntityRenderer<StabilizingBathBlockEntity> {

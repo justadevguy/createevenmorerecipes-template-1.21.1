@@ -1,0 +1,7 @@
+{
+  "name": "createevenmorerecipes.ammo.rubber_rivet.name",
+  "display": "createevenmorerecipes:rubber_rivet_display",
+  "stack_size": 60,
+  "tooltip": "createevenmorerecipes.ammo.round.rubber.desc",
+  "sort": 503
+}

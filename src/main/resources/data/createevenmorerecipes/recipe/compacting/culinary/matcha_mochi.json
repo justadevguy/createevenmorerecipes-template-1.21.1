@@ -1,0 +1,17 @@
+{
+  "type": "create:compacting",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:mochi"
+    },
+    {
+      "item": "createevenmorerecipes:matcha_powder"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:matcha_mochi"
+    }
+  ]
+}

@@ -10,6 +10,7 @@ import com.more_recipes.even_more_recipes.fluids.ExpansionFluids;
 import com.more_recipes.even_more_recipes.fluids.decor.ConcreteDecor;
 import com.more_recipes.even_more_recipes.fluids.decor.FluidDecorA;
 import com.more_recipes.even_more_recipes.industry.asphalt.Asphalts;
+import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -79,7 +80,7 @@ public class LiquidSprayerBlockEntity extends SmartBlockEntity implements IHaveG
                 setChanged();
             }
         };
-        fillOnly = new FillOnlyTank();
+        fillOnly = OneTankFluidHandler.fillOnly(tank, stack -> isSprayable(stack));
         dyeInv = new ItemStackHandler(1) {
             @Override
             public int getSlotLimit(int slot) {
@@ -363,43 +364,5 @@ public class LiquidSprayerBlockEntity extends SmartBlockEntity implements IHaveG
             .withStyle(beeSafe ? ChatFormatting.GREEN : ChatFormatting.RED))); // X4
         containedFluidTooltip(tooltip, isPlayerSneaking, fillOnly);
         return true;
-    }
-
-    private final class FillOnlyTank implements IFluidHandler {
-
-        @Override
-        public int getTanks() {
-            return 1;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int t) {
-            return tank.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int t) {
-            return tank.getCapacity();
-        }
-
-        @Override
-        public boolean isFluidValid(int t, FluidStack stack) {
-            return isSprayable(stack);
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return tank.fill(resource, action);
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
     }
 }

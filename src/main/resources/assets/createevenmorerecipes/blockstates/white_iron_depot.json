@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "createevenmorerecipes:block/transport/white_iron_depot"
+    },
+    "waterlogged=true": {
+      "model": "createevenmorerecipes:block/transport/white_iron_depot"
+    }
+  }
+}

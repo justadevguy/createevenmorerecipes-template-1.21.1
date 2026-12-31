@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "c:studs/iron"
+    },
+    {
+      "tag": "c:studs/iron"
+    },
+    {
+      "tag": "c:studs/iron"
+    },
+    {
+      "tag": "c:studs/iron"
+    },
+    {
+      "tag": "c:studs/iron"
+    },
+    {
+      "tag": "c:studs/iron"
+    },
+    {
+      "tag": "c:studs/iron"
+    },
+    {
+      "tag": "c:studs/iron"
+    },
+    {
+      "tag": "c:studs/iron"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:iron_stud_keg",
+    "count": 1
+  }
+}

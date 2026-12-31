@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:titanium_forging"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry4.titanium_forging.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry4.titanium_forging.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:titanium_forging"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:industry4/root"
+}

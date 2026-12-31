@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:butchering",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "minecraft:bone"
+    },
+    {
+      "item": "minecraft:bone"
+    },
+    {
+      "item": "minecraft:bone"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bone_stock",
+      "amount": 250
+    }
+  ]
+}

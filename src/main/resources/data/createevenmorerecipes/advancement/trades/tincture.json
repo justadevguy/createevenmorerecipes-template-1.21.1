@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:herbal_tincture"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.tincture.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.tincture.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "herbal_tincture": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:herbal_tincture"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "herbal_tincture"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/tincture_press"
+}

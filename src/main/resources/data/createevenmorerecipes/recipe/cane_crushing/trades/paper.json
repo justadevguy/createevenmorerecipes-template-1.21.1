@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:cane_crushing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:bagasse"
+    },
+    {
+      "item": "createevenmorerecipes:bagasse"
+    },
+    {
+      "item": "createevenmorerecipes:bagasse"
+    },
+    {
+      "item": "createevenmorerecipes:bagasse"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:paper",
+      "count": 3
+    }
+  ],
+  "processing_time": 60
+}

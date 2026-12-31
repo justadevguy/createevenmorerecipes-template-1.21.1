@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "RPR",
+    "PGP",
+    "RPR"
+  ],
+  "key": {
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/carbon_steel"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/carbon_steel"
+    },
+    "G": {
+      "item": "minecraft:glowstone"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:carbon_steel_lamp"
+  }
+}

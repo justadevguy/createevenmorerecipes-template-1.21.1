@@ -1,0 +1,10 @@
+{
+  "values": [
+    "createevenmorerecipes:hall_sensor",
+    "createevenmorerecipes:radio_antenna",
+    "createevenmorerecipes:accelerometer",
+    "createevenmorerecipes:thermopile",
+    "createevenmorerecipes:crystal_resonator",
+    "createevenmorerecipes:gyroscope"
+  ]
+}

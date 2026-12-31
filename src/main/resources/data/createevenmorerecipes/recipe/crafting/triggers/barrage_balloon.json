@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "VVV",
+    "VCV",
+    " H "
+  ],
+  "key": {
+    "V": {
+      "item": "createevenmorerecipes:war_canvas"
+    },
+    "C": {
+      "item": "createevenmorerecipes:combustion_mechanism"
+    },
+    "H": {
+      "item": "minecraft:chain"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:barrage_balloon"
+  }
+}

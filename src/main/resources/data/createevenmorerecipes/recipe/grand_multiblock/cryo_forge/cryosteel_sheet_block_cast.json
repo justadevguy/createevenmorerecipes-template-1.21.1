@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "cryo_forge",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_cryosteel",
+      "amount": 3240
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:liquid_nitrogen",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cryosteel_sheet_block",
+      "count": 4
+    },
+    {
+      "id": "createevenmorerecipes:nitrogen",
+      "amount": 1000
+    }
+  ],
+  "processing_time": 200,
+  "heat_requirement": "none"
+}

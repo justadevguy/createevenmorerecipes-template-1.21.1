@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "part=single": {
+      "model": "createevenmorerecipes:block/gas_holder/single"
+    },
+    "part=bottom": {
+      "model": "createevenmorerecipes:block/gas_holder/bottom"
+    },
+    "part=middle": {
+      "model": "createevenmorerecipes:block/gas_holder/middle"
+    },
+    "part=top": {
+      "model": "createevenmorerecipes:block/gas_holder/top"
+    }
+  }
+}

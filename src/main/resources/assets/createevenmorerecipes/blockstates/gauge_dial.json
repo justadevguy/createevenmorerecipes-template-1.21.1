@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/logext/gauge_dial"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/logext/gauge_dial",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/logext/gauge_dial",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/logext/gauge_dial",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "createevenmorerecipes:block/logext/gauge_dial",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "createevenmorerecipes:block/logext/gauge_dial",
+      "x": 90
+    }
+  }
+}

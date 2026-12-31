@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "W W",
+    "RRR"
+  ],
+  "key": {
+    "W": {
+      "item": "createevenmorerecipes:copper_wire"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/electrical_steel"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:pylon_crossarm"
+  }
+}

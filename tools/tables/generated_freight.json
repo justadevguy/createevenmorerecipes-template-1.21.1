@@ -1,0 +1,180 @@
+{
+ "armoured_crate": {
+  "hash": "ceef9f408319",
+  "files": [],
+  "tags": [],
+  "lang": []
+ },
+ "armoured_crate_packager": {
+  "hash": "ceef9f408319",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/freight_container/armoured_crate_crate.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/freight_container/armoured_crate_particle.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/armoured_crate.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/container_packager/armoured_crate_packager_frame.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/container_packager/armoured_crate_packager_details.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/container_packager/armoured_crate_packager_particle.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/container_packager/armoured_crate_packager_vertical_unpowered.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/container_packager/armoured_crate_packager_block_vertical.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/container_packager/armoured_crate_packager_vertical_powered.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/container_packager/armoured_crate_packager_block_vertical_powered.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/container_packager/armoured_crate_packager_vertical_linked.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/container_packager/armoured_crate_packager_block_vertical_linked.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/container_packager/armoured_crate_packager_horizontal_unpowered.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/container_packager/armoured_crate_packager_block.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/container_packager/armoured_crate_packager_horizontal_powered.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/container_packager/armoured_crate_packager_block_powered.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/container_packager/armoured_crate_packager_horizontal_linked.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/container_packager/armoured_crate_packager_block_linked.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/armoured_crate_packager.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/armoured_crate_packager.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/armoured_crate_packager.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/freight/armoured_crate_packager.json"
+  ],
+  "tags": [
+   [
+    "create:item/packages",
+    "createevenmorerecipes:armoured_crate"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:armoured_crate_packager"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.armoured_crate_packager",
+   "item.createevenmorerecipes.armoured_crate",
+   "block.createevenmorerecipes.armoured_crate_packager.tooltip.summary",
+   "block.createevenmorerecipes.armoured_crate_packager.tooltip.condition1",
+   "block.createevenmorerecipes.armoured_crate_packager.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.armoured_crate_packager",
+   "createevenmorerecipes.info.item.armoured_crate"
+  ]
+ },
+ "compressed_armoured_crate_packager": {
+  "hash": "ceef9f408319",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/compressed_container_packager/compressed_armoured_crate_packager_frame.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/compressed_container_packager/compressed_armoured_crate_packager_details.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/compressed_container_packager/compressed_armoured_crate_packager_particle.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/compressed_container_packager/compressed_armoured_crate_packager_vertical_unpowered.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_container_packager/compressed_armoured_crate_packager_block_vertical.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/compressed_container_packager/compressed_armoured_crate_packager_vertical_powered.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_container_packager/compressed_armoured_crate_packager_block_vertical_powered.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/compressed_container_packager/compressed_armoured_crate_packager_vertical_linked.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_container_packager/compressed_armoured_crate_packager_block_vertical_linked.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/compressed_container_packager/compressed_armoured_crate_packager_horizontal_unpowered.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_container_packager/compressed_armoured_crate_packager_block.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/compressed_container_packager/compressed_armoured_crate_packager_horizontal_powered.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_container_packager/compressed_armoured_crate_packager_block_powered.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/compressed_container_packager/compressed_armoured_crate_packager_horizontal_linked.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_container_packager/compressed_armoured_crate_packager_block_linked.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_armoured_crate_packager.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_armoured_crate_packager.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_armoured_crate_packager.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/freight/compressed_armoured_crate_packager.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_armoured_crate_packager"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.compressed_armoured_crate_packager",
+   "block.createevenmorerecipes.compressed_armoured_crate_packager.tooltip.summary",
+   "block.createevenmorerecipes.compressed_armoured_crate_packager.tooltip.condition1",
+   "block.createevenmorerecipes.compressed_armoured_crate_packager.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.compressed_armoured_crate_packager"
+  ]
+ },
+ "supercompressed_armoured_crate_packager": {
+  "hash": "ceef9f408319",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed_container_packager/supercompressed_armoured_crate_packager_frame.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed_container_packager/supercompressed_armoured_crate_packager_details.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed_container_packager/supercompressed_armoured_crate_packager_particle.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed_container_packager/supercompressed_armoured_crate_packager_vertical_unpowered.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_container_packager/supercompressed_armoured_crate_packager_block_vertical.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed_container_packager/supercompressed_armoured_crate_packager_vertical_powered.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_container_packager/supercompressed_armoured_crate_packager_block_vertical_powered.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed_container_packager/supercompressed_armoured_crate_packager_vertical_linked.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_container_packager/supercompressed_armoured_crate_packager_block_vertical_linked.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed_container_packager/supercompressed_armoured_crate_packager_horizontal_unpowered.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_container_packager/supercompressed_armoured_crate_packager_block.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed_container_packager/supercompressed_armoured_crate_packager_horizontal_powered.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_container_packager/supercompressed_armoured_crate_packager_block_powered.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed_container_packager/supercompressed_armoured_crate_packager_horizontal_linked.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_container_packager/supercompressed_armoured_crate_packager_block_linked.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_armoured_crate_packager.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_armoured_crate_packager.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_armoured_crate_packager.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/freight/supercompressed_armoured_crate_packager.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_armoured_crate_packager"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.supercompressed_armoured_crate_packager",
+   "block.createevenmorerecipes.supercompressed_armoured_crate_packager.tooltip.summary",
+   "block.createevenmorerecipes.supercompressed_armoured_crate_packager.tooltip.condition1",
+   "block.createevenmorerecipes.supercompressed_armoured_crate_packager.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.supercompressed_armoured_crate_packager"
+  ]
+ },
+ "hygienic_crate": {
+  "hash": "fd930b38119d",
+  "files": [],
+  "tags": [],
+  "lang": []
+ },
+ "hygienic_crate_packager": {
+  "hash": "fd930b38119d",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/freight_container/hygienic_crate_crate.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/freight_container/hygienic_crate_particle.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/hygienic_crate.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/container_packager/hygienic_crate_packager_frame.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/container_packager/hygienic_crate_packager_details.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/container_packager/hygienic_crate_packager_particle.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/container_packager/hygienic_crate_packager_vertical_unpowered.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/container_packager/hygienic_crate_packager_block_vertical.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/container_packager/hygienic_crate_packager_vertical_powered.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/container_packager/hygienic_crate_packager_block_vertical_powered.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/container_packager/hygienic_crate_packager_vertical_linked.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/container_packager/hygienic_crate_packager_block_vertical_linked.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/container_packager/hygienic_crate_packager_horizontal_unpowered.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/container_packager/hygienic_crate_packager_block.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/container_packager/hygienic_crate_packager_horizontal_powered.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/container_packager/hygienic_crate_packager_block_powered.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/container_packager/hygienic_crate_packager_horizontal_linked.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/container_packager/hygienic_crate_packager_block_linked.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/hygienic_crate_packager.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hygienic_crate_packager.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/hygienic_crate_packager.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/freight/hygienic_crate_packager.json"
+  ],
+  "tags": [
+   [
+    "create:item/packages",
+    "createevenmorerecipes:hygienic_crate"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:hygienic_crate_packager"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.hygienic_crate_packager",
+   "item.createevenmorerecipes.hygienic_crate",
+   "block.createevenmorerecipes.hygienic_crate_packager.tooltip.summary",
+   "block.createevenmorerecipes.hygienic_crate_packager.tooltip.condition1",
+   "block.createevenmorerecipes.hygienic_crate_packager.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.hygienic_crate_packager",
+   "createevenmorerecipes.info.item.hygienic_crate"
+  ]
+ }
+}

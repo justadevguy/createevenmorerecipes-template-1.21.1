@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/brushed_stainless_panel_slab"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/brushed_stainless_panel_slab_double"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/brushed_stainless_panel_slab_top"
+    }
+  }
+}

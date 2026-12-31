@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RRR",
+    "R R",
+    "RRR"
+  ],
+  "key": {
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/weathering_steel"
+    }
+  },
+  "result": {
+    "count": 8,
+    "id": "createevenmorerecipes:weathering_steel_truss"
+  }
+}

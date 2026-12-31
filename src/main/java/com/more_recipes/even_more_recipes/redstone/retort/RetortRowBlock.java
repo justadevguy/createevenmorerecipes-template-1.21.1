@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.redstone.retort;
 
 import java.util.function.Supplier;
 
+import com.more_recipes.even_more_recipes.util.Rotations;
 import com.more_recipes.even_more_recipes.parallel.LaneBasins;
 import com.more_recipes.even_more_recipes.parallel.ParallelTier;
 import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachines;
@@ -90,12 +91,12 @@ public class RetortRowBlock extends CinnabarRetortBlock {
 
     @Override
     protected BlockState rotate(BlockState state, net.minecraft.world.level.block.Rotation rotation) {
-        return state;
+        return Rotations.axis(super.rotate(state, rotation), ROW, rotation);
     }
 
     @Override
     protected BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
-        return state;
+        return super.mirror(state, mirror);
     }
 
     @Override

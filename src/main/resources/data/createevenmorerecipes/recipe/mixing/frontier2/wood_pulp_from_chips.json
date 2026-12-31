@@ -1,0 +1,28 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:wood_chips"
+    },
+    {
+      "item": "createevenmorerecipes:wood_chips"
+    },
+    {
+      "item": "createevenmorerecipes:wood_chips"
+    },
+    {
+      "item": "createevenmorerecipes:wood_chips"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:wood_pulp",
+      "count": 2
+    }
+  ]
+}

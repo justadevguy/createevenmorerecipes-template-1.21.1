@@ -70,6 +70,11 @@ public class BlastingKegBlock extends Block {
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!state.getValue(LIT)) return;
+        detonate(level, pos, state);
+    }
+
+    /** What the charge does when its fuse runs out (the Quarry Charge overrides this). */
+    protected void detonate(ServerLevel level, BlockPos pos, BlockState state) {
         level.removeBlock(pos, false);
         level.explode(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
             3.2f, Level.ExplosionInteraction.BLOCK);

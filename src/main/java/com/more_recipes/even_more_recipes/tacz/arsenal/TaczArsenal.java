@@ -115,6 +115,7 @@ public final class TaczArsenal {
             case DEMOLITION -> HARDENED_DEMOLITION_CHARGE.get();
             case MOLOTOV, PIPE_BOMB, FROST, ACID, FLARE, THROWING_KNIFE, CALTROPS ->
                 com.more_recipes.even_more_recipes.tacz.frontline.Frontline.grenade(kind);
+            case CRYO -> com.more_recipes.even_more_recipes.deepfreeze.DeepFreeze.CRYO_GRENADE.get();
             default -> com.more_recipes.even_more_recipes.tacz.armory.Armory.grenade(kind);
         };
     }

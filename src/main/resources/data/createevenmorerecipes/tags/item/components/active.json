@@ -1,0 +1,10 @@
+{
+  "values": [
+    "createevenmorerecipes:diode",
+    "createevenmorerecipes:transistor",
+    "createevenmorerecipes:led",
+    "createevenmorerecipes:piezo_element",
+    "createevenmorerecipes:relay",
+    "createevenmorerecipes:circuit_board"
+  ]
+}

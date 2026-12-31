@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:weathered_weathering_steel_sheeting"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:weathered_weathering_steel_sheeting_stairs"
+  }
+}

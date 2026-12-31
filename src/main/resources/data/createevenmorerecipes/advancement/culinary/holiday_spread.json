@@ -1,0 +1,126 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:spiced_pumpkin_pie"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.holiday_spread.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.holiday_spread.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "spiced_pumpkin_pie": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:spiced_pumpkin_pie"
+          }
+        ]
+      }
+    },
+    "hot_cross_bun": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hot_cross_bun"
+          }
+        ]
+      }
+    },
+    "fruitcake": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fruitcake"
+          }
+        ]
+      }
+    },
+    "stollen": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:stollen"
+          }
+        ]
+      }
+    },
+    "panettone": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:panettone"
+          }
+        ]
+      }
+    },
+    "mince_pie": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mince_pie"
+          }
+        ]
+      }
+    },
+    "yule_log": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:yule_log"
+          }
+        ]
+      }
+    },
+    "gingerbread_man": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:gingerbread_man"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "spiced_pumpkin_pie"
+    ],
+    [
+      "hot_cross_bun"
+    ],
+    [
+      "fruitcake"
+    ],
+    [
+      "stollen"
+    ],
+    [
+      "panettone"
+    ],
+    [
+      "mince_pie"
+    ],
+    [
+      "yule_log"
+    ],
+    [
+      "gingerbread_man"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/holiday_baking"
+}

@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:cryo_shattering",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "minecraft:blue_ice"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rime_dust",
+      "count": 3
+    }
+  ]
+}

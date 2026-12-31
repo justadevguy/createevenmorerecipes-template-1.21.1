@@ -1,0 +1,19 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:jamun_dough"
+    },
+    {
+      "item": "createevenmorerecipes:cardamom"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:stuffed_jamun_dough"
+    }
+  ]
+}

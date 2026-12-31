@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:horn_working",
+  "ingredients": [
+    {
+      "item": "minecraft:bone"
+    },
+    {
+      "item": "minecraft:flint"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bone_button",
+      "count": 4
+    }
+  ],
+  "processing_time": 40
+}

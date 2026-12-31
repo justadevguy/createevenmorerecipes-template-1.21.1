@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:fibre_optic_strand"
+    },
+    {
+      "item": "createevenmorerecipes:fibre_optic_strand"
+    },
+    {
+      "item": "createevenmorerecipes:led"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:fibre_light_pipe",
+    "count": 3
+  }
+}

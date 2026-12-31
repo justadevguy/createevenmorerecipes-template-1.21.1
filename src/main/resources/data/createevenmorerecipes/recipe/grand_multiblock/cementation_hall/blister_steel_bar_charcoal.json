@@ -1,0 +1,32 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "cementation_hall",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:degassed_steel_billet"
+    },
+    {
+      "item": "createevenmorerecipes:degassed_steel_billet"
+    },
+    {
+      "item": "minecraft:charcoal"
+    },
+    {
+      "item": "minecraft:charcoal"
+    },
+    {
+      "item": "minecraft:charcoal"
+    },
+    {
+      "item": "minecraft:charcoal"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:blister_steel_bar",
+      "count": 2
+    }
+  ],
+  "processing_time": 600,
+  "heat_requirement": "superheated"
+}

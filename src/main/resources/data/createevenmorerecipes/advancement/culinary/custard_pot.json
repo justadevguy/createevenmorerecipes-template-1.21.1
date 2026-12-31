@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:custard_pot"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.custard_pot.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.custard_pot.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "custard_pot": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:custard_pot"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "custard_pot"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/candy_jar"
+}

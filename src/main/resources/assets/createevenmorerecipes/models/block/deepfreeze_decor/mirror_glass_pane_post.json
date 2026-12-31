@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/template_glass_pane_post",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "pane": "createevenmorerecipes:block/deepfreeze_decor/mirror_glass_pane",
+    "edge": "createevenmorerecipes:block/deepfreeze_decor/mirror_glass_pane"
+  }
+}

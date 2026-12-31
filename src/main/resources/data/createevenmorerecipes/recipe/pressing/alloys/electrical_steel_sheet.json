@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/electrical_steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:electrical_steel_sheet"
+    }
+  ]
+}

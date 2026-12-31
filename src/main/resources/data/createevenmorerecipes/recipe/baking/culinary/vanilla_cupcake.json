@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:baking",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:sweet_dough"
+    },
+    {
+      "item": "createevenmorerecipes:vanilla_extract"
+    },
+    {
+      "item": "minecraft:egg"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:vanilla_cupcake",
+      "count": 3
+    }
+  ]
+}

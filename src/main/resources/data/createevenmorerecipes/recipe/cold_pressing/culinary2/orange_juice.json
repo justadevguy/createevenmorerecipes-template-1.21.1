@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:cold_pressing",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:orange"
+    },
+    {
+      "item": "createevenmorerecipes:orange"
+    },
+    {
+      "item": "createevenmorerecipes:orange"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:citrus_zest"
+    },
+    {
+      "id": "createevenmorerecipes:orange_juice",
+      "amount": 250
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LWL",
+    "WIW",
+    "LTL"
+  ],
+  "key": {
+    "L": {
+      "item": "createevenmorerecipes:electrical_lamination"
+    },
+    "W": {
+      "item": "createevenmorerecipes:copper_wire"
+    },
+    "I": {
+      "item": "createevenmorerecipes:inductor_coil"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:electrical_steel_motor_coil"
+  }
+}

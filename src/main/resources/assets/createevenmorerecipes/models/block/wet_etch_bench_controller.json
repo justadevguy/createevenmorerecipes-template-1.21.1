@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "createevenmorerecipes:block/wet_etch_bench_controller_front",
+    "side": "createevenmorerecipes:block/wet_etch_bench_controller",
+    "top": "createevenmorerecipes:block/wet_etch_bench_controller"
+  }
+}

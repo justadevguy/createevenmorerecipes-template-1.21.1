@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/mechanical_press/head",
+  "textures": {
+    "mechanical_press_pole": "createevenmorerecipes:block/supercompressed/blazesteel/framed_compressed_hydrostatic_press_pole",
+    "mechanical_press_head": "createevenmorerecipes:block/supercompressed/blazesteel/framed_compressed_hydrostatic_press_head"
+  }
+}

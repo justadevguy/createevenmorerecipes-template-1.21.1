@@ -1,0 +1,310 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compressed_wool_carder"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.compressed_bench.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.compressed_bench.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "compressed_wool_carder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_wool_carder"
+          }
+        ]
+      }
+    },
+    "compressed_fulling_mill": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_fulling_mill"
+          }
+        ]
+      }
+    },
+    "compressed_knitting_frame": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_knitting_frame"
+          }
+        ]
+      }
+    },
+    "compressed_net_maker": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_net_maker"
+          }
+        ]
+      }
+    },
+    "compressed_hide_scraper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_hide_scraper"
+          }
+        ]
+      }
+    },
+    "compressed_wheelwrights_bench": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_wheelwrights_bench"
+          }
+        ]
+      }
+    },
+    "compressed_potters_wheel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_potters_wheel"
+          }
+        ]
+      }
+    },
+    "compressed_glaze_mill": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_glaze_mill"
+          }
+        ]
+      }
+    },
+    "compressed_brick_press": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_brick_press"
+          }
+        ]
+      }
+    },
+    "compressed_cob_mixer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_cob_mixer"
+          }
+        ]
+      }
+    },
+    "compressed_stone_carver": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_stone_carver"
+          }
+        ]
+      }
+    },
+    "compressed_bone_mill": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_bone_mill"
+          }
+        ]
+      }
+    },
+    "compressed_thresher": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_thresher"
+          }
+        ]
+      }
+    },
+    "compressed_chaff_cutter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_chaff_cutter"
+          }
+        ]
+      }
+    },
+    "compressed_hay_baler": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_hay_baler"
+          }
+        ]
+      }
+    },
+    "compressed_cane_crusher": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_cane_crusher"
+          }
+        ]
+      }
+    },
+    "compressed_flour_bolter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_flour_bolter"
+          }
+        ]
+      }
+    },
+    "compressed_sap_boiler": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_sap_boiler"
+          }
+        ]
+      }
+    },
+    "compressed_wax_press": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_wax_press"
+          }
+        ]
+      }
+    },
+    "compressed_candle_dipper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_candle_dipper"
+          }
+        ]
+      }
+    },
+    "compressed_alloy_annealer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_alloy_annealer"
+          }
+        ]
+      }
+    },
+    "compressed_pasteuriser": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_pasteuriser"
+          }
+        ]
+      }
+    },
+    "compressed_hygienic_mixer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_hygienic_mixer"
+          }
+        ]
+      }
+    },
+    "compressed_cip_washer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_cip_washer"
+          }
+        ]
+      }
+    },
+    "compressed_pickling_bath": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_pickling_bath"
+          }
+        ]
+      }
+    },
+    "compressed_magnetic_separator": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_magnetic_separator"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "compressed_wool_carder",
+      "compressed_fulling_mill",
+      "compressed_knitting_frame",
+      "compressed_net_maker",
+      "compressed_hide_scraper",
+      "compressed_wheelwrights_bench",
+      "compressed_potters_wheel",
+      "compressed_glaze_mill",
+      "compressed_brick_press",
+      "compressed_cob_mixer",
+      "compressed_stone_carver",
+      "compressed_bone_mill",
+      "compressed_thresher",
+      "compressed_chaff_cutter",
+      "compressed_hay_baler",
+      "compressed_cane_crusher",
+      "compressed_flour_bolter",
+      "compressed_sap_boiler",
+      "compressed_wax_press",
+      "compressed_candle_dipper",
+      "compressed_alloy_annealer",
+      "compressed_pasteuriser",
+      "compressed_hygienic_mixer",
+      "compressed_cip_washer",
+      "compressed_pickling_bath",
+      "compressed_magnetic_separator"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

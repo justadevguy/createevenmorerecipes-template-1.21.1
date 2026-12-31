@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:bone_char"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.bone_char.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.bone_char.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "bone_char": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bone_char"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bone_char"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/bone_mill"
+}

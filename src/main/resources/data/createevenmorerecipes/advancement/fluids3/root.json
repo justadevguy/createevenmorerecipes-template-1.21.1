@@ -1,0 +1,79 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:aquifer_well"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids3.root.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids3.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "minecraft:textures/block/smooth_stone.png"
+  },
+  "criteria": {
+    "aquifer_well": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:aquifer_well"
+          }
+        ]
+      }
+    },
+    "geothermal_well": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:geothermal_well"
+          }
+        ]
+      }
+    },
+    "rain_catcher": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:rain_catcher"
+          }
+        ]
+      }
+    },
+    "atmospheric_water_generator": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:atmospheric_water_generator"
+          }
+        ]
+      }
+    },
+    "water_treatment_tower_controller": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:water_treatment_tower_controller"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "aquifer_well",
+      "geothermal_well",
+      "rain_catcher",
+      "atmospheric_water_generator",
+      "water_treatment_tower_controller"
+    ]
+  ]
+}

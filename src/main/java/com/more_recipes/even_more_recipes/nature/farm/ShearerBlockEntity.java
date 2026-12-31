@@ -22,6 +22,11 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  */
 public class ShearerBlockEntity extends CropAreaBlockEntity {
 
+    @Override
+    public boolean isAnimalMachine() {
+        return true;
+    }
+
     private static final ItemStack SHEARS = new ItemStack(Items.SHEARS);
     private final IItemHandler outside = restricted(inventory, false, true);
 

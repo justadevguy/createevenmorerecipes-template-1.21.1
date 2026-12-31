@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:surface_grinding",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    {
+      "item": "createevenmorerecipes:quartz_abrasive_wheel"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ground_steel_plate"
+    },
+    {
+      "id": "createevenmorerecipes:quartz_abrasive_wheel",
+      "chance": 0.9
+    }
+  ]
+}

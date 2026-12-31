@@ -1,0 +1,90 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:canned_tomatoes"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.canned_goods.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.canned_goods.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "canned_tomatoes": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:canned_tomatoes"
+          }
+        ]
+      }
+    },
+    "canned_corn": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:canned_corn"
+          }
+        ]
+      }
+    },
+    "canned_fish": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:canned_fish"
+          }
+        ]
+      }
+    },
+    "canned_tomato_soup": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:canned_tomato_soup"
+          }
+        ]
+      }
+    },
+    "canned_chili": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:canned_chili"
+          }
+        ]
+      }
+    },
+    "canned_fruit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:canned_fruit"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "canned_tomatoes",
+      "canned_corn",
+      "canned_fish",
+      "canned_tomato_soup",
+      "canned_chili",
+      "canned_fruit"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/canning_line"
+}

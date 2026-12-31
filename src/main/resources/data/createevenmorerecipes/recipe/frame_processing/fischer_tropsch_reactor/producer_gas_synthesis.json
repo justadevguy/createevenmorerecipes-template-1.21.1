@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "fischer_tropsch_reactor",
+  "processing_time": 400,
+  "heat_requirement": "heated",
+  "min_weight": 2,
+  "special": 1,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:producer_gas",
+      "amount": 4000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:synthetic_crude",
+      "amount": 400
+    },
+    {
+      "id": "createevenmorerecipes:distilled_water",
+      "amount": 200
+    }
+  ]
+}

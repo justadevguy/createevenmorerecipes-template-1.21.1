@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:cheese_aging",
+  "processing_time": 1200,
+  "ingredients": [
+    {
+      "item": "minecraft:porkchop"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cured_ham"
+    }
+  ]
+}

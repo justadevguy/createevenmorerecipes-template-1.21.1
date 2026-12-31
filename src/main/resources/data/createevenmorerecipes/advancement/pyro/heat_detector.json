@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:heat_detector"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.heat_detector.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.heat_detector.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "heat_detector": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:heat_detector"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "heat_detector"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/fire_mechanism"
+}

@@ -5,6 +5,8 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.fluids3.earth.EarthDeposit;
+import com.more_recipes.even_more_recipes.fluids3.earth.EarthDeposits;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -55,6 +57,11 @@ public class SeismicSurveyorBlockEntity extends SmartBlockEntity implements IHav
     private long ownRemaining;
     private float ownRichness;
     private boolean ownSour;
+    /** Fluid Expansion III: per grid cell, the aquifer kind + 1 (0 none) and the geothermal field kind (0 none). */
+    private int[] aquifers = new int[25];
+    private int[] fields = new int[25];
+    private long ownAquiferMb;
+    private float ownAquiferRichness;
     private final IItemHandler items = new ChargeHandler();
 
     public SeismicSurveyorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -130,6 +137,8 @@ public class SeismicSurveyorBlockEntity extends SmartBlockEntity implements IHav
         sourMask = 0;
         gasMask = 0;
         heavyMask = 0;
+        aquifers = new int[25];
+        fields = new int[25];
         for (int dz = -RADIUS; dz <= RADIUS; dz++) {
             for (int dx = -RADIUS; dx <= RADIUS; dx++) {
                 OilDeposit deposit = OilDeposits.peek(server, new ChunkPos(centre.x + dx, centre.z + dz));
@@ -141,7 +150,12 @@ public class SeismicSurveyorBlockEntity extends SmartBlockEntity implements IHav
                     gasMask |= 1L << index;
                 if (deposit.exists() && deposit.heavy())
                     heavyMask |= 1L << index;
+                EarthDeposit earth = EarthDeposits.peek(server, new ChunkPos(centre.x + dx, centre.z + dz));
+                aquifers[index] = earth.hasAquifer() ? earth.aquifer() + 1 : 0;
+                fields[index] = earth.geo();
                 if (dx == 0 && dz == 0) {
+                    ownAquiferMb = earth.hasAquifer() ? EarthDeposits.waterNow(earth, server.getGameTime()) : 0;
+                    ownAquiferRichness = earth.richness();
                     ownGas = deposit.gasMb();
                     ownHeavy = deposit.heavy();
                     ownCapacity = deposit.capacityBuckets();
@@ -193,6 +207,43 @@ public class SeismicSurveyorBlockEntity extends SmartBlockEntity implements IHav
         return rows;
     }
 
+    /**
+     * Fluid Expansion III: the five rows of the water and heat grid, north first. A cell is the aquifer's letter (f fresh,
+     * h hard, w warm, b brine, s sulfur, c carbonic, · none) and a geothermal mark (T liquid field, S steam, X sour steam).
+     */
+    public List<MutableComponent> earthRows() {
+        List<MutableComponent> rows = new ArrayList<>();
+        for (int row = 0; row < 5; row++) {
+            MutableComponent line = Component.empty();
+            for (int col = 0; col < 5; col++) {
+                int index = row * 5 + col;
+                int a = aquifers[index];
+                char letter = a == 0 ? '·' : EarthDeposit.AquiferType.byOrdinal(a - 1).letter;
+                line.append(Component.literal(String.valueOf(letter)).withStyle(a == 0 ? ChatFormatting.DARK_GRAY : ChatFormatting.AQUA));
+                int f = fields[index];
+                line.append(Component.literal(f == 0 ? " " : f == 1 ? "T" : f == 2 ? "S" : "X")
+                    .withStyle(f == 3 ? ChatFormatting.DARK_RED : ChatFormatting.GOLD)).append(" ");
+            }
+            rows.add(line);
+        }
+        return rows;
+    }
+
+    /** The own-chunk water and heat lines. */
+    public List<MutableComponent> earthOwnLines() {
+        List<MutableComponent> lines = new ArrayList<>();
+        int a = aquifers[12];
+        if (a > 0)
+            lines.add(Component.translatable(KEY + "own_aquifer", Component.translatable(
+                "createevenmorerecipes.fluids3.well.type." + EarthDeposit.AquiferType.byOrdinal(a - 1).name().toLowerCase(java.util.Locale.ROOT)),
+                ownAquiferMb / 1000, String.format(java.util.Locale.ROOT, "%.2f", ownAquiferRichness)).withStyle(ChatFormatting.AQUA));
+        int f = fields[12];
+        if (f > 0)
+            lines.add(Component.translatable("createevenmorerecipes.fluids3.well.field."
+                + EarthDeposit.GeoKind.byOrdinal(f).name().toLowerCase(java.util.Locale.ROOT)).withStyle(ChatFormatting.GOLD));
+        return lines;
+    }
+
     /** The own-chunk lines: exact numbers, or a note that nothing is below. */
     public List<MutableComponent> ownLines() {
         List<MutableComponent> lines = new ArrayList<>();
@@ -218,6 +269,10 @@ public class SeismicSurveyorBlockEntity extends SmartBlockEntity implements IHav
         lines.add(Component.translatable(KEY + "title").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD));
         lines.addAll(gridRows());
         lines.addAll(ownLines());
+        lines.add(Component.translatable(KEY + "water_title").withStyle(ChatFormatting.AQUA));
+        lines.addAll(earthRows());
+        lines.addAll(earthOwnLines());
+        lines.add(Component.translatable(KEY + "water_legend").withStyle(ChatFormatting.DARK_GRAY));
         lines.add(Component.translatable(KEY + "legend").withStyle(ChatFormatting.DARK_GRAY));
         return lines;
     }
@@ -238,6 +293,10 @@ public class SeismicSurveyorBlockEntity extends SmartBlockEntity implements IHav
         for (MutableComponent row : gridRows())
             tooltip.add(Component.literal("      ").append(row));
         for (MutableComponent line : ownLines())
+            tooltip.add(Component.literal("    ").append(line));
+        for (MutableComponent row : earthRows())
+            tooltip.add(Component.literal("      ").append(row));
+        for (MutableComponent line : earthOwnLines())
             tooltip.add(Component.literal("    ").append(line));
         tooltip.add(Component.literal("    ").append(Component.translatable(KEY + "legend").withStyle(ChatFormatting.DARK_GRAY)));
         return true;
@@ -261,6 +320,10 @@ public class SeismicSurveyorBlockEntity extends SmartBlockEntity implements IHav
         tag.putLong("OwnRemaining", ownRemaining);
         tag.putFloat("OwnRichness", ownRichness);
         tag.putBoolean("OwnSour", ownSour);
+        tag.putIntArray("Aquifers", aquifers);
+        tag.putIntArray("Fields", fields);
+        tag.putLong("OwnAquiferMb", ownAquiferMb);
+        tag.putFloat("OwnAquiferRichness", ownAquiferRichness);
     }
 
     @Override
@@ -280,6 +343,12 @@ public class SeismicSurveyorBlockEntity extends SmartBlockEntity implements IHav
         ownRemaining = tag.getLong("OwnRemaining");
         ownRichness = tag.getFloat("OwnRichness");
         ownSour = tag.getBoolean("OwnSour");
+        int[] aq = tag.getIntArray("Aquifers");
+        aquifers = aq.length == 25 ? aq : new int[25];
+        int[] fi = tag.getIntArray("Fields");
+        fields = fi.length == 25 ? fi : new int[25];
+        ownAquiferMb = tag.getLong("OwnAquiferMb");
+        ownAquiferRichness = tag.getFloat("OwnAquiferRichness");
     }
 
     /** Accepts Seismic Charges only (pipes, hoppers, arms); nothing comes out. */

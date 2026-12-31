@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "wobble=0": {
+      "model": "createevenmorerecipes:block/dessert/chocolate_pudding"
+    },
+    "wobble=1": {
+      "model": "createevenmorerecipes:block/dessert/chocolate_pudding_1"
+    },
+    "wobble=2": {
+      "model": "createevenmorerecipes:block/dessert/chocolate_pudding_2"
+    },
+    "wobble=3": {
+      "model": "createevenmorerecipes:block/dessert/chocolate_pudding_3"
+    },
+    "wobble=4": {
+      "model": "createevenmorerecipes:block/dessert/chocolate_pudding_4"
+    },
+    "wobble=5": {
+      "model": "createevenmorerecipes:block/dessert/chocolate_pudding_5"
+    }
+  }
+}

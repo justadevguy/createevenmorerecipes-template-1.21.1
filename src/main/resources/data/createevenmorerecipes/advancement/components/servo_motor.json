@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:servo_motor"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.components.servo_motor.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.components.servo_motor.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "servo_motor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:servo_motor"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "servo_motor"
+    ]
+  ],
+  "parent": "createevenmorerecipes:components/circuit_board"
+}

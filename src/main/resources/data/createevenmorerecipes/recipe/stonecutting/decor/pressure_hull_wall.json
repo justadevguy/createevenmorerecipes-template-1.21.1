@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:pressure_hull"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:pressure_hull_wall"
+  }
+}

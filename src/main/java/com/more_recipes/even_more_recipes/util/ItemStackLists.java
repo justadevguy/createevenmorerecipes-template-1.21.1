@@ -2,7 +2,9 @@ package com.more_recipes.even_more_recipes.util;
 
 import java.util.List;
 
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.items.ItemStackHandler;
 
 public final class ItemStackLists {
 
@@ -20,6 +22,20 @@ public final class ItemStackLists {
                 return;
         }
         outputs.add(stack);
+    }
+
+    /** Moves every stack of {@code inv} into the player's inventory (dropping what does not fit); true if anything moved. */
+    public static boolean takeAll(ItemStackHandler inv, Player player) {
+        boolean any = false;
+        for (int slot = 0; slot < inv.getSlots(); slot++) {
+            ItemStack inSlot = inv.getStackInSlot(slot);
+            if (inSlot.isEmpty())
+                continue;
+            any = true;
+            player.getInventory().placeItemBackInInventory(inSlot.copy());
+            inv.setStackInSlot(slot, ItemStack.EMPTY);
+        }
+        return any;
     }
 
     private ItemStackLists() {}

@@ -25,6 +25,10 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fluids_decor_common import *  # noqa: E402,F401,F403
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 WOODS = ["oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "crimson", "warped", "bamboo"]
 AMOUNT = {"planks": 50, "stairs": 40, "slab": 25}
 AMBER = (0x8A, 0x4E, 0x12)

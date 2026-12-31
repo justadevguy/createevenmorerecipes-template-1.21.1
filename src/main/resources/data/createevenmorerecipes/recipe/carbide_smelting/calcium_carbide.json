@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:carbide_smelting",
+  "heat_requirement": "superheated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "create:limestone"
+    },
+    {
+      "item": "create:limestone"
+    },
+    {
+      "item": "createevenmorerecipes:coke"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:calcium_carbide",
+      "count": 2
+    }
+  ]
+}

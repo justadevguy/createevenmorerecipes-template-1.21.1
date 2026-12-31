@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:braising",
+  "heat_requirement": "heated",
+  "processing_time": 280,
+  "ingredients": [
+    {
+      "item": "minecraft:porkchop"
+    },
+    {
+      "item": "createevenmorerecipes:orange"
+    },
+    {
+      "item": "createevenmorerecipes:garlic"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:carnitas",
+      "count": 2
+    }
+  ]
+}

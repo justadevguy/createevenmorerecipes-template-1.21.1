@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:crucible_alloying",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "tag": "c:ingots/copper"
+    },
+    {
+      "tag": "c:ingots/zinc"
+    }
+  ],
+  "processing_time": 300,
+  "results": [
+    {
+      "count": 2,
+      "id": "create:brass_ingot"
+    }
+  ]
+}

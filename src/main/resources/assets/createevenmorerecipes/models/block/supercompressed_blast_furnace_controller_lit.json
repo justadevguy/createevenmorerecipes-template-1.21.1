@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "createevenmorerecipes:block/supercompressed/blazesteel/compressed_blast_furnace_brick",
+    "down": "createevenmorerecipes:block/supercompressed/blazesteel/compressed_blast_furnace_brick",
+    "up": "createevenmorerecipes:block/supercompressed/blazesteel/compressed_blast_furnace_brick",
+    "east": "createevenmorerecipes:block/supercompressed/blazesteel/compressed_blast_furnace_brick",
+    "south": "createevenmorerecipes:block/supercompressed/blazesteel/compressed_blast_furnace_brick",
+    "west": "createevenmorerecipes:block/supercompressed/blazesteel/compressed_blast_furnace_brick",
+    "north": "createevenmorerecipes:block/supercompressed/blazesteel/compressed_blast_furnace_controller_lit"
+  }
+}

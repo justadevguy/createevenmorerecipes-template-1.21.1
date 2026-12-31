@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "GWG",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "item": "createevenmorerecipes:industrial_diamond_grit"
+    },
+    "W": {
+      "item": "createevenmorerecipes:silicon_wafer"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:diamond_seed_plate"
+  }
+}

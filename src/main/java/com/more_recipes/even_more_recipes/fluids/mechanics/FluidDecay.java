@@ -48,9 +48,10 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
  * the default tick speed) runs {@link #randomTick}:
  * <ul>
  *   <li><b>Melting</b>: a fluid hotter than the tier's {@code maxFluidTemperature} (PVC) melts the block.</li>
- *   <li><b>Corrosion</b>: a corrosive fluid in a block whose tier isn't corrosion resistant (Create's copper, Iron,
- *       Bronze and their Compressed versions) advances its {@link CorrosionData} stage: 1 rusting, 2 leaking,
- *       3 burst (the block breaks and drops a Corroded Pipe / Corroded Tank Plate).</li>
+ *   <li><b>Corrosion</b>: a corrosive fluid stronger than the tier's resistance (Create's copper, Iron, Bronze and their
+ *       Compressed versions resist nothing; every metal tier and PVC resist C1/C2; only PTFE resists superacids, C3)
+ *       advances its {@link CorrosionData} stage: 1 rusting, 2 leaking, 3 burst (the block breaks and drops a Corroded
+ *       Pipe / Corroded Tank Plate). A superacid in a block that resists nothing advances two stages at once.</li>
  *   <li><b>Gas leaks</b>: a gas in a tank that isn't gas rated (Create's copper, Iron, Galvanized, PVC) loses 10%
  *       of its contents.</li>
  * </ul>
@@ -72,6 +73,7 @@ public final class FluidDecay {
     private static final ResourceLocation CORRODED_PIPE = id("corroded_pipe");
     private static final ResourceLocation CORRODED_TANK_PLATE = id("corroded_tank_plate");
     private static final ResourceLocation PLASTIC_SHEET = id("plastic_sheet");
+    private static final ResourceLocation PTFE_SHEET = id("ptfe_sheet");
 
     private FluidDecay() {}
 
@@ -96,13 +98,18 @@ public final class FluidDecay {
             return;
 
         if (fluid.getFluid().getFluidType().getTemperature(fluid) > material.maxTemperature) {
-            melt(level, pos, fluid);
+            melt(level, pos, material.meltDrop);
             return;
         }
 
-        int corrosion = material.corrosionResistant ? 0 : FluidHazards.corrosionLevel(fluid);
-        if (corrosion > 0 && (corrosion >= 2 || random.nextFloat() < MILD_CORROSION_CHANCE)) {
+        int corrosion = FluidHazards.corrosionLevel(fluid);
+        if (corrosion > material.resistance && (corrosion >= 2 || random.nextFloat() < MILD_CORROSION_CHANCE)
+            && !CorrosionData.get(level).isPlated(pos)
+            && !(corrosion < 2 && CorrosionData.get(level).isCoated(pos))) {
             int stage = CorrosionData.get(level).advance(pos);
+            // Fluid Expansion III: a superacid in copper, iron or bronze eats two stages per tick.
+            if (corrosion >= FluidHazards.SUPERACID && material.resistance == 0 && stage < CorrosionData.BURST)
+                stage = CorrosionData.get(level).advance(pos);
             if (stage >= CorrosionData.BURST) {
                 burst(level, pos, tank, fluid);
                 return;
@@ -162,11 +169,11 @@ public final class FluidDecay {
             vent(level, pos, fluid);
     }
 
-    /** A fluid too hot for the block (PVC): it melts away and leaves a Plastic Sheet. */
-    private static void melt(ServerLevel level, BlockPos pos, FluidStack fluid) {
+    /** A fluid too hot for the block (PVC, PTFE): it melts away and leaves a Plastic Sheet (PTFE: a PTFE Sheet). */
+    private static void melt(ServerLevel level, BlockPos pos, ResourceLocation leftover) {
         CorrosionData.get(level).clear(pos);
         level.destroyBlock(pos, false);
-        drop(level, pos, PLASTIC_SHEET);
+        drop(level, pos, leftover);
         level.sendParticles(ParticleTypes.LARGE_SMOKE, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 12,
             0.3, 0.3, 0.3, 0.02);
         level.playSound(null, pos, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.8f, 0.8f);
@@ -223,14 +230,16 @@ public final class FluidDecay {
     }
 
     /** The properties of the block's material that the mechanics read. */
-    private record Material(boolean corrosionResistant, boolean gasRated, int maxTemperature) {
-        private static final Material CREATE_COPPER = new Material(false, false, Integer.MAX_VALUE);
+    /** {@code resistance}: the highest corrosion level the material resists (see {@code FluidTier.Material.corrosionResistance}). */
+    private record Material(int resistance, boolean gasRated, int maxTemperature, ResourceLocation meltDrop) {
+        private static final Material CREATE_COPPER = new Material(0, false, Integer.MAX_VALUE, PLASTIC_SHEET);
 
         /** The block's material: its tier's, copper for Create's own blocks, null (skip) for anything else. */
         static @Nullable Material of(BlockState state) {
             FluidTier tier = FluidTier.of(state);
             if (tier != null)
-                return new Material(tier.corrosionResistant(), tier.gasRated(), tier.material.maxFluidTemperature);
+                return new Material(tier.corrosionResistance(), tier.gasRated(), tier.material.maxFluidTemperature,
+                    tier.material == FluidTier.Material.PTFE ? PTFE_SHEET : PLASTIC_SHEET);
             ResourceLocation key = BuiltInRegistries.BLOCK.getKey(state.getBlock());
             return "create".equals(key.getNamespace()) ? CREATE_COPPER : null;
         }

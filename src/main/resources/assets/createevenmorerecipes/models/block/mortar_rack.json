@@ -1,0 +1,356 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "iron": "createevenmorerecipes:block/pyro/mortar_iron",
+    "bore": "createevenmorerecipes:block/pyro/mortar_bore",
+    "shell": "minecraft:block/orange_concrete",
+    "particle": "createevenmorerecipes:block/pyro/mortar_iron"
+  },
+  "elements": [
+    {
+      "name": "plate",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        3,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#iron"
+        },
+        "east": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#iron"
+        },
+        "south": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#iron"
+        },
+        "west": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#iron"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#iron"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "tube0",
+      "from": [
+        1,
+        3,
+        1
+      ],
+      "to": [
+        7,
+        13,
+        7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            3,
+            15,
+            13
+          ],
+          "texture": "#iron"
+        },
+        "east": {
+          "uv": [
+            9,
+            3,
+            15,
+            13
+          ],
+          "texture": "#iron"
+        },
+        "south": {
+          "uv": [
+            1,
+            3,
+            7,
+            13
+          ],
+          "texture": "#iron"
+        },
+        "west": {
+          "uv": [
+            1,
+            3,
+            7,
+            13
+          ],
+          "texture": "#iron"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            7,
+            7
+          ],
+          "texture": "#bore"
+        },
+        "down": {
+          "uv": [
+            1,
+            9,
+            7,
+            15
+          ],
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "tube1",
+      "from": [
+        9,
+        3,
+        1
+      ],
+      "to": [
+        15,
+        13,
+        7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            3,
+            7,
+            13
+          ],
+          "texture": "#iron"
+        },
+        "east": {
+          "uv": [
+            9,
+            3,
+            15,
+            13
+          ],
+          "texture": "#iron"
+        },
+        "south": {
+          "uv": [
+            9,
+            3,
+            15,
+            13
+          ],
+          "texture": "#iron"
+        },
+        "west": {
+          "uv": [
+            1,
+            3,
+            7,
+            13
+          ],
+          "texture": "#iron"
+        },
+        "up": {
+          "uv": [
+            9,
+            1,
+            15,
+            7
+          ],
+          "texture": "#bore"
+        },
+        "down": {
+          "uv": [
+            9,
+            9,
+            15,
+            15
+          ],
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "tube2",
+      "from": [
+        1,
+        3,
+        9
+      ],
+      "to": [
+        7,
+        13,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            3,
+            15,
+            13
+          ],
+          "texture": "#iron"
+        },
+        "east": {
+          "uv": [
+            1,
+            3,
+            7,
+            13
+          ],
+          "texture": "#iron"
+        },
+        "south": {
+          "uv": [
+            1,
+            3,
+            7,
+            13
+          ],
+          "texture": "#iron"
+        },
+        "west": {
+          "uv": [
+            9,
+            3,
+            15,
+            13
+          ],
+          "texture": "#iron"
+        },
+        "up": {
+          "uv": [
+            1,
+            9,
+            7,
+            15
+          ],
+          "texture": "#bore"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            7,
+            7
+          ],
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "tube3",
+      "from": [
+        9,
+        3,
+        9
+      ],
+      "to": [
+        15,
+        13,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            3,
+            7,
+            13
+          ],
+          "texture": "#iron"
+        },
+        "east": {
+          "uv": [
+            1,
+            3,
+            7,
+            13
+          ],
+          "texture": "#iron"
+        },
+        "south": {
+          "uv": [
+            9,
+            3,
+            15,
+            13
+          ],
+          "texture": "#iron"
+        },
+        "west": {
+          "uv": [
+            9,
+            3,
+            15,
+            13
+          ],
+          "texture": "#iron"
+        },
+        "up": {
+          "uv": [
+            9,
+            9,
+            15,
+            15
+          ],
+          "texture": "#bore"
+        },
+        "down": {
+          "uv": [
+            9,
+            1,
+            15,
+            7
+          ],
+          "texture": "#iron"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/steel_variants/ribbed_white_iron",
+    "side": "createevenmorerecipes:block/steel_variants/ribbed_white_iron",
+    "top": "createevenmorerecipes:block/steel_variants/ribbed_white_iron"
+  }
+}

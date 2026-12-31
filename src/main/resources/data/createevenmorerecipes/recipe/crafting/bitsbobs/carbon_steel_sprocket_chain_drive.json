@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SDS",
+    "PCP",
+    "SDS"
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/sprockets/carbon_steel"
+    },
+    "D": {
+      "item": "createevenmorerecipes:titanium_sprocket_chain_drive"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/carbon_steel"
+    },
+    "C": {
+      "item": "minecraft:chain"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:carbon_steel_sprocket_chain_drive"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:faceting",
+  "processing_time": 400,
+  "ingredients": [
+    {
+      "tag": "c:gems/emerald"
+    },
+    {
+      "item": "createevenmorerecipes:industrial_diamond_grit"
+    },
+    {
+      "item": "createevenmorerecipes:industrial_diamond_grit"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:emerald_brilliant"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:film_blowing",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:polyethylene_pellets"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:polythene_film",
+      "count": 4
+    }
+  ]
+}

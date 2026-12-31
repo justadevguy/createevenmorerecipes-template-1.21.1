@@ -1,0 +1,15 @@
+{
+  "level": 2,
+  "vouchers": 10,
+  "reputation": 20,
+  "items": [
+    {
+      "item": "create:andesite_alloy",
+      "count": 64
+    },
+    {
+      "item": "create:andesite_casing",
+      "count": 16
+    }
+  ]
+}

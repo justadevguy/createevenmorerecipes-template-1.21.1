@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.frontier.FrontierTier;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines.Machine;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
@@ -27,14 +28,20 @@ public final class PotteryKilns {
     public static final WorkshopRecipeType KILN_FIRING = WorkshopRecipeType.create("kiln_firing", KilnFiringRecipe::new);
 
     public static final Machine<PotteryKilnBlock, PotteryKilnBlockEntity> KILN = WorkshopMachines.register("pottery_kiln",
-        props -> new PotteryKilnBlock(props, false),
-        (type, pos, state) -> new PotteryKilnBlockEntity(type, pos, state, false),
+        props -> new PotteryKilnBlock(props, FrontierTier.BASE),
+        (type, pos, state) -> new PotteryKilnBlockEntity(type, pos, state, FrontierTier.BASE),
         WorkshopMachines.properties(MapColor.COLOR_RED).sound(SoundType.STONE)
+            .lightLevel(state -> state.getValue(PotteryKilnBlock.LIT) ? 13 : 0));
+    public static final Machine<PotteryKilnBlock, PotteryKilnBlockEntity> CALLOY_KILN = WorkshopMachines.register(
+        "calloy_pottery_kiln",
+        props -> new PotteryKilnBlock(props, FrontierTier.CALLOY),
+        (type, pos, state) -> new PotteryKilnBlockEntity(type, pos, state, FrontierTier.CALLOY),
+        WorkshopMachines.properties(MapColor.COLOR_GRAY).sound(SoundType.STONE)
             .lightLevel(state -> state.getValue(PotteryKilnBlock.LIT) ? 13 : 0));
     public static final Machine<PotteryKilnBlock, PotteryKilnBlockEntity> COMPRESSED_KILN = WorkshopMachines.register(
         "compressed_pottery_kiln",
-        props -> new PotteryKilnBlock(props, true),
-        (type, pos, state) -> new PotteryKilnBlockEntity(type, pos, state, true),
+        props -> new PotteryKilnBlock(props, FrontierTier.COMPRESSED),
+        (type, pos, state) -> new PotteryKilnBlockEntity(type, pos, state, FrontierTier.COMPRESSED),
         WorkshopMachines.properties(MapColor.COLOR_BROWN).sound(SoundType.STONE)
             .lightLevel(state -> state.getValue(PotteryKilnBlock.LIT) ? 13 : 0));
 
@@ -45,6 +52,7 @@ public final class PotteryKilns {
 
     static {
         WorkshopMachines.armPoint("pottery_kiln", KILN.block());
+        WorkshopMachines.armPoint("calloy_pottery_kiln", CALLOY_KILN.block());
         WorkshopMachines.armPoint("compressed_pottery_kiln", COMPRESSED_KILN.block());
         for (String colour : COLOURS)
             GLAZES.put(colour, CreateEvenMoreRecipes.ITEMS.registerSimpleItem("glaze_" + colour));
@@ -63,12 +71,14 @@ public final class PotteryKilns {
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         PotteryKilnBlockEntity.registerCapabilities(event, KILN.type().get());
+        PotteryKilnBlockEntity.registerCapabilities(event, CALLOY_KILN.type().get());
         PotteryKilnBlockEntity.registerCapabilities(event, COMPRESSED_KILN.type().get());
     }
 
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
         items.add(KILN.stack());
+        items.add(CALLOY_KILN.stack());
         items.add(COMPRESSED_KILN.stack());
         for (DeferredItem<Item> glaze : GLAZES.values())
             items.add(glaze.toStack());

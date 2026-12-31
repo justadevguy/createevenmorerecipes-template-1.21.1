@@ -1,0 +1,35 @@
+{
+  "type": "createevenmorerecipes:rope_walking",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rope"
+    },
+    {
+      "item": "createevenmorerecipes:rope"
+    },
+    {
+      "item": "createevenmorerecipes:rope"
+    },
+    {
+      "item": "createevenmorerecipes:rope"
+    },
+    {
+      "item": "createevenmorerecipes:rope"
+    },
+    {
+      "item": "createevenmorerecipes:rope"
+    },
+    {
+      "item": "createevenmorerecipes:rope"
+    },
+    {
+      "item": "createevenmorerecipes:rope"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rope_coil"
+    }
+  ],
+  "processing_time": 100
+}

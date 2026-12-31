@@ -1,0 +1,34 @@
+{
+  "type": "createevenmorerecipes:superconductor_winding",
+  "processing_time": 400,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/wires/cryosteel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/wires/cryosteel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/wires/cryosteel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/wires/cryosteel"
+    },
+    {
+      "item": "createevenmorerecipes:cryo_treated_bearing_race"
+    },
+    {
+      "item": "createevenmorerecipes:cryo_insulation_panel"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:liquid_helium",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:superconducting_coil"
+    }
+  ]
+}

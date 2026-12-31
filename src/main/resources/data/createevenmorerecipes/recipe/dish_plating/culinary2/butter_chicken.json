@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:dish_plating",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dinner_plate"
+    },
+    {
+      "item": "createevenmorerecipes:chicken_tikka"
+    },
+    {
+      "item": "createevenmorerecipes:tomato_sauce"
+    },
+    {
+      "item": "createevenmorerecipes:butter"
+    },
+    {
+      "item": "createevenmorerecipes:naan"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:butter_chicken"
+    }
+  ]
+}

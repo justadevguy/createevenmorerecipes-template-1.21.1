@@ -1,0 +1,60 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:strawberry_cuttings"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.berry_patch.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.berry_patch.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "strawberry_bush": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:strawberry_bush"
+          }
+        ]
+      }
+    },
+    "blueberry_bush": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:blueberry_bush"
+          }
+        ]
+      }
+    },
+    "raspberry_bush": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:raspberry_bush"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "strawberry_bush",
+      "blueberry_bush",
+      "raspberry_bush"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/root"
+}

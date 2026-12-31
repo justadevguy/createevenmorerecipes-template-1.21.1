@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "PBP",
-    "BGB",
+    "BZB",
     "PBP"
   ],
   "key": {
@@ -12,8 +12,8 @@
     "B": {
       "item": "minecraft:iron_bars"
     },
-    "G": {
-      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    "Z": {
+      "item": "minecraft:flint"
     }
   },
   "result": {

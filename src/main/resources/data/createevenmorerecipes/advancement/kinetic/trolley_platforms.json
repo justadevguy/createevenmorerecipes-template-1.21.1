@@ -1,0 +1,90 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:platform_edge"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_platforms.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_platforms.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/rail_tiers",
+  "criteria": {
+    "platform_floor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:platform_floor"
+          }
+        ]
+      }
+    },
+    "platform_edge": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:platform_edge"
+          }
+        ]
+      }
+    },
+    "platform_railing": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:platform_railing"
+          }
+        ]
+      }
+    },
+    "rail_cover": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:rail_cover"
+          }
+        ]
+      }
+    },
+    "wall_hatch": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:wall_hatch"
+          }
+        ]
+      }
+    },
+    "trolley_display_stand": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:trolley_display_stand"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "platform_floor",
+      "platform_edge",
+      "platform_railing",
+      "rail_cover",
+      "wall_hatch",
+      "trolley_display_stand"
+    ]
+  ]
+}

@@ -7,6 +7,7 @@ import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 
 import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
+import com.more_recipes.even_more_recipes.util.InsertOnlyItemHandler;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -51,38 +52,8 @@ public class BrazierBlockEntity extends BlockEntity implements IHaveGoggleInform
             setChanged();
         }
     };
-    private final IItemHandler insertOnly = new IItemHandler() {
-        @Override
-        public int getSlots() {
-            return 1;
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return fuel.getStackInSlot(slot);
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            ItemStack rest = fuel.insertItem(slot, stack, simulate);
-            return rest;
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return ItemStack.EMPTY;
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return fuel.getSlotLimit(slot);
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return fuel.isItemValid(slot, stack);
-        }
-    };
+    private final IItemHandler insertOnly = new InsertOnlyItemHandler(fuel);
+    private final com.more_recipes.even_more_recipes.pyro.FlueDraft.Burner flue = new com.more_recipes.even_more_recipes.pyro.FlueDraft.Burner();
     private int burnTime;
     private boolean syncedBurning;
 
@@ -119,7 +90,7 @@ public class BrazierBlockEntity extends BlockEntity implements IHaveGoggleInform
         if (level == null || level.isClientSide)
             return;
         if (burnTime > 0)
-            burnTime--;
+            burnTime -= flue.step(level, worldPosition, 1f); // Flue Pipes above save fuel (Pyro, FlueDraft)
         if (burnTime <= 0) {
             ItemStack stack = fuel.getStackInSlot(0);
             if (!stack.isEmpty()) {

@@ -4,12 +4,19 @@ import static com.more_recipes.even_more_recipes.kinetic.ponder.KineticPonder.id
 
 import com.more_recipes.even_more_recipes.workshop.ponder.scenes.CollectionScenes;
 import com.more_recipes.even_more_recipes.workshop.ponder.scenes.FarmScenes;
+import com.more_recipes.even_more_recipes.workshop.ponder.scenes.GeneratedMachineScenes;
 import com.more_recipes.even_more_recipes.workshop.ponder.scenes.MetalworkScenes;
 import com.more_recipes.even_more_recipes.workshop.ponder.scenes.OilScenes;
+import com.more_recipes.even_more_recipes.workshop.ponder.scenes.TierScenes;
+import com.more_recipes.even_more_recipes.supercompressed.Supercompressed;
 import com.simibubi.create.infrastructure.ponder.AllCreatePonderTags;
+
+import net.minecraft.core.registries.BuiltInRegistries;
 
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.minecraft.resources.ResourceLocation;
+import com.more_recipes.even_more_recipes.workshop.gravel.GeneratedGravels;
+import com.more_recipes.even_more_recipes.workshop.sifter.GeneratedMeshes;
 
 /**
  * Registers the Workshop scenes on the registry ids of the items they explain. Called from
@@ -80,8 +87,13 @@ public final class WorkshopPonderScenes {
 
         // ---- D. Collection (CollectionScenes) ----
         helper.forComponents(id("kinetic_sifter"), id("compressed_kinetic_sifter"), id("string_mesh"), id("netting_mesh"),
-                id("iron_mesh"), id("bronze_mesh"), id("steel_mesh"), id("blazesteel_mesh"))
+                id("iron_mesh"), id("bronze_mesh"), id("steel_mesh"), id("blazesteel_mesh"),
+                id("titanium_mesh"), id("cryosteel_mesh"), id("coarse_mesh"), id("fine_mesh"), id("magnetic_mesh"), id("silk_mesh"))
             .addStoryBoard("kinetic_sifter", CollectionScenes::kineticSifter, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        GeneratedMeshes.ITEMS.forEach(mesh -> helper.forComponents(mesh.getId())
+            .addStoryBoard("kinetic_sifter", CollectionScenes::kineticSifter, AllCreatePonderTags.KINETIC_APPLIANCES, tag));
+        GeneratedGravels.ITEMS.forEach(gravel -> helper.forComponents(gravel.getId())
+            .addStoryBoard("more_sifting_gravels", CollectionScenes::moreSiftingGravels, tag));
         helper.forComponents(id("kinetic_sifter"), id("compressed_kinetic_sifter"))
             .addStoryBoard("wet_sifting", CollectionScenes::wetSifting, tag);
         helper.forComponents(id("tuff_gravel"), id("deepslate_gravel"), id("blackstone_gravel"), id("calcite_gravel"),
@@ -105,5 +117,13 @@ public final class WorkshopPonderScenes {
             .addStoryBoard("item_vacuum_contraption", CollectionScenes::itemVacuumContraption, AllCreatePonderTags.CONTRAPTION_ACTOR, tag);
         helper.forComponents(id("mechanical_fisher"), id("compressed_mechanical_fisher"))
             .addStoryBoard("mechanical_fisher", CollectionScenes::mechanicalFisher, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+
+        // ---- Table scenes (tools/tables/ponder_table.py) ----
+        GeneratedMachineScenes.register(helper, tag);
+
+        // ---- E. The Supercompressed tier (TierScenes): one ladder scene on every Supercompressed item ----
+        helper.forComponents(Supercompressed.tabItems().stream().map(stack -> BuiltInRegistries.ITEM.getKey(stack.getItem()))
+                .toArray(ResourceLocation[]::new))
+            .addStoryBoard("supercompressed_tier", TierScenes::supercompressedTier, tag);
     }
 }

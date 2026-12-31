@@ -1,0 +1,6 @@
+{
+  "parent": "createevenmorerecipes:block/egg_collector/spin",
+  "textures": {
+    "particle": "createevenmorerecipes:block/supercompressed/titanium/compressed_egg_collector_vessel"
+  }
+}

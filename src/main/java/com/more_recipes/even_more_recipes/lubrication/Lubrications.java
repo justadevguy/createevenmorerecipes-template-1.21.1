@@ -144,12 +144,14 @@ public final class Lubrications {
 
     /**
      * How many times the base oil cost a machine pays, from its block id: {@code compressed_parallel_*},
-     * {@code parallel_*} and {@code routed_*} 3, other {@code compressed_*} 2, else 1. Cached per block.
+     * {@code parallel_*} and {@code routed_*} 3, {@code supercompressed_*} 3, other {@code compressed_*} 2, else 1. Cached per
+     * block.
      */
     public static int costMultiplier(BlockEntity be) {
         return COST_MULTIPLIERS.computeIfAbsent(be.getBlockState().getBlock(), block -> {
             String path = BuiltInRegistries.BLOCK.getKey(block).getPath();
-            if (path.startsWith("parallel_") || path.startsWith("routed_") || path.startsWith("compressed_parallel_"))
+            if (path.startsWith("parallel_") || path.startsWith("routed_") || path.startsWith("compressed_parallel_")
+                || path.startsWith("supercompressed_"))
                 return 3;
             return path.startsWith("compressed_") ? 2 : 1;
         });

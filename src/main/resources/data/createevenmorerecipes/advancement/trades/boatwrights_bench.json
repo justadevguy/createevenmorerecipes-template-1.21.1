@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:boatwrights_bench"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.boatwrights_bench.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.boatwrights_bench.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "boatwrights_bench": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:boatwrights_bench"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "boatwrights_bench"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

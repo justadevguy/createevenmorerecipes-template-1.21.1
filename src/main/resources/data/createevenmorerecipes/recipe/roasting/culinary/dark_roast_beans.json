@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:roasting",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:light_roast_beans"
+    },
+    {
+      "item": "createevenmorerecipes:light_roast_beans"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:dark_roast_beans",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/fish_skeleton_display"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/fish_skeleton_display",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/fish_skeleton_display",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/fish_skeleton_display",
+      "y": 270
+    }
+  }
+}

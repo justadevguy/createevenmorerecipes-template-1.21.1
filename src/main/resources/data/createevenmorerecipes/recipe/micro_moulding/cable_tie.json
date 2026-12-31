@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:micro_moulding",
+  "processing_time": 40,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:polyethylene_pellets"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cable_tie",
+      "count": 16
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PP",
+    "PP"
+  ],
+  "key": {
+    "P": {
+      "item": "createevenmorerecipes:carbon_composite_sheet"
+    }
+  },
+  "result": {
+    "count": 8,
+    "id": "createevenmorerecipes:carbon_weave_panel"
+  }
+}

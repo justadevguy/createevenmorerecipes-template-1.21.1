@@ -1,0 +1,68 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compressed_component_assembler"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.components.compressed_set.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.components.compressed_set.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "compressed_component_assembler": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_component_assembler"
+          }
+        ]
+      }
+    },
+    "compressed_precision_assembler": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_precision_assembler"
+          }
+        ]
+      }
+    },
+    "compressed_vacuum_sealer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_vacuum_sealer"
+          }
+        ]
+      }
+    },
+    "compressed_photonics_bench": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_photonics_bench"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "compressed_component_assembler",
+      "compressed_precision_assembler",
+      "compressed_vacuum_sealer",
+      "compressed_photonics_bench"
+    ]
+  ],
+  "parent": "createevenmorerecipes:components/precision_assembler"
+}

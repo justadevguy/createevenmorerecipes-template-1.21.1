@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:reacting",
+  "processing_time": 200,
+  "titanium": true,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:propylene",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:petroleum_gas",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:hydrofluoric_acid",
+      "amount": 25
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:alkylate",
+      "amount": 1000
+    }
+  ]
+}

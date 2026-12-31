@@ -11,12 +11,14 @@ Errors:
                  crashes on class load: defaultRequire is 1)
   mixin-member   (--deep, javap) a `method = "..."`, @Invoker / @Accessor / @Shadow name that the target class (or
                  any of its Create ancestors) does not declare
-  reg-duplicate  one literal id registered twice on the same DeferredRegister field
+  reg-duplicate  one literal id registered twice on the same DeferredRegister field, in one file or in two (two update
+                 holders both claiming `cast_iron_fence` on BLOCKS crash the boot with a duplicate registration; only
+                 literal ids on a qualified UPPER_CASE field are seen, ids built by helpers such as `machine("x")` are not)
   reg-assets     an id registered with a literal on an ITEMS / BLOCKS register that has no item model / blockstate
 Warnings:
-  reg-orphan     a blockstate or item model whose id no Java string literal could have produced (a stale file after a
-                 rename); dynamic names built from a literal prefix or suffix count as produced
   mixin-client   a common mixin that imports client-only classes
+
+Stale blockstates and item models: the smoke test everyAssetHasItsBlockOrItem, which knows every registered id.
 
 Deliberate exceptions: tools/check_allow.json. Create's jar is found in the Gradle cache (version from
 gradle.properties); without it the target checks are skipped with a warning.
@@ -231,6 +233,7 @@ def check_registrations(ctx):
     """Literal-id registrations on ITEMS / BLOCKS DeferredRegisters, and duplicates per register field."""
     pat = re.compile(r'\b([A-Za-z_][\w.]*)\.(register\w*)\(\s*"([a-z0-9_]+)"\s*[,)]')
     seen = {}
+    first_file = {}  # (field, ident) -> the first file that registered it
     produced = set()
     for path, text in ctx.java_files().items():
         for m in pat.finditer(text):
@@ -240,6 +243,10 @@ def check_registrations(ctx):
             if key in seen and field.isupper():
                 ctx.error("reg-duplicate", "%s registered twice on %s in this file" % (ident, field), file=path)
             seen.setdefault(key, path)
+            if field.isupper() and (field, ident) not in first_file:
+                first_file[(field, ident)] = path
+            elif field.isupper() and first_file[(field, ident)] != path:
+                ctx.error("reg-duplicate", "%s is registered on %s here and in %s" % (ident, field, Path(first_file[(field, ident)]).name), file=path)
             produced.add(ident)
             if field.endswith("ITEMS") and ident not in REG_SKIP and "Component" not in method:
                 if ident not in ctx.item_models():
@@ -247,20 +254,15 @@ def check_registrations(ctx):
             elif field.endswith("BLOCKS") and ident not in REG_SKIP:
                 if ident not in ctx.blockstates():
                     ctx.error("reg-assets", "block %s is registered but has no blockstates/%s.json" % (ident, ident), file=path)
+    for ident, path in ctx.kit_blocks().items():
+        produced.add(ident)
+        for field in ("BLOCKS", "ITEMS"):
+            if (field, ident) in first_file:
+                ctx.error("reg-duplicate", "%s is a BlockKit block and is registered on %s in %s" % (
+                    ident, field, Path(first_file[(field, ident)]).name), file=path)
+        if ident not in ctx.blockstates() or ident not in ctx.item_models():
+            ctx.error("reg-assets", "BlockKit block %s has no blockstate or item model" % ident, file=path)
     return produced
-
-
-def check_orphans(ctx):
-    """Blockstates / item models that no Java string literal (or literal prefix / suffix) can have produced."""
-    literals = {l for l in ctx.java_literals() if re.fullmatch(r"[a-z0-9_]+", l)}
-    literals |= ctx.fluids()  # fluids are defined by compact strings ("heavy_crude:OILY:..."); every one has a fluid_type lang key
-    pieces = [l for l in literals if (l.endswith("_") or l.startswith("_")) and len(l) >= 4]
-    for kind, ids in (("block", ctx.blockstates()), ("item", ctx.item_models())):
-        for ident in sorted(ids):
-            if ident in literals or any(ident.startswith(f) if f.endswith("_") else ident.endswith(f) for f in pieces):
-                continue
-            ctx.warn("reg-orphan", "%s %s: no Java string literal, prefix or suffix produces this id (stale file?)" % (kind, ident),
-                     file=(ASSETS / ("blockstates" if kind == "block" else "models/item") / (ident + ".json")))
 
 
 def run(ctx, deep=None):
@@ -271,12 +273,11 @@ def run(ctx, deep=None):
         with zipfile.ZipFile(jar) as z:
             jar_classes = set(z.namelist())
     else:
-        ctx.warn("mixin-target", "Create jar not found in the Gradle cache: target checks skipped")
+        ctx.error("mixin-target", "Create jar not found in the Gradle cache: target checks skipped (run ./gradlew compileJava)")
     targets = check_mixin_config(ctx, jar_classes)
     if deep and jar:
         check_deep(ctx, targets, jar)
     check_registrations(ctx)
-    check_orphans(ctx)
 
 
 if __name__ == "__main__":

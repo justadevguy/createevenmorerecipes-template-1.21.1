@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RCI",
+    "FTM",
+    "PBP"
+  ],
+  "key": {
+    "R": {
+      "item": "createevenmorerecipes:resistor"
+    },
+    "C": {
+      "item": "createevenmorerecipes:capacitor"
+    },
+    "I": {
+      "item": "createevenmorerecipes:inductor_coil"
+    },
+    "F": {
+      "item": "createevenmorerecipes:fuse"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "M": {
+      "item": "createevenmorerecipes:ferrite_magnet"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "B": {
+      "item": "create:brass_casing"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:precision_assembler",
+    "count": 1
+  }
+}

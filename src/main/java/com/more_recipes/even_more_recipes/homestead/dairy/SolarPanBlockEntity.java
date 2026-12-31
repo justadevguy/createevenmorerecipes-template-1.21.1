@@ -29,6 +29,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 public class SolarPanBlockEntity extends BlockEntity implements IHaveGoggleInformation {
 
     private final boolean compressed;
+    private final com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier compressionTier;
     private final FluidTank inputTank;
     private final ItemStackHandler outputInv = new ItemStackHandler(2) {
         @Override
@@ -42,7 +43,8 @@ public class SolarPanBlockEntity extends BlockEntity implements IHaveGoggleInfor
     public SolarPanBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
         super(type, pos, state);
         this.compressed = compressed;
-        this.inputTank = new FluidTank(compressed ? 16000 : 2000) {
+        this.compressionTier = com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines.tierOf(compressed, state);
+        this.inputTank = new FluidTank(compressionTier.tanks(compressed ? 16000 : 2000)) {
             @Override
             protected void onContentsChanged() {
                 setChanged();
@@ -78,7 +80,7 @@ public class SolarPanBlockEntity extends BlockEntity implements IHaveGoggleInfor
             return;
         }
         int total = Math.max(20, recipe.getProcessingDuration());
-        progress += compressed ? 40 : 20;
+        progress += compressed ? Math.round(40 * compressionTier.speedFactor() / com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine.SPEED_MULTIPLIER) : 20;
         if (progress >= total) {
             List<ItemStack> results = recipe.rollResults(level.random);
             for (ItemStack out : results) {
@@ -129,6 +131,7 @@ public class SolarPanBlockEntity extends BlockEntity implements IHaveGoggleInfor
 
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
+        compressionTier.addGoggleLine(tooltip);
         FluidStack fluid = inputTank.getFluid();
         if (!fluid.isEmpty()) {
             tooltip.add(Component.literal("    ").append(fluid.getHoverName()).append(": " + fluid.getAmount() + " mB")

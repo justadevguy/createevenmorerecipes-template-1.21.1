@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/decor/depot_floor",
+    "side": "createevenmorerecipes:block/decor/depot_floor",
+    "top": "createevenmorerecipes:block/decor/depot_floor"
+  }
+}

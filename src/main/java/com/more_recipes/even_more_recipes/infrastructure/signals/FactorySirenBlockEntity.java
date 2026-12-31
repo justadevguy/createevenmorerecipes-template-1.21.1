@@ -51,7 +51,8 @@ public class FactorySirenBlockEntity extends SmartBlockEntity implements IHaveGo
     public void tick() {
         super.tick();
         if (level == null || level.isClientSide || level.getGameTime() % INTERVAL != 0
-            || !getBlockState().getValue(FactorySirenBlock.POWERED))
+            || !getBlockState().getValue(FactorySirenBlock.POWERED)
+            && !com.more_recipes.even_more_recipes.pyro.safety.FireControl.driven(level, worldPosition))
             return;
         level.playSound(null, worldPosition, Signals.FACTORY_SIREN_SOUND.get(), SoundSource.BLOCKS, rangeBlocks() / 16f, PITCH);
     }

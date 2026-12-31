@@ -1,0 +1,29 @@
+{
+ "tracking_checkpoint": {
+  "hash": "f439a9ab3795",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/trolley_kit/tracking_checkpoint_hub.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/trolley_kit/tracking_checkpoint_lit.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/trolley_kit/tracking_checkpoint/off.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/trolley_kit/tracking_checkpoint/on.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/trolley_kit/tracking_checkpoint/item.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/tracking_checkpoint.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/tracking_checkpoint.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tracking_checkpoint.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/trolley_kit/tracking_checkpoint.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:tracking_checkpoint"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.tracking_checkpoint",
+   "block.createevenmorerecipes.tracking_checkpoint.tooltip.summary",
+   "block.createevenmorerecipes.tracking_checkpoint.tooltip.condition1",
+   "block.createevenmorerecipes.tracking_checkpoint.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.tracking_checkpoint"
+  ]
+ }
+}

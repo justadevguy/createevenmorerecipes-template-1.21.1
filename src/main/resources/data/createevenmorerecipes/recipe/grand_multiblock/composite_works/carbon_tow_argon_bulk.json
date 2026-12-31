@@ -1,0 +1,47 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "composite_works",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:precursor_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:precursor_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:precursor_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:precursor_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:precursor_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:precursor_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:precursor_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:precursor_fibre"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:argon",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:carbon_tow",
+      "count": 6
+    },
+    {
+      "id": "createevenmorerecipes:carbon_black",
+      "chance": 0.1
+    }
+  ],
+  "processing_time": 240,
+  "heat_requirement": "superheated"
+}

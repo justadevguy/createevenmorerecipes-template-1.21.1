@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FF",
+    "FF"
+  ],
+  "key": {
+    "F": {
+      "item": "createevenmorerecipes:foam_board"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:foam_insulation"
+  }
+}

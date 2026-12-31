@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cable_anchor"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.ziplines.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.ziplines.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/rider_trolleys",
+  "criteria": {
+    "cable_anchor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cable_anchor"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cable_anchor"
+    ]
+  ]
+}

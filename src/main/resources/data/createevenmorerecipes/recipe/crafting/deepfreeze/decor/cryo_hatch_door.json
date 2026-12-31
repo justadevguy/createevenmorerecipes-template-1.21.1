@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "BB",
+    "BB",
+    "BB"
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:cryo_insulation_panel_block"
+    }
+  },
+  "result": {
+    "count": 3,
+    "id": "createevenmorerecipes:cryo_hatch_door"
+  }
+}

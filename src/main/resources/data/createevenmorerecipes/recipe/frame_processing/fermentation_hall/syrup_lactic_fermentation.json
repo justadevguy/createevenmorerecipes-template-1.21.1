@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "fermentation_hall",
+  "processing_time": 500,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sugar_syrup",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:lactic_acid",
+      "amount": 400
+    },
+    {
+      "id": "createevenmorerecipes:stillage",
+      "amount": 200
+    }
+  ]
+}

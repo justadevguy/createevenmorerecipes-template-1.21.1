@@ -71,10 +71,13 @@ public final class AdvancedFactoryGauge {
         return tier.isNormal() ? original : tier.maxInputs;
     }
 
-    /** Link range between two panels: the higher tier's (so a far-reaching output gauge can pull from normal ones). */
+    /** Link range between two panels: the longer tier range (so a far-reaching output gauge can pull from normal ones). */
     public static double range(@Nullable FactoryPanelBehaviour a, @Nullable FactoryPanelBehaviour b, double original) {
-        GaugeTier tier = tier(a).compareTo(tier(b)) >= 0 ? tier(a) : tier(b);
-        return tier.isNormal() ? original : tier.range;
+        GaugeTier ta = tier(a);
+        GaugeTier tb = tier(b);
+        if (ta.isNormal() && tb.isNormal())
+            return original;
+        return Math.max(ta.isNormal() ? original : ta.range, tb.isNormal() ? original : tb.range);
     }
 
     public static int requestInterval(@Nullable FactoryPanelBehaviour panel, int original) {

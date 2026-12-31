@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:spring_coiling",
+  "processing_time": 40,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/rods/titanium_carbide"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:titanium_carbide_spring"
+    }
+  ]
+}

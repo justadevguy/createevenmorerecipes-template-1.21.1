@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:rime_crystal"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.cryo_crystallizer.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.cryo_crystallizer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:deepfreeze/frozen_mechanism",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:cryo_crystallizer",
+              "createevenmorerecipes:compressed_cryo_crystallizer",
+              "createevenmorerecipes:rime_crystal"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

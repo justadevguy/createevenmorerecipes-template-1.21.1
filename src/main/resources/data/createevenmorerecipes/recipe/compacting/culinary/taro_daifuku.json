@@ -1,0 +1,17 @@
+{
+  "type": "create:compacting",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:mochi"
+    },
+    {
+      "item": "createevenmorerecipes:taro_paste"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:taro_daifuku"
+    }
+  ]
+}

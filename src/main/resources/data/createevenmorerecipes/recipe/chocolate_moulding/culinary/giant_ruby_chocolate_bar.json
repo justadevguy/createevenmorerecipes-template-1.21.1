@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:chocolate_moulding",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:giant_bar_mould"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:tempered_ruby_chocolate",
+      "amount": 1750
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:giant_ruby_chocolate_bar"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:silal_rod_bundle"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:silal_rod",
+    "count": 9
+  }
+}

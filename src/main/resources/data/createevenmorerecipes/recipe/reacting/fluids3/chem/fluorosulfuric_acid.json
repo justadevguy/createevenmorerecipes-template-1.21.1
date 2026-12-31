@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:reacting",
+  "processing_time": 200,
+  "titanium": true,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:hydrofluoric_acid",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sulfuric_acid",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:fluorine",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fluorosulfuric_acid",
+      "amount": 500
+    }
+  ]
+}

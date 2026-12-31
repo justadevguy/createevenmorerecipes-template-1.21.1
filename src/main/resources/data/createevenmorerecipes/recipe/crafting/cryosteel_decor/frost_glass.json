@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " G ",
+    "GRG",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "R": {
+      "item": "createevenmorerecipes:rime_dust"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:frost_glass"
+  }
+}

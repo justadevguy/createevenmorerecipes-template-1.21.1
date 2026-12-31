@@ -34,6 +34,7 @@ public class StabilizingCategory extends CreateRecipeCategory<StabilizingRecipe>
             .addTypedRecipes(RedstoneSynthesis.STABILIZING)
             .catalyst(StabilizingBaths.BATH::get)
             .catalyst(BathTiers.COMPRESSED_BATH::get)
+            .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.STABILIZING_BATH.block()::get)
             .catalyst(BathTiers.PARALLEL.master()::get)
             .catalyst(BathTiers.ROUTED.master()::get)
             .itemIcon(StabilizingBaths.BATH.get())

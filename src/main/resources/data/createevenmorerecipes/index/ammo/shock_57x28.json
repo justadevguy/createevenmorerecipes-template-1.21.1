@@ -1,0 +1,7 @@
+{
+  "name": "createevenmorerecipes.ammo.shock_57x28.name",
+  "display": "createevenmorerecipes:shock_57x28_display",
+  "stack_size": 60,
+  "tooltip": "createevenmorerecipes.ammo.round.shock.desc",
+  "sort": 403
+}

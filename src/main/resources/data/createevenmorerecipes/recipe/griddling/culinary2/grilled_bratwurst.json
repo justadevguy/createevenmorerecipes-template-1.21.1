@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:griddling",
+  "heat_requirement": "heated",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:raw_bratwurst"
+    },
+    {
+      "item": "createevenmorerecipes:raw_bratwurst"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:grilled_bratwurst",
+      "count": 2
+    }
+  ]
+}

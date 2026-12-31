@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:thermal_machine_extension"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.extensions.thermal.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.extensions.thermal.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:extensions/root",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:thermal_fan_extension",
+              "createevenmorerecipes:thermal_press_extension",
+              "createevenmorerecipes:thermal_mixer_extension",
+              "createevenmorerecipes:thermal_millstone_extension",
+              "createevenmorerecipes:thermal_deployer_extension",
+              "createevenmorerecipes:thermal_cutter_extension",
+              "createevenmorerecipes:thermal_crusher_extension",
+              "createevenmorerecipes:thermal_arm_extension",
+              "createevenmorerecipes:thermal_pump_extension",
+              "createevenmorerecipes:thermal_bellows_extension",
+              "createevenmorerecipes:thermal_crafter_extension",
+              "createevenmorerecipes:thermal_machine_extension",
+              "createevenmorerecipes:thermal_compressed_extension"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ]
+}

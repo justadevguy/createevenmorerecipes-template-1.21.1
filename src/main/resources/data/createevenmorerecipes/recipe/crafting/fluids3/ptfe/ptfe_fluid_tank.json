@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:fluid_tank"
+    },
+    {
+      "item": "createevenmorerecipes:ptfe_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:ptfe_sheet"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:ptfe_fluid_tank"
+  }
+}

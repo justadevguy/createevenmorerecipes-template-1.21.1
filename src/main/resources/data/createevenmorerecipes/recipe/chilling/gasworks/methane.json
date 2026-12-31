@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:chilling",
+  "cold": "cryogenic",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:methane",
+      "amount": 1500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:liquid_methane",
+      "amount": 500
+    }
+  ],
+  "processing_time": 300
+}

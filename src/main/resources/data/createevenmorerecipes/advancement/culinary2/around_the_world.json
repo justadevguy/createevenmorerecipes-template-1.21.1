@@ -1,0 +1,100 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:beef_taco"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.around_the_world.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.around_the_world.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "beef_taco": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:beef_taco"
+          }
+        ]
+      }
+    },
+    "butter_chicken": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:butter_chicken"
+          }
+        ]
+      }
+    },
+    "sushi_combo": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:sushi_combo"
+          }
+        ]
+      }
+    },
+    "dim_sum_basket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:dim_sum_basket"
+          }
+        ]
+      }
+    },
+    "bbq_platter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bbq_platter"
+          }
+        ]
+      }
+    },
+    "cheeseburger": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cheeseburger"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "beef_taco"
+    ],
+    [
+      "butter_chicken"
+    ],
+    [
+      "sushi_combo"
+    ],
+    [
+      "dim_sum_basket"
+    ],
+    [
+      "bbq_platter"
+    ],
+    [
+      "cheeseburger"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/steamer"
+}

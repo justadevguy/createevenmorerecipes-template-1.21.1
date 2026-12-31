@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:express_seat"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.express_riders.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.express_riders.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/rider_trolleys",
+  "criteria": {
+    "express_seat": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:express_seat"
+          }
+        ]
+      }
+    },
+    "titanium_seat": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:titanium_seat"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "express_seat",
+      "titanium_seat"
+    ]
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BRB",
+    "GMG",
+    "BCB"
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:cryosteel_sheet_block"
+    },
+    "R": {
+      "item": "createevenmorerecipes:cryo_chiller"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/cryosteel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:cryo_mechanism"
+    },
+    "C": {
+      "item": "createevenmorerecipes:cryo_forge_casing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:cryogenic_treater"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "BHB",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/fortified_steel"
+    },
+    "B": {
+      "tag": "createevenmorerecipes:gated/bolts/fortified_steel"
+    },
+    "H": {
+      "item": "createevenmorerecipes:hardened_gearset"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:fortified_steel_gearset"
+  }
+}

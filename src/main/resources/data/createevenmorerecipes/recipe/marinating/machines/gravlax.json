@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:marinating",
+  "processing_time": 240,
+  "ingredients": [
+    {
+      "item": "minecraft:salmon"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "createevenmorerecipes:black_pepper"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:gravlax",
+      "count": 2
+    }
+  ],
+  "cold": "chilled"
+}

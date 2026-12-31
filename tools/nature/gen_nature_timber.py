@@ -3,7 +3,7 @@
 
 Writes: Sawmill models / blockstates / item models / loot tables / Compressed textures / crafting recipes; textures and
 models of sawdust, plant_fibre, wood_pulp, bioplastic_sheet, particle_board, bioplastic_block (+ blockstates, loot);
-recipe/sawmilling/ (one per log type), recipe/milling/nature/, recipe/weaving/plant_fibre_string.json,
+recipe/sawmilling/ (one per log type), recipe/crushing/nature/, recipe/weaving/plant_fibre_string.json,
 recipe/mixing/nature/{wood_pulp_from_sawdust,wood_pulp_from_fibre,bioplastic_sheet}.json,
 recipe/pressing/nature/paper_from_pulp.json, recipe/compacting/nature/particle_board.json,
 recipe/fermenting/wood_mash.json, recipe/crafting/nature/{bioplastic_block,bioplastic_sheets}.json.
@@ -237,15 +237,16 @@ def recipes():
             "type": MOD + ":sawmilling", "ingredients": [item("minecraft:" + src)],
             "results": [result("minecraft:bamboo_planks", 4), result(MOD + ":sawdust", dust)], "processing_time": 60})
 
-    # Plant Fibre: milled reeds and vines.
+    # Plant Fibre: crushed reeds and vines (Crushing Wheel, NOT the Millstone: Create's own milling recipes of Sugar Cane / Fern / Short Grass
+    # (Sugar, Seeds, Dye) take the same input there; see tools/check_recipe_conflicts.py).
     fibre = MOD + ":plant_fibre"
     for src, n, extra in (("sugar_cane", 2, None), ("bamboo", 1, None), ("kelp", 1, None), ("vine", 1, None),
                           ("short_grass", 1, 0.5), ("fern", 1, 0.5)):
         results = [result(fibre, n)]
         if extra:
             results = [result(fibre, n), {"id": fibre, "chance": extra}]
-        write_json(DATA / ("recipe/milling/nature/%s.json" % src), {
-            "type": "create:milling", "ingredients": [item("minecraft:" + src)], "results": results, "processing_time": 100})
+        write_json(DATA / ("recipe/crushing/nature/%s.json" % src), {
+            "type": "create:crushing", "ingredients": [item("minecraft:" + src)], "results": results, "processing_time": 100})
     write_json(DATA / "recipe/weaving/plant_fibre_string.json", {
         "type": MOD + ":weaving", "ingredients": [item(fibre)] * 3, "results": [result("minecraft:string", 2)],
         "processing_time": 40})

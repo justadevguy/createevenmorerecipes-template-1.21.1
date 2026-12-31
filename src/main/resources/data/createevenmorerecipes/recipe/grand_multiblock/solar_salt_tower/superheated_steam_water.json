@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "solar_salt_tower",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 2000
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_salt",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:superheated_steam",
+      "amount": 1800
+    }
+  ],
+  "processing_time": 200,
+  "heat_requirement": "none"
+}

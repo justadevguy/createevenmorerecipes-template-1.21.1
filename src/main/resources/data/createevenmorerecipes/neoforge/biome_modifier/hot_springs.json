@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#createevenmorerecipes:hot_spring_biomes",
+  "features": "createevenmorerecipes:hot_spring",
+  "step": "lakes"
+}

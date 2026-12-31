@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/decor/blast_tile",
+    "side": "createevenmorerecipes:block/decor/blast_tile",
+    "top": "createevenmorerecipes:block/decor/blast_tile"
+  }
+}

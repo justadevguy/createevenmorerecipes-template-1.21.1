@@ -40,6 +40,22 @@
       "chance": 0.11
     },
     {
+      "id": "createevenmorerecipes:raptor_bone",
+      "chance": 0.002
+    },
+    {
+      "id": "createevenmorerecipes:old_coin",
+      "chance": 0.005
+    },
+    {
+      "id": "createevenmorerecipes:crusted_relic",
+      "chance": 0.013
+    },
+    {
+      "id": "createevenmorerecipes:map_corner",
+      "chance": 0.003
+    },
+    {
       "id": "minecraft:archer_pottery_sherd",
       "chance": 0.003
     },

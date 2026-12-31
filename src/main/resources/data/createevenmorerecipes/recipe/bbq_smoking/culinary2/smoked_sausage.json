@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:bbq_smoking",
+  "heat_requirement": "heated",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:raw_sausage"
+    },
+    {
+      "item": "createevenmorerecipes:raw_sausage"
+    },
+    {
+      "item": "minecraft:charcoal"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:smoked_sausage",
+      "count": 2
+    }
+  ]
+}

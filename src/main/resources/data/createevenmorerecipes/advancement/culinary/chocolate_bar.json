@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:chocolate_bar"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.chocolate_bar.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.chocolate_bar.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "chocolate_bar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chocolate_bar"
+          }
+        ]
+      }
+    },
+    "white_chocolate_bar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:white_chocolate_bar"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "chocolate_bar",
+      "white_chocolate_bar"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/confectionery_kettle"
+}

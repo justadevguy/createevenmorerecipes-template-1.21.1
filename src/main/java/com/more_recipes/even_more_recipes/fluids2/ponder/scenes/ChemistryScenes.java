@@ -387,7 +387,7 @@ public final class ChemistryScenes {
             .placeNearTarget()
             .colored(PonderPalette.BLUE)
             .pointAt(util.vector().blockSurface(platePos, Direction.NORTH))
-            .text("Noble gases come out of cooled Argon. Liquid Nitrogen or Liquid Helium makes a Cold Plate Cryogenic, and the plate gives back 40 mB of Nitrogen or Helium.");
+            .text("Noble gases come out of cooled Argon. Liquid Nitrogen makes a Cold Plate Cryogenic, Liquid Helium Absolute, and the plate gives back 40 mB of Nitrogen or Helium.");
         scene.idle(140);
 
         scene.world().showSection(columnBase, Direction.DOWN);

@@ -1,0 +1,100 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:bare_pcb"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.components.passive_set.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.components.passive_set.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "resistor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:resistor"
+          }
+        ]
+      }
+    },
+    "capacitor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:capacitor"
+          }
+        ]
+      }
+    },
+    "inductor_coil": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:inductor_coil"
+          }
+        ]
+      }
+    },
+    "ferrite_magnet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ferrite_magnet"
+          }
+        ]
+      }
+    },
+    "fuse": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fuse"
+          }
+        ]
+      }
+    },
+    "bare_pcb": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bare_pcb"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "resistor"
+    ],
+    [
+      "capacitor"
+    ],
+    [
+      "inductor_coil"
+    ],
+    [
+      "ferrite_magnet"
+    ],
+    [
+      "fuse"
+    ],
+    [
+      "bare_pcb"
+    ]
+  ],
+  "parent": "createevenmorerecipes:components/component_assembler"
+}

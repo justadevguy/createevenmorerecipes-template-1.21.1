@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:production_port"
+    },
+    {
+      "item": "createevenmorerecipes:fluid_packager"
+    },
+    {
+      "item": "createevenmorerecipes:network_mechanism"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:fluid_production_port"
+  }
+}

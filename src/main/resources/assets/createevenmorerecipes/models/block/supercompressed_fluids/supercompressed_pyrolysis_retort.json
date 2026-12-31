@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "createevenmorerecipes:block/supercompressed/fortified_steel/compressed_fluids_compressed_pyrolysis_retort_particle_pyrolysis_retort_side",
+    "down": "createevenmorerecipes:block/fluid_expansion/cast_iron_bottom",
+    "up": "createevenmorerecipes:block/supercompressed/fortified_steel/compressed_fluids_compressed_pyrolysis_retort_up_pyrolysis_retort_top",
+    "north": "createevenmorerecipes:block/supercompressed/fortified_steel/compressed_fluids_compressed_pyrolysis_retort_particle_pyrolysis_retort_side",
+    "south": "createevenmorerecipes:block/supercompressed/fortified_steel/compressed_fluids_compressed_pyrolysis_retort_particle_pyrolysis_retort_side",
+    "east": "createevenmorerecipes:block/supercompressed/fortified_steel/compressed_fluids_compressed_pyrolysis_retort_particle_pyrolysis_retort_side",
+    "west": "createevenmorerecipes:block/supercompressed/fortified_steel/compressed_fluids_compressed_pyrolysis_retort_particle_pyrolysis_retort_side"
+  }
+}

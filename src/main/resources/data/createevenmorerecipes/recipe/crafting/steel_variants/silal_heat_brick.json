@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FF",
+    "FB"
+  ],
+  "key": {
+    "F": {
+      "item": "createevenmorerecipes:firebricks"
+    },
+    "B": {
+      "item": "createevenmorerecipes:silal_grate_bar"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:silal_heat_brick"
+  }
+}

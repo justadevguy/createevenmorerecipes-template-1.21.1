@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ZBZ",
+    " P ",
+    " S "
+  ],
+  "key": {
+    "Z": {
+      "tag": "c:ingots/zinc"
+    },
+    "B": {
+      "item": "minecraft:bowl"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "S": {
+      "item": "minecraft:smooth_stone"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:drinking_fountain"
+  }
+}

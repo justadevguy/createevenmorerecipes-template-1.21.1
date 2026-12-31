@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.smart_pump;
 
+import com.more_recipes.even_more_recipes.supply.FluidStock;
 import java.util.List;
 import java.util.UUID;
 
@@ -396,7 +397,7 @@ public class SmartPumpBlockEntity extends PumpBlockEntity implements SmartPumpCo
             return;
         }
         InventorySummary summary = LogisticsManager.getSummaryOfNetwork(network, true);
-        int total = summary.getTotalOfMatching(demand::test);
+        int total = FluidStock.itemsMatching(summary, demand::test);
         networkStock = total;
         boolean below = total < demandTarget;
         if (below && !stockBelow && stockKnown)

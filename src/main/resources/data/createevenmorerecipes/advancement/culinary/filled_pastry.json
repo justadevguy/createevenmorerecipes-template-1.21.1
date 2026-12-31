@@ -1,0 +1,101 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:eclair"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.filled_pastry.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.filled_pastry.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "eclair": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:eclair"
+          }
+        ]
+      }
+    },
+    "cream_puff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cream_puff"
+          }
+        ]
+      }
+    },
+    "cannoli": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cannoli"
+          }
+        ]
+      }
+    },
+    "fruit_tart": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fruit_tart"
+          }
+        ]
+      }
+    },
+    "chocolate_tart": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chocolate_tart"
+          }
+        ]
+      }
+    },
+    "apple_strudel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:apple_strudel"
+          }
+        ]
+      }
+    },
+    "baklava": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:baklava"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "eclair",
+      "cream_puff",
+      "cannoli",
+      "fruit_tart",
+      "chocolate_tart",
+      "apple_strudel",
+      "baklava"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/decorating_station"
+}

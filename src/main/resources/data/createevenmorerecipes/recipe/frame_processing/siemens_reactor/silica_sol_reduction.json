@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "siemens_reactor",
+  "processing_time": 300,
+  "heat_requirement": "superheated",
+  "min_weight": 2,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:coke"
+    },
+    {
+      "item": "createevenmorerecipes:coke"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:silica_sol",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:silicon_lump",
+      "count": 2
+    },
+    {
+      "id": "createevenmorerecipes:carbon_monoxide",
+      "amount": 200
+    }
+  ]
+}

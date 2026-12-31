@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:bakery_cooling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cocoa_nibs"
+    },
+    {
+      "item": "createevenmorerecipes:cocoa_nibs"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:chocolate_ganache",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ganache_bonbon",
+      "count": 4
+    }
+  ]
+}

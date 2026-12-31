@@ -6,6 +6,7 @@ import java.util.Locale;
 import com.more_recipes.even_more_recipes.fluids.ExpansionFluids;
 import com.more_recipes.even_more_recipes.fluids.crude.OilDeposit;
 import com.more_recipes.even_more_recipes.fluids.crude.OilDeposits;
+import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -44,7 +45,7 @@ public class GasWellheadBlockEntity extends SmartBlockEntity implements IHaveGog
             setChanged();
         }
     };
-    private final IFluidHandler handler = new DrainOnly();
+    private final IFluidHandler handler = OneTankFluidHandler.drainOnly(tank, CAPACITY);
     private double pending;
     private double carry;
 
@@ -196,43 +197,5 @@ public class GasWellheadBlockEntity extends SmartBlockEntity implements IHaveGog
         repSour = tag.getBoolean("RepSour");
         repRichness = tag.contains("RepRichness") ? tag.getFloat("RepRichness") : 1f;
         repRate = tag.getFloat("RepRate");
-    }
-
-    /** The tank can be drained (pipes, cylinders) but nothing goes in. */
-    private final class DrainOnly implements IFluidHandler {
-        @Override
-        public int getTanks() {
-            return 1;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int index) {
-            return tank.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int index) {
-            return CAPACITY;
-        }
-
-        @Override
-        public boolean isFluidValid(int index, FluidStack stack) {
-            return false;
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return 0;
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            return tank.drain(resource, action);
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            return tank.drain(maxDrain, action);
-        }
     }
 }

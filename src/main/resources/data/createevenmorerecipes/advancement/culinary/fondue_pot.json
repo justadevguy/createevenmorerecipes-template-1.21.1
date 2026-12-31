@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:chocolate_fondue_pot"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.fondue_pot.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.fondue_pot.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "chocolate_fondue_pot": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:chocolate_fondue_pot"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "chocolate_fondue_pot"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/bean_to_bar"
+}

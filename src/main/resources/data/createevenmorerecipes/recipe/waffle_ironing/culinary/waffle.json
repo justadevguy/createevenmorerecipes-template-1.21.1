@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:waffle_ironing",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "create:wheat_flour"
+    },
+    {
+      "tag": "c:eggs"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:waffle",
+      "count": 2
+    }
+  ]
+}

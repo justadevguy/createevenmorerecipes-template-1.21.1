@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "createevenmorerecipes:block/bitsbobs/kegs/steel_circlip_keg",
+    "top": "createevenmorerecipes:block/bitsbobs/kegs/top_steel",
+    "bottom": "createevenmorerecipes:block/bitsbobs/kegs/top_steel",
+    "particle": "createevenmorerecipes:block/bitsbobs/kegs/steel_circlip_keg"
+  }
+}

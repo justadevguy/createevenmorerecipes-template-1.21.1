@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:candle_dipper"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.candle_dipper.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.candle_dipper.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "candle_dipper": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:candle_dipper"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "candle_dipper"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

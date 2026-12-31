@@ -1,0 +1,112 @@
+{
+  "variants": {
+    "dips=0,flavour=dark": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/empty"
+    },
+    "dips=1,flavour=dark": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/dark_low"
+    },
+    "dips=2,flavour=dark": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/dark_low"
+    },
+    "dips=3,flavour=dark": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/dark_half"
+    },
+    "dips=4,flavour=dark": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/dark_half"
+    },
+    "dips=5,flavour=dark": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/dark_half"
+    },
+    "dips=6,flavour=dark": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/dark_full"
+    },
+    "dips=7,flavour=dark": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/dark_full"
+    },
+    "dips=8,flavour=dark": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/dark_full"
+    },
+    "dips=0,flavour=milk": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/empty"
+    },
+    "dips=1,flavour=milk": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/milk_low"
+    },
+    "dips=2,flavour=milk": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/milk_low"
+    },
+    "dips=3,flavour=milk": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/milk_half"
+    },
+    "dips=4,flavour=milk": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/milk_half"
+    },
+    "dips=5,flavour=milk": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/milk_half"
+    },
+    "dips=6,flavour=milk": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/milk_full"
+    },
+    "dips=7,flavour=milk": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/milk_full"
+    },
+    "dips=8,flavour=milk": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/milk_full"
+    },
+    "dips=0,flavour=white": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/empty"
+    },
+    "dips=1,flavour=white": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/white_low"
+    },
+    "dips=2,flavour=white": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/white_low"
+    },
+    "dips=3,flavour=white": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/white_half"
+    },
+    "dips=4,flavour=white": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/white_half"
+    },
+    "dips=5,flavour=white": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/white_half"
+    },
+    "dips=6,flavour=white": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/white_full"
+    },
+    "dips=7,flavour=white": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/white_full"
+    },
+    "dips=8,flavour=white": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/white_full"
+    },
+    "dips=0,flavour=ruby": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/empty"
+    },
+    "dips=1,flavour=ruby": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/ruby_low"
+    },
+    "dips=2,flavour=ruby": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/ruby_low"
+    },
+    "dips=3,flavour=ruby": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/ruby_half"
+    },
+    "dips=4,flavour=ruby": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/ruby_half"
+    },
+    "dips=5,flavour=ruby": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/ruby_half"
+    },
+    "dips=6,flavour=ruby": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/ruby_full"
+    },
+    "dips=7,flavour=ruby": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/ruby_full"
+    },
+    "dips=8,flavour=ruby": {
+      "model": "createevenmorerecipes:block/chocolate_fondue_pot/ruby_full"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "createevenmorerecipes:block/industry5/riveted_column_end",
+    "side": "createevenmorerecipes:block/industry5/riveted_column"
+  }
+}

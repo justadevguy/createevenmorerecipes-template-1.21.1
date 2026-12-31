@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:flaw_detection",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:titanium_forging"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 10
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:certified_titanium_forging"
+    }
+  ]
+}

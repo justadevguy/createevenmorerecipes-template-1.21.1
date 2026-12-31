@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rope"
+    },
+    {
+      "item": "createevenmorerecipes:rope"
+    },
+    {
+      "item": "createevenmorerecipes:rope"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:rope_cable"
+  }
+}

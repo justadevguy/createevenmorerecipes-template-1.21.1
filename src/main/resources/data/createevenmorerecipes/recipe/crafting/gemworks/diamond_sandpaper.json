@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "create:sand_paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "createevenmorerecipes:industrial_diamond_grit"
+    },
+    {
+      "item": "createevenmorerecipes:industrial_diamond_grit"
+    },
+    {
+      "item": "createevenmorerecipes:industrial_diamond_grit"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:diamond_sandpaper"
+  }
+}

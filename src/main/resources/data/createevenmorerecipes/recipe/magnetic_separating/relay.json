@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:magnetic_separating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:relay"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:iron_nugget",
+      "chance": 0.5
+    }
+  ]
+}

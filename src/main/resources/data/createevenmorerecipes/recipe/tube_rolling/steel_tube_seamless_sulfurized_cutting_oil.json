@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:tube_rolling",
+  "processing_time": 50,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/steel"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sulfurized_cutting_oil",
+      "amount": 25
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:steel_tube",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "type": "createevenmorerecipes:mesh_weaving",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:netting"
+    },
+    {
+      "item": "createevenmorerecipes:netting"
+    },
+    {
+      "item": "createevenmorerecipes:netting"
+    },
+    {
+      "item": "createevenmorerecipes:netting"
+    },
+    {
+      "tag": "c:rods/wooden"
+    },
+    {
+      "tag": "c:rods/wooden"
+    },
+    {
+      "tag": "c:rods/wooden"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:netting_mesh"
+    }
+  ]
+}

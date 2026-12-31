@@ -38,6 +38,9 @@ public final class ExpansionFuels {
     public static final int FISH_OIL_BURNER_TICKS = 500;
     public static final int WOOD_GAS_BURNER_TICKS = 600;
 
+    public static final int BUNKER_BURNER_TICKS = 1800;
+    public static final int BUNKER_EXCHANGER_DRAIN = 15;
+
     private ExpansionFuels() {}
 
     /** In {@code commonSetup}'s {@code enqueueWork}. */
@@ -57,6 +60,9 @@ public final class ExpansionFuels {
         HeatExchangerFuel.register("diesel", HeatExchangerFuel.of(ExpansionFluids.DIESEL.source()),
             HeatLevel.KINDLED, DIESEL_EXCHANGER_DRAIN);
 
+        HeatExchangerFuel.register("bunker_fuel", HeatExchangerFuel.of(ExpansionFluids.BUNKER_FUEL.source()),
+            HeatLevel.KINDLED, BUNKER_EXCHANGER_DRAIN);
+        BurnerFluidFuel.register(ExpansionFluids.BUNKER_FUEL.source(), BURNER_FUEL_AMOUNT, BUNKER_BURNER_TICKS);
         BurnerFluidFuel.register(ExpansionFluids.DIESEL.source(), BURNER_FUEL_AMOUNT, DIESEL_BURNER_TICKS);
         BurnerFluidFuel.register(ExpansionFluids.METHANOL.source(), BURNER_FUEL_AMOUNT, METHANOL_BURNER_TICKS);
         BurnerFluidFuel.register(ExpansionFluids.FISH_OIL.source(), BURNER_FUEL_AMOUNT, FISH_OIL_BURNER_TICKS);

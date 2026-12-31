@@ -1,0 +1,17 @@
+{
+  "level": 3,
+  "vouchers": 16,
+  "reputation": 32,
+  "items": [
+    {
+      "item": "minecraft:coal",
+      "count": 128
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "minecraft:lava",
+      "amount": 8000
+    }
+  ]
+}

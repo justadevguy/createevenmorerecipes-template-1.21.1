@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "createevenmorerecipes:block/decor/hollow_pillar_end",
+    "side": "createevenmorerecipes:block/decor/hollow_pillar_side"
+  }
+}

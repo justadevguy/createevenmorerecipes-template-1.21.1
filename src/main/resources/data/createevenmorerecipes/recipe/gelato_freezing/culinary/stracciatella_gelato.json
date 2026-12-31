@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:gelato_freezing",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "createevenmorerecipes:dark_chocolate_bar"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:milk",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:stracciatella_gelato",
+      "count": 2
+    }
+  ]
+}

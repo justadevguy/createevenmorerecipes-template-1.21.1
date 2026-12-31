@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:culturing",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:lemon"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:soy_milk",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:tofu",
+      "count": 2
+    }
+  ]
+}

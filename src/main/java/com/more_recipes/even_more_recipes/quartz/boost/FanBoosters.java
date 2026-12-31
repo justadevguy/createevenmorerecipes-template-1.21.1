@@ -128,7 +128,7 @@ public final class FanBoosters {
         if (state.is(booster))
             return true;
         if (booster == FREEZING) {
-            if (ColdLevel.of(state) == ColdLevel.CRYOGENIC)
+            if (ColdLevel.of(state).satisfies(ColdLevel.CRYOGENIC))
                 return true;
             return state.is(FluidUtilities.CRYO_DIFFUSER.get()) && state.getValue(CryoDiffuserBlock.LIT);
         }

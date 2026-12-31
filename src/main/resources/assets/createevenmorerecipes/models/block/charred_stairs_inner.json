@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/pyro/charred_planks",
+    "top": "createevenmorerecipes:block/pyro/charred_planks",
+    "side": "createevenmorerecipes:block/pyro/charred_planks"
+  }
+}

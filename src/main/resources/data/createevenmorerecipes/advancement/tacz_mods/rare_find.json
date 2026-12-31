@@ -1,0 +1,107 @@
+{
+  "display": {
+    "icon": {
+      "id": "tacz:attachment",
+      "components": {
+        "minecraft:custom_data": "{AttachmentId:\"createevenmorerecipes:warlord_reflex_sight\"}"
+      }
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.tacz_mods.rare_find.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.tacz_mods.rare_find.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:tacz_mods/root",
+  "criteria": {
+    "legion_marksman_scope": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:attachment"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AttachmentId:\"createevenmorerecipes:legion_marksman_scope\"}"
+            }
+          }
+        ]
+      }
+    },
+    "warlord_reflex_sight": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:attachment"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AttachmentId:\"createevenmorerecipes:warlord_reflex_sight\"}"
+            }
+          }
+        ]
+      }
+    },
+    "sentinel_laser": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:attachment"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AttachmentId:\"createevenmorerecipes:sentinel_laser\"}"
+            }
+          }
+        ]
+      }
+    },
+    "dreadnought_compensator": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:attachment"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AttachmentId:\"createevenmorerecipes:dreadnought_compensator\"}"
+            }
+          }
+        ]
+      }
+    },
+    "overseers_stock": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:attachment"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AttachmentId:\"createevenmorerecipes:overseers_stock\"}"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "legion_marksman_scope",
+      "warlord_reflex_sight",
+      "sentinel_laser",
+      "dreadnought_compensator",
+      "overseers_stock"
+    ]
+  ]
+}

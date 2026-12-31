@@ -13,7 +13,7 @@ import com.more_recipes.even_more_recipes.parallel.ParallelTier;
 import com.more_recipes.even_more_recipes.parallel.routing.LaneRoute;
 import com.more_recipes.even_more_recipes.parallel.routing.LaneRoutes;
 import com.more_recipes.even_more_recipes.parallel.routing.PackageProcessing;
-import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachine;
+import com.more_recipes.even_more_recipes.parallel.routing.MasterRoutedMachine;
 import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.content.logistics.box.PackageItem;
 import com.simibubi.create.foundation.item.ItemHelper;
@@ -41,7 +41,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * results (the Fuel Blending Tank) accepts no package: its routes exist but are inert. Reactions are as fast as in the
  * Parallel tier. An unconfigured lane (empty route filter) accepts no package.
  */
-public class ChemRowBlockEntity extends ChemKineticBlockEntity implements RoutedMachine {
+public class ChemRowBlockEntity extends ChemKineticBlockEntity implements MasterRoutedMachine<ChemRowBlockEntity> {
 
     private final ParallelTier tier;
     private LaneRoutes routes;
@@ -73,7 +73,8 @@ public class ChemRowBlockEntity extends ChemKineticBlockEntity implements Routed
         return getBlockState().getBlock() instanceof ChemRowLaneBlock;
     }
 
-    private @Nullable ChemRowBlockEntity master() {
+    @Override
+    public @Nullable ChemRowBlockEntity master() {
         if (!isLane())
             return this;
         return level != null && level.getBlockEntity(ChemRowLaneBlock.masterPos(getBlockState(), worldPosition))
@@ -250,7 +251,8 @@ public class ChemRowBlockEntity extends ChemKineticBlockEntity implements Routed
     // ---- Routes ---------------------------------------------------------------------------------------------------
 
     /** Created lazily: Create calls into this before subclass fields are initialised. */
-    private LaneRoutes routes() {
+    @Override
+    public LaneRoutes routes() {
         if (routes == null)
             routes = new LaneRoutes(LaneBasins.LANES);
         return routes;
@@ -264,21 +266,6 @@ public class ChemRowBlockEntity extends ChemKineticBlockEntity implements Routed
     @Override
     public int routeCount() {
         return LaneBasins.LANES;
-    }
-
-    @Override
-    public LaneRoute route(int index) {
-        ChemRowBlockEntity master = master();
-        return master == null ? LaneRoute.EMPTY : master.routes().get(index);
-    }
-
-    @Override
-    public void setRoute(int index, LaneRoute route) {
-        ChemRowBlockEntity master = master();
-        if (master == null)
-            return;
-        master.routes().set(index, route);
-        master.notifyUpdate();
     }
 
     @Override

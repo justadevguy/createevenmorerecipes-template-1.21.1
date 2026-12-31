@@ -1,0 +1,74 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "#closed",
+    "beam": "createevenmorerecipes:block/trolley/rail_beam",
+    "flange": "createevenmorerecipes:block/trolley/rail_flange",
+    "core": "createevenmorerecipes:block/trolley/rail_core",
+    "hub": "createevenmorerecipes:block/trolley/switch_hub",
+    "mark": "createevenmorerecipes:block/trolley/switch_output",
+    "closed": "createevenmorerecipes:block/trolley/switch_closed"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        13,
+        5
+      ],
+      "to": [
+        11,
+        13.5,
+        11
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#closed"
+        },
+        "east": {
+          "uv": [
+            5,
+            2.5,
+            11,
+            3
+          ],
+          "texture": "#closed"
+        },
+        "west": {
+          "uv": [
+            5,
+            2.5,
+            11,
+            3
+          ],
+          "texture": "#closed"
+        },
+        "south": {
+          "uv": [
+            5,
+            2.5,
+            11,
+            3
+          ],
+          "texture": "#closed"
+        },
+        "north": {
+          "uv": [
+            5,
+            2.5,
+            11,
+            3
+          ],
+          "texture": "#closed"
+        }
+      }
+    }
+  ]
+}

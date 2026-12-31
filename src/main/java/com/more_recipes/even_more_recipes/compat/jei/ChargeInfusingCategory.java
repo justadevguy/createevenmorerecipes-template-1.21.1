@@ -34,6 +34,7 @@ public class ChargeInfusingCategory extends CreateRecipeCategory<ChargeInfusingR
             .addTypedRecipes(RedstoneSynthesis.CHARGE_INFUSING)
             .catalyst(ChargeInfusers.INFUSER.block()::get)
             .catalyst(InfuserTiers.COMPRESSED.block()::get)
+            .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines.CHARGE_INFUSER.block()::get)
             .catalyst(InfuserTiers.PARALLEL.block()::get)
             .catalyst(InfuserTiers.ROUTED.block()::get)
             .itemIcon(ChargeInfusers.INFUSER.block().get())

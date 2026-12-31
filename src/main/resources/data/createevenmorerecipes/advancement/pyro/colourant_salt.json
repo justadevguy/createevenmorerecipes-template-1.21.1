@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:colourant_salt"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.colourant_salt.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.colourant_salt.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "colourant_salt": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:colourant_salt"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "colourant_salt"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/star_roller"
+}

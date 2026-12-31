@@ -1,0 +1,15 @@
+{
+  "level": 3,
+  "vouchers": 18,
+  "reputation": 35,
+  "items": [
+    {
+      "item": "minecraft:cake",
+      "count": 8
+    },
+    {
+      "item": "minecraft:pumpkin_pie",
+      "count": 32
+    }
+  ]
+}

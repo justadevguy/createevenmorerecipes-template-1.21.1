@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:pla_pellets"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids4.pla_pellets.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids4.pla_pellets.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "pla_pellets": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pla_pellets"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pla_pellets"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids4/biorefinery_complex"
+}

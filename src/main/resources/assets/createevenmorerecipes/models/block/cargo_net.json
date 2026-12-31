@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/ladder",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "createevenmorerecipes:block/trades/cargo_net",
+    "texture": "createevenmorerecipes:block/trades/cargo_net"
+  }
+}

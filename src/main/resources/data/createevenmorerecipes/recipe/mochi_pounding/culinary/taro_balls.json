@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:mochi_pounding",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:taro_paste"
+    },
+    {
+      "item": "createevenmorerecipes:tapioca_starch"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:taro_balls",
+      "count": 3
+    }
+  ]
+}

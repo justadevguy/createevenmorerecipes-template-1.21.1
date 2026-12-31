@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:green_brick"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.green_brick.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.green_brick.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "green_brick": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:green_brick"
+          }
+        ]
+      }
+    },
+    "green_firebrick": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:green_firebrick"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "green_brick",
+      "green_firebrick"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/brick_press"
+}

@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:rope_laying",
+  "processing_time": 40,
+  "ingredients": [
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "minecraft:string"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rope",
+      "count": 4
+    }
+  ]
+}

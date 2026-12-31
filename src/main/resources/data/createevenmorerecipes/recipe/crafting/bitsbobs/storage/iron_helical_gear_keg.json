@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "c:helical_gears/iron"
+    },
+    {
+      "tag": "c:helical_gears/iron"
+    },
+    {
+      "tag": "c:helical_gears/iron"
+    },
+    {
+      "tag": "c:helical_gears/iron"
+    },
+    {
+      "tag": "c:helical_gears/iron"
+    },
+    {
+      "tag": "c:helical_gears/iron"
+    },
+    {
+      "tag": "c:helical_gears/iron"
+    },
+    {
+      "tag": "c:helical_gears/iron"
+    },
+    {
+      "tag": "c:helical_gears/iron"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:iron_helical_gear_keg",
+    "count": 1
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "c:screws/iron"
+    },
+    {
+      "tag": "c:screws/iron"
+    },
+    {
+      "tag": "c:screws/iron"
+    },
+    {
+      "tag": "c:screws/iron"
+    },
+    {
+      "tag": "c:screws/iron"
+    },
+    {
+      "tag": "c:screws/iron"
+    },
+    {
+      "tag": "c:screws/iron"
+    },
+    {
+      "tag": "c:screws/iron"
+    },
+    {
+      "tag": "c:screws/iron"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:iron_screw_keg",
+    "count": 1
+  }
+}

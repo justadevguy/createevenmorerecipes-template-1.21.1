@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:ion_exchange",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ion_exchange_resin"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:hard_water",
+      "amount": 2000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:spent_resin"
+    },
+    {
+      "id": "createevenmorerecipes:soft_water",
+      "amount": 2000
+    }
+  ]
+}

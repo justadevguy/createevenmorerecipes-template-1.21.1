@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_stabilizer",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_stabilizer"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_stabilizer",
+      "x": 90
+    }
+  }
+}

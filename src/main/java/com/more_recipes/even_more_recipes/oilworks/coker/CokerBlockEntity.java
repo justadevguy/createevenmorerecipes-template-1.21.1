@@ -22,13 +22,13 @@ public class CokerBlockEntity extends ChemMachineBlockEntity implements Compress
     private final boolean compressed;
 
     public CokerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
-        super(type, pos, state, ChemRecipe.Kind.DELAYED_COKING, compressed ? COMPRESSED_LAYOUT : LAYOUT, true);
+        super(type, pos, state, ChemRecipe.Kind.DELAYED_COKING, ChemCore.layout(compressed, state, LAYOUT, COMPRESSED_LAYOUT), true);
         this.compressed = compressed;
     }
 
     @Override
     protected float rate() {
-        return compressed ? CompressedMachine.SPEED_MULTIPLIER : 1f;
+        return compressionTier().speedFactor();
     }
 
     @Override

@@ -1,0 +1,31 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "foundry_casting_floor",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:casting_sand"
+    },
+    {
+      "item": "createevenmorerecipes:casting_sand"
+    },
+    {
+      "item": "createevenmorerecipes:casting_sand"
+    },
+    {
+      "item": "createevenmorerecipes:casting_sand"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_cast_iron",
+      "amount": 760
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cast_iron_flange",
+      "count": 24
+    }
+  ],
+  "processing_time": 160,
+  "heat_requirement": "none"
+}

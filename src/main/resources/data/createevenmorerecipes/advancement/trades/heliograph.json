@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:heliograph"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.heliograph.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.heliograph.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "heliograph": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:heliograph"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "heliograph"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/lens_grinder"
+}

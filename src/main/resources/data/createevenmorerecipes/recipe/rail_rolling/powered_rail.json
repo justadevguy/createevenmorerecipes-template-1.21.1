@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:rail_rolling",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "tag": "c:ingots/gold"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:powered_rail",
+      "count": 2
+    }
+  ]
+}

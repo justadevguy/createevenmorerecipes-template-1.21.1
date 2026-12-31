@@ -1,0 +1,67 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:vault_stack_i"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.logext.root.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.logext.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/terracotta.png"
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:vault_stack_i",
+              "createevenmorerecipes:vault_stack_ii",
+              "createevenmorerecipes:vault_stack_iii",
+              "createevenmorerecipes:vault_filter",
+              "createevenmorerecipes:vault_lock",
+              "createevenmorerecipes:vault_magnet_i",
+              "createevenmorerecipes:vault_magnet_ii",
+              "createevenmorerecipes:vault_magnet_iii",
+              "createevenmorerecipes:vault_ledger",
+              "createevenmorerecipes:vault_label",
+              "createevenmorerecipes:vault_void",
+              "createevenmorerecipes:vault_tidy",
+              "createevenmorerecipes:vault_ejector",
+              "createevenmorerecipes:vault_overflow",
+              "createevenmorerecipes:link_filter",
+              "createevenmorerecipes:link_reserve",
+              "createevenmorerecipes:link_gate",
+              "createevenmorerecipes:link_quota",
+              "createevenmorerecipes:link_ledger",
+              "createevenmorerecipes:link_address",
+              "createevenmorerecipes:gauge_gate",
+              "createevenmorerecipes:gauge_eco",
+              "createevenmorerecipes:gauge_dial",
+              "createevenmorerecipes:gauge_output",
+              "createevenmorerecipes:gauge_ledger",
+              "createevenmorerecipes:gauge_priority",
+              "createevenmorerecipes:link_alarm",
+              "createevenmorerecipes:gauge_guard",
+              "createevenmorerecipes:readout_gauge",
+              "createevenmorerecipes:extension_copier",
+              "createevenmorerecipes:compressed_hub"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ]
+}

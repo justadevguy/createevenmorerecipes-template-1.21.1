@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:weathering_steel_plating"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:weathering_steel_plating_stairs"
+  }
+}

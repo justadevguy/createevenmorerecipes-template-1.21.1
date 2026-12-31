@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S S",
+    " H ",
+    "S S"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:dreadite_shard"
+    },
+    "H": {
+      "item": "createevenmorerecipes:rift_heart"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:dread_death_charm"
+  }
+}

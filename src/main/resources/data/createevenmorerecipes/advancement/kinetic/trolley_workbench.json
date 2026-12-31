@@ -1,0 +1,68 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:upgrade_bench"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_workbench.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_workbench.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/rail_tiers",
+  "criteria": {
+    "upgrade_bench": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:upgrade_bench"
+          }
+        ]
+      }
+    },
+    "upgrade_template": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:upgrade_template"
+          }
+        ]
+      }
+    },
+    "trolley_address_plate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:trolley_address_plate"
+          }
+        ]
+      }
+    },
+    "trolley_cargo_filter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:trolley_cargo_filter"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "upgrade_bench",
+      "upgrade_template",
+      "trolley_address_plate",
+      "trolley_cargo_filter"
+    ]
+  ]
+}

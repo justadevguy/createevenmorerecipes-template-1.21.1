@@ -1,0 +1,39 @@
+{
+  "parent": "createevenmorerecipes:multiblocks/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:air_separation_plant_controller"
+    },
+    "title": {
+      "translate": "advancement.createevenmorerecipes.multiblocks.titanium"
+    },
+    "description": {
+      "translate": "advancement.createevenmorerecipes.multiblocks.titanium.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_any": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:air_separation_plant_controller",
+              "createevenmorerecipes:beneficiation_trommel_controller",
+              "createevenmorerecipes:pressure_autoclave_vat_controller",
+              "createevenmorerecipes:ammonia_loop_controller",
+              "createevenmorerecipes:cleanroom_fab_controller",
+              "createevenmorerecipes:plasma_vitrifier_controller",
+              "createevenmorerecipes:semiconductor_fab_controller",
+              "createevenmorerecipes:deep_freeze_hall_controller",
+              "createevenmorerecipes:grand_screening_plant_controller"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

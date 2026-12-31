@@ -1,0 +1,11 @@
+{
+  "level": 4,
+  "vouchers": 30,
+  "reputation": 55,
+  "fluids": [
+    {
+      "fluid": "createevenmorerecipes:diesel",
+      "amount": 16000
+    }
+  ]
+}

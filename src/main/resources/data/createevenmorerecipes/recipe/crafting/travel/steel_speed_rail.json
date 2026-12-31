@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S S",
+    "STS",
+    "SRS"
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/ingots/steel"
+    },
+    "T": {
+      "item": "minecraft:stick"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:steel_speed_rail"
+  }
+}

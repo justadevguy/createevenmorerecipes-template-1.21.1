@@ -77,6 +77,8 @@ public final class FisherLoot {
      * item wins. {@code speed} multiplies the progress per tick while the bait is in the slot.
      */
     public enum Bait {
+        /** Earthworms and grubs: nearly all fish, and the quickest catch of the good baits. */
+        WORMS("worms", new Odds(94, 3, 3), 1.75f),
         /** Seeds, bread, wheat, small fish: more fish and a quicker catch. */
         FISH("fish", new Odds(92, 6, 2), 1.25f),
         /** Glow berries, amethyst, prismarine: a real chance at treasure. */

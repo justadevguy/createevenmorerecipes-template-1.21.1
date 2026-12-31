@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PBP",
+    "BQB",
+    "PBP"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "B": {
+      "item": "createevenmorerecipes:black_powder"
+    },
+    "Q": {
+      "item": "createevenmorerecipes:quarry_charge"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:trench_charge"
+  }
+}

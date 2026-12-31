@@ -1,0 +1,38 @@
+{
+  "type": "createevenmorerecipes:scrap_baling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:copper_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:copper_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:copper_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:copper_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:copper_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:copper_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:copper_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:copper_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:copper_offcuts"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:copper_scrap_bale"
+    }
+  ]
+}

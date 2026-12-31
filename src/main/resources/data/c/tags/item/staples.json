@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#c:staples/iron",
+    "#c:staples/brass",
+    "#c:staples/bronze",
+    "#c:staples/cast_iron",
+    "#c:staples/steel",
+    "#c:staples/stainless_steel",
+    "#c:staples/titanium",
+    "#c:staples/carbon_steel",
+    "#c:staples/cryosteel"
+  ]
+}

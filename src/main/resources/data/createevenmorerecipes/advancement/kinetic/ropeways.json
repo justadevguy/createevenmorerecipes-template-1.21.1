@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:ropeway_drive_station"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.ropeways.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.ropeways.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/ziplines",
+  "criteria": {
+    "ropeway_drive_station": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ropeway_drive_station"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ropeway_drive_station"
+    ]
+  ]
+}

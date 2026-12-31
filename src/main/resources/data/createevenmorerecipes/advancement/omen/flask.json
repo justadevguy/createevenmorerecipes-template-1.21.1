@@ -1,0 +1,50 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:omen_flask"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.omen.flask.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.omen.flask.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:omen/bottle",
+  "criteria": {
+    "omen_flask": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:omen_flask"
+            ]
+          }
+        ]
+      }
+    },
+    "dire_omen_flask": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:dire_omen_flask"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "omen_flask",
+      "dire_omen_flask"
+    ]
+  ]
+}

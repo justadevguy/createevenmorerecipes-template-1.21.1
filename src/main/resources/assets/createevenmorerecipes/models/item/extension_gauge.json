@@ -1,0 +1,6 @@
+{
+  "parent": "createevenmorerecipes:item/service_gauge",
+  "textures": {
+    "face": "createevenmorerecipes:block/extension/extension_gauge_face"
+  }
+}

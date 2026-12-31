@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ferrules/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ferrules/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ferrules/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ferrules/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ferrules/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ferrules/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ferrules/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ferrules/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ferrules/steel"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:steel_ferrule_keg",
+    "count": 1
+  }
+}

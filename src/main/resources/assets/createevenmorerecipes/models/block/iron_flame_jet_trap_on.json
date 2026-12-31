@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "createevenmorerecipes:block/pyro/iron_flame_jet_side",
+    "side": "createevenmorerecipes:block/pyro/iron_flame_jet_side",
+    "front": "createevenmorerecipes:block/pyro/iron_flame_jet_front_on"
+  }
+}

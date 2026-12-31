@@ -1,0 +1,35 @@
+{
+  "type": "createevenmorerecipes:ensiling",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:chaff"
+    },
+    {
+      "item": "createevenmorerecipes:chaff"
+    },
+    {
+      "item": "createevenmorerecipes:chaff"
+    },
+    {
+      "item": "createevenmorerecipes:chaff"
+    },
+    {
+      "item": "createevenmorerecipes:chaff"
+    },
+    {
+      "item": "createevenmorerecipes:chaff"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:silage",
+      "count": 4
+    }
+  ],
+  "processing_time": 200
+}

@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:distilling",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:crude_biodiesel",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:biodiesel",
+      "amount": 950
+    },
+    {
+      "id": "createevenmorerecipes:methanol",
+      "amount": 40
+    }
+  ],
+  "levels": [
+    3,
+    8
+  ]
+}

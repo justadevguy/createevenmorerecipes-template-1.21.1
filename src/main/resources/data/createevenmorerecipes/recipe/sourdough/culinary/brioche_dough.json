@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:sourdough",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rich_dough"
+    },
+    {
+      "item": "createevenmorerecipes:butter"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:brioche_dough",
+      "count": 2
+    }
+  ]
+}

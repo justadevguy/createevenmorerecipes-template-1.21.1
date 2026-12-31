@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:bolting",
+  "ingredients": [
+    {
+      "item": "create:wheat_flour"
+    },
+    {
+      "item": "create:wheat_flour"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:white_flour"
+    },
+    {
+      "id": "createevenmorerecipes:bran"
+    }
+  ],
+  "processing_time": 80
+}

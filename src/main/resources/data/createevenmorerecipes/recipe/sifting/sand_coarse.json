@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:sifting/sand"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:coarse_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:clay_ball",
+      "count": 2,
+      "chance": 0.8
+    },
+    {
+      "id": "minecraft:stick",
+      "chance": 0.1
+    }
+  ],
+  "processing_time": 35
+}

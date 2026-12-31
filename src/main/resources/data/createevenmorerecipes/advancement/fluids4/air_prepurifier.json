@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:air_prepurifier"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids4.air_prepurifier.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids4.air_prepurifier.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "air_prepurifier": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:air_prepurifier"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "air_prepurifier"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids4/root"
+}

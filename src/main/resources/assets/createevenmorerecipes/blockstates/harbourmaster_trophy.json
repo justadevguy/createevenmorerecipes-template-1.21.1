@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/harbourmaster_trophy"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/harbourmaster_trophy",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/harbourmaster_trophy",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/harbourmaster_trophy",
+      "y": 270
+    }
+  }
+}

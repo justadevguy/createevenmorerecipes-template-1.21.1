@@ -79,7 +79,7 @@ public final class ChemScenes {
         helper.forComponents(id("electrolyzer"), id("compressed_electrolyzer"), id("parallel_electrolyzer"),
                 id("routed_electrolyzer"), id("copper_electrode"))
             .addStoryBoard("fluids_chem_electrolyzer", ChemScenes::electrolyzer, TAG);
-        helper.forComponents(id("steam_cracker"))
+        helper.forComponents(id("steam_cracker"), id("compressed_steam_cracker"))
             .addStoryBoard("fluids_chem_steam_cracker", ChemScenes::steamCracker, TAG);
         helper.forComponents(id("polymerizer"), id("compressed_polymerizer"))
             .addStoryBoard("fluids_chem_polymerizer", ChemScenes::polymerizer, TAG);
@@ -852,7 +852,7 @@ public final class ChemScenes {
             .placeNearTarget()
             .colored(PonderPalette.FAST)
             .pointAt(util.vector().blockSurface(burnerPos, Direction.NORTH))
-            .text("Bitumen is the Ultra recipe: 1,000 mB make 300 mB Diesel, 200 mB Gasoline and 1 Coke in 300 ticks, but only on an Extreme Blaze Burner. An Ultra heat source also counts as Superheated for every other recipe.");
+            .text("Bitumen is the Ultra recipe: 1,000 mB make 300 mB Diesel, 200 mB Gasoline and 1 Coke in 300 ticks, but only on an Extreme Blaze Burner. An Ultra heat source also counts as Superheated for every other recipe. The Compressed Steam Cracker works twice as fast with 8 times the tanks and 18 buffer slots.");
         scene.idle(160);
         scene.markAsFinished();
     }

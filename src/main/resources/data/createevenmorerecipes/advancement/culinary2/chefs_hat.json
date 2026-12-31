@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:chefs_hat"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.chefs_hat.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.chefs_hat.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "chefs_hat": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chefs_hat"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "chefs_hat"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/food_journal"
+}

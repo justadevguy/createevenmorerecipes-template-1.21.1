@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "spray_dryer_tower",
+  "processing_time": 500,
+  "heat_requirement": "superheated",
+  "min_weight": 4,
+  "special": 1,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:black_liquor",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:wood_ash",
+      "count": 6
+    }
+  ]
+}

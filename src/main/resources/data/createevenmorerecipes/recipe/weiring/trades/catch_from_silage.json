@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:weiring",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:silage"
+    },
+    {
+      "item": "createevenmorerecipes:silage"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 300
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:cod"
+    },
+    {
+      "id": "minecraft:salmon"
+    }
+  ],
+  "processing_time": 500
+}

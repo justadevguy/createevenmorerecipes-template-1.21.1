@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "createevenmorerecipes:block/trades/silage_bale_top",
+    "side": "createevenmorerecipes:block/trades/silage_bale"
+  }
+}

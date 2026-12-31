@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:quench_tempering",
+  "heat_requirement": "heated",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:blister_steel_bar"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:base_oil",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:carbon_steel_ingot"
+    }
+  ]
+}

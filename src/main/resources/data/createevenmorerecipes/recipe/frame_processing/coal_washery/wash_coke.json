@@ -1,0 +1,46 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "coal_washery",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:coke"
+    },
+    {
+      "item": "createevenmorerecipes:coke"
+    },
+    {
+      "item": "createevenmorerecipes:coke"
+    },
+    {
+      "item": "createevenmorerecipes:coke"
+    },
+    {
+      "item": "createevenmorerecipes:coke"
+    },
+    {
+      "item": "createevenmorerecipes:coke"
+    },
+    {
+      "item": "createevenmorerecipes:coke"
+    },
+    {
+      "item": "createevenmorerecipes:coke"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:coke",
+      "count": 8
+    },
+    {
+      "id": "createevenmorerecipes:wood_ash",
+      "count": 1
+    }
+  ]
+}

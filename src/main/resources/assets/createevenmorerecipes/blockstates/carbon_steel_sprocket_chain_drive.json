@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createevenmorerecipes:block/bitsbobs/carbon_steel_sprocket_chain_drive/block"
+    },
+    "axis=y": {
+      "model": "createevenmorerecipes:block/bitsbobs/carbon_steel_sprocket_chain_drive/block"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/bitsbobs/carbon_steel_sprocket_chain_drive/block"
+    }
+  }
+}

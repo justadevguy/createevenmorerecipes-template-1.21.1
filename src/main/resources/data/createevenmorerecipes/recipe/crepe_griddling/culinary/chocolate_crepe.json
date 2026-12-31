@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:crepe_griddling",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:crepe"
+    },
+    {
+      "item": "createevenmorerecipes:cocoa_powder"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:chocolate_crepe"
+    }
+  ]
+}

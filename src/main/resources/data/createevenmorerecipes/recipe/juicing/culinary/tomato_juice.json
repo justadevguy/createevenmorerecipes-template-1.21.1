@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:juicing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:tomato"
+    },
+    {
+      "item": "createevenmorerecipes:tomato"
+    },
+    {
+      "item": "createevenmorerecipes:tomato"
+    },
+    {
+      "item": "createevenmorerecipes:tomato"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:tomato_juice",
+      "amount": 400
+    }
+  ],
+  "processing_time": 100
+}

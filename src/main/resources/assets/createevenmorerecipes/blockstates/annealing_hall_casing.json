@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/multiblocks/annealing_hall_casing"
+    }
+  }
+}

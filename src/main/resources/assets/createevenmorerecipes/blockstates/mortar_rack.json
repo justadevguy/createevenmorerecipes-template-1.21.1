@@ -1,0 +1,41 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "createevenmorerecipes:block/mortar_rack"
+      }
+    },
+    {
+      "when": {
+        "s0": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/mortar_rack_shell_0"
+      }
+    },
+    {
+      "when": {
+        "s1": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/mortar_rack_shell_1"
+      }
+    },
+    {
+      "when": {
+        "s2": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/mortar_rack_shell_2"
+      }
+    },
+    {
+      "when": {
+        "s3": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/mortar_rack_shell_3"
+      }
+    }
+  ]
+}

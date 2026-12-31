@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:broiling",
+  "heat_requirement": "heated",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:onion_soup"
+    },
+    {
+      "item": "createevenmorerecipes:baguette"
+    },
+    {
+      "item": "createevenmorerecipes:cheese"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:french_onion_soup"
+    }
+  ]
+}

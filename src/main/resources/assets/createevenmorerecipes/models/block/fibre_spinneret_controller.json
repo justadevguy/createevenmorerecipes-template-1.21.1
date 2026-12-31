@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "createevenmorerecipes:block/fibre_spinneret_controller_front",
+    "side": "createevenmorerecipes:block/fibre_spinneret_controller",
+    "top": "createevenmorerecipes:block/fibre_spinneret_controller"
+  }
+}

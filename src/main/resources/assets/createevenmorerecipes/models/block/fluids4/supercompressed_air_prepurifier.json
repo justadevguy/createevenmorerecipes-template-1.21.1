@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "createevenmorerecipes:block/supercompressed/blazesteel/fluids4_compressed_air_prepurifier_top",
+    "side": "createevenmorerecipes:block/supercompressed/blazesteel/fluids4_compressed_air_prepurifier_side",
+    "particle": "createevenmorerecipes:block/supercompressed/blazesteel/fluids4_compressed_air_prepurifier_side"
+  }
+}

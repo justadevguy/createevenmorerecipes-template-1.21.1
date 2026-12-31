@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PXP",
+    "TMT",
+    "PHP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "X": {
+      "item": "createevenmorerecipes:gas_turbine"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "H": {
+      "item": "createevenmorerecipes:heat_exchanger"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:binary_cycle_turbine"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:kiln_firing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:unfired_pot"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:clay_pot"
+    }
+  ],
+  "processing_time": 100
+}

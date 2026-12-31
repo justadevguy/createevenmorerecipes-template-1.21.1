@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:skewer_grilling",
+  "heat_requirement": "heated",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:bell_pepper"
+    },
+    {
+      "item": "createevenmorerecipes:zucchini"
+    },
+    {
+      "item": "createevenmorerecipes:onion"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:vegetable_skewer",
+      "count": 2
+    }
+  ]
+}

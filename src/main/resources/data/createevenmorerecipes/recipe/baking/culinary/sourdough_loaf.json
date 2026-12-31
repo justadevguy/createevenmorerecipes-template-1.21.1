@@ -1,0 +1,16 @@
+{
+  "type": "createevenmorerecipes:baking",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:sourdough_dough"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:sourdough_loaf",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:sauce_milling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:chili_pepper"
+    },
+    {
+      "item": "createevenmorerecipes:chili_pepper"
+    },
+    {
+      "item": "createevenmorerecipes:garlic"
+    },
+    {
+      "item": "createevenmorerecipes:ginger_powder"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:red_curry_paste",
+      "count": 2
+    }
+  ]
+}

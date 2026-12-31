@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/supercompressed_gelato_freezer/block"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/supercompressed_gelato_freezer/block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/supercompressed_gelato_freezer/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/supercompressed_gelato_freezer/block",
+      "y": 270
+    }
+  }
+}

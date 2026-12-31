@@ -1,0 +1,90 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:supercompressed_line_feeder"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.logistics_twins.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.logistics_twins.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/factory_floor",
+  "criteria": {
+    "compressed_line_feeder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_line_feeder"
+          }
+        ]
+      }
+    },
+    "supercompressed_line_feeder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_line_feeder"
+          }
+        ]
+      }
+    },
+    "compressed_container_packager": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_container_packager"
+          }
+        ]
+      }
+    },
+    "supercompressed_container_packager": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_container_packager"
+          }
+        ]
+      }
+    },
+    "compressed_pumping_station": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_pumping_station"
+          }
+        ]
+      }
+    },
+    "supercompressed_pumping_station": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_pumping_station"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "compressed_line_feeder",
+      "supercompressed_line_feeder",
+      "compressed_container_packager",
+      "supercompressed_container_packager",
+      "compressed_pumping_station",
+      "supercompressed_pumping_station"
+    ]
+  ]
+}

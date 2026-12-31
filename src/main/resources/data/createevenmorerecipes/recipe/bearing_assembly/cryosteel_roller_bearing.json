@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:bearing_assembly",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/cryosteel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cryosteel_roller_bearing",
+      "count": 7
+    }
+  ]
+}

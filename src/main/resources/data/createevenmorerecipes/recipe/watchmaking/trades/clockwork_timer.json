@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:watchmaking",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:watch_movement"
+    },
+    {
+      "item": "create:brass_casing"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:redstone"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:clockwork_timer"
+    }
+  ],
+  "processing_time": 160
+}

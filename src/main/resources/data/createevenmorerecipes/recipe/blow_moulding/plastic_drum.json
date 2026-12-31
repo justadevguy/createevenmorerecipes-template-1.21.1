@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:blow_moulding",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:plastic_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:plastic_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:plastic_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:plastic_sheet"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:plastic_drum"
+    }
+  ]
+}

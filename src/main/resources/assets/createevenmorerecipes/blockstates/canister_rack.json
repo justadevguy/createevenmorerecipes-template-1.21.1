@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "unloading=false": {
+      "model": "createevenmorerecipes:block/indlog/canister_rack"
+    },
+    "unloading=true": {
+      "model": "createevenmorerecipes:block/indlog/canister_rack_unloading"
+    }
+  }
+}

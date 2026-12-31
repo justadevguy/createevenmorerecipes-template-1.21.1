@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "createevenmorerecipes:warband_stronghold",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 72,
+    "separation": 28,
+    "salt": 518273649,
+    "exclusion_zone": {
+      "other_set": "minecraft:trial_chambers",
+      "chunk_count": 6
+    }
+  }
+}

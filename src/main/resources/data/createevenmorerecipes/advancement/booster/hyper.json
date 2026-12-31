@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:overclock_governor"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.booster.hyper.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.booster.hyper.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "got_it": {
+      "trigger": "createevenmorerecipes:booster_hyper",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ],
+  "parent": "createevenmorerecipes:booster/injector"
+}

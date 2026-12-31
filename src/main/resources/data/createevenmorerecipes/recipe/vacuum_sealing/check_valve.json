@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:vacuum_sealing",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "create:brass_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:iron_spring"
+    },
+    {
+      "item": "createevenmorerecipes:rubber"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:check_valve",
+      "count": 2
+    }
+  ]
+}

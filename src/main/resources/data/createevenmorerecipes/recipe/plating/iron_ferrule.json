@@ -1,0 +1,42 @@
+{
+  "type": "createevenmorerecipes:plating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "c:ferrules/iron"
+    },
+    {
+      "tag": "c:ferrules/iron"
+    },
+    {
+      "tag": "c:ferrules/iron"
+    },
+    {
+      "tag": "c:ferrules/iron"
+    },
+    {
+      "tag": "c:ferrules/iron"
+    },
+    {
+      "tag": "c:ferrules/iron"
+    },
+    {
+      "tag": "c:ferrules/iron"
+    },
+    {
+      "tag": "c:ferrules/iron"
+    },
+    {
+      "tag": "c:nuggets/zinc"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:iron_ferrule",
+      "count": 8,
+      "components": {
+        "createevenmorerecipes:plated": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:wax_pressing",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "createevenmorerecipes:slack_wax"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:waxed_paper",
+      "count": 4
+    }
+  ]
+}

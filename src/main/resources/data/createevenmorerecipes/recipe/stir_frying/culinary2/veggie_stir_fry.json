@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:stir_frying",
+  "heat_requirement": "heated",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:bell_pepper"
+    },
+    {
+      "item": "minecraft:carrot"
+    },
+    {
+      "item": "createevenmorerecipes:stir_fry_sauce"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sesame_oil",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:veggie_stir_fry",
+      "count": 2
+    }
+  ]
+}

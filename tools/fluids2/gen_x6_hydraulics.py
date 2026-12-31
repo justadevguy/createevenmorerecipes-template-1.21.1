@@ -137,7 +137,8 @@ def press_models():
         t = lambda n: mod("block/%s/%s" % (pid, n))  # noqa: E731
         block_tex = {"4": t("side"), "particle": t("side"), "gearbox": t("side"), "gearbox_top": t("side"),
                      "mechanical_press_top": t("top"), "mechanical_press_bottom": t("bottom")}
-        write_model("block/%s/block" % pid, {"parent": "create:block/mechanical_press/block", "textures": block_tex})
+        write_model("block/%s/block" % pid, {"parent": "create:block/mechanical_press/block", "render_type": "minecraft:cutout_mipped",
+                                               "textures": block_tex})
         write_model("block/%s/head" % pid, {"parent": "create:block/mechanical_press/head", "textures": {
             "mechanical_press_pole": t("pole"), "mechanical_press_head": t("head")}})
         write_model("block/%s/item" % pid, {"parent": "create:block/mechanical_press/item", "textures": {

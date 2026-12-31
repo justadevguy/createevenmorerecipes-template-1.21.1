@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "A  ",
+    "AA ",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "createevenmorerecipes:boiler_plate"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:boiler_plate_stairs"
+  }
+}

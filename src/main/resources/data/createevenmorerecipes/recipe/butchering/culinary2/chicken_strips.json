@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:butchering",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:chicken"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:chicken_strips",
+      "count": 2
+    }
+  ]
+}

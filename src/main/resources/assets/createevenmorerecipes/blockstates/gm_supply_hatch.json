@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "tier=cast_iron": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_supply_hatch_cast_iron"
+    },
+    "tier=steel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_supply_hatch_steel"
+    },
+    "tier=titanium": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_supply_hatch_titanium"
+    },
+    "tier=carbon_steel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_supply_hatch_carbon_steel"
+    },
+    "tier=blazesteel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_supply_hatch_blazesteel"
+    },
+    "tier=cryosteel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_supply_hatch_cryosteel"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:precision_assembly",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:inductor_coil"
+    },
+    {
+      "item": "createevenmorerecipes:inductor_coil"
+    },
+    {
+      "item": "createevenmorerecipes:ferrite_magnet"
+    },
+    {
+      "item": "createevenmorerecipes:ferrite_magnet"
+    },
+    {
+      "item": "createevenmorerecipes:circuit_board"
+    },
+    {
+      "item": "createevenmorerecipes:planetary_gear_set"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:servo_motor",
+      "count": 1
+    }
+  ]
+}

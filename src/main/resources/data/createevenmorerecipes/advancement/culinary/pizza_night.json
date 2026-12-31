@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:pizza_margherita"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.pizza_night.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.pizza_night.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "pizza_margherita": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pizza_margherita"
+          }
+        ]
+      }
+    },
+    "meat_pizza": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:meat_pizza"
+          }
+        ]
+      }
+    },
+    "veggie_pizza": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:veggie_pizza"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pizza_margherita",
+      "meat_pizza",
+      "veggie_pizza"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/brick_oven"
+}

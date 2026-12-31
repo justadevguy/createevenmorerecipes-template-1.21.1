@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:syrup_vat"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.syrup_vat.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.syrup_vat.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "syrup_vat": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:syrup_vat"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "syrup_vat"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/deep_fryer"
+}

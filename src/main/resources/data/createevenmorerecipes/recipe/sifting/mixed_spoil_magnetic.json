@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:mixed_spoil"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:magnetic_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:iron_nugget",
+      "chance": 0.05
+    }
+  ],
+  "processing_time": 60
+}

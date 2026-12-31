@@ -1,0 +1,90 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:vault_dock"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_bulk.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_bulk.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/rail_tiers",
+  "criteria": {
+    "vault_dock": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:vault_dock"
+          }
+        ]
+      }
+    },
+    "compressed_vault_dock": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_vault_dock"
+          }
+        ]
+      }
+    },
+    "fluid_dock": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fluid_dock"
+          }
+        ]
+      }
+    },
+    "floor_grabber": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:floor_grabber"
+          }
+        ]
+      }
+    },
+    "freight_trolley": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:freight_trolley"
+          }
+        ]
+      }
+    },
+    "hopper_trolley": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hopper_trolley"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "vault_dock",
+      "compressed_vault_dock",
+      "fluid_dock",
+      "floor_grabber",
+      "freight_trolley",
+      "hopper_trolley"
+    ]
+  ]
+}

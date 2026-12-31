@@ -1,0 +1,40 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "tunnel_kiln",
+  "processing_time": 240,
+  "heat_requirement": "superheated",
+  "min_weight": 3,
+  "special": 1,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:glazed_bisque"
+    },
+    {
+      "item": "createevenmorerecipes:glazed_bisque"
+    },
+    {
+      "item": "createevenmorerecipes:glazed_bisque"
+    },
+    {
+      "item": "createevenmorerecipes:glazed_bisque"
+    },
+    {
+      "item": "createevenmorerecipes:glazed_bisque"
+    },
+    {
+      "item": "createevenmorerecipes:glazed_bisque"
+    },
+    {
+      "item": "createevenmorerecipes:glazed_bisque"
+    },
+    {
+      "item": "createevenmorerecipes:glazed_bisque"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ceramic_tile",
+      "count": 8
+    }
+  ]
+}

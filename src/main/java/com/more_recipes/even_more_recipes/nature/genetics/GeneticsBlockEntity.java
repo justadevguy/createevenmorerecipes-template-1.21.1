@@ -2,8 +2,10 @@ package com.more_recipes.even_more_recipes.nature.genetics;
 
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.nature.NatureMaterials;
 import com.more_recipes.even_more_recipes.nature.farm.CropPlanterBlockEntity;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
 import net.minecraft.ChatFormatting;
@@ -23,14 +25,14 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * The Seed Sorter and the Cross-breeder, one class with two modes (see {@link Genetics} for what vigor does).
  * <ul>
  * <li><b>Seed Sorter</b>: four input slots (seeds), four output slots. Each cycle ({@value #SORTER_TICKS} ticks at 16 RPM) it
- * sorts up to {@value #SORTER_BATCH} seeds (Compressed {@value #COMPRESSED_BATCH}): a plain seed (no vigor) has a
+ * sorts up to {@value #SORTER_BATCH} seeds (Compressed {@value #COMPRESSED_BATCH}, Supercompressed twice that): a plain seed (no vigor) has a
  * {@value #SORT_PERCENT}% chance to come out as a vigor 1 seed; every seed comes out, so the count never changes.</li>
  * <li><b>Cross-breeder</b>: slot 0 and 1 hold two seeds of the same item, slot 2 optionally a Royal Jelly. Each cycle
  * ({@value #BREEDER_TICKS} ticks at 16 RPM) consumes one of each parent and makes <b>two</b> children (never more) of the
  * higher parent vigor: 25% chance +1 (60% with Royal Jelly, which is used up), 10% chance -1 (none with Royal Jelly), at
  * most {@value Genetics#PLAIN_CAP} without Royal Jelly and {@value Genetics#MAX_VIGOR} with it.</li>
  * </ul>
- * Needs 8 RPM; speed is {@code |rpm| / 16} (Compressed x2). Item handler: seeds (and jelly) in, everything from the output
+ * Needs 8 RPM; speed is {@code |rpm| / 16} (Compressed x2, Supercompressed x3; 8 + 8 slots). Item handler: seeds (and jelly) in, everything from the output
  * out, never from below.
  */
 public class GeneticsBlockEntity extends KineticBlockEntity {
@@ -41,25 +43,11 @@ public class GeneticsBlockEntity extends KineticBlockEntity {
     public static final int IN = 4, OUT = 4;
 
     private final boolean breeder, compressed;
-    private final ItemStackHandler input = new ItemStackHandler(IN) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            if (breeder)
-                return slot == 2 ? stack.is(NatureMaterials.ROYAL_JELLY.get()) : slot < 2 && CropPlanterBlockEntity.isSeed(stack);
-            return CropPlanterBlockEntity.isSeed(stack);
-        }
-    };
-    private final ItemStackHandler output = new ItemStackHandler(OUT) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-        }
-    };
+    private final CompressionTier tier;
+    /** Slots per side: {@link #IN} / {@link #OUT} (twice as many when Supercompressed). */
+    private final int in, out;
+    private final ItemStackHandler input;
+    private final ItemStackHandler output;
     private final IItemHandler outside = new Combined();
     private float progress;
 
@@ -67,6 +55,28 @@ public class GeneticsBlockEntity extends KineticBlockEntity {
         super(type, pos, state);
         this.breeder = breeder;
         this.compressed = compressed;
+        this.tier = WorkshopMachines.tierOf(compressed, state);
+        this.in = tier.slots(IN);
+        this.out = tier.slots(OUT);
+        this.input = new ItemStackHandler(in) {
+            @Override
+            protected void onContentsChanged(int slot) {
+                setChanged();
+            }
+
+            @Override
+            public boolean isItemValid(int slot, ItemStack stack) {
+                if (GeneticsBlockEntity.this.breeder)
+                    return slot == 2 ? stack.is(NatureMaterials.ROYAL_JELLY.get()) : slot < 2 && CropPlanterBlockEntity.isSeed(stack);
+                return CropPlanterBlockEntity.isSeed(stack);
+            }
+        };
+        this.output = new ItemStackHandler(out) {
+            @Override
+            protected void onContentsChanged(int slot) {
+                setChanged();
+            }
+        };
     }
 
     public boolean isBreeder() {
@@ -83,9 +93,9 @@ public class GeneticsBlockEntity extends KineticBlockEntity {
 
     public int storedItems() {
         int count = 0;
-        for (int i = 0; i < IN; i++)
+        for (int i = 0; i < in; i++)
             count += input.getStackInSlot(i).getCount();
-        for (int i = 0; i < OUT; i++)
+        for (int i = 0; i < out; i++)
             count += output.getStackInSlot(i).getCount();
         return count;
     }
@@ -99,7 +109,7 @@ public class GeneticsBlockEntity extends KineticBlockEntity {
         super.tick();
         if (level == null || level.isClientSide || Math.abs(getSpeed()) < MIN_RPM)
             return;
-        progress += Math.abs(getSpeed()) / 16f * (compressed ? 2 : 1);
+        progress += Math.abs(getSpeed()) / 16f * tier.speedFactor();
         if (progress < cycleTicks())
             return;
         boolean done = breeder ? breed() : sort();
@@ -109,9 +119,9 @@ public class GeneticsBlockEntity extends KineticBlockEntity {
     // ---- Seed Sorter -------------------------------------------------------------------------------------------------
 
     private boolean sort() {
-        int budget = compressed ? COMPRESSED_BATCH : SORTER_BATCH;
+        int budget = compressed ? tier.batch(COMPRESSED_BATCH) : SORTER_BATCH;
         boolean any = false;
-        for (int slot = 0; slot < IN && budget > 0; slot++) {
+        for (int slot = 0; slot < in && budget > 0; slot++) {
             while (budget > 0 && !input.getStackInSlot(slot).isEmpty()) {
                 ItemStack seed = input.getStackInSlot(slot);
                 int vigor = Genetics.vigorOf(seed);
@@ -187,6 +197,7 @@ public class GeneticsBlockEntity extends KineticBlockEntity {
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
+        tier.addGoggleLine(tooltip);
         boolean fast = Math.abs(getSpeed()) >= MIN_RPM;
         tooltip.add(Component.literal("    ").append(fast
             ? Component.translatable("createevenmorerecipes.nature.genetics.progress", (int) Math.min(100, progress * 100 / cycleTicks()))
@@ -200,22 +211,22 @@ public class GeneticsBlockEntity extends KineticBlockEntity {
     private class Combined implements IItemHandler {
         @Override
         public int getSlots() {
-            return IN + OUT;
+            return in + out;
         }
 
         @Override
         public ItemStack getStackInSlot(int slot) {
-            return slot < IN ? input.getStackInSlot(slot) : output.getStackInSlot(slot - IN);
+            return slot < in ? input.getStackInSlot(slot) : output.getStackInSlot(slot - in);
         }
 
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return slot < IN ? input.insertItem(slot, stack, simulate) : stack;
+            return slot < in ? input.insertItem(slot, stack, simulate) : stack;
         }
 
         @Override
         public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return slot < IN ? ItemStack.EMPTY : output.extractItem(slot - IN, amount, simulate);
+            return slot < in ? ItemStack.EMPTY : output.extractItem(slot - in, amount, simulate);
         }
 
         @Override
@@ -225,7 +236,7 @@ public class GeneticsBlockEntity extends KineticBlockEntity {
 
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            return slot < IN && input.isItemValid(slot, stack);
+            return slot < in && input.isItemValid(slot, stack);
         }
     }
 }

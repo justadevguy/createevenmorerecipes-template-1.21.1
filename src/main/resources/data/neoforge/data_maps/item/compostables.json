@@ -8,6 +8,261 @@
     },
     "createevenmorerecipes:wood_pulp": {
       "chance": 0.3
+    },
+    "createevenmorerecipes:tomato_seeds": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:tomato": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:rice": {
+      "chance": 0.4
+    },
+    "createevenmorerecipes:corn_kernels": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:corn_cob": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:onion": {
+      "chance": 0.4
+    },
+    "createevenmorerecipes:chili_seeds": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:chili_pepper": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:lettuce_seeds": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:lettuce": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:garlic": {
+      "chance": 0.4
+    },
+    "createevenmorerecipes:cucumber_seeds": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:cucumber": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:vanilla_cuttings": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:vanilla_pod": {
+      "chance": 0.4
+    },
+    "createevenmorerecipes:peppercorns": {
+      "chance": 0.4
+    },
+    "createevenmorerecipes:tea_cuttings": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:tea_leaves": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:grape_cuttings": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:grapes": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:flax_seeds": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:hemp_seeds": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:flax": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:hemp": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:retted_flax": {
+      "chance": 0.4
+    },
+    "createevenmorerecipes:retted_hemp": {
+      "chance": 0.4
+    },
+    "createevenmorerecipes:wood_chips": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:soybeans": {
+      "chance": 0.4
+    },
+    "createevenmorerecipes:ginger": {
+      "chance": 0.4
+    },
+    "createevenmorerecipes:sesame_seeds": {
+      "chance": 0.4
+    },
+    "createevenmorerecipes:bell_pepper_seeds": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:bell_pepper": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:eggplant_seeds": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:eggplant": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:cabbage_seeds": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:cabbage": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:spinach_seeds": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:spinach": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:zucchini_seeds": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:zucchini": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:sweet_potato": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:peanuts": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:strawberry_cuttings": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:strawberry": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:blueberry_cuttings": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:blueberries": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:raspberry_cuttings": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:raspberries": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:basil_cuttings": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:basil": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:mint_cuttings": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:mint": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:rosemary_cuttings": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:rosemary": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:thyme_cuttings": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:thyme": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:lemon_sapling": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:lemon_leaves": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:lemon": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:orange_sapling": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:orange_leaves": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:orange": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:olive_sapling": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:olive_leaves": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:olives": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:peach_sapling": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:peach_leaves": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:peach": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:straw": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:chaff": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:fodder": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:bone_char": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:bagasse": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:silage": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:bran": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:pigeon_droppings": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:cardamom_cuttings": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:cardamom": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:cassava_cuttings": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:cassava": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:taro": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:gloomroot_seeds": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:gloomroot": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:warding_herb_cuttings": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:warding_herb": {
+      "chance": 0.5
     }
   }
 }

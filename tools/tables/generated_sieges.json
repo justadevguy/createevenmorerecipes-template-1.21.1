@@ -1,0 +1,65 @@
+{
+ "warband_horn": {
+  "hash": "15380f7d7add",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/warband_horn.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warband_horn.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/siege/warband_horn.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/sieges/warband_horn.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.warband_horn",
+   "createevenmorerecipes.siege.warband_horn",
+   "item.createevenmorerecipes.warband_horn.tooltip.summary",
+   "createevenmorerecipes.info.item.warband_horn"
+  ]
+ },
+ "warband_war_banner": {
+  "hash": "24a6b1bcdcfb",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/warband_war_banner.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warband_war_banner.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/siege/warband_war_banner.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.warband_war_banner",
+   "createevenmorerecipes.siege.warband_war_banner",
+   "item.createevenmorerecipes.warband_war_banner.tooltip.summary",
+   "createevenmorerecipes.info.item.warband_war_banner"
+  ]
+ },
+ "warband_great_horn": {
+  "hash": "28f0796aaa1e",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/warband_great_horn.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warband_great_horn.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/siege/warband_great_horn.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/sieges/warband_great_horn.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.warband_great_horn",
+   "createevenmorerecipes.siege.warband_great_horn",
+   "item.createevenmorerecipes.warband_great_horn.tooltip.summary",
+   "createevenmorerecipes.info.item.warband_great_horn"
+  ]
+ },
+ "dread_siege_horn": {
+  "hash": "2b51d74601a6",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/dread_siege_horn.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_siege_horn.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/siege/dread_siege_horn.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/sieges/dread_siege_horn.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.dread_siege_horn",
+   "createevenmorerecipes.siege.dread_siege_horn",
+   "item.createevenmorerecipes.dread_siege_horn.tooltip.summary",
+   "createevenmorerecipes.info.item.dread_siege_horn"
+  ]
+ }
+}

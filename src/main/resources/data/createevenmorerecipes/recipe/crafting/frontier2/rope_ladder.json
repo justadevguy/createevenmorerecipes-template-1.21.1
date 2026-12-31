@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "R R",
+    "RRR",
+    "R R"
+  ],
+  "key": {
+    "R": {
+      "item": "createevenmorerecipes:rope"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:rope_ladder",
+    "count": 3
+  }
+}

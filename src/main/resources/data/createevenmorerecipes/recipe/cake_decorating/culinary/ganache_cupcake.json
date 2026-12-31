@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:cake_decorating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:vanilla_cupcake"
+    },
+    {
+      "item": "createevenmorerecipes:vanilla_cupcake"
+    },
+    {
+      "item": "createevenmorerecipes:vanilla_cupcake"
+    },
+    {
+      "item": "createevenmorerecipes:chocolate_shavings"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:chocolate_ganache",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ganache_cupcake",
+      "count": 3
+    }
+  ]
+}

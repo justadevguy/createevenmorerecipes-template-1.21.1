@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "createevenmorerecipes:brake_rail",
+    "createevenmorerecipes:cart_catcher_rail",
+    "createevenmorerecipes:cart_dispenser_rail",
+    "createevenmorerecipes:cart_stop_rail",
+    "createevenmorerecipes:steel_speed_rail",
+    "createevenmorerecipes:timed_station_rail",
+    "createevenmorerecipes:titanium_express_rail"
+  ]
+}

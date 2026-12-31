@@ -426,9 +426,9 @@ MECHS = [
     Mech("thermal_mechanism", "sequenced_assembly/thermal_mechanism.json", item("create:precision_mechanism"), 2, 120.0,
          [deploy(IT, item(RIVET)), deploy(IT, item(BUSHING)), fill(IT, "minecraft:lava", 250), press(IT)], IT),
     Mech("logistics_mechanism", "sequenced_assembly/logistics_mechanism.json", item("create:precision_mechanism"), 2, 120.0,
-         [deploy(IL, item(TUBE)), deploy(IL, tag("c:plates/gold")), deploy(IL, item(CWIRE)), press(IL), deploy(IL, item(CWIRE))], IL),
+         [deploy(IL, item(CWIRE)), deploy(IL, item(TUBE)), deploy(IL, tag("c:plates/gold")), press(IL), deploy(IL, item(CWIRE))], IL),
     Mech("parallel_mechanism", "sequenced_assembly/parallel_mechanism.json", item(MOD + ":logistics_mechanism"), 2, 120.0,
-         [deploy(IPAR, item("create:polished_rose_quartz")), deploy(IPAR, item(GWIRE)), deploy(IPAR, item(GWIRE)),
+         [deploy(IPAR, item(GWIRE)), deploy(IPAR, item("create:polished_rose_quartz")), deploy(IPAR, item(GWIRE)),
           fill(IPAR, "minecraft:lava", 100), press(IPAR)], IPAR),
     Mech("kinetic_mechanism", "sequenced_assembly/kinetic_mechanism.json", item(MOD + ":parallel_mechanism"), 2, 120.0,
          [deploy(IK, item(BEARING)), deploy(IK, item(SSPRING)), fill(IK, MOD + ":gear_oil", 100), press(IK)], IK),
@@ -548,6 +548,11 @@ def main():
         o, alt = mech.orig_data(), mech.json()
         if alt["transitional_item"] != o["transitional_item"]:
             errors.append("%s: transitional item differs" % mech.name)
+        # Create picks the recipe at the FIRST step (the transitional item then remembers it): two recipes for one
+        # ingredient that open with the same step make the original unreachable, so the first steps must differ.
+        if alt["ingredient"] == o["ingredient"] and alt["sequence"][0]["ingredients"][1] == o["sequence"][0]["ingredients"][1] \
+                and alt["sequence"][0]["type"] == o["sequence"][0]["type"]:
+            errors.append("%s: opens with the same step as the original (Create would always pick one of them)" % mech.name)
         better = mech.loops < o.get("loops", DEFAULT_LOOPS) or success(alt["results"]) > success(o["results"])
         if not better:
             errors.append("%s: neither fewer loops nor a higher success chance" % mech.name)

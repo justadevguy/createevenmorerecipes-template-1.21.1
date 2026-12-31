@@ -1,0 +1,123 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:racking_bay"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.factory_floor.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.factory_floor.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/bulk_logistics",
+  "criteria": {
+    "gravity_roller": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:gravity_roller"
+          }
+        ]
+      }
+    },
+    "steel_gravity_roller": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:steel_gravity_roller"
+          }
+        ]
+      }
+    },
+    "blazesteel_gravity_roller": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:blazesteel_gravity_roller"
+          }
+        ]
+      }
+    },
+    "freight_lift": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:freight_lift"
+          }
+        ]
+      }
+    },
+    "racking_bay": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:racking_bay"
+          }
+        ]
+      }
+    },
+    "heavy_racking_bay": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:heavy_racking_bay"
+          }
+        ]
+      }
+    },
+    "compressed_racking_bay": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_racking_bay"
+          }
+        ]
+      }
+    },
+    "picking_display": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:picking_display"
+          }
+        ]
+      }
+    },
+    "cross_dock_gate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cross_dock_gate"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "gravity_roller",
+      "steel_gravity_roller",
+      "blazesteel_gravity_roller",
+      "freight_lift",
+      "racking_bay",
+      "heavy_racking_bay",
+      "compressed_racking_bay",
+      "picking_display",
+      "cross_dock_gate"
+    ]
+  ]
+}

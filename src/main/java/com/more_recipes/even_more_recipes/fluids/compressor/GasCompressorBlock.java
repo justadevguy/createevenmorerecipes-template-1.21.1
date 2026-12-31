@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.fluids.compressor;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlock;
 
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -18,6 +19,6 @@ public class GasCompressorBlock extends WorkshopMachineBlock<GasCompressorBlockE
 
     @Override
     public BlockEntityType<? extends GasCompressorBlockEntity> getBlockEntityType() {
-        return isCompressed() ? GasCompressors.COMPRESSED_COMPRESSOR.type().get() : GasCompressors.COMPRESSOR.type().get();
+        return WorkshopMachines.typeOf(this, isCompressed() ? GasCompressors.COMPRESSED_COMPRESSOR.type().get() : GasCompressors.COMPRESSOR.type().get());
     }
 }

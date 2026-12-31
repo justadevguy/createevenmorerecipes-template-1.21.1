@@ -1,0 +1,32 @@
+{
+  "type": "createevenmorerecipes:mesh_weaving",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:netting"
+    },
+    {
+      "item": "createevenmorerecipes:netting"
+    },
+    {
+      "item": "createevenmorerecipes:netting"
+    },
+    {
+      "item": "createevenmorerecipes:netting"
+    },
+    {
+      "item": "create:copper_sheet"
+    },
+    {
+      "item": "create:copper_sheet"
+    },
+    {
+      "item": "create:copper_sheet"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fine_mesh"
+    }
+  ]
+}

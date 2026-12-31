@@ -1,0 +1,287 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "body": "createevenmorerecipes:block/culinary/flan_body",
+    "top": "createevenmorerecipes:block/culinary/flan_top",
+    "plate": "createevenmorerecipes:block/culinary/dessert_plate",
+    "particle": "createevenmorerecipes:block/culinary/flan_body"
+  },
+  "elements": [
+    {
+      "name": "plate",
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        1,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            15,
+            14,
+            16
+          ],
+          "texture": "#plate"
+        },
+        "east": {
+          "uv": [
+            2,
+            15,
+            14,
+            16
+          ],
+          "texture": "#plate"
+        },
+        "south": {
+          "uv": [
+            2,
+            15,
+            14,
+            16
+          ],
+          "texture": "#plate"
+        },
+        "west": {
+          "uv": [
+            2,
+            15,
+            14,
+            16
+          ],
+          "texture": "#plate"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#plate"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#plate"
+        }
+      }
+    },
+    {
+      "name": "base",
+      "from": [
+        3.2699999999999996,
+        1.0,
+        3.2699999999999996
+      ],
+      "to": [
+        12.73,
+        3.79,
+        12.73
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.27,
+            12.21,
+            12.73,
+            15.0
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            3.27,
+            12.21,
+            12.73,
+            15.0
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            3.27,
+            12.21,
+            12.73,
+            15.0
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            3.27,
+            12.21,
+            12.73,
+            15.0
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            3.27,
+            3.27,
+            12.73,
+            12.73
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            3.27,
+            3.27,
+            12.73,
+            12.73
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "middle",
+      "from": [
+        4.32,
+        3.79,
+        4.32
+      ],
+      "to": [
+        11.68,
+        6.58,
+        11.68
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.32,
+            9.42,
+            11.68,
+            12.21
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            4.32,
+            9.42,
+            11.68,
+            12.21
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            4.32,
+            9.42,
+            11.68,
+            12.21
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            4.32,
+            9.42,
+            11.68,
+            12.21
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            4.32,
+            4.32,
+            11.68,
+            11.68
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            4.32,
+            4.32,
+            11.68,
+            11.68
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "topping",
+      "from": [
+        4.220000000000001,
+        6.58,
+        4.220000000000001
+      ],
+      "to": [
+        11.78,
+        7.51,
+        11.78
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.22,
+            8.49,
+            11.78,
+            9.42
+          ],
+          "texture": "#top"
+        },
+        "east": {
+          "uv": [
+            4.22,
+            8.49,
+            11.78,
+            9.42
+          ],
+          "texture": "#top"
+        },
+        "south": {
+          "uv": [
+            4.22,
+            8.49,
+            11.78,
+            9.42
+          ],
+          "texture": "#top"
+        },
+        "west": {
+          "uv": [
+            4.22,
+            8.49,
+            11.78,
+            9.42
+          ],
+          "texture": "#top"
+        },
+        "up": {
+          "uv": [
+            4.22,
+            4.22,
+            11.78,
+            11.78
+          ],
+          "texture": "#top"
+        },
+        "down": {
+          "uv": [
+            4.22,
+            4.22,
+            11.78,
+            11.78
+          ],
+          "texture": "#top"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RHR",
+    "GCG",
+    " M "
+  ],
+  "key": {
+    "R": {"tag": "createevenmorerecipes:gated/rods/calloy"},
+    "H": {"item": "minecraft:iron_hoe"},
+    "G": {"tag": "createevenmorerecipes:gated/gears/calloy"},
+    "C": {"item": "createevenmorerecipes:calloy_casing"},
+    "M": {"item": "createevenmorerecipes:calloy_mechanism"}
+  },
+  "result": {"count": 1, "id": "createevenmorerecipes:calloy_auto_planter"}
+}

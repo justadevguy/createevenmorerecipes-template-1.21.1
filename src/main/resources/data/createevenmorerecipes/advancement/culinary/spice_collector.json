@@ -1,0 +1,100 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:black_pepper"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.spice_collector.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.spice_collector.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "black_pepper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:black_pepper"
+          }
+        ]
+      }
+    },
+    "chili_powder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chili_powder"
+          }
+        ]
+      }
+    },
+    "garlic_powder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:garlic_powder"
+          }
+        ]
+      }
+    },
+    "cinnamon_stick": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cinnamon_stick"
+          }
+        ]
+      }
+    },
+    "vanilla_extract": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:vanilla_extract"
+          }
+        ]
+      }
+    },
+    "curry_powder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:curry_powder"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "black_pepper"
+    ],
+    [
+      "chili_powder"
+    ],
+    [
+      "garlic_powder"
+    ],
+    [
+      "cinnamon_stick"
+    ],
+    [
+      "vanilla_extract"
+    ],
+    [
+      "curry_powder"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/curry_powder"
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "front": "createevenmorerecipes:block/steel_factory_ledger/front",
+    "top": "createevenmorerecipes:block/steel_factory_ledger/top",
+    "side": "createevenmorerecipes:block/steel_casing",
+    "bottom": "createevenmorerecipes:block/steel_casing"
+  }
+}

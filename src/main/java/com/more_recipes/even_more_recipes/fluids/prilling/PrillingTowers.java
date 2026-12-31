@@ -6,6 +6,7 @@ import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.fluids.steelb.ChemBlock;
 import com.more_recipes.even_more_recipes.fluids.steelb.TowerSegmentBlock;
 
+import com.more_recipes.even_more_recipes.util.BlockKit;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.SoundType;
@@ -31,11 +32,20 @@ public final class PrillingTowers {
     public static final DeferredItem<BlockItem> BASE_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(BASE);
     public static final DeferredBlock<TowerSegmentBlock> SEGMENT =
         CreateEvenMoreRecipes.BLOCKS.registerBlock("prilling_tower_segment",
-            props -> new TowerSegmentBlock(props, () -> PrillingTowers.BASE.get()), properties());
+            props -> new TowerSegmentBlock(props,
+                state -> state.is(PrillingTowers.BASE.get()) || state.is(PrillingTowers.COMPRESSED.block().get())
+                    || state.is(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.PRILLING_TOWER.block().get())), properties());
     public static final DeferredItem<BlockItem> SEGMENT_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(SEGMENT);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PrillingTowerBlockEntity>> BE =
         CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("prilling_tower", () -> BlockEntityType.Builder.of(
-            (pos, state) -> new PrillingTowerBlockEntity(PrillingTowers.BE.get(), pos, state), BASE.get()).build(null));
+            (pos, state) -> new PrillingTowerBlockEntity(PrillingTowers.BE.get(), pos, state, false), BASE.get()).build(null));
+
+    public static final BlockKit<ChemBlock<PrillingTowerBlockEntity>, PrillingTowerBlockEntity> COMPRESSED =
+        BlockKit.block("compressed_prilling_tower",
+                props -> new ChemBlock<>(props, PrillingTowerBlockEntity.class, () -> PrillingTowers.COMPRESSED.type()),
+                properties())
+            .<PrillingTowerBlockEntity>entity((type, pos, state) -> new PrillingTowerBlockEntity(type, pos, state, true))
+            .items(be -> be.core().itemHandler).fluids(be -> be.core().fluidHandler);
 
     private PrillingTowers() {}
 
@@ -48,6 +58,6 @@ public final class PrillingTowers {
     }
 
     public static List<ItemStack> tabItems() {
-        return List.of(BASE_ITEM.toStack(), SEGMENT_ITEM.toStack());
+        return List.of(BASE_ITEM.toStack(), COMPRESSED.stack(), SEGMENT_ITEM.toStack());
     }
 }

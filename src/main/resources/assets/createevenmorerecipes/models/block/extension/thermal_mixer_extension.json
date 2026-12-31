@@ -1,0 +1,9 @@
+{
+  "parent": "createevenmorerecipes:block/extension/block",
+  "textures": {
+    "casing": "createevenmorerecipes:block/thermal_fan_extension/casing",
+    "front": "createevenmorerecipes:block/extension/thermal_mixer_extension_front",
+    "opening": "createevenmorerecipes:block/thermal_fan_extension/opening",
+    "particle": "createevenmorerecipes:block/thermal_fan_extension/casing"
+  }
+}

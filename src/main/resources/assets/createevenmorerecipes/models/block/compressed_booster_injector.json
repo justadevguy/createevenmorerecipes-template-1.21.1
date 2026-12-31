@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "createevenmorerecipes:block/booster/compressed_booster_injector_side",
+    "top": "createevenmorerecipes:block/booster/compressed_booster_injector_top",
+    "bottom": "createevenmorerecipes:block/booster/compressed_booster_injector_top"
+  }
+}

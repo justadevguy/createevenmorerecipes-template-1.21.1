@@ -1,0 +1,8 @@
+{
+  "parent": "createevenmorerecipes:block/sawmill/block",
+  "textures": {
+    "casing": "createevenmorerecipes:block/supercompressed/titanium/compressed_sawmill_casing",
+    "bed": "createevenmorerecipes:block/supercompressed/titanium/compressed_sawmill_bed",
+    "particle": "createevenmorerecipes:block/supercompressed/titanium/compressed_sawmill_bed"
+  }
+}

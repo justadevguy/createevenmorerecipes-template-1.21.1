@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:ashlar"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:ashlar_slab",
+    "count": 6
+  }
+}

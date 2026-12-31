@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ST",
+    "TS"
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "T": {
+      "item": "minecraft:white_terracotta"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:food_factory_casing",
+    "count": 4
+  }
+}

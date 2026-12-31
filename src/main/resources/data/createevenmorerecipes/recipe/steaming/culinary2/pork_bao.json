@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:steaming",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:risen_dough"
+    },
+    {
+      "item": "createevenmorerecipes:ground_pork"
+    },
+    {
+      "item": "createevenmorerecipes:cabbage"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pork_bao",
+      "count": 2
+    }
+  ]
+}

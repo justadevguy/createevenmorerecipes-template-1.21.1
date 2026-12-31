@@ -1,0 +1,21 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:liquid_methane",
+      "amount": 100
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:liquid_hydrogen",
+      "amount": 900
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cvd_feed_gas",
+      "amount": 1000
+    }
+  ]
+}

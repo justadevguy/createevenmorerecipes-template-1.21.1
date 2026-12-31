@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.oilworks.offshore;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.fluids.ExpansionFluids;
+import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
 import net.minecraft.ChatFormatting;
@@ -42,7 +43,7 @@ public class OilSkimmerBlockEntity extends KineticBlockEntity {
             setChanged();
         }
     };
-    private final IFluidHandler drainOnly = new DrainOnly();
+    private final IFluidHandler drainOnly = OneTankFluidHandler.drainOnly(tank, CAPACITY);
     private boolean tankDirty;
     private int cooldown;
 
@@ -129,43 +130,5 @@ public class OilSkimmerBlockEntity extends KineticBlockEntity {
         tank.readFromNBT(registries, compound.getCompound("Tank"));
         cooldown = compound.getInt("Cooldown");
         super.read(compound, registries, clientPacket);
-    }
-
-    /** Pipes and pumps take oil out; nothing goes in. */
-    private final class DrainOnly implements IFluidHandler {
-        @Override
-        public int getTanks() {
-            return 1;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int index) {
-            return tank.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int index) {
-            return CAPACITY;
-        }
-
-        @Override
-        public boolean isFluidValid(int index, FluidStack stack) {
-            return false;
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return 0;
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            return tank.drain(resource, action);
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            return tank.drain(maxDrain, action);
-        }
     }
 }

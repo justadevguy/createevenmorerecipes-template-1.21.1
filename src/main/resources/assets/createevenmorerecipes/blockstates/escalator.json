@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,flow=still": {
+      "model": "createevenmorerecipes:block/escalator/block"
+    },
+    "facing=north,flow=forward": {
+      "model": "createevenmorerecipes:block/escalator/down"
+    },
+    "facing=north,flow=back": {
+      "model": "createevenmorerecipes:block/escalator/up"
+    },
+    "facing=east,flow=still": {
+      "model": "createevenmorerecipes:block/escalator/block",
+      "y": 90
+    },
+    "facing=east,flow=forward": {
+      "model": "createevenmorerecipes:block/escalator/up",
+      "y": 90
+    },
+    "facing=east,flow=back": {
+      "model": "createevenmorerecipes:block/escalator/down",
+      "y": 90
+    },
+    "facing=south,flow=still": {
+      "model": "createevenmorerecipes:block/escalator/block",
+      "y": 180
+    },
+    "facing=south,flow=forward": {
+      "model": "createevenmorerecipes:block/escalator/up",
+      "y": 180
+    },
+    "facing=south,flow=back": {
+      "model": "createevenmorerecipes:block/escalator/down",
+      "y": 180
+    },
+    "facing=west,flow=still": {
+      "model": "createevenmorerecipes:block/escalator/block",
+      "y": 270
+    },
+    "facing=west,flow=forward": {
+      "model": "createevenmorerecipes:block/escalator/down",
+      "y": 270
+    },
+    "facing=west,flow=back": {
+      "model": "createevenmorerecipes:block/escalator/up",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,428 @@
+{
+ "warlord_hammer": {
+  "hash": "44efd4369e15",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/warlord_hammer.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warlord_hammer.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/warlord_hammer.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:warlord_hammer"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.warlord_hammer",
+   "item.createevenmorerecipes.warlord_hammer.tooltip.summary",
+   "createevenmorerecipes.info.item.warlord_hammer"
+  ]
+ },
+ "gale_hammer": {
+  "hash": "9040eea78613",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gale_hammer.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/gale_hammer.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/gale_hammer.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:gale_hammer"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.gale_hammer",
+   "item.createevenmorerecipes.gale_hammer.tooltip.summary",
+   "createevenmorerecipes.info.item.gale_hammer"
+  ]
+ },
+ "copper_shield": {
+  "hash": "24951b66a15b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/copper_shield.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/copper_shield.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/copper_shield_blocking.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/copper_shield.png",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/copper_shield.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.copper_shield",
+   "item.createevenmorerecipes.copper_shield.tooltip.summary",
+   "createevenmorerecipes.info.item.copper_shield"
+  ]
+ },
+ "pavise_shield": {
+  "hash": "0e9ed8339ccb",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/pavise_shield.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/pavise_shield.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/pavise_shield_blocking.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/pavise_shield.png",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/pavise_shield.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.pavise_shield",
+   "item.createevenmorerecipes.pavise_shield.tooltip.summary",
+   "createevenmorerecipes.info.item.pavise_shield"
+  ]
+ },
+ "rimebreaker_hammer": {
+  "hash": "c7709a6ad7f8",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/rimebreaker_hammer.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rimebreaker_hammer.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/rimebreaker_hammer.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:rimebreaker_hammer"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.rimebreaker_hammer",
+   "item.createevenmorerecipes.rimebreaker_hammer.tooltip.summary",
+   "createevenmorerecipes.info.item.rimebreaker_hammer"
+  ]
+ },
+ "hexbane_sword": {
+  "hash": "d9b4b1d2263e",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/hexbane_sword.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/hexbane_sword.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/hexbane_sword.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:hexbane_sword"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.hexbane_sword",
+   "item.createevenmorerecipes.hexbane_sword.tooltip.summary",
+   "createevenmorerecipes.info.item.hexbane_sword"
+  ]
+ },
+ "anchor_flail": {
+  "hash": "297e4d4bd29c",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/anchor_flail.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/anchor_flail.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/anchor_flail.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:anchor_flail"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.anchor_flail",
+   "item.createevenmorerecipes.anchor_flail.tooltip.summary",
+   "createevenmorerecipes.info.item.anchor_flail"
+  ]
+ },
+ "arc_sword": {
+  "hash": "a6b9ec3e3d03",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/arc_sword.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/arc_sword.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/arc_sword.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:arc_sword"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.arc_sword",
+   "item.createevenmorerecipes.arc_sword.tooltip.summary",
+   "createevenmorerecipes.info.item.arc_sword"
+  ]
+ },
+ "arc_dagger": {
+  "hash": "a3f755832478",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/arc_dagger.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/arc_dagger.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/arc_dagger.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:arc_dagger"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.arc_dagger",
+   "item.createevenmorerecipes.arc_dagger.tooltip.summary",
+   "createevenmorerecipes.info.item.arc_dagger"
+  ]
+ },
+ "arc_hammer": {
+  "hash": "3baa1fede90a",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/arc_hammer.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/arc_hammer.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/arc_hammer.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:arc_hammer"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.arc_hammer",
+   "item.createevenmorerecipes.arc_hammer.tooltip.summary",
+   "createevenmorerecipes.info.item.arc_hammer"
+  ]
+ },
+ "pneumatic_pickaxe": {
+  "hash": "f0beb0f1fcfa",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/pneumatic_pickaxe.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/pneumatic_pickaxe.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/pneumatic_pickaxe.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/pickaxes",
+    "createevenmorerecipes:pneumatic_pickaxe"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.pneumatic_pickaxe",
+   "item.createevenmorerecipes.pneumatic_pickaxe.tooltip.summary",
+   "createevenmorerecipes.info.item.pneumatic_pickaxe"
+  ]
+ },
+ "borer_pickaxe": {
+  "hash": "ad861d0f5f13",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/borer_pickaxe.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/borer_pickaxe.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/borer_pickaxe.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/pickaxes",
+    "createevenmorerecipes:borer_pickaxe"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.borer_pickaxe",
+   "item.createevenmorerecipes.borer_pickaxe.tooltip.summary",
+   "createevenmorerecipes.info.item.borer_pickaxe"
+  ]
+ },
+ "dread_scythe": {
+  "hash": "1faa7a012dff",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/dread_scythe.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_scythe.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/dread_scythe.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:dread_scythe"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.dread_scythe",
+   "item.createevenmorerecipes.dread_scythe.tooltip.summary",
+   "createevenmorerecipes.info.item.dread_scythe"
+  ]
+ },
+ "dread_shield": {
+  "hash": "b5a641dc923f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/dread_shield.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_shield.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_shield_blocking.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/dread_shield.png",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/dread_shield.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.dread_shield",
+   "item.createevenmorerecipes.dread_shield.tooltip.summary",
+   "createevenmorerecipes.info.item.dread_shield"
+  ]
+ },
+ "warchief_hammer": {
+  "hash": "06795274aa20",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/warchief_hammer.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warchief_hammer.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:warchief_hammer"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.warchief_hammer",
+   "item.createevenmorerecipes.warchief_hammer.tooltip.summary",
+   "createevenmorerecipes.info.item.warchief_hammer"
+  ]
+ },
+ "slag_hammer": {
+  "hash": "66688aec5816",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/slag_hammer.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/slag_hammer.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/slag_hammer.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:slag_hammer"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.slag_hammer",
+   "item.createevenmorerecipes.slag_hammer.tooltip.summary",
+   "createevenmorerecipes.info.item.slag_hammer"
+  ]
+ },
+ "militia_halberd": {
+  "hash": "6db50990db81",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/militia_halberd.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/militia_halberd.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/militia_halberd.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:militia_halberd"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.militia_halberd",
+   "item.createevenmorerecipes.militia_halberd.tooltip.summary",
+   "createevenmorerecipes.info.item.militia_halberd"
+  ]
+ },
+ "militia_flail": {
+  "hash": "f585a33268ba",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/militia_flail.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/militia_flail.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/militia_flail.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:militia_flail"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.militia_flail",
+   "item.createevenmorerecipes.militia_flail.tooltip.summary",
+   "createevenmorerecipes.info.item.militia_flail"
+  ]
+ },
+ "usurper_sword": {
+  "hash": "93c5554c61ad",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/usurper_sword.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/usurper_sword.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:usurper_sword"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.usurper_sword",
+   "item.createevenmorerecipes.usurper_sword.tooltip.summary",
+   "createevenmorerecipes.info.item.usurper_sword"
+  ]
+ },
+ "gloam_glaive": {
+  "hash": "d2758410d10e",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gloam_glaive.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/gloam_glaive.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/gloam_glaive.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:gloam_glaive"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.gloam_glaive",
+   "item.createevenmorerecipes.gloam_glaive.tooltip.summary",
+   "createevenmorerecipes.info.item.gloam_glaive"
+  ]
+ },
+ "gloam_flail": {
+  "hash": "46052619de00",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gloam_flail.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/gloam_flail.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/gloam_flail.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:gloam_flail"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.gloam_flail",
+   "item.createevenmorerecipes.gloam_flail.tooltip.summary",
+   "createevenmorerecipes.info.item.gloam_flail"
+  ]
+ },
+ "sky_lance": {
+  "hash": "f6bad048dc6a",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/sky_lance.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/sky_lance.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/sky_lance.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:sky_lance"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.sky_lance",
+   "item.createevenmorerecipes.sky_lance.tooltip.summary",
+   "createevenmorerecipes.info.item.sky_lance"
+  ]
+ },
+ "boarding_axe": {
+  "hash": "48cf2391f234",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/boarding_axe.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/boarding_axe.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/boarding_axe.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:boarding_axe"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.boarding_axe",
+   "item.createevenmorerecipes.boarding_axe.tooltip.summary",
+   "createevenmorerecipes.info.item.boarding_axe"
+  ]
+ }
+}

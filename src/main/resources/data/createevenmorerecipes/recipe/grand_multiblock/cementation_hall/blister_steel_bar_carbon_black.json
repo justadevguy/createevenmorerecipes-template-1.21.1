@@ -1,0 +1,38 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "cementation_hall",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:degassed_steel_billet"
+    },
+    {
+      "item": "createevenmorerecipes:degassed_steel_billet"
+    },
+    {
+      "item": "createevenmorerecipes:degassed_steel_billet"
+    },
+    {
+      "item": "createevenmorerecipes:degassed_steel_billet"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_black"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_black"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_black"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_black"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:blister_steel_bar",
+      "count": 4
+    }
+  ],
+  "processing_time": 300,
+  "heat_requirement": "superheated"
+}

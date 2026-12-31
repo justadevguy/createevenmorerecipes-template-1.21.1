@@ -29,6 +29,8 @@ public final class Dewars {
 
     public static final int STEEL_PER_BLOCK = 32_000;
     public static final int COMPRESSED_PER_BLOCK = 128_000;
+    /** Supercompressed Cryo Dewar: 4x the Compressed one per block (supercompressed/). */
+    public static final int SUPER_PER_BLOCK = COMPRESSED_PER_BLOCK * com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier.SUPER_TANK_FACTOR;
 
     public static final DeferredBlock<DewarBlock> DEWAR = CreateEvenMoreRecipes.BLOCKS.registerBlock("cryo_dewar",
         p -> new DewarBlock(p, () -> Dewars.DEWAR_BE.get()), props());
@@ -53,7 +55,7 @@ public final class Dewars {
 
     private Dewars() {}
 
-    private static BlockBehaviour.Properties props() {
+    public static BlockBehaviour.Properties props() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).strength(5.0f, 8.0f)
             .sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops().noOcclusion();
     }

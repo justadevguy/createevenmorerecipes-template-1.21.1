@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/shims/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/shims/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/shims/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/shims/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/shims/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/shims/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/shims/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/shims/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/shims/steel"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:steel_shim_keg",
+    "count": 1
+  }
+}

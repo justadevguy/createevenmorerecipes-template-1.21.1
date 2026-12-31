@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/cobbled_white_iron_slab"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/cobbled_white_iron_slab_double"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/cobbled_white_iron_slab_top"
+    }
+  }
+}

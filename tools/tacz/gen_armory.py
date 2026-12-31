@@ -253,7 +253,11 @@ TOOLS = [  # id, name, metal, gated tag, palette ramp, kind tag
     ("steel_end_mill", "Steel End Mill", "steel", "mill_cutters", STEEL, 512),
     ("tool_steel_end_mill", "Tool-Steel End Mill", "tool_steel", "mill_cutters", [(0.0, (20, 26, 40)), (0.5, (80, 94, 120)), (1.0, (160, 178, 205))], 1536),
     ("carbide_end_mill", "Carbide End Mill", "titanium_carbide", "mill_cutters", [(0.0, (40, 44, 60)), (0.5, (130, 140, 170)), (1.0, (225, 232, 250))], 4096),
+    # Deep Freeze chat 4: made at the Cryogenic Treater from a Carbide tool (tools/deepfreeze/gen_arsenal.py), never crafted
+    ("cryo_treated_rifling_die", "Cryo-Treated Rifling Die", "cryosteel", "rifling_dies", [(0.0, (30, 58, 82)), (0.5, (78, 132, 168)), (1.0, (232, 248, 255))], 8192),
+    ("cryo_treated_end_mill", "Cryo-Treated End Mill", "cryosteel", "mill_cutters", [(0.0, (30, 58, 82)), (0.5, (78, 132, 168)), (1.0, (232, 248, 255))], 8192),
 ]
+NOT_CRAFTED = {"cryo_treated_rifling_die", "cryo_treated_end_mill"}
 
 
 def tool_icon(kind_tag: str, ramp):
@@ -300,6 +304,8 @@ def tools(lang):
     merge_tag(RES / "data" / "minecraft" / "tags" / "item" / "enchantable" / "durability.json", [f"#{MOD}:rifling_dies", f"#{MOD}:mill_cutters"])
     # Crafting: a body of the metal with a bolt of it
     for tid, name, metal, ktag, ramp, uses in TOOLS:
+        if tid in NOT_CRAFTED:
+            continue
         pattern = (["PBP", "PRP", " P "] if ktag == "rifling_dies" else [" P ", "PRP", " R "])
         write_json(DATA / "recipe" / "crafting" / "armory" / f"{tid}.json", {
             "type": "minecraft:crafting_shaped", "category": "equipment", "pattern": pattern,
@@ -530,7 +536,7 @@ def jei_lang(lang):
         lang[f"{MOD}.recipe.{rn}"] = t
     lang[f"{MOD}.jei.armory.time"] = "%s s"
     lang[f"{MOD}.info.tacz_armory.tools"] = ("The Rifling Bench and Receiver Mill cut with a tool you place in the machine: a Rifling Die or an End Mill. "
-        "Steel lasts 512 cuts, Tool Steel 1536 and Carbide 4096. Right-click with the tool, or sneak with an empty hand to take it back. Maintenance Cutting Fluid slows the wear.")
+        "Steel lasts 512 cuts, Tool Steel 1536, Carbide 4096 and Cryo-Treated 8192. Right-click with the tool, or sneak with an empty hand to take it back. Maintenance Cutting Fluid slows the wear.")
     lang[f"{MOD}.info.tacz_armory.forge"] = "The Forge-Fold Anvil folds and forges blades, heads and hafts. It needs heat from a Blaze Burner or other heater underneath, and works faster the hotter that is."
     lang[f"{MOD}.info.tacz_armory.filling"] = ("The Ordnance Filling Station turns a Grenade Shell, a fuze and a fluid into a finished grenade (two per run): "
         "Tear Gas (Chlorine), Napalm (Gasoline), Smoke (Pyroligneous Acid), Cluster (Petroleum Gas), Shaped Charge (Nitric Acid) and Concussion (Nitrogen).")
@@ -539,12 +545,21 @@ def jei_lang(lang):
 def advancements(lang):
     """tacz_armory/: root, one per machine-part milestone, masterwork, grenade and the worn-tool award (given by Java)."""
     def item_adv(adv, icon, title, desc, items, parent="root", frame="goal"):
+        # A TaCZ gun is no item of its own: it is tacz:modern_kinetic_gun with the gun's id in custom_data.
+        guns = {g[0] for g in AD.GUNS}
+        gun = lambda i: {"GunId": f"{MOD}:{i}"}
+        shown = {"id": "tacz:modern_kinetic_gun", "components": {"minecraft:custom_data": gun(icon)}} if icon in guns else {"id": f"{MOD}:{icon}"}
+        if items[0] in guns:  # any one of the guns: one criterion each
+            criteria = {i: {"trigger": "minecraft:inventory_changed", "conditions": {"items": [
+                {"items": "tacz:modern_kinetic_gun", "predicates": {"minecraft:custom_data": gun(i)}}]}} for i in items}
+        else:
+            criteria = {"has": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": [f"{MOD}:{i}" for i in items]}]}}}
         write_json(DATA / "advancement" / "tacz_armory" / f"{adv}.json", {
             "parent": f"{MOD}:tacz_armory/{parent}",
-            "display": {"icon": {"id": f"{MOD}:{icon}"}, "frame": frame, "show_toast": True, "announce_to_chat": True,
+            "display": {"icon": shown, "frame": frame, "show_toast": True, "announce_to_chat": True,
                         "title": {"translate": f"advancements.{MOD}.tacz_armory.{adv}.title"},
                         "description": {"translate": f"advancements.{MOD}.tacz_armory.{adv}.description"}},
-            "criteria": {"has": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": [f"{MOD}:{i}" for i in items]}]}}}})
+            "criteria": criteria, **({"requirements": [list(criteria)]} if len(criteria) > 1 else {})})
         lang[f"advancements.{MOD}.tacz_armory.{adv}.title"] = title
         lang[f"advancements.{MOD}.tacz_armory.{adv}.description"] = desc
 

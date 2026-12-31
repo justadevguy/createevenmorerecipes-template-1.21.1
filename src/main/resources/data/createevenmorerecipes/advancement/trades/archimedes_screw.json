@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:archimedes_screw"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.archimedes_screw.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.archimedes_screw.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "archimedes_screw": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:archimedes_screw"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "archimedes_screw"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

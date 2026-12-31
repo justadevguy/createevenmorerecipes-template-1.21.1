@@ -1,0 +1,43 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "food_factory",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:onion"
+    },
+    {
+      "item": "createevenmorerecipes:onion"
+    },
+    {
+      "item": "createevenmorerecipes:onion"
+    },
+    {
+      "item": "createevenmorerecipes:onion"
+    },
+    {
+      "item": "create:wheat_flour"
+    },
+    {
+      "item": "create:wheat_flour"
+    },
+    {
+      "item": "create:wheat_flour"
+    },
+    {
+      "item": "create:wheat_flour"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:plant_oil",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:onion_rings",
+      "count": 8
+    }
+  ],
+  "processing_time": 100,
+  "heat_requirement": "heated"
+}

@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:bookbinding",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "createevenmorerecipes:quill"
+    },
+    {
+      "item": "createevenmorerecipes:ink_pot"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bound_journal"
+    }
+  ],
+  "processing_time": 100
+}

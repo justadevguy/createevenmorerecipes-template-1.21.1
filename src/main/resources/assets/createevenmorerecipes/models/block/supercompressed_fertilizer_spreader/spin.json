@@ -1,0 +1,6 @@
+{
+  "parent": "createevenmorerecipes:block/fertilizer_spreader/spin",
+  "textures": {
+    "particle": "createevenmorerecipes:block/supercompressed/titanium/compressed_fertilizer_spreader_vessel"
+  }
+}

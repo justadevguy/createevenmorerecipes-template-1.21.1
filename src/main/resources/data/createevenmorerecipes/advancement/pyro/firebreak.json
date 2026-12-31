@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:firebreak"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.firebreak.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.firebreak.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "firebreak": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:firebreak"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "firebreak"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/fire_mechanism"
+}

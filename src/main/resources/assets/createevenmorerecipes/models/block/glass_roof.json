@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "createevenmorerecipes:block/glass_roof"
+  },
+  "render_type": "minecraft:translucent"
+}

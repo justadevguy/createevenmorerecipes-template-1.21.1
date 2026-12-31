@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.infrastructure.utility;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
+import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
@@ -20,7 +21,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
@@ -48,7 +48,7 @@ public class SteamVentBlockEntity extends SmartBlockEntity implements IHaveGoggl
             setChanged();
         }
     };
-    private final IFluidHandler fluidHandler = new FillOnly();
+    private final IFluidHandler fluidHandler = OneTankFluidHandler.fillOnly(tank, CAPACITY, stack -> stack.is(Fluids.WATER));
 
     private int checkCooldown;
     private int syncCooldown;
@@ -160,43 +160,5 @@ public class SteamVentBlockEntity extends SmartBlockEntity implements IHaveGoggl
         tooltip.add(Component.literal("     ").append(Component.translatable("createevenmorerecipes.steam_vent.state." + state)
             .withStyle(active ? ChatFormatting.GREEN : ChatFormatting.YELLOW)));
         return true;
-    }
-
-    /** Water in from any side but the top; nothing can be taken out. */
-    private class FillOnly implements IFluidHandler {
-        @Override
-        public int getTanks() {
-            return 1;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int index) {
-            return tank.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int index) {
-            return CAPACITY;
-        }
-
-        @Override
-        public boolean isFluidValid(int index, FluidStack stack) {
-            return stack.is(Fluids.WATER);
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return tank.fill(resource, action);
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
     }
 }

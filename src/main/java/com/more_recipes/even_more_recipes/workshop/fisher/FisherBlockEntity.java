@@ -7,6 +7,9 @@ import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.blazesteel.Blazesteel;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
+import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.growing.FanAdvancements;
 import com.more_recipes.even_more_recipes.workshop.fisher.FisherLoot.Bait;
 import com.more_recipes.even_more_recipes.workshop.fisher.FisherLoot.Category;
@@ -98,6 +101,7 @@ public class FisherBlockEntity extends KineticBlockEntity implements CompressedM
 
     // Assigned after super(): Create's constructor runs addBehaviours before any field here exists.
     private final boolean compressed;
+    private final CompressionTier compressionTier;
     public final ItemStackHandler baitInv;
     public final ItemStackHandler outputInv;
     public final FluidTank tank;
@@ -116,31 +120,44 @@ public class FisherBlockEntity extends KineticBlockEntity implements CompressedM
     public FisherBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
         super(type, pos, state);
         this.compressed = compressed;
+        this.compressionTier = WorkshopMachines.tierOf(compressed, state);
+        boolean superTier = compressionTier == CompressionTier.SUPER;
         baitInv = new ItemStackHandler(1) {
             @Override
             protected void onContentsChanged(int slot) {
                 markDirty();
             }
         };
-        outputInv = new ItemStackHandler(compressed ? COMPRESSED_OUTPUT_SLOTS : OUTPUT_SLOTS) {
+        outputInv = new ItemStackHandler((compressed ? COMPRESSED_OUTPUT_SLOTS : OUTPUT_SLOTS)
+            * (superTier ? CompressionTier.SUPER_SLOT_FACTOR : 1)) {
             @Override
             protected void onContentsChanged(int slot) {
                 markDirty();
             }
         };
-        tank = new FluidTank(TANK_CAPACITY, FisherBlockEntity::isMoltenBlaze) {
+        tank = new FluidTank(TANK_CAPACITY * (superTier ? CompressionTier.SUPER_TANK_FACTOR : 1), FisherBlockEntity::isMoltenBlaze) {
             @Override
             protected void onContentsChanged() {
                 markDirty();
             }
         };
         itemHandler = new FisherItems();
-        fluidHandler = new FillOnly();
+        fluidHandler = OneTankFluidHandler.fillOnly(tank, TANK_CAPACITY);
     }
 
     @Override
     public boolean isCompressed() {
         return compressed;
+    }
+
+    @Override
+    public CompressionTier compressionTier() {
+        return compressionTier;
+    }
+
+    /** Rolls per catch: 1, Compressed 3, Supercompressed twice that. */
+    private int rolls() {
+        return !compressed ? 1 : COMPRESSED_ROLLS * (compressionTier == CompressionTier.SUPER ? CompressionTier.SUPER_BATCH_FACTOR : 1);
     }
 
     private void markDirty() {
@@ -213,7 +230,7 @@ public class FisherBlockEntity extends KineticBlockEntity implements CompressedM
                 rate *= bait.speed;
         }
         rate = Math.min(rate * Lubrications.speedFactor(this), 1f / MIN_INTERVAL);
-        return compressed ? rate * CompressedMachine.SPEED_MULTIPLIER : rate;
+        return rate * compressionTier.speedFactor();
     }
 
     public Status status(Area area) {
@@ -273,7 +290,7 @@ public class FisherBlockEntity extends KineticBlockEntity implements CompressedM
 
     /** Makes one catch (several rolls when compressed), unless the output has no room. */
     private void catchSomething(ServerLevel server, Medium medium) {
-        int rolls = compressed ? COMPRESSED_ROLLS : 1;
+        int rolls = rolls();
         int free = 0;
         for (int slot = 0; slot < outputInv.getSlots(); slot++)
             if (outputInv.getStackInSlot(slot).isEmpty())
@@ -387,6 +404,7 @@ public class FisherBlockEntity extends KineticBlockEntity implements CompressedM
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
+        compressionTier.addGoggleLine(tooltip);
         Area area = currentArea();
         Status status = status(area);
         int side = area.side();
@@ -402,7 +420,7 @@ public class FisherBlockEntity extends KineticBlockEntity implements CompressedM
             case NEEDS_BLAZE -> line(tooltip, Component.translatable("createevenmorerecipes.fisher.status.needs_blaze",
                 LAVA_COST).withStyle(ChatFormatting.RED));
             case FULL -> line(tooltip, Component.translatable("createevenmorerecipes.fisher.status.full",
-                compressed ? COMPRESSED_ROLLS : 1).withStyle(ChatFormatting.RED));
+                rolls()).withStyle(ChatFormatting.RED));
             case FISHING -> line(tooltip, Component.translatable("createevenmorerecipes.fisher.status.fishing",
                 progressPercent()).withStyle(ChatFormatting.GREEN));
         }
@@ -427,7 +445,7 @@ public class FisherBlockEntity extends KineticBlockEntity implements CompressedM
             }
         }
         if (compressed)
-            line(tooltip, Component.translatable("createevenmorerecipes.fisher.rolls", COMPRESSED_ROLLS)
+            line(tooltip, Component.translatable("createevenmorerecipes.fisher.rolls", rolls())
                 .withStyle(ChatFormatting.DARK_GRAY));
         containedFluidTooltip(tooltip, isPlayerSneaking, fluidHandler);
         super.addToGoggleTooltip(tooltip, isPlayerSneaking);
@@ -478,44 +496,6 @@ public class FisherBlockEntity extends KineticBlockEntity implements CompressedM
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
             return slot == 0 && FisherLoot.baitFor(stack) != null;
-        }
-    }
-
-    /** A tank that pipes can fill with Molten Blaze and nothing can drain. */
-    private final class FillOnly implements IFluidHandler {
-        @Override
-        public int getTanks() {
-            return 1;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int index) {
-            return tank.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int index) {
-            return TANK_CAPACITY;
-        }
-
-        @Override
-        public boolean isFluidValid(int index, FluidStack stack) {
-            return tank.isFluidValid(stack);
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return tank.fill(resource, action);
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            return FluidStack.EMPTY;
         }
     }
 }

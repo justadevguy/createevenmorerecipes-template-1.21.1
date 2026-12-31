@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/hamlet_barricade"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/hamlet_barricade",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/hamlet_barricade",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/hamlet_barricade",
+      "y": 270
+    }
+  }
+}

@@ -19,6 +19,11 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  */
 public class EggCollectorBlockEntity extends CropAreaBlockEntity {
 
+    @Override
+    public boolean isAnimalMachine() {
+        return true;
+    }
+
     public static final int ANIMAL_COOLDOWN = 3000;
     private static final String KEY = "cemr_egg_until";
     private final IItemHandler outside = restricted(inventory, false, true);

@@ -9,6 +9,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander;
 import com.more_recipes.even_more_recipes.lubrication.LubricatedMachine;
 import com.more_recipes.even_more_recipes.lubrication.Lubrications;
@@ -91,6 +92,7 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
 
     // Assigned after super(): Create's constructor runs addBehaviours before this class's fields exist.
     private final boolean compressed;
+    private final CompressionTier compressionTier;
     public final FluidTank[] inputs = new FluidTank[inputTankCount()];
     public final FluidTank output;
     /** The second output tank (X4: the Sewage Digester's Digestate, Reverse Osmosis' Brine); null unless {@link #outputTankCount()} is 2. */
@@ -121,8 +123,11 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
                                 int inputSlots, int outputSlots) {
         super(type, pos, state);
         this.compressed = compressed;
+        this.compressionTier = com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines.tierOf(compressed, state);
         setLazyTickRate(10);
         int capacity = compressed ? COMPRESSED_TANK_CAPACITY : TANK_CAPACITY;
+        if (compressionTier == CompressionTier.SUPER)
+            capacity *= CompressionTier.SUPER_TANK_FACTOR;
         for (int i = 0; i < inputs.length; i++)
             inputs[i] = tank(capacity, true);
         output = tank(capacity, false);
@@ -140,7 +145,8 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
                 setChanged();
             }
         };
-        outputInv = new ItemStackHandler(compressed ? outputSlots * 2 : outputSlots) {
+        outputInv = new ItemStackHandler(compressionTier == CompressionTier.SUPER ? outputSlots * 2 * CompressionTier.SUPER_SLOT_FACTOR
+            : compressed ? outputSlots * 2 : outputSlots) {
             @Override
             protected void onContentsChanged(int slot) {
                 dirty = true;
@@ -174,6 +180,11 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
     @Override
     public boolean isCompressed() {
         return compressed;
+    }
+
+    @Override
+    public CompressionTier compressionTier() {
+        return compressionTier;
     }
 
     public IFluidHandler fluidHandler() {
@@ -354,7 +365,7 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
 
         int time = timeOf(recipe);
         if (progress < time)
-            progress = Math.min(time, progress + speed / REFERENCE_RPM * (compressed ? COMPRESSED_SPEED : 1)
+            progress = Math.min(time, progress + speed / REFERENCE_RPM * (compressed ? COMPRESSED_SPEED * (compressionTier == CompressionTier.SUPER ? (float) CompressionTier.SUPER_SPEED_FACTOR : 1f) : 1f)
                 * heatFactor(recipe) * Lubrications.speedFactor(this));
         if (progress < time) {
             setRunning(true);
@@ -655,6 +666,7 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
+        compressionTier.addGoggleLine(tooltip);
         if (usesHeat())
             tooltip.add(line(Component.translatable("createevenmorerecipes.brewing.heat",
                 Component.translatable("createevenmorerecipes.autoclave.heat." + heat.key())), ChatFormatting.GRAY));

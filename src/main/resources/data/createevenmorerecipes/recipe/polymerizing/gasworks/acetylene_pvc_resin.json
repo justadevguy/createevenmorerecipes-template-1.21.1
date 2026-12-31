@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:polymerizing",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:acetylene",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:hydrochloric_acid",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pvc_resin",
+      "count": 2
+    }
+  ],
+  "processing_time": 200
+}

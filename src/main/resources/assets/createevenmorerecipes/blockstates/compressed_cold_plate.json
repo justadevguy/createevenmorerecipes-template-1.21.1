@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "cold=none": {
+      "model": "createevenmorerecipes:block/compressed_cold_plate/none"
+    },
+    "cold=chilled": {
+      "model": "createevenmorerecipes:block/compressed_cold_plate/chilled"
+    },
+    "cold=frozen": {
+      "model": "createevenmorerecipes:block/compressed_cold_plate/frozen"
+    },
+    "cold=cryogenic": {
+      "model": "createevenmorerecipes:block/compressed_cold_plate/cryogenic"
+    },
+    "cold=absolute": {
+      "model": "createevenmorerecipes:block/compressed_cold_plate/absolute"
+    }
+  }
+}

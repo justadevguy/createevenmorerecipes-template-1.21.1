@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:precision_assembly",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:iron_rod"
+    },
+    {
+      "item": "createevenmorerecipes:iron_rod"
+    },
+    {
+      "item": "createevenmorerecipes:inductor_coil"
+    },
+    {
+      "item": "createevenmorerecipes:capacitor"
+    },
+    {
+      "item": "createevenmorerecipes:copper_wire"
+    },
+    {
+      "item": "createevenmorerecipes:copper_wire"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:radio_antenna",
+      "count": 2
+    }
+  ]
+}

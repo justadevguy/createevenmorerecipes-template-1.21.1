@@ -1,0 +1,41 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cryosteel_fluid_tank"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids.cryosteel_fluid_set.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids.cryosteel_fluid_set.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:cryosteel/cryosteel",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cryosteel_fluid_tank"
+          },
+          {
+            "items": "createevenmorerecipes:cryosteel_mechanical_pump"
+          },
+          {
+            "items": "createevenmorerecipes:cryosteel_steam_engine"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

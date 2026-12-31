@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "axis=x,lit=false": {
+      "model": "createevenmorerecipes:block/measuring/overstress_alarm_x"
+    },
+    "axis=y,lit=false": {
+      "model": "createevenmorerecipes:block/measuring/overstress_alarm_y"
+    },
+    "axis=z,lit=false": {
+      "model": "createevenmorerecipes:block/measuring/overstress_alarm_z"
+    },
+    "axis=x,lit=true": {
+      "model": "createevenmorerecipes:block/measuring/overstress_alarm_x_lit"
+    },
+    "axis=y,lit=true": {
+      "model": "createevenmorerecipes:block/measuring/overstress_alarm_y_lit"
+    },
+    "axis=z,lit=true": {
+      "model": "createevenmorerecipes:block/measuring/overstress_alarm_z_lit"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:watchmaking",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:watch_movement"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:redstone"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:clock"
+    }
+  ],
+  "processing_time": 100
+}

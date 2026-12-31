@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:iron_staple_keg"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:iron_staple",
+    "count": 9
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:mesh_patch_kit"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.workshop.mesh_patch_kit.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.workshop.mesh_patch_kit.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:workshop/mesh_loom",
+  "criteria": {
+    "mesh_patch_kit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mesh_patch_kit"
+          }
+        ]
+      }
+    },
+    "reinforced_mesh_patch_kit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:reinforced_mesh_patch_kit"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "mesh_patch_kit",
+      "reinforced_mesh_patch_kit"
+    ]
+  ]
+}

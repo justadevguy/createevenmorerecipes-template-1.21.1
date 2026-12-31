@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:kiln_firing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:unfired_jug"
+    },
+    {
+      "item": "createevenmorerecipes:glaze_celadon"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:celadon_jug"
+    }
+  ],
+  "processing_time": 100
+}

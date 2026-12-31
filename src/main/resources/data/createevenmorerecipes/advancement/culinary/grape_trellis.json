@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:grape_cuttings"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.grape_trellis.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.grape_trellis.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "grape_trellis": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:grape_trellis"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "grape_trellis"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/root"
+}

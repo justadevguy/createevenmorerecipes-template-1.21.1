@@ -1,0 +1,74 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:pork_bao"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.dim_sum.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.dim_sum.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "pork_bao": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pork_bao"
+          }
+        ]
+      }
+    },
+    "siu_mai": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:siu_mai"
+          }
+        ]
+      }
+    },
+    "mantou": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mantou"
+          }
+        ]
+      }
+    },
+    "rice_roll": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:rice_roll"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pork_bao"
+    ],
+    [
+      "siu_mai"
+    ],
+    [
+      "mantou"
+    ],
+    [
+      "rice_roll"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/steamer"
+}

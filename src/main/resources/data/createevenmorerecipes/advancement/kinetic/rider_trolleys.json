@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:trolley_seat"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.rider_trolleys.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.rider_trolleys.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/overhead_line",
+  "criteria": {
+    "trolley_seat": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:trolley_seat"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "trolley_seat"
+    ]
+  ]
+}

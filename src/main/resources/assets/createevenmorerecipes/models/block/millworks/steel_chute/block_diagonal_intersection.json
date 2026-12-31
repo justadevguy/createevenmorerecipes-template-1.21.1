@@ -1,5 +1,6 @@
 {
   "parent": "create:block/chute/block_diagonal_intersection",
+  "render_type": "minecraft:cutout_mipped",
   "textures": {
     "3": "createevenmorerecipes:block/millworks/steel_chute",
     "4": "createevenmorerecipes:block/millworks/steel_chute_large",

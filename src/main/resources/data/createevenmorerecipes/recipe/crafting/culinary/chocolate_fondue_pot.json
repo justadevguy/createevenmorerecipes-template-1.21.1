@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C C",
+    "CCC",
+    " S "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "S": {
+      "item": "minecraft:campfire"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:chocolate_fondue_pot"
+  }
+}

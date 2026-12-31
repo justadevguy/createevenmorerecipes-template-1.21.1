@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:compressed_cracking_tower_body"
+    },
+    {
+      "item": "createevenmorerecipes:heavy_carbon_steel_casting"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/carbon_steel"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:carbon_steel_cracking_tower_body",
+    "count": 1
+  }
+}

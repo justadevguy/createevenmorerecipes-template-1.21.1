@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:blow_moulding",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:polyethylene_pellets"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:plastic_bottle",
+      "count": 4
+    }
+  ]
+}

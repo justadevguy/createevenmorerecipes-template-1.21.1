@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "createevenmorerecipes:block/multiblocks/salt_pan_wall",
+    "front": "createevenmorerecipes:block/multiblocks/salt_pan_flats_controller_active",
+    "side": "createevenmorerecipes:block/multiblocks/salt_pan_wall"
+  }
+}

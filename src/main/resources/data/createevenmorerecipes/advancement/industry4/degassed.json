@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:degassed_steel_billet"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry4.degassed.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry4.degassed.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:degassed_steel_billet"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:industry4/root"
+}

@@ -1,0 +1,87 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:sourdough_loaf"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.artisan_bakery.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.artisan_bakery.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "sourdough_loaf": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:sourdough_loaf"
+          }
+        ]
+      }
+    },
+    "rye_bread": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:rye_bread"
+          }
+        ]
+      }
+    },
+    "brioche": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:brioche"
+          }
+        ]
+      }
+    },
+    "bagel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bagel"
+          }
+        ]
+      }
+    },
+    "focaccia": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:focaccia"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "sourdough_loaf"
+    ],
+    [
+      "rye_bread"
+    ],
+    [
+      "brioche"
+    ],
+    [
+      "bagel"
+    ],
+    [
+      "focaccia"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/alive"
+}

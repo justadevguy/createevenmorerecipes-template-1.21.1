@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:noodle_serving",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "createevenmorerecipes:udon_noodles"
+    },
+    {
+      "item": "createevenmorerecipes:tofu"
+    },
+    {
+      "item": "createevenmorerecipes:onion"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:kitsune_udon"
+    }
+  ]
+}

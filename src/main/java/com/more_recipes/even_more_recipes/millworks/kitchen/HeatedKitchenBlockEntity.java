@@ -31,7 +31,12 @@ public abstract class HeatedKitchenBlockEntity<R extends ProcessingRecipe<Single
     private HeatLevel heat = HeatLevel.NONE;
 
     protected HeatedKitchenBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, MachineLayout layout) {
-        super(type, pos, state, false, layout);
+        this(type, pos, state, layout, false);
+    }
+
+    /** {@code compressed}: the layout is the Compressed one (the Supercompressed tier is read from the block). */
+    protected HeatedKitchenBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, MachineLayout layout, boolean compressed) {
+        super(type, pos, state, compressed, layout);
     }
 
     /** The heat at the machine's back or above, as last looked at. */

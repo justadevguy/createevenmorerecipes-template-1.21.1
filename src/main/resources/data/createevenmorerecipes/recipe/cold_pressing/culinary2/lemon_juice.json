@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:cold_pressing",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:lemon"
+    },
+    {
+      "item": "createevenmorerecipes:lemon"
+    },
+    {
+      "item": "createevenmorerecipes:lemon"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:citrus_zest"
+    },
+    {
+      "id": "createevenmorerecipes:lemon_juice",
+      "amount": 250
+    }
+  ]
+}

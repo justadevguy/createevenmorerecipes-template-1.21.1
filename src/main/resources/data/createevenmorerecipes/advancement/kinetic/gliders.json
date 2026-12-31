@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:canvas_glider"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.gliders.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.gliders.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/launchers",
+  "criteria": {
+    "canvas_glider": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:canvas_glider"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "canvas_glider"
+    ]
+  ]
+}

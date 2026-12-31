@@ -1,0 +1,152 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:soybeans"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.rainbow_harvest.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.rainbow_harvest.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "soybeans": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:soybeans"
+          }
+        ]
+      }
+    },
+    "ginger": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ginger"
+          }
+        ]
+      }
+    },
+    "sesame_seeds": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:sesame_seeds"
+          }
+        ]
+      }
+    },
+    "bell_pepper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bell_pepper"
+          }
+        ]
+      }
+    },
+    "eggplant": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:eggplant"
+          }
+        ]
+      }
+    },
+    "cabbage": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cabbage"
+          }
+        ]
+      }
+    },
+    "spinach": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:spinach"
+          }
+        ]
+      }
+    },
+    "zucchini": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:zucchini"
+          }
+        ]
+      }
+    },
+    "sweet_potato": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:sweet_potato"
+          }
+        ]
+      }
+    },
+    "peanuts": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:peanuts"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "soybeans"
+    ],
+    [
+      "ginger"
+    ],
+    [
+      "sesame_seeds"
+    ],
+    [
+      "bell_pepper"
+    ],
+    [
+      "eggplant"
+    ],
+    [
+      "cabbage"
+    ],
+    [
+      "spinach"
+    ],
+    [
+      "zucchini"
+    ],
+    [
+      "sweet_potato"
+    ],
+    [
+      "peanuts"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/pantry_staples"
+}

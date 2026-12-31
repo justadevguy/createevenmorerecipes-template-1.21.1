@@ -1,0 +1,41 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "restaurant_kitchen",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:chicken_strips"
+    },
+    {
+      "item": "createevenmorerecipes:chicken_strips"
+    },
+    {
+      "item": "createevenmorerecipes:chicken_strips"
+    },
+    {
+      "item": "createevenmorerecipes:soy_sauce"
+    },
+    {
+      "item": "createevenmorerecipes:soy_sauce"
+    },
+    {
+      "item": "createevenmorerecipes:soy_sauce"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:yakitori",
+      "count": 6
+    }
+  ],
+  "processing_time": 200,
+  "heat_requirement": "heated"
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PFP",
+    "BCB",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/brass"
+    },
+    "F": {
+      "item": "createevenmorerecipes:fastener_pack"
+    },
+    "B": {
+      "item": "createevenmorerecipes:bearing_pack"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:parts_cabinet"
+  }
+}

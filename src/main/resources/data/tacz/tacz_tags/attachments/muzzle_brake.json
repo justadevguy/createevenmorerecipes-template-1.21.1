@@ -3,5 +3,14 @@
   "tacz:muzzle_brake_cthulhu",
   "tacz:muzzle_brake_pioneer",
   "tacz:muzzle_brake_trex",
-  "createevenmorerecipes:blazesteel_flash_hider"
+  "createevenmorerecipes:blazesteel_flash_hider",
+  "createevenmorerecipes:gale_muzzle",
+  "createevenmorerecipes:hardened_muzzle_brake",
+  "createevenmorerecipes:cryosteel_frost_muzzle",
+  "createevenmorerecipes:red_alloy_shock_muzzle",
+  "createevenmorerecipes:dreadnought_compensator",
+  "createevenmorerecipes:gaolers_muzzle",
+  "createevenmorerecipes:warlord_compensator",
+  "createevenmorerecipes:banishers_brake",
+  "createevenmorerecipes:usurper_brake"
 ]

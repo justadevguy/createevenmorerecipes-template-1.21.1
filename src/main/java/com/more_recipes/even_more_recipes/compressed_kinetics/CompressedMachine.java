@@ -13,6 +13,14 @@ public interface CompressedMachine {
 
     boolean isCompressed();
 
+    /**
+     * Compressed or Supercompressed (NONE when not compressed). A Supercompressed machine still answers true to
+     * {@link #isCompressed()}, so the mixins that test it keep working.
+     */
+    default CompressionTier compressionTier() {
+        return isCompressed() ? CompressionTier.COMPRESSED : CompressionTier.NONE;
+    }
+
     static boolean isCompressed(Object blockEntity) {
         return blockEntity instanceof CompressedMachine machine && machine.isCompressed();
     }

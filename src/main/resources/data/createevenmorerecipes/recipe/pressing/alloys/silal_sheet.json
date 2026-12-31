@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/silal"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:silal_sheet"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "deep_freeze_hall",
+  "ingredients": [
+    {
+      "item": "create:dough"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:frozen_dough",
+      "count": 1
+    }
+  ],
+  "processing_time": 80,
+  "heat_requirement": "none"
+}

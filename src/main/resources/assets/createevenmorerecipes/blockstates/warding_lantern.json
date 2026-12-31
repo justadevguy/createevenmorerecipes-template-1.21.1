@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/warding_lantern/block"
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/warding_lantern/block",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/warding_lantern/block",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/warding_lantern/block",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "createevenmorerecipes:block/warding_lantern/block",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "createevenmorerecipes:block/warding_lantern/block",
+      "x": 90
+    }
+  }
+}

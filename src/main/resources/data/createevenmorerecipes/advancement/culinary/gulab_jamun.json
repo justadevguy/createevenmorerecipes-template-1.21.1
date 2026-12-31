@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:gulab_jamun"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.gulab_jamun.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.gulab_jamun.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "gulab_jamun": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:gulab_jamun"
+          }
+        ]
+      }
+    },
+    "kala_jamun": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:kala_jamun"
+          }
+        ]
+      }
+    },
+    "stuffed_gulab_jamun": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:stuffed_gulab_jamun"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "gulab_jamun",
+      "kala_jamun",
+      "stuffed_gulab_jamun"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/syrup_vat"
+}

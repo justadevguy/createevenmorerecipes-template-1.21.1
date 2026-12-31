@@ -1,0 +1,42 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:sifting/mud"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:titanium_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:clay_ball",
+      "chance": 0.72
+    },
+    {
+      "id": "minecraft:mangrove_propagule",
+      "chance": 0.08
+    },
+    {
+      "id": "createevenmorerecipes:earthworm",
+      "chance": 0.14
+    },
+    {
+      "id": "minecraft:mangrove_roots",
+      "chance": 0.14
+    },
+    {
+      "id": "minecraft:wheat_seeds",
+      "chance": 0.14
+    },
+    {
+      "id": "minecraft:slime_ball",
+      "chance": 0.03
+    },
+    {
+      "id": "createevenmorerecipes:fern_fossil",
+      "chance": 0.007
+    }
+  ],
+  "processing_time": 20
+}

@@ -1,0 +1,36 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:deep_omen_extract",
+      "amount": 250
+    },
+    {
+      "item": "createevenmorerecipes:omen_essence"
+    },
+    {
+      "item": "createevenmorerecipes:omen_essence"
+    },
+    {
+      "item": "createevenmorerecipes:omen_essence"
+    },
+    {
+      "item": "createevenmorerecipes:omen_essence"
+    },
+    {
+      "item": "createevenmorerecipes:tempered_omen_focus"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:dire_omen_extract",
+      "amount": 250
+    },
+    {
+      "id": "createevenmorerecipes:tempered_omen_focus",
+      "chance": 0.95
+    }
+  ]
+}

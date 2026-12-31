@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "processing_time": 4,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/armour_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/armour_steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:armour_steel_gear"
+    }
+  ]
+}

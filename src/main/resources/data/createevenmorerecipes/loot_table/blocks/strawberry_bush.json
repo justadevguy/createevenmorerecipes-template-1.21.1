@@ -1,0 +1,112 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "createevenmorerecipes:strawberry",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "createevenmorerecipes:strawberry_bush",
+                  "properties": {
+                    "age": "3"
+                  }
+                }
+              ],
+              "functions": [
+                {
+                  "function": "minecraft:set_count",
+                  "add": false,
+                  "count": {
+                    "type": "minecraft:uniform",
+                    "min": 2.0,
+                    "max": 3.0
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "createevenmorerecipes:strawberry",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "createevenmorerecipes:strawberry_bush",
+                  "properties": {
+                    "age": "2"
+                  }
+                }
+              ],
+              "functions": [
+                {
+                  "function": "minecraft:set_count",
+                  "add": false,
+                  "count": {
+                    "type": "minecraft:uniform",
+                    "min": 1.0,
+                    "max": 2.0
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "createevenmorerecipes:strawberry_cuttings"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:any_of",
+          "terms": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "createevenmorerecipes:strawberry_bush",
+              "properties": {
+                "age": "2"
+              }
+            },
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "createevenmorerecipes:strawberry_bush",
+              "properties": {
+                "age": "3"
+              }
+            }
+          ]
+        },
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.25
+        },
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "createevenmorerecipes:strawberry_cuttings"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "createevenmorerecipes:blocks/strawberry_bush"
+}

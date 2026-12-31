@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:bronze_riveting",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/blind_rivets/bronze"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/blind_rivets/bronze"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:riveted_plate",
+      "count": 4
+    }
+  ],
+  "processing_time": 100
+}

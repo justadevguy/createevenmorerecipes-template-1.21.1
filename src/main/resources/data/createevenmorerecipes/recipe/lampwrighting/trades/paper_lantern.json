@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:lampwrighting",
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "createevenmorerecipes:tallow_candle"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:paper_lantern",
+      "count": 2
+    }
+  ],
+  "processing_time": 100
+}

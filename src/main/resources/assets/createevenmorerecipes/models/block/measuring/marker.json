@@ -1,0 +1,76 @@
+{
+  "textures": {
+    "particle": "createevenmorerecipes:block/measuring/marker",
+    "marker": "createevenmorerecipes:block/measuring/marker"
+  },
+  "elements": [
+    {
+      "from": [
+        7.6,
+        13.4,
+        -0.2
+      ],
+      "to": [
+        8.4,
+        15.2,
+        -0.02
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#marker"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#marker"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#marker"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#marker"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#marker"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#marker"
+        }
+      }
+    }
+  ]
+}

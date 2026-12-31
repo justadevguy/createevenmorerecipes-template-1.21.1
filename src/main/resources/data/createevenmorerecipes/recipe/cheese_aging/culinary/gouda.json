@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:cheese_aging",
+  "processing_time": 600,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cheese"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:gouda"
+    }
+  ]
+}

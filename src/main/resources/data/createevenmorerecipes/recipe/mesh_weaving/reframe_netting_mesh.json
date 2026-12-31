@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:mesh_weaving",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "items": "createevenmorerecipes:mesh_frame",
+      "components": {
+        "createevenmorerecipes:frame_of": "netting"
+      },
+      "strict": false
+    },
+    {
+      "item": "createevenmorerecipes:netting"
+    },
+    {
+      "item": "createevenmorerecipes:netting"
+    },
+    {
+      "item": "createevenmorerecipes:netting"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:netting_mesh"
+    }
+  ]
+}

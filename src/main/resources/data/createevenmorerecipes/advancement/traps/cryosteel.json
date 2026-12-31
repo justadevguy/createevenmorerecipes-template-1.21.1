@@ -1,0 +1,29 @@
+{
+  "parent": "createevenmorerecipes:traps/blazesteel",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cryosteel_spikes"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.traps.cryosteel.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.traps.cryosteel.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_cryosteel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cryosteel_spikes"
+          }
+        ]
+      }
+    }
+  }
+}

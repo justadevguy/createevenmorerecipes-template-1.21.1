@@ -1,0 +1,202 @@
+{
+ "museum_case": {
+  "hash": "5af24aa67035",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/storage/museum_case_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/storage/museum_case_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/museum_case/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/museum_case.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/museum_case.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/museum_case.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/storage/museum_case.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/axe",
+    "createevenmorerecipes:museum_case"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.museum_case",
+   "block.createevenmorerecipes.museum_case.tooltip.summary",
+   "block.createevenmorerecipes.museum_case.tooltip.condition1",
+   "block.createevenmorerecipes.museum_case.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.museum_case"
+  ]
+ },
+ "museum_plinth": {
+  "hash": "b81ade0f728f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/storage/museum_plinth_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/storage/museum_plinth_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/museum_plinth/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/museum_plinth.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/museum_plinth.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/museum_plinth.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/storage/museum_plinth.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:museum_plinth"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.museum_plinth",
+   "block.createevenmorerecipes.museum_plinth.tooltip.summary",
+   "block.createevenmorerecipes.museum_plinth.tooltip.condition1",
+   "block.createevenmorerecipes.museum_plinth.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.museum_plinth"
+  ]
+ },
+ "offcut_bin": {
+  "hash": "d79853f38745",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/storage/offcut_bin_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/storage/offcut_bin_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/offcut_bin/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/offcut_bin.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/offcut_bin.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/offcut_bin.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/storage/offcut_bin.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:offcut_bin"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.offcut_bin",
+   "block.createevenmorerecipes.offcut_bin.tooltip.summary",
+   "block.createevenmorerecipes.offcut_bin.tooltip.condition1",
+   "block.createevenmorerecipes.offcut_bin.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.offcut_bin"
+  ]
+ },
+ "parts_bin": {
+  "hash": "e51bf8030067",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/storage/parts_bin_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/storage/parts_bin_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/parts_bin/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/parts_bin.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/parts_bin.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/parts_bin.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/storage/parts_bin.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:parts_bin"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.parts_bin",
+   "block.createevenmorerecipes.parts_bin.tooltip.summary",
+   "block.createevenmorerecipes.parts_bin.tooltip.condition1",
+   "block.createevenmorerecipes.parts_bin.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.parts_bin"
+  ]
+ },
+ "sheet_locker": {
+  "hash": "c42400efa8ff",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/storage/sheet_locker_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/storage/sheet_locker_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/sheet_locker/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/sheet_locker.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/sheet_locker.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/sheet_locker.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/storage/sheet_locker.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:sheet_locker"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.sheet_locker",
+   "block.createevenmorerecipes.sheet_locker.tooltip.summary",
+   "block.createevenmorerecipes.sheet_locker.tooltip.condition1",
+   "block.createevenmorerecipes.sheet_locker.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.sheet_locker"
+  ]
+ },
+ "dread_plinth": {
+  "hash": "d98c9b3ce573",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/storage/dread_plinth_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/storage/dread_plinth_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/dread_plinth/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/dread_plinth.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_plinth.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dread_plinth.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/storage/dread_plinth.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:dread_plinth"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.dread_plinth",
+   "block.createevenmorerecipes.dread_plinth.tooltip.summary",
+   "block.createevenmorerecipes.dread_plinth.tooltip.condition1",
+   "block.createevenmorerecipes.dread_plinth.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.dread_plinth"
+  ]
+ },
+ "ammo_crate": {
+  "hash": "de483e98087b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/storage/ammo_crate_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/storage/ammo_crate_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/ammo_crate/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/ammo_crate.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/ammo_crate.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/ammo_crate.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/storage/ammo_crate.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/axe",
+    "createevenmorerecipes:ammo_crate"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.ammo_crate",
+   "block.createevenmorerecipes.ammo_crate.tooltip.summary",
+   "block.createevenmorerecipes.ammo_crate.tooltip.condition1",
+   "block.createevenmorerecipes.ammo_crate.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.ammo_crate"
+  ]
+ },
+ "attachment_rack": {
+  "hash": "262fc9ecfa06",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/storage/attachment_rack_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/storage/attachment_rack_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/attachment_rack/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/attachment_rack.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/attachment_rack.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/attachment_rack.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/storage/attachment_rack.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:attachment_rack"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.attachment_rack",
+   "block.createevenmorerecipes.attachment_rack.tooltip.summary",
+   "block.createevenmorerecipes.attachment_rack.tooltip.condition1",
+   "block.createevenmorerecipes.attachment_rack.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.attachment_rack"
+  ]
+ }
+}

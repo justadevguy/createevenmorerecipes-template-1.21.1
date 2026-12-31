@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "createevenmorerecipes:block/multiblocks/fusion_sinter_casing",
+    "front": "createevenmorerecipes:block/multiblocks/rotary_fusion_kiln_controller_off",
+    "side": "createevenmorerecipes:block/multiblocks/fusion_sinter_casing"
+  }
+}

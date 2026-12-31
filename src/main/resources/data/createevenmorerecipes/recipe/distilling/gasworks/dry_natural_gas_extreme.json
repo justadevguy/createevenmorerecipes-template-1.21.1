@@ -1,0 +1,41 @@
+{
+  "type": "createevenmorerecipes:distilling",
+  "pressure": "extreme",
+  "levels": [
+    1,
+    2,
+    3,
+    4,
+    6
+  ],
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:dry_natural_gas",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:butane",
+      "amount": 50
+    },
+    {
+      "id": "createevenmorerecipes:propane",
+      "amount": 90
+    },
+    {
+      "id": "createevenmorerecipes:ethane",
+      "amount": 160
+    },
+    {
+      "id": "createevenmorerecipes:methane",
+      "amount": 700
+    },
+    {
+      "id": "createevenmorerecipes:helium",
+      "amount": 5
+    }
+  ],
+  "processing_time": 120
+}

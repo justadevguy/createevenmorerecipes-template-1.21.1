@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "L L",
+    "W W"
+  ],
+  "key": {
+    "L": {
+      "item": "createevenmorerecipes:hardened_leather"
+    },
+    "W": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:fire_suit_boots"
+  }
+}

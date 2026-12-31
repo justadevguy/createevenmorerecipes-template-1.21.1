@@ -1,6 +1,50 @@
 {
   "_comment": "Deliberate exceptions for tools/check_*.py: {\"<finding id>\": [\"glob matched against the finding key (default: its file, else its message)\"]}. Prefer fixing over allowing; check_all.py warns about entries that match nothing. check_bus keys are Class.field (bus-unattached) and Class.method (bus-uncalled), e.g. \"HomesteadTraversal.register\".",
-  "tex-orphan": [
-    "src/main/resources/assets/createevenmorerecipes/textures/block/compressed_parallel_kinetics/andesite_casing.png"
+  "tpl-block-entity": [
+    "*/workshop/machine/kit/RowKit.java",
+    "*/kinetic/KineticTier.java"
+  ],
+  "tpl-jei-info": [
+    "*/compat/jei/SpecialAmmoInfo.java",
+    "*/compat/jei/GunsInfo.java"
+  ],
+  "bus-hook-uncalled": [
+    "IronWorksJEI.registerCategories",
+    "IronWorksJEI.registerRecipes"
+  ],
+  "actor-unsupportive": [
+    "FoamSprayerBlock.*"
+  ],
+  "actor-placement": [
+    "LiquidSprayerBlock.*",
+    "SprayPainterBlock.*"
+  ],
+  "_actors_reasons": {
+    "FoamSprayerBlock": "acts on AIR only (fillLine stops at the first solid block): a pushed solid block means there was nothing to foam; a check would end the sprayer inside that block and destroy it at disassembly",
+    "LiquidSprayerBlock.placement / SprayPainterBlock.placement": "deliberate: the nozzle points at the block you click (Bitumen, Varnish, a Painter against a wall); sneak flips it for mounting on a contraption"
+  },
+  "occ-missing": [
+    "assembly_station",
+    "routed_assembly_station",
+    "compressed_assembly_station"
+  ],
+  "_occlusion_reasons": {
+    "*assembly_station": "a closed full cube drawn as two elements (body and plinth), because the side texture's bottom rows are empty"
+  },
+  "loot-drop-mismatch": [
+    "rope_bridge"
+  ],
+  "lang-space": [
+    "createevenmorerecipes.hud.balanced",
+    "createevenmorerecipes.hud.well_fed"
+  ],
+  "_small_reasons": {
+    "*/kinetic/KineticTier.java": "Pumped Storage is a fourth accumulator kind: registered like its three siblings, with their own block item and a block that picks the type by kind",
+    "rope_bridge": "a Rope Bridge is laid with Rope and has no item of its own",
+    "createevenmorerecipes.hud.*": "two spaces set the timer apart from the name on the HUD",
+    "*WormBinBlockEntity.java": "not a device: worms are capped at 16, a hand takes back every slot, automation takes only the compost"
+  },
+  "tpl-device": [
+    "*/workshop/soil/WormBinBlockEntity.java"
   ]
 }

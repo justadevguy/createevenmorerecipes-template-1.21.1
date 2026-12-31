@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:scallop_shell"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:shell_bricks"
+  }
+}

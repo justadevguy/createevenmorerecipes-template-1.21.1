@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:storage_heater"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.storage_heater.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.storage_heater.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "storage_heater": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:storage_heater"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "storage_heater"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/gas_burner"
+}

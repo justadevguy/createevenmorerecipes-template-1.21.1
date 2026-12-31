@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:sushi_rolling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cooked_rice"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "createevenmorerecipes:nori"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:tamago_nigiri",
+      "count": 2
+    }
+  ]
+}

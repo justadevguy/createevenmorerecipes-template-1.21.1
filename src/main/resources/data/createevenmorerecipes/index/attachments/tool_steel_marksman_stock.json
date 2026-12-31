@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.tool_steel_marksman_stock.name",
+  "display": "createevenmorerecipes:tool_steel_marksman_stock_display",
+  "data": "createevenmorerecipes:tool_steel_marksman_stock_data",
+  "tooltip": "createevenmorerecipes.attachment.tool_steel_marksman_stock.desc",
+  "type": "stock",
+  "sort": 224
+}

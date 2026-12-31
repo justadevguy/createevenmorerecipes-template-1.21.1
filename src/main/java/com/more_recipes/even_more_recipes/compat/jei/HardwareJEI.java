@@ -42,10 +42,17 @@ public final class HardwareJEI {
         MachineUpgrades.tabItems().forEach(upgrade -> registration.addItemStackInfo(upgrade, Component.translatable(
             "createevenmorerecipes.info.hardware.upgrade." + switch (((MachineUpgradeItem) upgrade.getItem()).kind()) {
                 case BEARING -> "bearing";
-                case GEARSET -> "gearset";
+                case GEARSET, SPECIAL -> "gearset";
                 case LOADER -> "loader";
                 case FLYWHEEL -> "flywheel";
+                case SEAL -> "seal";
                 case CRYSTAL -> "crystal";
+                case SERVO -> "servo";
+                case GOVERNOR -> "governor";
+                case MOTOR -> "motor";
+                case LENS -> "lens";
+                case OILER -> "oiler";
+                case MENDER -> "mender";
             })));
         com.more_recipes.even_more_recipes.quartz.tuning.TuningCrystals.tabItems().forEach(crystal ->
             registration.addItemStackInfo(crystal, Component.translatable("createevenmorerecipes.info.hardware.upgrade.crystal")));

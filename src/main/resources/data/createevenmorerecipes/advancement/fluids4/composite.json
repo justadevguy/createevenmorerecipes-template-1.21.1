@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:composite_panel"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids4.composite.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids4.composite.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "composite_panel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:composite_panel"
+          }
+        ]
+      }
+    },
+    "glass_filament": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:glass_filament"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "composite_panel",
+      "glass_filament"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids4/float_glass_plant"
+}

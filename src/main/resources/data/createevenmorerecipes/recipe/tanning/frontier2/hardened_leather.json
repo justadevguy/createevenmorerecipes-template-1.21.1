@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:tanning",
+  "ingredients": [
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:tannin_liquor",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:hardened_leather"
+    }
+  ],
+  "processing_time": 160
+}

@@ -9,7 +9,7 @@ import com.more_recipes.even_more_recipes.parallel.ParallelTier;
 import com.more_recipes.even_more_recipes.parallel.routing.LaneRoute;
 import com.more_recipes.even_more_recipes.parallel.routing.LaneRoutes;
 import com.more_recipes.even_more_recipes.parallel.routing.PackageProcessing;
-import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachine;
+import com.more_recipes.even_more_recipes.parallel.routing.MasterRoutedMachine;
 import com.more_recipes.even_more_recipes.workshop.machine.MachineLayout;
 import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.content.logistics.box.PackageItem;
@@ -34,7 +34,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * lane takes the next electrode out of the package, and the empty package is discarded. An unconfigured lane (empty
  * route filter) accepts no package and acts like the Parallel tier.
  */
-public class ParallelElectrolyzerBlockEntity extends ElectrolyzerBlockEntity implements RoutedMachine {
+public class ParallelElectrolyzerBlockEntity extends ElectrolyzerBlockEntity implements MasterRoutedMachine<ParallelElectrolyzerBlockEntity> {
 
     /** The Routed tier's extra input slot. */
     public static final int PACKAGE_SLOT = 1;
@@ -59,7 +59,8 @@ public class ParallelElectrolyzerBlockEntity extends ElectrolyzerBlockEntity imp
         return getBlockState().getBlock() instanceof ElectrolyzerLaneBlock;
     }
 
-    private @Nullable ParallelElectrolyzerBlockEntity master() {
+    @Override
+    public @Nullable ParallelElectrolyzerBlockEntity master() {
         if (!isLane())
             return this;
         return level != null && level.getBlockEntity(ElectrolyzerLaneBlock.masterPos(getBlockState(), worldPosition))
@@ -160,7 +161,8 @@ public class ParallelElectrolyzerBlockEntity extends ElectrolyzerBlockEntity imp
     // ---- Routes ---------------------------------------------------------------------------------------------------
 
     /** Created lazily: Create calls into this before subclass fields are initialised. */
-    private LaneRoutes routes() {
+    @Override
+    public LaneRoutes routes() {
         if (routes == null)
             routes = new LaneRoutes(LaneBasins.LANES);
         return routes;
@@ -180,21 +182,6 @@ public class ParallelElectrolyzerBlockEntity extends ElectrolyzerBlockEntity imp
     @Override
     public int routeCount() {
         return LaneBasins.LANES;
-    }
-
-    @Override
-    public LaneRoute route(int index) {
-        ParallelElectrolyzerBlockEntity master = master();
-        return master == null ? LaneRoute.EMPTY : master.routes().get(index);
-    }
-
-    @Override
-    public void setRoute(int index, LaneRoute route) {
-        ParallelElectrolyzerBlockEntity master = master();
-        if (master == null)
-            return;
-        master.routes().set(index, route);
-        master.notifyUpdate();
     }
 
     @Override

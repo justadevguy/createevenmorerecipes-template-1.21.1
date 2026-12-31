@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:spring_coiling",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/rods/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/rods/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/springs/carbon_steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:heavy_coil_spring"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/sous_vide_bath/block"
+    }
+  }
+}

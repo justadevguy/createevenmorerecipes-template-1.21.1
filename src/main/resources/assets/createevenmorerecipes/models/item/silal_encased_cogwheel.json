@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/encased_cogwheel/item",
+  "textures": {
+    "1": "createevenmorerecipes:block/silal_casing_end",
+    "casing": "createevenmorerecipes:block/silal_casing",
+    "particle": "createevenmorerecipes:block/silal_casing",
+    "side": "createevenmorerecipes:block/silal_encased_cogwheel_side"
+  }
+}

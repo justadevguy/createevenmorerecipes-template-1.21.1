@@ -13,6 +13,7 @@ import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockE
 import com.simibubi.create.content.fluids.pump.PumpBlockEntity;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import com.simibubi.create.content.kinetics.crusher.CrushingWheelBlockEntity;
 import com.simibubi.create.content.kinetics.motor.CreativeMotorBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlockEntity;
 import com.simibubi.create.content.processing.recipe.ProcessingOutput;
@@ -48,6 +49,8 @@ public final class MachineBuffs {
 
     public static final float BASE_CAP = 4.0f;
     public static final float MAX_CAP = 6.0f;
+    /** The most any Hyper grade lifts the ceiling to (Superfluid Coolant: {@link #MAX_CAP} + 2). */
+    public static final float HYPER_CAP = 8.0f;
     public static final float PRISMATIC_CAP = 0.5f;
     public static final float CUTTING_SPEED = 1.15f;
     public static final float SERVICED_SPEED = 1.1f;
@@ -57,7 +60,18 @@ public final class MachineBuffs {
     public static final float CHANCE_CAP = 1.5f;
     /** Ember Lining x Fuel Economy never passes this. */
     public static final float BURN_CAP = 4.0f;
+    /**
+     * A Burner Bellows Extension turns its boost (1.5 / 2 / 3, Thermal 2.25 / 3 / 4.5) into fuel economy at this share of
+     * the gain: x1.25 / 1.5 / 2 (Thermal 1.625 / 2 / 2.75). Fuel never lasts more than {@link #BURN_CAP} times as long,
+     * the Ember Lining counted.
+     */
+    public static final float EXTENSION_BURN_SHARE = 0.5f;
+    /** A Crushing Wheel Extension turns its boost into a chance multiplier at this share of the gain (x1.1 / 1.2 / 1.4). */
+    public static final float EXTENSION_CHANCE_SHARE = 0.2f;
     public static final int CAP_CACHE_TICKS = 20;
+    /** How often an Extension block re-offers its boost to its host (the offer lasts 3x as long). */
+    public static final int EXTENSION_REFRESH_TICKS = 20;
+    public static final int EXTENSION_OFFER_TICKS = 3 * EXTENSION_REFRESH_TICKS;
     /** Attachments (Coolant Jacket, Cutting Fluid Nozzle, Service Bay): as Drip Oilers. */
     public static final int GRANT_TICKS = Lubrications.GRANT_TICKS;
     public static final int TOP_UP_BELOW = Lubrications.TOP_UP_BELOW;
@@ -76,6 +90,11 @@ public final class MachineBuffs {
         return be instanceof CuttingMachine || be instanceof BlockBreakingKineticBlockEntity;
     }
 
+    /** Stroke machines Hydraulic Assist speeds up: Create's Mechanical Press and every {@link HydraulicMachine}. */
+    public static boolean isHydraulicMachine(@Nullable BlockEntity be) {
+        return be instanceof HydraulicMachine || be instanceof com.simibubi.create.content.kinetics.press.MechanicalPressBlockEntity;
+    }
+
     /** Any generator except the Creative Motor. */
     public static boolean isGenerator(@Nullable BlockEntity be) {
         return be instanceof GeneratingKineticBlockEntity && !(be instanceof CreativeMotorBlockEntity);
@@ -85,12 +104,14 @@ public final class MachineBuffs {
         if (!(be instanceof Buffed))
             return false;
         return switch (channel) {
-            case COOLING, OVERDRIVE, COOLDOWN, GOVERNOR -> Lubrications.isMachine(be);
+            case COOLING, OVERDRIVE, COOLDOWN, GOVERNOR, HYPER -> Lubrications.isMachine(be);
             case CUTTING -> Lubrications.isProcessingMachine(be) || isWearMachine(be);
             case BYPRODUCT -> Lubrications.isProcessingMachine(be);
             case DAMPING -> Lubrications.isMachine(be) || isGenerator(be);
             case FUEL -> isHeater(be);
             case FERTILE -> be instanceof com.more_recipes.even_more_recipes.nature.farm.CropAreaBlockEntity;
+            case ASSIST -> isHydraulicMachine(be);
+            case CATALYSIS -> be instanceof ChemicalMachine;
         };
     }
 
@@ -192,18 +213,31 @@ public final class MachineBuffs {
             factor *= overdrive.value();
             serviced++;
         }
+        BuffGrade hyper = state.active(BuffChannel.HYPER, now);
+        if (hyper != null)
+            factor *= hyper.value();
+        BuffGrade assist = state.active(BuffChannel.ASSIST, now);
+        if (assist != null)
+            factor *= assist.value();
+        BuffGrade catalysis = state.active(BuffChannel.CATALYSIS, now);
+        if (catalysis != null)
+            factor *= catalysis.value();
         if (state.active(BuffChannel.DAMPING, now) != null)
             serviced++;
         if (state.active(BuffChannel.BYPRODUCT, now) != null)
             serviced++;
         if (serviced >= SERVICED_CHANNELS)
             factor *= SERVICED_SPEED;
+        float extension = state.extension();
+        if (extension > 1 && !isHeater(be)) // a heater's extension is its fuel economy, not a speed
+            factor *= extension;
         return factor;
     }
 
     /**
      * The speed cap: {@link #BASE_CAP} + the best adjacent {@link CapRaiser} + active grades' cap bonus (Cryo Coolant,
-     * Overclock Governor) + the Prismatic Tuning Crystal, at most {@link #MAX_CAP}. Cached for {@link #CAP_CACHE_TICKS}
+     * Overclock Governor, Hyper grade) + the Prismatic Tuning Crystal, at most {@link #MAX_CAP}, or while a Hyper grade is
+     * active {@link #MAX_CAP} + that grade's cap bonus (at most {@link #HYPER_CAP}). Cached for {@link #CAP_CACHE_TICKS}
      * on machines with buff state; computed fresh for the rest.
      */
     public static float cap(@Nullable BlockEntity be) {
@@ -235,7 +269,8 @@ public final class MachineBuffs {
             }
         if (be instanceof WorkshopMachineBlockEntity<?> machine && machine.upgrades.hasEffect(CrystalEffect.PRISMATIC))
             cap += PRISMATIC_CAP;
-        cap = Math.min(MAX_CAP, cap);
+        BuffGrade hyper = state == null ? null : state.active(BuffChannel.HYPER, now);
+        cap = Math.min(hyper == null ? MAX_CAP : Math.min(HYPER_CAP, MAX_CAP + hyper.capBonus()), cap);
         // Without buff state nothing can reach the cap (only goggles and the Tablet ask), so it is not cached.
         if (state != null) {
             state.capCache = cap;
@@ -279,8 +314,35 @@ public final class MachineBuffs {
     /** The Fuel Economy factor of a heater (1 when none). */
     public static float burnFactor(@Nullable BlockEntity be) {
         markBurn(be);
-        BuffGrade fuel = active(be, BuffChannel.FUEL);
-        return fuel == null ? 1 : fuel.value();
+        BuffState state = state(be);
+        return state == null ? 1 : fuelValue(be, state, now(be));
+    }
+
+    /**
+     * Fuel Economy grade x the Burner Bellows Extension (heaters only), at most {@link #BURN_CAP} together with the Ember
+     * Lining's halving of a Blaze Burner's fuel. 1 when neither is there.
+     */
+    private static float fuelValue(@Nullable BlockEntity be, BuffState state, long now) {
+        BuffGrade fuel = state.active(BuffChannel.FUEL, now);
+        float value = fuel == null ? 1 : fuel.value();
+        float extension = state.extension();
+        if (extension > 1 && isHeater(be)) {
+            value *= burnShare(extension);
+            float lining = be instanceof BlazeBurnerBlockEntity burner
+                && com.more_recipes.even_more_recipes.quartz.ember.EmberLining.halvesFuel(burner) ? 2 : 1;
+            value = Math.min(value, Math.max(1, BURN_CAP / lining));
+        }
+        return value;
+    }
+
+    /** The fuel economy a Burner Bellows Extension with boost {@code extension} gives. */
+    public static float burnShare(float extension) {
+        return 1 + (extension - 1) * EXTENSION_BURN_SHARE;
+    }
+
+    /** The bonus-output chance multiplier a Crushing Wheel Extension with boost {@code extension} gives. */
+    public static float chanceShare(float extension) {
+        return 1 + (extension - 1) * EXTENSION_CHANCE_SHARE;
     }
 
     /**
@@ -292,10 +354,10 @@ public final class MachineBuffs {
         if (state == null)
             return true;
         state.lastBurn = now(be);
-        BuffGrade fuel = state.active(BuffChannel.FUEL, now(be));
-        if (fuel == null)
+        float fuel = fuelValue(be, state, now(be));
+        if (fuel <= 1)
             return true;
-        state.fuelCarry += 1 / fuel.value();
+        state.fuelCarry += 1 / fuel;
         if (state.fuelCarry >= 1) {
             state.fuelCarry -= 1;
             return true;
@@ -309,10 +371,10 @@ public final class MachineBuffs {
         if (state == null || amount <= 0)
             return amount;
         state.lastBurn = now(be);
-        BuffGrade fuel = state.active(BuffChannel.FUEL, now(be));
-        if (fuel == null)
+        float fuel = fuelValue(be, state, now(be));
+        if (fuel <= 1)
             return amount;
-        float exact = amount / fuel.value() + state.fuelCarry;
+        float exact = amount / fuel + state.fuelCarry;
         int whole = Mth.floor(exact);
         state.fuelCarry = exact - whole;
         return whole;
@@ -327,7 +389,14 @@ public final class MachineBuffs {
     /** Byproduct Recovery: the chance multiplier (1 when none). Combine with Verdant through {@link #boostChances}. */
     public static float chanceFactor(@Nullable BlockEntity be) {
         BuffGrade byproduct = active(be, BuffChannel.BYPRODUCT);
-        return byproduct == null ? 1 : byproduct.value();
+        float factor = byproduct == null ? 1 : byproduct.value();
+        // A Crushing Wheel Extension adds a bonus-output chance (recipes with a metal output are skipped by the callers).
+        if (be instanceof CrushingWheelBlockEntity) {
+            float extension = extensionFactor(be);
+            if (extension > 1)
+                factor *= chanceShare(extension);
+        }
+        return factor;
     }
 
     /** {@code outputs} with every chance below 1 multiplied by {@code factor} (capped at {@link #CHANCE_CAP}, at most 1). */
@@ -358,7 +427,7 @@ public final class MachineBuffs {
 
     public static @Nullable Refusal check(@Nullable BlockEntity be, BuffGrade grade) {
         be = Lubrications.resolve(be);
-        if (!accepts(be, grade.channel()) || be.getLevel() == null)
+        if (!accepts(be, grade.channel()) || !fits(be, grade) || be.getLevel() == null)
             return Refusal.NOT_ACCEPTED;
         BuffState state = state(be);
         if (state == null)
@@ -374,6 +443,18 @@ public final class MachineBuffs {
         if (Math.abs(current.rank() - grade.rank()) <= 1e-4f && state.until(grade.channel()) - now >= limit(be, grade))
             return Refusal.FULL;
         return null;
+    }
+
+    /**
+     * Booster Fluids chat 3: a Fertile grade for one family only. Liquid Experience is for the animal machines (Breeder,
+     * Milker, Shearer, Egg Collector, Apiary), Liquid Light for the crop ones (the rest of the farming area machines).
+     */
+    public static boolean fits(@Nullable BlockEntity be, BuffGrade grade) {
+        if (grade == BuffGrades.LIQUID_EXPERIENCE)
+            return be instanceof com.more_recipes.even_more_recipes.nature.farm.CropAreaBlockEntity farm && farm.isAnimalMachine();
+        if (grade == BuffGrades.LIQUID_LIGHT)
+            return be instanceof com.more_recipes.even_more_recipes.nature.farm.CropAreaBlockEntity farm && !farm.isAnimalMachine();
+        return true;
     }
 
     public static boolean canApply(@Nullable BlockEntity be, BuffGrade grade) {
@@ -539,11 +620,59 @@ public final class MachineBuffs {
 
     /** Every server tick of a block entity with a state (from the mixin): runs the scheduled push. */
     public static void serverTick(BlockEntity be, BuffState state) {
+        if (state.extFactor > 1 && be.getLevel() != null && be.getLevel().getGameTime() > state.extUntil) {
+            state.extFactor = 1;
+            state.extSource = null;
+            syncExtension(be);
+        }
         if (state.refreshAt == 0 || be.getLevel() == null || be.getLevel().getGameTime() < state.refreshAt)
             return;
         state.capCheckedAt = Long.MIN_VALUE;
         push(be);
         schedule(be);
+    }
+
+    // ---- Extensions (extension/ package) ------------------------------------------------------------------------------
+
+    /**
+     * An Extension block offers its boost {@code factor} to its host {@code host} (proxies not followed: the extension
+     * only attaches to the host block entity itself) for {@link #EXTENSION_OFFER_TICKS}. Server side. The best offer wins,
+     * the factor counts inside the machine's speed cap, and the client is only synced when the factor changes.
+     */
+    public static void offerExtension(@Nullable BlockEntity host, BlockPos source, float factor) {
+        if (!(host instanceof Buffed buffed) || host.getLevel() == null || host.getLevel().isClientSide)
+            return;
+        BuffState state = buffed.createevenmorerecipes$getBuffs();
+        if (state == null) {
+            if (factor <= 1)
+                return;
+            state = buffed.createevenmorerecipes$buffs();
+        }
+        long now = now(host);
+        if (state.offerExtension(source, factor, now + EXTENSION_OFFER_TICKS, now))
+            syncExtension(host);
+    }
+
+    /** The extension at {@code source} no longer boosts {@code host}. */
+    public static void releaseExtension(@Nullable BlockEntity host, BlockPos source) {
+        BuffState state = state(host);
+        if (state != null && host.getLevel() != null && !host.getLevel().isClientSide && state.releaseExtension(source))
+            syncExtension(host);
+    }
+
+    /** The extension factor (1 when none) of {@code host}: goggles, display sources, comparators. */
+    public static float extensionFactor(@Nullable BlockEntity host) {
+        BuffState state = state(host);
+        return state == null ? 1 : state.extension();
+    }
+
+    private static void syncExtension(BlockEntity host) {
+        host.setChanged();
+        if (host instanceof SmartBlockEntity smart && host.getLevel() != null && !host.getLevel().isClientSide)
+            smart.sendData();
+        BuffState state = state(host);
+        if (state != null)
+            state.capCheckedAt = Long.MIN_VALUE;
     }
 
     // ---- Client and goggles ---------------------------------------------------------------------------------------
@@ -563,6 +692,20 @@ public final class MachineBuffs {
             tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.maintenance.goggles",
                 Component.translatable(channel.langKey()), grade.displayName(), effect,
                 time((int) (state.until(channel) - now))).withStyle(channel.color())));
+            added = true;
+        }
+        if (state.extension() > 1) {
+            boolean heater = isHeater(be);
+            tooltip.add(Component.literal("    ").append(Component.translatable(
+                heater ? "createevenmorerecipes.maintenance.goggles.extension.burn"
+                    : "createevenmorerecipes.maintenance.goggles.extension",
+                Lubrications.formatFactor(heater ? fuelValue(be, state, now) : state.extension()))
+                .withStyle(ChatFormatting.AQUA)));
+            if (be instanceof CrushingWheelBlockEntity)
+                tooltip.add(Component.literal("    ").append(Component.translatable(
+                    "createevenmorerecipes.maintenance.goggles.extension.chance",
+                    Lubrications.formatFactor(Math.min(CHANCE_CAP, chanceShare(state.extension()))))
+                    .withStyle(ChatFormatting.AQUA)));
             added = true;
         }
         if (!added)
@@ -586,6 +729,8 @@ public final class MachineBuffs {
             key += ".generator";
             value = 2 - value;
         }
+        if (grade.channel() == BuffChannel.HYPER)
+            return Component.translatable(key, Lubrications.formatFactor(value), Lubrications.formatFactor(grade.capBonus()));
         if (grade.channel() == BuffChannel.GOVERNOR || grade.capBonus() > 0 && grade.channel() != BuffChannel.COOLING)
             return Component.translatable(key, Lubrications.formatFactor(grade.capBonus()));
         return Component.translatable(key, Lubrications.formatFactor(value));
@@ -614,8 +759,14 @@ public final class MachineBuffs {
         double x = pos.getX() + 0.1 + random.nextDouble() * 0.8;
         double y = pos.getY() + 0.2 + random.nextDouble() * 0.7;
         double z = pos.getZ() + 0.1 + random.nextDouble() * 0.8;
-        if (state.active(BuffChannel.OVERDRIVE, now) != null)
+        if (state.active(BuffChannel.HYPER, now) != null)
+            level.addParticle(ParticleTypes.REVERSE_PORTAL, x, y, z, 0, 0.03, 0);
+        else if (state.active(BuffChannel.OVERDRIVE, now) != null)
             level.addParticle(ParticleTypes.ELECTRIC_SPARK, x, y, z, 0, 0.02, 0);
+        else if (state.active(BuffChannel.CATALYSIS, now) != null)
+            level.addParticle(ParticleTypes.WITCH, x, y, z, 0, 0.02, 0);
+        else if (state.active(BuffChannel.ASSIST, now) != null)
+            level.addParticle(ParticleTypes.CRIT, x, y, z, 0, 0.02, 0);
         else if (servicedCount(be) >= SERVICED_CHANNELS)
             level.addParticle(ParticleTypes.END_ROD, x, pos.getY() + 1.05, z, 0, 0.01, 0);
         else if (state.active(BuffChannel.COOLING, now) != null)

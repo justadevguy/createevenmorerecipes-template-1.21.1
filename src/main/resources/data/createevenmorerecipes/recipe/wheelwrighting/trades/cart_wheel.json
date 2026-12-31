@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:wheelwrighting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:wooden_wheel"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cart_wheel"
+    }
+  ],
+  "processing_time": 80
+}

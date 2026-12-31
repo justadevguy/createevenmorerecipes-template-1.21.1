@@ -54,6 +54,7 @@ public class CrystalGrowingCategory extends CreateRecipeCategory<CrystalGrowingR
             .addTypedRecipes(CrystalGrowing.TYPE)
             .catalyst(GrowthChambers.CHAMBER.block()::get)
             .catalyst(GrowthChambers.COMPRESSED_CHAMBER.block()::get)
+            .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines.CRYSTAL_GROWTH_CHAMBER.block()::get)
             .catalyst(GrowthChambers.PARALLEL_CHAMBER.block()::get)
             .itemIcon(GrowthChambers.CHAMBER.block().get())
             .emptyBackground(178, 100)

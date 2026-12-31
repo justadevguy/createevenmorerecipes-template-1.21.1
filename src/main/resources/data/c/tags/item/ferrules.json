@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#c:ferrules/iron",
+    "#c:ferrules/brass",
+    "#c:ferrules/bronze",
+    "#c:ferrules/cast_iron",
+    "#c:ferrules/steel",
+    "#c:ferrules/stainless_steel",
+    "#c:ferrules/titanium",
+    "#c:ferrules/carbon_steel",
+    "#c:ferrules/cryosteel"
+  ]
+}

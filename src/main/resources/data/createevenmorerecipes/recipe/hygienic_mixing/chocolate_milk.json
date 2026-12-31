@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:hygienic_mixing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:chocolate_bar"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:pasteurised_milk",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:chocolate_milk",
+      "amount": 400
+    }
+  ],
+  "processing_time": 120
+}

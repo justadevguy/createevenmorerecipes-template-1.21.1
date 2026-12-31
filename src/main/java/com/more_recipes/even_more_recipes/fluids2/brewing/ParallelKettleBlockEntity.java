@@ -10,7 +10,7 @@ import com.more_recipes.even_more_recipes.parallel.ParallelTier;
 import com.more_recipes.even_more_recipes.parallel.routing.LaneRoute;
 import com.more_recipes.even_more_recipes.parallel.routing.LaneRoutes;
 import com.more_recipes.even_more_recipes.parallel.routing.PackageProcessing;
-import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachine;
+import com.more_recipes.even_more_recipes.parallel.routing.MasterRoutedMachine;
 import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.content.logistics.box.PackageItem;
 import com.simibubi.create.foundation.item.ItemHelper;
@@ -38,7 +38,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * by this machine, and puts them back in the output buffer. Reactions are as fast as in the Parallel tier: routing
  * adds only the automation. An unconfigured lane (empty route filter) accepts no package.
  */
-public class ParallelKettleBlockEntity extends KettleBlockEntity implements RoutedMachine {
+public class ParallelKettleBlockEntity extends KettleBlockEntity implements MasterRoutedMachine<ParallelKettleBlockEntity> {
 
     private final ParallelTier tier;
     private LaneRoutes routes;
@@ -63,7 +63,8 @@ public class ParallelKettleBlockEntity extends KettleBlockEntity implements Rout
         return getBlockState().getBlock() instanceof KettleLaneBlock;
     }
 
-    private @Nullable ParallelKettleBlockEntity master() {
+    @Override
+    public @Nullable ParallelKettleBlockEntity master() {
         if (!isLane())
             return this;
         return level != null && level.getBlockEntity(KettleLaneBlock.masterPos(getBlockState(), worldPosition))
@@ -217,7 +218,8 @@ public class ParallelKettleBlockEntity extends KettleBlockEntity implements Rout
     // ---- Routes ---------------------------------------------------------------------------------------------------
 
     /** Created lazily: Create calls into this before subclass fields are initialised. */
-    private LaneRoutes routes() {
+    @Override
+    public LaneRoutes routes() {
         if (routes == null)
             routes = new LaneRoutes(LaneBasins.LANES);
         return routes;
@@ -231,21 +233,6 @@ public class ParallelKettleBlockEntity extends KettleBlockEntity implements Rout
     @Override
     public int routeCount() {
         return LaneBasins.LANES;
-    }
-
-    @Override
-    public LaneRoute route(int index) {
-        ParallelKettleBlockEntity master = master();
-        return master == null ? LaneRoute.EMPTY : master.routes().get(index);
-    }
-
-    @Override
-    public void setRoute(int index, LaneRoute route) {
-        ParallelKettleBlockEntity master = master();
-        if (master == null)
-            return;
-        master.routes().set(index, route);
-        master.notifyUpdate();
     }
 
     @Override

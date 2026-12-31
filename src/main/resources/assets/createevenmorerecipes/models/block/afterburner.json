@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "createevenmorerecipes:block/booster/afterburner_side",
+    "top": "createevenmorerecipes:block/booster/afterburner_top",
+    "bottom": "createevenmorerecipes:block/booster/afterburner_top"
+  }
+}

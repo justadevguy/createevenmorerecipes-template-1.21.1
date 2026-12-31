@@ -27,8 +27,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * Industry III holder: the expandable framework multiblocks (see {@link FrameControllerBlockEntity}). One loop over
- * {@link FrameMachine#ALL} registers each machine's controller, its four segment blocks (BODY and SPECIAL, Steel and
- * Compressed), the shared Relief Hatch and Control Console, and the recipe type {@code frame_processing}.
+ * {@link FrameMachine#ALL} registers each machine's controller, its six segment blocks (BODY and SPECIAL, per tier), the shared Relief Hatch and Control Console, and the recipe type {@code frame_processing}.
  */
 public final class Frames {
 
@@ -44,8 +43,14 @@ public final class Frames {
 
     public static final DeferredBlock<FrameSegmentBlock> RELIEF_HATCH;
     public static final DeferredItem<BlockItem> RELIEF_HATCH_ITEM;
+    public static final DeferredBlock<FrameSegmentBlock> INSULATED_CASING;
+    public static final DeferredItem<BlockItem> INSULATED_CASING_ITEM;
+    public static final DeferredBlock<FrameSegmentBlock> GLASS_ROOF;
+    public static final DeferredItem<BlockItem> GLASS_ROOF_ITEM;
     public static final DeferredBlock<ControlConsoleBlock> CONTROL_CONSOLE;
     public static final DeferredItem<BlockItem> CONTROL_CONSOLE_ITEM;
+    public static final DeferredBlock<StatusLampBlock> STATUS_LAMP;
+    public static final DeferredItem<BlockItem> STATUS_LAMP_ITEM;
 
     public static final DeferredRegister<DisplaySource> DISPLAY_SOURCES =
         DeferredRegister.create(CreateRegistries.DISPLAY_SOURCE, CreateEvenMoreRecipes.MODID);
@@ -62,25 +67,43 @@ public final class Frames {
                 () -> BlockEntityType.Builder.<FrameControllerBlockEntity>of(
                     (pos, state) -> new FrameControllerBlockEntity(CONTROLLER_BE.get(machine.id()).get(), pos, state, machine),
                     controller.get()).build(null)));
-            for (boolean compressed : new boolean[] {false, true}) {
-                segment(machine.bodyId(compressed), machine, FrameSegmentBlock.Role.BODY, compressed);
-                segment(machine.specialId(compressed), machine, FrameSegmentBlock.Role.SPECIAL, compressed);
+            for (FrameTier tier : FrameTier.values()) {
+                segment(machine.bodyId(tier), machine, FrameSegmentBlock.Role.BODY, tier);
+                segment(machine.specialId(tier), machine, FrameSegmentBlock.Role.SPECIAL, tier);
             }
         }
         RELIEF_HATCH = CreateEvenMoreRecipes.BLOCKS.registerBlock("relief_hatch",
-            props -> new FrameSegmentBlock(props, null, FrameSegmentBlock.Role.RELIEF, false), properties(MapColor.COLOR_ORANGE, 4f));
+            props -> new FrameSegmentBlock(props, null, FrameSegmentBlock.Role.RELIEF, FrameTier.STEEL), properties(MapColor.COLOR_ORANGE, 4f));
         RELIEF_HATCH_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(RELIEF_HATCH);
+        INSULATED_CASING = CreateEvenMoreRecipes.BLOCKS.registerBlock("insulated_casing",
+            props -> new FrameSegmentBlock(props, null, FrameSegmentBlock.Role.CASING, FrameTier.STEEL), properties(MapColor.COLOR_LIGHT_GRAY, 3f));
+        INSULATED_CASING_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(INSULATED_CASING);
+        GLASS_ROOF = CreateEvenMoreRecipes.BLOCKS.registerBlock("glass_roof",
+            props -> new FrameSegmentBlock(props, null, FrameSegmentBlock.Role.CASING, FrameTier.STEEL),
+            properties(MapColor.NONE, 2f).noOcclusion().sound(SoundType.GLASS).isViewBlocking((s, l, p) -> false)
+                .isSuffocating((s, l, p) -> false));
+        GLASS_ROOF_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(GLASS_ROOF);
         CONTROL_CONSOLE = CreateEvenMoreRecipes.BLOCKS.registerBlock("control_console", ControlConsoleBlock::new,
             properties(MapColor.COLOR_BLUE, 4f));
         CONTROL_CONSOLE_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(CONTROL_CONSOLE);
+        STATUS_LAMP = CreateEvenMoreRecipes.BLOCKS.registerBlock("status_lamp", StatusLampBlock::new,
+            properties(MapColor.COLOR_LIGHT_GREEN, 3f));
+        STATUS_LAMP_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(STATUS_LAMP);
     }
 
     private Frames() {}
 
-    private static void segment(String id, FrameMachine machine, FrameSegmentBlock.Role role, boolean compressed) {
+    private static void segment(String id, FrameMachine machine, FrameSegmentBlock.Role role, FrameTier tier) {
         DeferredBlock<FrameSegmentBlock> block = CreateEvenMoreRecipes.BLOCKS.registerBlock(id,
-            props -> new FrameSegmentBlock(props, machine, role, compressed),
-            properties(compressed ? MapColor.COLOR_BLACK : MapColor.METAL, compressed ? 6f : 4f));
+            props -> new FrameSegmentBlock(props, machine, role, tier),
+            switch (tier) {
+                case STEEL -> properties(MapColor.METAL, 4f);
+                case COMPRESSED -> properties(MapColor.COLOR_BLACK, 6f);
+                case CAST_IRON -> properties(MapColor.COLOR_GRAY, 7f);
+                case TITANIUM -> properties(MapColor.COLOR_LIGHT_GRAY, 7f);
+                case CARBON_STEEL -> properties(MapColor.COLOR_BLUE, 8f);
+                case CRYOSTEEL -> properties(MapColor.ICE, 9f);
+            });
         SEGMENTS.put(id, block);
         SEGMENT_ITEMS.put(id, CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(block));
     }
@@ -112,13 +135,16 @@ public final class Frames {
         List<ItemStack> items = new ArrayList<>();
         for (FrameMachine machine : FrameMachine.ALL) {
             items.add(CONTROLLER_ITEMS.get(machine.id()).toStack());
-            for (boolean compressed : new boolean[] {false, true}) {
-                items.add(SEGMENT_ITEMS.get(machine.bodyId(compressed)).toStack());
-                items.add(SEGMENT_ITEMS.get(machine.specialId(compressed)).toStack());
+            for (FrameTier tier : FrameTier.values()) {
+                items.add(SEGMENT_ITEMS.get(machine.bodyId(tier)).toStack());
+                items.add(SEGMENT_ITEMS.get(machine.specialId(tier)).toStack());
             }
         }
         items.add(RELIEF_HATCH_ITEM.toStack());
+        items.add(INSULATED_CASING_ITEM.toStack());
+        items.add(GLASS_ROOF_ITEM.toStack());
         items.add(CONTROL_CONSOLE_ITEM.toStack());
+        items.add(STATUS_LAMP_ITEM.toStack());
         return items;
     }
 
@@ -128,6 +154,9 @@ public final class Frames {
         CONTROLLERS.values().forEach(b -> blocks.add(b.get()));
         SEGMENTS.values().forEach(b -> blocks.add(b.get()));
         blocks.add(RELIEF_HATCH.get());
+        blocks.add(STATUS_LAMP.get());
+        blocks.add(INSULATED_CASING.get());
+        blocks.add(GLASS_ROOF.get());
         blocks.add(CONTROL_CONSOLE.get());
         return blocks;
     }

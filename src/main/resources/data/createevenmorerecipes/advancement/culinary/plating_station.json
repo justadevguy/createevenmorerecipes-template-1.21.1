@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:plating_station"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.plating_station.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.plating_station.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "plating_station": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:plating_station"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "plating_station"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/noodle_press"
+}

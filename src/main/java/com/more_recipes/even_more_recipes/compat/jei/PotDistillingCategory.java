@@ -43,6 +43,7 @@ public class PotDistillingCategory extends CreateRecipeCategory<PotDistillingRec
             .addTypedRecipes(PotStills.POT_DISTILLING)
             .catalyst(PotStills.STILL.block()::get)
             .catalyst(PotStills.COMPRESSED_STILL.block()::get)
+            .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines.POT_STILL.block()::get)
             .catalyst(AllBlocks.BLAZE_BURNER::get)
             .itemIcon(PotStills.STILL.block().get())
             .emptyBackground(178, 90)

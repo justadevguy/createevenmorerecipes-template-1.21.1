@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "createevenmorerecipes:block/multiblocks/gm_maintenance_hatch_blazesteel"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/plates/titanium_carbide"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "item": "minecraft:tinted_glass"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "item": "minecraft:glowstone_dust"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "type": "attachment",
+    "group": "scope",
+    "id": "createevenmorerecipes:titanium_micro_dot"
+  }
+}

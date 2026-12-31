@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:strainer"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluid_industry.strainer.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluid_industry.strainer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fluid_industry/root",
+  "criteria": {
+    "strainer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:strainer"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "strainer"
+    ]
+  ]
+}

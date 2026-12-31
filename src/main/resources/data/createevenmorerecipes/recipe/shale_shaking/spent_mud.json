@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:shale_shaking",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:spent_mud",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:drilling_mud",
+      "amount": 400
+    },
+    {
+      "id": "createevenmorerecipes:drill_cuttings"
+    },
+    {
+      "id": "createevenmorerecipes:drill_cuttings",
+      "chance": 0.5
+    }
+  ]
+}

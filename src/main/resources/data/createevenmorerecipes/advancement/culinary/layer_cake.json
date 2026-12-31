@@ -1,0 +1,79 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:vanilla_sponge"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.layer_cake.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.layer_cake.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "vanilla_sponge": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:vanilla_sponge"
+          }
+        ]
+      }
+    },
+    "chocolate_sponge": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chocolate_sponge"
+          }
+        ]
+      }
+    },
+    "carrot_sponge": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:carrot_sponge"
+          }
+        ]
+      }
+    },
+    "red_velvet_sponge": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:red_velvet_sponge"
+          }
+        ]
+      }
+    },
+    "honey_sponge": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:honey_sponge"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "vanilla_sponge",
+      "chocolate_sponge",
+      "carrot_sponge",
+      "red_velvet_sponge",
+      "honey_sponge"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/decorating_station"
+}

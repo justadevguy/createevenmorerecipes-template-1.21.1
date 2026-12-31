@@ -1,0 +1,31 @@
+{
+  "type": "createevenmorerecipes:pigeon_keeping",
+  "ingredients": [
+    {
+      "item": "minecraft:beetroot_seeds"
+    },
+    {
+      "item": "minecraft:beetroot_seeds"
+    },
+    {
+      "item": "minecraft:beetroot_seeds"
+    },
+    {
+      "item": "minecraft:beetroot_seeds"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:egg"
+    },
+    {
+      "id": "createevenmorerecipes:pigeon_droppings"
+    }
+  ],
+  "processing_time": 200
+}

@@ -1,0 +1,11 @@
+{
+  "level": 3,
+  "vouchers": 22,
+  "reputation": 40,
+  "items": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/bronze",
+      "count": 32
+    }
+  ]
+}

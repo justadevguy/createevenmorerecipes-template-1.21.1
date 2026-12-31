@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "c:piston_rings/iron"
+    },
+    {
+      "tag": "c:piston_rings/iron"
+    },
+    {
+      "tag": "c:piston_rings/iron"
+    },
+    {
+      "tag": "c:piston_rings/iron"
+    },
+    {
+      "tag": "c:piston_rings/iron"
+    },
+    {
+      "tag": "c:piston_rings/iron"
+    },
+    {
+      "tag": "c:piston_rings/iron"
+    },
+    {
+      "tag": "c:piston_rings/iron"
+    },
+    {
+      "tag": "c:piston_rings/iron"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:iron_piston_ring_keg",
+    "count": 1
+  }
+}

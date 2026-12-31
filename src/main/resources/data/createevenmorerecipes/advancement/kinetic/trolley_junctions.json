@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:overflow_switch"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_junctions.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_junctions.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/rail_tiers",
+  "criteria": {
+    "overflow_switch": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:overflow_switch"
+          }
+        ]
+      }
+    },
+    "ratio_switch": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ratio_switch"
+          }
+        ]
+      }
+    },
+    "merge_gate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:merge_gate"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "overflow_switch",
+      "ratio_switch",
+      "merge_gate"
+    ]
+  ]
+}

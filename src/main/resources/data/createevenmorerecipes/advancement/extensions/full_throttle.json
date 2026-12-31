@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:thermal_press_extension"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.extensions.full_throttle.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.extensions.full_throttle.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:extensions/hooked_up",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

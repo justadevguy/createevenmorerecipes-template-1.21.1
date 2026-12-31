@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:frog_pond"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.postal.frog_chorus.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.postal.frog_chorus.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:postal/special_delivery",
+  "criteria": {
+    "frog_pond": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:frog_pond"
+          }
+        ]
+      }
+    },
+    "frogport_whistle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:frogport_whistle"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "frog_pond",
+      "frogport_whistle"
+    ]
+  ]
+}

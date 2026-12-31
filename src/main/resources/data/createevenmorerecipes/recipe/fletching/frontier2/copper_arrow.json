@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:fletching",
+  "ingredients": [
+    {
+      "tag": "c:nuggets/copper"
+    },
+    {
+      "tag": "c:nuggets/copper"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:feather"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:copper_arrow",
+      "count": 4
+    }
+  ],
+  "processing_time": 80
+}

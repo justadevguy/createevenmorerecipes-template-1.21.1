@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:horn_working",
+  "ingredients": [
+    {
+      "item": "minecraft:bone"
+    },
+    {
+      "tag": "c:nuggets/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bone_hook",
+      "count": 2
+    }
+  ],
+  "processing_time": 60
+}

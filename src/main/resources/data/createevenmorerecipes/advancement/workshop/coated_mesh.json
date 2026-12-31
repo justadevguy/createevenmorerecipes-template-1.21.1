@@ -1,0 +1,388 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:iron_mesh"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.workshop.coated_mesh.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.workshop.coated_mesh.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:workshop/mesh_loom",
+  "criteria": {
+    "waxed_string": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:string_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_coating": "waxed"
+            }
+          }
+        ]
+      }
+    },
+    "waxed_netting": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:netting_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_coating": "waxed"
+            }
+          }
+        ]
+      }
+    },
+    "waxed_iron": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:iron_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_coating": "waxed"
+            }
+          }
+        ]
+      }
+    },
+    "waxed_bronze": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bronze_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_coating": "waxed"
+            }
+          }
+        ]
+      }
+    },
+    "waxed_cast_iron": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cast_iron_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_coating": "waxed"
+            }
+          }
+        ]
+      }
+    },
+    "waxed_steel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:steel_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_coating": "waxed"
+            }
+          }
+        ]
+      }
+    },
+    "waxed_titanium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:titanium_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_coating": "waxed"
+            }
+          }
+        ]
+      }
+    },
+    "waxed_blazesteel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:blazesteel_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_coating": "waxed"
+            }
+          }
+        ]
+      }
+    },
+    "waxed_cryosteel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cryosteel_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_coating": "waxed"
+            }
+          }
+        ]
+      }
+    },
+    "waxed_coarse": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:coarse_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_coating": "waxed"
+            }
+          }
+        ]
+      }
+    },
+    "waxed_fine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fine_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_coating": "waxed"
+            }
+          }
+        ]
+      }
+    },
+    "waxed_magnetic": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:magnetic_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_coating": "waxed"
+            }
+          }
+        ]
+      }
+    },
+    "waxed_silk": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:silk_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_coating": "waxed"
+            }
+          }
+        ]
+      }
+    },
+    "gilded_string": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:string_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_coating": "gilded"
+            }
+          }
+        ]
+      }
+    },
+    "gilded_netting": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:netting_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_coating": "gilded"
+            }
+          }
+        ]
+      }
+    },
+    "gilded_iron": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:iron_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_coating": "gilded"
+            }
+          }
+        ]
+      }
+    },
+    "gilded_bronze": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bronze_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_coating": "gilded"
+            }
+          }
+        ]
+      }
+    },
+    "gilded_cast_iron": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cast_iron_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_coating": "gilded"
+            }
+          }
+        ]
+      }
+    },
+    "gilded_steel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:steel_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_coating": "gilded"
+            }
+          }
+        ]
+      }
+    },
+    "gilded_titanium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:titanium_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_coating": "gilded"
+            }
+          }
+        ]
+      }
+    },
+    "gilded_blazesteel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:blazesteel_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_coating": "gilded"
+            }
+          }
+        ]
+      }
+    },
+    "gilded_cryosteel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cryosteel_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_coating": "gilded"
+            }
+          }
+        ]
+      }
+    },
+    "gilded_coarse": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:coarse_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_coating": "gilded"
+            }
+          }
+        ]
+      }
+    },
+    "gilded_fine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fine_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_coating": "gilded"
+            }
+          }
+        ]
+      }
+    },
+    "gilded_magnetic": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:magnetic_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_coating": "gilded"
+            }
+          }
+        ]
+      }
+    },
+    "gilded_silk": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:silk_mesh",
+            "components": {
+              "createevenmorerecipes:mesh_coating": "gilded"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "waxed_string",
+      "waxed_netting",
+      "waxed_iron",
+      "waxed_bronze",
+      "waxed_cast_iron",
+      "waxed_steel",
+      "waxed_titanium",
+      "waxed_blazesteel",
+      "waxed_cryosteel",
+      "waxed_coarse",
+      "waxed_fine",
+      "waxed_magnetic",
+      "waxed_silk",
+      "gilded_string",
+      "gilded_netting",
+      "gilded_iron",
+      "gilded_bronze",
+      "gilded_cast_iron",
+      "gilded_steel",
+      "gilded_titanium",
+      "gilded_blazesteel",
+      "gilded_cryosteel",
+      "gilded_coarse",
+      "gilded_fine",
+      "gilded_magnetic",
+      "gilded_silk"
+    ]
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:white_iron_bolt_keg"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:white_iron_bolts",
+    "count": 9
+  }
+}

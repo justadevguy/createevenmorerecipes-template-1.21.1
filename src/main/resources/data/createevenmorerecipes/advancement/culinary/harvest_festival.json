@@ -1,0 +1,126 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:tomato"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.harvest_festival.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.harvest_festival.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tomato": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:tomato"
+          }
+        ]
+      }
+    },
+    "rice": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:rice"
+          }
+        ]
+      }
+    },
+    "corn_cob": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:corn_cob"
+          }
+        ]
+      }
+    },
+    "onion": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:onion"
+          }
+        ]
+      }
+    },
+    "chili_pepper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chili_pepper"
+          }
+        ]
+      }
+    },
+    "lettuce": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:lettuce"
+          }
+        ]
+      }
+    },
+    "garlic": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:garlic"
+          }
+        ]
+      }
+    },
+    "cucumber": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cucumber"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tomato"
+    ],
+    [
+      "rice"
+    ],
+    [
+      "corn_cob"
+    ],
+    [
+      "onion"
+    ],
+    [
+      "chili_pepper"
+    ],
+    [
+      "lettuce"
+    ],
+    [
+      "garlic"
+    ],
+    [
+      "cucumber"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/first_harvest"
+}

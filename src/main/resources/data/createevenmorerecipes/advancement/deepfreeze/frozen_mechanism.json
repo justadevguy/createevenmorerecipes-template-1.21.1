@@ -1,0 +1,32 @@
+{
+  "parent": "createevenmorerecipes:deepfreeze/chilled_mechanism",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:frozen_mechanism"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.frozen_mechanism.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.frozen_mechanism.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:frozen_mechanism"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

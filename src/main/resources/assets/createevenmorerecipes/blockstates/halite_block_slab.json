@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/halite_block_slab"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/halite_block_slab_double"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/halite_block_slab_top"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/belt_tunnel/item",
+  "textures": {
+    "direction": "createevenmorerecipes:block/transport/cryosteel_funnel_neutral",
+    "frame": "createevenmorerecipes:block/transport/cryosteel_funnel_frame",
+    "particle": "createevenmorerecipes:block/transport/cryosteel_funnel",
+    "top": "createevenmorerecipes:block/transport/cryosteel_tunnel_top",
+    "tunnel": "createevenmorerecipes:block/transport/cryosteel_tunnel"
+  }
+}

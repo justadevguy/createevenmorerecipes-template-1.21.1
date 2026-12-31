@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:wood_ash"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:silk_mesh"
+  },
+  "results": [
+    {
+      "id": "createevenmorerecipes:brimstone",
+      "chance": 0.21
+    },
+    {
+      "id": "minecraft:charcoal",
+      "chance": 0.33
+    }
+  ],
+  "processing_time": 60
+}

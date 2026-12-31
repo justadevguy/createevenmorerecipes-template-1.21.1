@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:wire_drawing",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/wires/steel"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:soluble_oil",
+      "amount": 25
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fine_steel_wire",
+      "count": 2
+    }
+  ]
+}

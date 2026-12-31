@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:plasma_nitriding",
+  "heat_requirement": "superheated",
+  "processing_time": 180,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:drop_forged_steel_blank"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:ammonia",
+      "amount": 25
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:nitrided_steel_blank"
+    }
+  ]
+}

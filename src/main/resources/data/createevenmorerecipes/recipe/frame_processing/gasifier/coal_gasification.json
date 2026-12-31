@@ -1,0 +1,35 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "gasifier",
+  "processing_time": 300,
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:syngas",
+      "amount": 2000
+    },
+    {
+      "id": "createevenmorerecipes:slag",
+      "count": 1
+    }
+  ]
+}

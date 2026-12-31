@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:soaking",
+  "heat_requirement": "superheated",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:soaked_steel_billet"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:brush_making",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:bristle_tuft"
+    },
+    {
+      "item": "createevenmorerecipes:bristle_tuft"
+    },
+    {
+      "item": "createevenmorerecipes:bristle_tuft"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:broom"
+    }
+  ],
+  "processing_time": 100
+}

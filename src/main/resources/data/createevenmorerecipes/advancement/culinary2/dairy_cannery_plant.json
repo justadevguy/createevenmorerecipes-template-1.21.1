@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:dairy_cannery_plant_controller"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.dairy_cannery_plant.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.dairy_cannery_plant.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "dairy_cannery_plant_controller": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:dairy_cannery_plant_controller"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "dairy_cannery_plant_controller"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/root"
+}

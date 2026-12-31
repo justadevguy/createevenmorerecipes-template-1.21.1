@@ -1,0 +1,33 @@
+{
+  "type": "createevenmorerecipes:retting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:hemp"
+    },
+    {
+      "item": "createevenmorerecipes:hemp"
+    },
+    {
+      "item": "createevenmorerecipes:hemp"
+    },
+    {
+      "item": "createevenmorerecipes:hemp"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:retted_hemp",
+      "count": 4
+    },
+    {
+      "id": "createevenmorerecipes:retting_liquor",
+      "amount": 100
+    }
+  ],
+  "processing_time": 400
+}

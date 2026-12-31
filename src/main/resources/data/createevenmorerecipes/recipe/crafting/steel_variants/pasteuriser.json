@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PMP",
+    "SRS",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/stainless_steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "R": {
+      "item": "createevenmorerecipes:stainless_steel_fluid_tank"
+    },
+    "C": {
+      "item": "createevenmorerecipes:stainless_steel_casing"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:pasteuriser"
+  }
+}

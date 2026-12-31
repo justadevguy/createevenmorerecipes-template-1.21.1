@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:chocolate_moulding",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:jelly_mould"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:grape_juice",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:grape_gumdrop",
+      "count": 2
+    }
+  ]
+}

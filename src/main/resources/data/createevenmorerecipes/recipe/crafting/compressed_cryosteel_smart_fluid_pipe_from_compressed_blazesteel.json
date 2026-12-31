@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:compressed_blazesteel_smart_fluid_pipe"
+    },
+    {
+      "item": "createevenmorerecipes:cryosteel_sheet_block"
+    },
+    {
+      "item": "createevenmorerecipes:cryo_mechanism"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_cryosteel_smart_fluid_pipe"
+  }
+}

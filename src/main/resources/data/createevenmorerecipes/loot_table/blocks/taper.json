@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "createevenmorerecipes:blocks/taper",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "createevenmorerecipes:taper",
+          "properties": {
+            "stage": {
+              "min": "0",
+              "max": "3"
+            }
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "createevenmorerecipes:taper"
+        }
+      ]
+    }
+  ]
+}

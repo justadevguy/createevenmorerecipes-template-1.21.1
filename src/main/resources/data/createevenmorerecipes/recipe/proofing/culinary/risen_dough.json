@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:proofing",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "create:dough"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:risen_dough"
+    }
+  ]
+}

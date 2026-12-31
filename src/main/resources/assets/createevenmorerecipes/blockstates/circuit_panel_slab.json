@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/components/circuit_panel_slab"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/components/circuit_panel"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/components/circuit_panel_slab_top"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:case_hardening",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/gears/carbon_steel"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:carbon_monoxide",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:case_hardened_gear"
+    }
+  ]
+}

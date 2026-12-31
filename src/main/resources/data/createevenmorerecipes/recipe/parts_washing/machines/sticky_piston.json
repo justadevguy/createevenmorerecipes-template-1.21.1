@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:parts_washing",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:sticky_piston"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:piston"
+    },
+    {
+      "id": "minecraft:slime_ball"
+    }
+  ]
+}

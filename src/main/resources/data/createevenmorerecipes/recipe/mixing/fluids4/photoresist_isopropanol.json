@@ -1,0 +1,21 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:epoxy_resin",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:isopropanol",
+      "amount": 600
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:photoresist",
+      "amount": 1000
+    }
+  ]
+}

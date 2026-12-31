@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " L ",
+    "PCP",
+    " D "
+  ],
+  "key": {
+    "L": {
+      "item": "createevenmorerecipes:war_lens"
+    },
+    "P": {
+      "tag": "c:plates/copper"
+    },
+    "C": {
+      "item": "createevenmorerecipes:combustion_mechanism"
+    },
+    "D": {
+      "item": "createevenmorerecipes:war_drill"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:seismic_listener"
+  }
+}

@@ -37,6 +37,10 @@
     {
       "id": "minecraft:sea_pickle",
       "chance": 0.03
+    },
+    {
+      "id": "createevenmorerecipes:clay_idol",
+      "chance": 0.003
     }
   ],
   "processing_time": 28

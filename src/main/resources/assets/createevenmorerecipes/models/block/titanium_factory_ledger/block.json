@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "front": "createevenmorerecipes:block/titanium_factory_ledger/front",
+    "top": "createevenmorerecipes:block/titanium_factory_ledger/top",
+    "side": "createevenmorerecipes:block/titanium_casing",
+    "bottom": "createevenmorerecipes:block/titanium_casing"
+  }
+}

@@ -6,6 +6,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.quartz.ender.EnderLens;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -299,6 +300,10 @@ public class ItemVacuumBlockEntity extends KineticBlockEntity {
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
+        if (tier == VacuumTier.COMPRESSED)
+            CompressionTier.COMPRESSED.addGoggleLine(tooltip);
+        else if (tier == VacuumTier.SUPER)
+            CompressionTier.SUPER.addGoggleLine(tooltip);
         double radius = radiusFor(getSpeed());
         if (radius > 0)
             tooltip.add(line(Component.translatable("createevenmorerecipes.workshop.vacuum.radius",

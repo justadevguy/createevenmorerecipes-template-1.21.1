@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SHS",
+    " L ",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:dreadite_shard"
+    },
+    "H": {
+      "item": "createevenmorerecipes:rift_heart"
+    },
+    "L": {
+      "item": "minecraft:soul_lantern"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:soul_wisp"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:baking",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:brioche_dough"
+    },
+    {
+      "item": "createevenmorerecipes:candied_citrus"
+    },
+    {
+      "item": "createevenmorerecipes:raisins"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:panettone",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "level": 2,
+  "vouchers": 6,
+  "reputation": 8,
+  "standing": true,
+  "items": [
+    {
+      "tag": "minecraft:logs",
+      "count": 128
+    }
+  ]
+}

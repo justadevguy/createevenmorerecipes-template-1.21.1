@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "create:mechanical_mixer"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:cogwheel",
+      "chance": 0.75
+    }
+  ]
+}

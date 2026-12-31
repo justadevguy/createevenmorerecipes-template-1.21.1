@@ -1,0 +1,28 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "item": "createevenmorerecipes:rifle_cartridge_pack"
+      },
+      "count": 4
+    },
+    {
+      "item": {
+        "tag": "c:gems/lapis"
+      }
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/nuggets/dreadite"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "type": "ammo",
+    "group": "ifp_rifle_cartridges",
+    "id": "createevenmorerecipes:dreadtip_308",
+    "count": 60
+  }
+}

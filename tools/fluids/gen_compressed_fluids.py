@@ -3,7 +3,7 @@
 
 Usage (from the repo root, needs Pillow): python3 tools/fluids/gen_compressed_fluids.py
 
-Compressed Fermentation Vat, Dip Tank, Pyrolysis Retort, Chemical Reactor, Electrolyzer, Polymerizer. Each is its base
+Compressed Fermentation Vat, Dip Tank, Pyrolysis Retort, Chemical Reactor, Electrolyzer, Polymerizer, Steam Cracker, Hydrotreater, Prilling Tower. Each is its base
 machine's model with every mod texture recoloured (darker, tinted toward the material's compressed steel-blue, with a
 lighter rivet row on the top and bottom edge). Writes, under src/main/resources/:
   assets/createevenmorerecipes/textures/block/compressed_fluids/<id>/<key>.png
@@ -31,6 +31,9 @@ MACHINES = (
     ("compressed_chemical_reactor", "chemical_reactor", "fluid_expansion/chemical_reactor"),
     ("compressed_electrolyzer", "electrolyzer", "fluid_expansion/electrolyzer"),
     ("compressed_polymerizer", "polymerizer", "steel_b/polymerizer"),
+    ("compressed_steam_cracker", "steam_cracker", "steel_b/steam_cracker"),
+    ("compressed_hydrotreater", "hydrotreater", "steel_b/hydrotreater"),
+    ("compressed_prilling_tower", "prilling_tower", "steel_b/prilling_tower"),
     ("compressed_gas_compressor", "gas_compressor", "fluid_expansion/gas_compressor"),
 )
 # Textures shared with other blocks that should stay as they are (the cast iron underside is plain).

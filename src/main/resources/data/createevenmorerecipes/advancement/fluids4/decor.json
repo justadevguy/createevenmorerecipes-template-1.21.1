@@ -1,0 +1,79 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:ceramic_tile_block"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids4.decor.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids4.decor.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fluids4/glassworks",
+  "criteria": {
+    "ceramic_tile_block": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ceramic_tile_block"
+          }
+        ]
+      }
+    },
+    "checkered_ceramic_tiles": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:checkered_ceramic_tiles"
+          }
+        ]
+      }
+    },
+    "float_glass": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:float_glass"
+          }
+        ]
+      }
+    },
+    "float_glass_pane": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:float_glass_pane"
+          }
+        ]
+      }
+    },
+    "process_pipework": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:process_pipework"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ceramic_tile_block",
+      "checkered_ceramic_tiles",
+      "float_glass",
+      "float_glass_pane",
+      "process_pipework"
+    ]
+  ]
+}

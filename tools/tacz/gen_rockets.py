@@ -283,6 +283,16 @@ LAUNCHERS = [
          expl=(100, 4.5, 30), destroy=True, reload=1.2,
          materials=[(MECH, 1), (item(f"{MOD}:hardened_heavy_receiver"), 1), (g("plates", "hardened_steel"), 4), (g("rods", "tool_steel"), 2)],
          ammo_materials=[(MECH, 1), (CASING, 2), (MOTOR, 2), (item("minecraft:tnt"), 2), (POWDER, 2)], ammo_count=2),
+    # Deep Freeze chat 4 (the freeze burst is Java: RocketBehavior.burst -> deepfreeze/FreezeBurst, radius 6)
+    dict(id="cryo_launcher", name="Cryo Launcher", base="rpg7", palette="cryosteel",
+         desc="Built around a Superconducting Magnet. Fires cryo rockets that freeze everything in the blast. Entity damage only.",
+         ammo="cryo_rocket", ammo_name="Cryo Rocket", ammo_desc="Bursts into a 6 block freeze: slows, freezes and puts out fires. Entity damage only.",
+         rounds=1, rpm=90, damage=10, speed=60, gravity=0.02, friction=0.005, life=4,
+         expl=(30, 3.5, 30), reload=1.2,
+         materials=[(MECH, 1), (item(f"{MOD}:ice_mechanism"), 1), (item(f"{MOD}:superconducting_magnet"), 1),
+                    (g("plates", "cryosteel"), 4), (item(f"{MOD}:cryo_insulation_panel"), 2)],
+         ammo_materials=[(MECH, 1), (item(f"{MOD}:chilled_mechanism"), 1), (CASING, 2), (MOTOR, 2),
+                         (item(f"{MOD}:rime_crystal"), 2), (item("minecraft:blue_ice"), 1)], ammo_count=2),
 ]
 AMMO_TINT = {  # palette name per launcher is reused for the rocket body tint
 }

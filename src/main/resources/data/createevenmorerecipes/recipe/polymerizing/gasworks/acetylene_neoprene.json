@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:polymerizing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:acetylene",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:chlorine",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:synthetic_rubber_blend",
+      "count": 2
+    }
+  ],
+  "processing_time": 240
+}

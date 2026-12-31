@@ -1,0 +1,22 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_copper",
+      "amount": 90
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_zinc",
+      "amount": 90
+    }
+  ],
+  "results": [
+    {
+      "id": "create:brass_sheet",
+      "count": 2
+    }
+  ]
+}

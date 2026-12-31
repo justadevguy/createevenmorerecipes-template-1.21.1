@@ -1,0 +1,90 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:tractor_trolley"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_trains.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_trains.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/rail_tiers",
+  "criteria": {
+    "tractor_trolley": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:tractor_trolley"
+          }
+        ]
+      }
+    },
+    "trolley_coupler": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:trolley_coupler"
+          }
+        ]
+      }
+    },
+    "decoupling_yard": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:decoupling_yard"
+          }
+        ]
+      }
+    },
+    "train_station": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:train_station"
+          }
+        ]
+      }
+    },
+    "train_signal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:train_signal"
+          }
+        ]
+      }
+    },
+    "train_board": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:train_board"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tractor_trolley",
+      "trolley_coupler",
+      "decoupling_yard",
+      "train_station",
+      "train_signal",
+      "train_board"
+    ]
+  ]
+}

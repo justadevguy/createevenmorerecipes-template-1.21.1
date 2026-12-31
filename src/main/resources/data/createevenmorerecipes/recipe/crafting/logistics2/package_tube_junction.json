@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " T ",
+    "TFT",
+    " T "
+  ],
+  "key": {
+    "T": {
+      "item": "createevenmorerecipes:package_tube"
+    },
+    "F": {
+      "item": "create:brass_funnel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:package_tube_junction"
+  }
+}

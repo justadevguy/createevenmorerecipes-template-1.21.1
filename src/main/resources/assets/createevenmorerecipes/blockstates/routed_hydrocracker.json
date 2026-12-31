@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createevenmorerecipes:block/routed_hydrocracker/block"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/routed_hydrocracker/block",
+      "y": 90
+    }
+  }
+}

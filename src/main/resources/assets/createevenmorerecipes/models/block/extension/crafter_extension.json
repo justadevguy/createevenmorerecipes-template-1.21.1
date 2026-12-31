@@ -1,0 +1,9 @@
+{
+  "parent": "createevenmorerecipes:block/extension/block",
+  "textures": {
+    "casing": "create:block/brass_casing",
+    "front": "createevenmorerecipes:block/extension/crafter_extension_front",
+    "opening": "create:block/brass_gearbox",
+    "particle": "create:block/brass_casing"
+  }
+}

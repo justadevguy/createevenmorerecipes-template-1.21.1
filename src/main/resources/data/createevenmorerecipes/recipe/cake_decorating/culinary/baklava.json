@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:cake_decorating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:laminated_dough"
+    },
+    {
+      "item": "createevenmorerecipes:laminated_dough"
+    },
+    {
+      "item": "createevenmorerecipes:honeycomb_crunch"
+    },
+    {
+      "item": "createevenmorerecipes:cinnamon_sugar"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sugar_glaze",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:baklava",
+      "count": 3
+    }
+  ]
+}

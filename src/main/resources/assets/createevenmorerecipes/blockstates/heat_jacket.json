@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "blaze=none,lagged=false": {
+      "model": "createevenmorerecipes:block/fluid_industry/heat_jacket"
+    },
+    "blaze=none,lagged=true": {
+      "model": "createevenmorerecipes:block/fluid_industry/heat_jacket_lagged"
+    },
+    "blaze=smouldering,lagged=false": {
+      "model": "createevenmorerecipes:block/fluid_industry/heat_jacket"
+    },
+    "blaze=smouldering,lagged=true": {
+      "model": "createevenmorerecipes:block/fluid_industry/heat_jacket_lagged"
+    },
+    "blaze=fading,lagged=false": {
+      "model": "createevenmorerecipes:block/fluid_industry/heat_jacket_hot"
+    },
+    "blaze=fading,lagged=true": {
+      "model": "createevenmorerecipes:block/fluid_industry/heat_jacket_hot_lagged"
+    },
+    "blaze=kindled,lagged=false": {
+      "model": "createevenmorerecipes:block/fluid_industry/heat_jacket_hot"
+    },
+    "blaze=kindled,lagged=true": {
+      "model": "createevenmorerecipes:block/fluid_industry/heat_jacket_hot_lagged"
+    },
+    "blaze=seething,lagged=false": {
+      "model": "createevenmorerecipes:block/fluid_industry/heat_jacket_hot"
+    },
+    "blaze=seething,lagged=true": {
+      "model": "createevenmorerecipes:block/fluid_industry/heat_jacket_hot_lagged"
+    }
+  }
+}

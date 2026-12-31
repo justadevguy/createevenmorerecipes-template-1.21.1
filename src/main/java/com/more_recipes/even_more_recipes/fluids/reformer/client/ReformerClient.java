@@ -21,6 +21,7 @@ public final class ReformerClient {
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(Reformers.BE.get(), TopShaftRenderer::new);
         event.registerBlockEntityRenderer(Reformers.COMPRESSED_BE.get(), TopShaftRenderer::new);
+        event.registerBlockEntityRenderer(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.CATALYTIC_REFORMER.type().get(), TopShaftRenderer::new);
     }
 
     private static void clientSetup(FMLClientSetupEvent event) {
@@ -28,6 +29,8 @@ public final class ReformerClient {
             SimpleBlockEntityVisualizer.builder(Reformers.BE.get())
                 .factory(TopShaftRenderer.visual()).skipVanillaRender(be -> true).apply();
             SimpleBlockEntityVisualizer.builder(Reformers.COMPRESSED_BE.get())
+                .factory(TopShaftRenderer.visual()).skipVanillaRender(be -> true).apply();
+            SimpleBlockEntityVisualizer.builder(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.CATALYTIC_REFORMER.type().get())
                 .factory(TopShaftRenderer.visual()).skipVanillaRender(be -> true).apply();
         });
     }

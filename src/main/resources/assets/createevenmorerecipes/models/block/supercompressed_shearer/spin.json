@@ -1,0 +1,6 @@
+{
+  "parent": "createevenmorerecipes:block/shearer/spin",
+  "textures": {
+    "particle": "createevenmorerecipes:block/supercompressed/titanium/compressed_shearer_vessel"
+  }
+}

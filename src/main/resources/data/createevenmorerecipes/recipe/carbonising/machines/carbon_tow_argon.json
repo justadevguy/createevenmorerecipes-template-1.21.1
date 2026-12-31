@@ -1,0 +1,34 @@
+{
+  "type": "createevenmorerecipes:carbonising",
+  "heat_requirement": "superheated",
+  "processing_time": 240,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:precursor_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:precursor_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:precursor_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:precursor_fibre"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:argon",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:carbon_tow",
+      "count": 3
+    },
+    {
+      "id": "createevenmorerecipes:carbon_black",
+      "chance": 0.1
+    }
+  ]
+}

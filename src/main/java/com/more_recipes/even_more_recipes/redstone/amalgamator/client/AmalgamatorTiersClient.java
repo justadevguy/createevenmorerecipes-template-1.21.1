@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.redstone.amalgamator.client;
 
+import com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines;
 import com.more_recipes.even_more_recipes.redstone.amalgamator.AmalgamatorTiers;
 import com.more_recipes.even_more_recipes.workshop.client.SpinningPartRenderer;
 
@@ -12,6 +13,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 public final class AmalgamatorTiersClient {
 
     public static final PartialModel COMPRESSED_STIRRER = SpinningPartRenderer.partial("compressed_amalgamator/stirrer");
+    public static final PartialModel SUPER_STIRRER = SpinningPartRenderer.partial("supercompressed_amalgamator/stirrer");
     public static final PartialModel PARALLEL_STIRRER = SpinningPartRenderer.partial("parallel_amalgamator/stirrer");
     public static final PartialModel ROUTED_STIRRER = SpinningPartRenderer.partial("routed_amalgamator/stirrer");
 
@@ -25,6 +27,7 @@ public final class AmalgamatorTiersClient {
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         SpinningPartRenderer.register(event, AmalgamatorTiers.COMPRESSED_AMALGAMATOR.type().get(), COMPRESSED_STIRRER);
+        SpinningPartRenderer.register(event, SupercompressedMachines.AMALGAMATOR.type().get(), SUPER_STIRRER);
         SpinningPartRenderer.register(event, AmalgamatorTiers.PARALLEL_AMALGAMATOR.type().get(), PARALLEL_STIRRER);
         SpinningPartRenderer.register(event, AmalgamatorTiers.PARALLEL_LANE.type().get(), PARALLEL_STIRRER);
         SpinningPartRenderer.register(event, AmalgamatorTiers.ROUTED_AMALGAMATOR.type().get(), ROUTED_STIRRER);
@@ -33,6 +36,7 @@ public final class AmalgamatorTiersClient {
 
     private static void registerVisuals(FMLClientSetupEvent event) {
         SpinningPartRenderer.visual(AmalgamatorTiers.COMPRESSED_AMALGAMATOR.type().get(), COMPRESSED_STIRRER);
+        SpinningPartRenderer.visual(SupercompressedMachines.AMALGAMATOR.type().get(), SUPER_STIRRER);
         SpinningPartRenderer.visual(AmalgamatorTiers.PARALLEL_AMALGAMATOR.type().get(), PARALLEL_STIRRER);
         SpinningPartRenderer.visual(AmalgamatorTiers.PARALLEL_LANE.type().get(), PARALLEL_STIRRER);
         SpinningPartRenderer.visual(AmalgamatorTiers.ROUTED_AMALGAMATOR.type().get(), ROUTED_STIRRER);

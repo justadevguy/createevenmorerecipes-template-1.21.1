@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:reacting",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:ethylene",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:ozone",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:formaldehyde",
+      "amount": 500
+    }
+  ]
+}

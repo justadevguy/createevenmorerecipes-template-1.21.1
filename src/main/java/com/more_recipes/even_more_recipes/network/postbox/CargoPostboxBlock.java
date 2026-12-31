@@ -11,7 +11,11 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 public class CargoPostboxBlock extends PostboxBlock {
 
     public CargoPostboxBlock(Properties properties) {
-        super(properties, DyeColor.CYAN);
+        this(properties, DyeColor.CYAN);
+    }
+
+    protected CargoPostboxBlock(Properties properties, DyeColor colour) {
+        super(properties, colour);
     }
 
     @Override

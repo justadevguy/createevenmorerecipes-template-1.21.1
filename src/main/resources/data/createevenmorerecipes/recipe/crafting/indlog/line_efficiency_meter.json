@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:brass_casing"
+    },
+    {
+      "item": "create:display_link"
+    },
+    {
+      "item": "minecraft:comparator"
+    },
+    {
+      "item": "createevenmorerecipes:network_mechanism"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:line_efficiency_meter"
+  }
+}

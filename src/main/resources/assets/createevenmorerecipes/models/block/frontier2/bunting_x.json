@@ -1,0 +1,42 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "flags": "createevenmorerecipes:block/frontier2/bunting",
+    "particle": "createevenmorerecipes:block/frontier2/bunting"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        8,
+        7.5
+      ],
+      "to": [
+        16,
+        16,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            0,
+            8
+          ],
+          "texture": "#flags"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            8
+          ],
+          "texture": "#flags"
+        }
+      }
+    }
+  ]
+}

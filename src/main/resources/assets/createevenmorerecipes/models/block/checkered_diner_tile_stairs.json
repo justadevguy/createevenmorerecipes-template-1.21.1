@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/culinary/checkered_diner_tile",
+    "side": "createevenmorerecipes:block/culinary/checkered_diner_tile",
+    "top": "createevenmorerecipes:block/culinary/checkered_diner_tile"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:pigeon_droppings"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.droppings.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.droppings.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "pigeon_droppings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pigeon_droppings"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pigeon_droppings"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/dovecote"
+}

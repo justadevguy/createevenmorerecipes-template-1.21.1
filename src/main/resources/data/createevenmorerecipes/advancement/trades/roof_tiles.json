@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:clay_roof_tiles"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.roof_tiles.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.roof_tiles.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "clay_roof_tiles": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:clay_roof_tiles"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "clay_roof_tiles"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/brick_press"
+}

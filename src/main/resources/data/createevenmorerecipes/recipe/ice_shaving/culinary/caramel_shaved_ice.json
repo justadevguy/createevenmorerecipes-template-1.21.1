@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:ice_shaving",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "minecraft:ice"
+    },
+    {
+      "item": "createevenmorerecipes:caramel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:caramel_shaved_ice",
+      "count": 2
+    }
+  ]
+}

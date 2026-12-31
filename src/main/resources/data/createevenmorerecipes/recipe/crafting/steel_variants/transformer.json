@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WWW",
+    "PLP",
+    "PPP"
+  ],
+  "key": {
+    "W": {
+      "item": "createevenmorerecipes:copper_wire"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/electrical_steel"
+    },
+    "L": {
+      "item": "createevenmorerecipes:electrical_lamination"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:transformer"
+  }
+}

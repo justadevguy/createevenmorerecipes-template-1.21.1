@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "createevenmorerecipes:block/multiblocks/deep_freeze_casing",
+    "front": "createevenmorerecipes:block/multiblocks/deep_freeze_hall_controller_formed",
+    "side": "createevenmorerecipes:block/multiblocks/deep_freeze_casing"
+  }
+}

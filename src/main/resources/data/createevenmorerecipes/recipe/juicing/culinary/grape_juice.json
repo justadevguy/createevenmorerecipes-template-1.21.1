@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:juicing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:grapes"
+    },
+    {
+      "item": "createevenmorerecipes:grapes"
+    },
+    {
+      "item": "createevenmorerecipes:grapes"
+    },
+    {
+      "item": "createevenmorerecipes:grapes"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:grape_juice",
+      "amount": 400
+    }
+  ],
+  "processing_time": 100
+}
