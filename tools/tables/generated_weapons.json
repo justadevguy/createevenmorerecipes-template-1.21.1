@@ -331,6 +331,24 @@
    "createevenmorerecipes.info.item.militia_flail"
   ]
  },
+ "usurper_sword": {
+  "hash": "93c5554c61ad",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/usurper_sword.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/usurper_sword.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:usurper_sword"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.usurper_sword",
+   "item.createevenmorerecipes.usurper_sword.tooltip.summary",
+   "createevenmorerecipes.info.item.usurper_sword"
+  ]
+ },
  "gloam_glaive": {
   "hash": "d2758410d10e",
   "files": [

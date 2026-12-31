@@ -180,6 +180,29 @@
    "createevenmorerecipes.info.item.counter_siege_post"
   ]
  },
+ "usurpers_banner": {
+  "hash": "77ad64a29b6c",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/usurpers_banner.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/usurpers_banner.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/usurpers_banner.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/usurpers_banner.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/event/usurpers_banner.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:usurpers_banner"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.usurpers_banner",
+   "createevenmorerecipes.event.usurpers_banner.start.say0",
+   "createevenmorerecipes.event.usurpers_banner.win.say0",
+   "block.createevenmorerecipes.usurpers_banner.tooltip.summary",
+   "createevenmorerecipes.info.item.usurpers_banner"
+  ]
+ },
  "bastion_siege": {
   "hash": "5c376fc8ce68",
   "files": [

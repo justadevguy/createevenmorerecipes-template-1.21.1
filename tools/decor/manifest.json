@@ -4351,5 +4351,36 @@
       "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hamlet_barricade.json",
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/hamlet_barricade.json"
     ]
+  },
+  "war_wagon_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/war_wagon_trophy.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/war_wagon_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/war_wagon_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/war_wagon_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/war_wagon_trophy.json"
+    ]
+  },
+  "usurper_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/usurper_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/usurper_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/usurper_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/usurper_trophy.json"
+    ]
+  },
+  "peace_banner": {
+    "shape": "boxes",
+    "tool": "axe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/peace_banner.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/peace_banner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/peace_banner.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/peace_banner.json"
+    ]
   }
 }

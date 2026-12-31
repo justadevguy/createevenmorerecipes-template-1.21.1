@@ -114,3 +114,17 @@ The engines in a real siege (path to the centre, catapult reaching it), the Warl
 The hamlet fight and caravan with a real player, ward toughness, the escort over rough ground, water and cliffs.
 The captains' fights, the pit's difficulty, the gate and snare looks and whether players can get past them.
 The militia guards, swivel gun, brazier golems and counter-siege waves in a real fight; the four decor blocks' looks.
+
+## The Usurper (Village Siege II chat 4)
+| id | table | what |
+|---|---|---|
+| `war_wagon` | enemies (`body`) | Boss body; left wheels stop the lunge, right wheels the slam, the hatch the crew |
+| `fortified_pass` | structures (`PREFABS`, piece `pass`) | Road between rock walls with a barred gap; drum fights the wagon |
+| `usurper` | enemies (`body`) | Three phases: blade, then calls the warband and charges, then fire and rings. Standard and blade break off |
+| `usurpers_keep` | structures (`PREFABS`, piece `keep`) | Walled court with four towers and a dais; the finale block in the middle |
+| `usurpers_banner` | events (`key` `usurpers_writ`) | Three waves, then the Usurper; champions on wave 2 and 4, pacts with `toll_coin` / `pit_token` |
+| `usurper_sword`, `usurper_brake` | weapons, gun_mods | Blade from the boss; muzzle made of `usurpers_sigil` |
+| `war_wagon_trophy`, `usurper_trophy`, `peace_banner` | decor | Trophies; the banner comes from the finale or a cartographer |
+| `village_siege/wagon`, `usurper`, `peace`, `blade` | advancements | `peace` is awarded by the finale's win |
+
+Nothing here has been played by hand: balance of the two bosses is untested.

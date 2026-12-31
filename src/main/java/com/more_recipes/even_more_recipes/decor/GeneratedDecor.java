@@ -804,6 +804,20 @@ public final class GeneratedDecor {
             new double[] {12, 0, 7, 15, 14, 10},
             new double[] {0, 3, 5, 16, 6, 7},
             new double[] {0, 9, 5, 16, 12, 7});
+        shaped("war_wagon_trophy", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {2, 0, 2, 14, 3, 14},
+            new double[] {5, 3, 6, 11, 8, 10},
+            new double[] {4, 8, 5.5, 12, 13, 10.5},
+            new double[] {6, 13, 6, 10, 16, 10});
+        shaped("usurper_trophy", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {2, 0, 2, 14, 3, 14},
+            new double[] {5, 3, 6, 11, 8, 10},
+            new double[] {4, 8, 5.5, 12, 13, 10.5},
+            new double[] {6, 13, 6, 10, 16, 10});
+        shaped("peace_banner", BoxDecorBlock.Facing::new, Blocks.OAK_PLANKS, 0, false,
+            new double[] {7, 0, 13, 9, 16, 15},
+            new double[] {1, 13, 13, 15, 15, 15},
+            new double[] {2, 2, 12, 14, 13, 13});
     }
 
     private GeneratedDecor() {}
