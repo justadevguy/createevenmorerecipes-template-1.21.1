@@ -62,6 +62,8 @@ public final class GeneratedTreasure {
         find("salvaged_rotor", Rarity.COMMON, 64);
         find("salvaged_wingcloth", Rarity.COMMON, 64);
         find("salvaged_altimeter", Rarity.UNCOMMON, 64);
+        find("usurpers_sigil", Rarity.EPIC, 64);
+        TradeKit.buys("minecraft:weaponsmith", 3, "createevenmorerecipes:usurpers_sigil", 1, 20);
         TradeKit.sells("minecraft:toolsmith", 1, "create:shaft", 8, 1);
         TradeKit.sells("wanderer", 1, "create:shaft", 6, 1);
         TradeKit.sells("minecraft:toolsmith", 2, "create:cogwheel", 6, 1);
@@ -77,6 +79,8 @@ public final class GeneratedTreasure {
         TradeKit.sells("minecraft:toolsmith", 4, "create:brass_hand", 1, 6);
         TradeKit.sells("minecraft:cleric", 4, "createevenmorerecipes:rally_flask", 1, 8);
         TradeKit.sells("minecraft:leatherworker", 3, "createevenmorerecipes:field_dressing", 2, 6);
+        TradeKit.sells("minecraft:cartographer", 4, "createevenmorerecipes:peace_banner", 1, 16);
+        TradeKit.sells("minecraft:mason", 2, "createevenmorerecipes:hamlet_bunting", 4, 3);
         TradeKit.sells("minecraft:cartographer", 3, "createevenmorerecipes:gatehouse_chart", 1, 8);
         TradeKit.sells("wanderer", 2, "createevenmorerecipes:gatehouse_chart", 1, 10);
         TradeKit.sells("minecraft:cartographer", 2, "createevenmorerecipes:incursion_chart", 1, 6);

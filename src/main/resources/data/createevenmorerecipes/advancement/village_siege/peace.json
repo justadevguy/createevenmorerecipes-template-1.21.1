@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:peace_banner"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.village_siege.peace.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.village_siege.peace.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:village_siege/usurper",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 200
+  }
+}

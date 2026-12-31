@@ -65,7 +65,14 @@ final class GeneratedEvents {
             "createevenmorerecipes:event/counter_siege_post", List.of(),
             List.of(), List.of(),
             List.of(), List.of(), EventSpec.Wards.NONE),
-            true, new double[] {2, 0, 3, 14, 14, 13}));
+            true, new double[] {2, 0, 3, 14, 14, 13}),
+        new Entry(new EventSpec("usurpers_banner", BossEvent.BossBarColor.RED, 40, 7, 11, 108000L, 60, "createevenmorerecipes:usurpers_writ", false,
+            List.of(List.of(new EventSpec.Squad("minecraft:pillager", 4), new EventSpec.Squad("createevenmorerecipes:warband_skirmisher", 2)), List.of(new EventSpec.Squad("createevenmorerecipes:warband_shield_bearer", 2), new EventSpec.Squad("createevenmorerecipes:warband_hound", 3), new EventSpec.Squad("createevenmorerecipes:warband_torchbearer", 1)), List.of(new EventSpec.Squad("createevenmorerecipes:warband_sergeant", 2), new EventSpec.Squad("minecraft:vindicator", 3), new EventSpec.Squad("createevenmorerecipes:warband_brute", 1)), List.of(new EventSpec.Squad("createevenmorerecipes:usurper", 1))), 0.4D, 0, 0, false,
+            List.of("minecraft:resistance", "minecraft:speed", "minecraft:strength"), 2, new EventSpec.Champion(2, 2.5D, 1.3D), 0, "",
+            "createevenmorerecipes:event/usurpers_banner", List.of(new EventSpec.Pact("createevenmorerecipes:toll_coin", 1, 0.5D, 0.0D, List.of(Act.a("effect", "minecraft:slowness", 4, 0))), new EventSpec.Pact("createevenmorerecipes:pit_token", 1, 0.0D, 0.3D, List.of(Act.a("damage", 3.0D, "magic")))),
+            List.of(Act.a("say", "createevenmorerecipes.event.usurpers_banner.start.say0"), Act.a("sound", "minecraft:item.goat_horn.sound.2", 3.0D, 0.7D)), List.of(),
+            List.of(Act.a("say", "createevenmorerecipes.event.usurpers_banner.win.say0"), Act.a("sound", "minecraft:block.bell.use", 3.0D, 1.0D), Act.a("advancement", "village_siege/peace")), List.of(), EventSpec.Wards.NONE),
+            false, new double[] {3, 0, 5, 13, 16, 11}));
 
     private GeneratedEvents() {
     }

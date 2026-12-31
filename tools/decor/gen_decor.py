@@ -372,6 +372,12 @@ BLOCKS = [
     ("hamlet_barricade", "boxes", "minecraft:oak_planks", "minecraft:block/spruce_log|minecraft:block/spruce_planks", "Hamlet Barricade",
      {"tool": "axe", "like": "OAK_PLANKS", "turns": "facing", "boxes": [((1, 0, 7), (4, 14, 10), 0), ((12, 0, 7), (15, 14, 10), 0),
       ((0, 3, 5), (16, 6, 7), 1), ((0, 9, 5), (16, 12, 7), 1)]}),
+    # Village Siege II chat 4: trophies and the peace banner (found, never crafted)
+    ("war_wagon_trophy", "statue", None, "minecraft:block/iron_block@#74788a|minecraft:block/spruce_planks", "War Wagon Trophy", {"found": True}),
+    ("usurper_trophy", "statue", None, "minecraft:block/gold_block|minecraft:block/crying_obsidian", "Usurper's Trophy", {"found": True}),
+    ("peace_banner", "boxes", None, "minecraft:block/white_wool|minecraft:block/spruce_log", "Banner of Peace",
+     {"found": True, "turns": "facing", "like": "OAK_PLANKS", "tool": "axe",
+      "boxes": [((7, 0, 13), (9, 16, 15), 1), ((1, 13, 13), (15, 15, 15), 1), ((2, 2, 12), (14, 13, 13), 0)]}),
 ]
 
 SHAPES = {"cube": "Block::new", "pillar": "RotatedPillarBlock::new", "stairs": None, "slab": "SlabBlock::new",
