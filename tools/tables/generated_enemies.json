@@ -1714,5 +1714,50 @@
    "createevenmorerecipes.info.item.warband_beastmaster_spawn_egg",
    "createevenmorerecipes.phase.warband_beastmaster.0"
   ]
+ },
+ "war_wagon": {
+  "hash": "0a9cc0377796",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/war_wagon.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/war_wagon.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/war_wagon_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:war_wagon"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.war_wagon",
+   "item.createevenmorerecipes.war_wagon_spawn_egg",
+   "createevenmorerecipes.info.item.war_wagon_spawn_egg",
+   "createevenmorerecipes.body.war_wagon.0",
+   "createevenmorerecipes.body.war_wagon.1",
+   "createevenmorerecipes.body.war_wagon.2"
+  ]
+ },
+ "usurper": {
+  "hash": "55f883205580",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/usurper.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/usurper.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/usurper_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:usurper"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.usurper",
+   "item.createevenmorerecipes.usurper_spawn_egg",
+   "createevenmorerecipes.info.item.usurper_spawn_egg",
+   "createevenmorerecipes.phase.usurper.0",
+   "createevenmorerecipes.phase.usurper.1",
+   "createevenmorerecipes.body.usurper.0",
+   "createevenmorerecipes.body.usurper.1"
+  ]
  }
 }

@@ -8,6 +8,8 @@ loadouts, chest / vault / arena loot, worldgen and the advancement are all writt
              "tower"  three floors with a ladder, vault at the top (15 x 15)
              "tunnel" a buried gallery with two side chambers and an end hall (45 x 21, underground)
              "hamlet" three cottages, a well and a banner round a square for an "event" (29 x 29)
+             "pass"   a road between rock walls, towers at a barred gap (25 x 33, open air)
+             "keep"   a walled court with four towers and a throne dais (33 x 33, open air)
              "arena"  a walled round floor with pillars (27 x 27)
              "hall"   a room added to the vanilla trial chambers (17 x 17)
              "gatehouse"  two towers and an arch around the event block (21 x 17, open air)
@@ -33,9 +35,9 @@ from rooms import theme_of
 SURFACE = ["#minecraft:is_forest", "#minecraft:is_taiga", "#minecraft:is_savanna", "#minecraft:is_hill", "minecraft:plains",
            "minecraft:meadow", "minecraft:snowy_plains", "#minecraft:is_badlands", "minecraft:desert"]
 M = "createevenmorerecipes:"
-ICONS = {"hamlet": "hay_block", "camp": "campfire", "gatehouse": "crying_obsidian", "crater": "amethyst_block", "tower": "stone_bricks",
+ICONS = {"pass": "cobblestone_wall", "keep": "red_banner", "hamlet": "hay_block", "camp": "campfire", "gatehouse": "crying_obsidian", "crater": "amethyst_block", "tower": "stone_bricks",
          "tunnel": "lantern", "arena": "iron_sword"}
-SIZES = {"hamlet": (29, 14, 29), "camp": (29, 14, 29), "gatehouse": (21, 14, 17), "crater": (21, 10, 21), "tower": (15, 26, 15),
+SIZES = {"pass": (25, 14, 33), "keep": (33, 16, 33), "hamlet": (29, 14, 29), "camp": (29, 14, 29), "gatehouse": (21, 14, 17), "crater": (21, 10, 21), "tower": (15, 26, 15),
          "tunnel": (45, 10, 21), "arena": (27, 10, 27), "hall": (17, 8, 17)}
 KEYS = {"id", "name", "piece", "mobs", "elites", "loot", "prize", "boss", "event", "theme", "total", "at_once", "about", "icon",
         "biomes", "spacing", "separation", "weight", "heights", "own_map", "group", "tree", "traps"}
@@ -198,12 +200,62 @@ def _scorch(b, cx, cz, radius):
                 b.column(x, z, 2, 9, "air")
 
 
+def pass_road(b, p, t):
+    """A road between two rock walls, barred by a palisade with towers at the gap; the event or boss stands in the open."""
+    n = p["id"]
+    b.yard(0, 0, 25, 33, air=12, ground="coarse_dirt|gravel")
+    b.fill((10, 1, 0), (14, 1, 32), "dirt_path")
+    for x in range(4):
+        for z in range(33):
+            for side in (x, 24 - x):
+                b.column(side, z, 2, 9 - 2 * x + zlib.crc32(b"%d,%d" % (side, z)) % 3, "stone|cobblestone|andesite")
+    b.wall_run((4, 24), (8, 24), 4, t)
+    b.wall_run((16, 24), (20, 24), 4, t)
+    for x in (4, 16):
+        b.tower(x, 18, 5, 7, t)
+        b.chest(x + 2, 2, 20, "south", n)
+    b.vault(6, 2, 19, "south", n)
+    b.spawner(7, 2, 8, n)
+    b.spawner(17, 2, 8, n)
+    heart(b, p, 12, 2, 12)
+
+
+def keep(b, p, t):
+    """A walled court with four corner towers, a gate to the south and a dais with a throne to the north."""
+    n = p["id"]
+    b.yard(0, 0, 33, 33, air=14, ground="coarse_dirt|gravel")
+    b.fill((1, 1, 1), (31, 1, 31), t["floor"])
+    for a, z in (((1, 1), (31, 1)), ((1, 1), (1, 31)), ((31, 1), (31, 31)), ((1, 31), (13, 31)), ((19, 31), (31, 31))):
+        b.wall_run(a, z, 6, t)
+    for x, z in ((1, 1), (25, 1), (1, 25), (25, 25)):
+        b.tower(x, z, 7, 9, t)
+        if z > 16:  # a tower's door is on its south face: turn it into the court
+            for y in range(2, 5):
+                b.put(x + 3, y, z + 6, t["wall"])
+                b.put(x + 3, y, z, "air")
+        b.chest(x + 3, 2, z + 3, "south", n)
+    b.fill((11, 2, 2), (21, 2, 6), t["wall"])
+    for x in (12, 20):
+        b.column(x, 4, 3, 7, t["pillar"])
+        b.put(x, 8, 4, "lantern[hanging=false]")
+    b.put(16, 3, 3, "gold_block")
+    b.put(15, 3, 3, "red_banner[rotation=0]")
+    b.put(17, 3, 3, "red_banner[rotation=0]")
+    b.vault(16, 3, 5, "south", n)
+    for x, z in ((8, 10), (24, 10), (8, 22), (24, 22)):
+        b.column(x, z, 2, 4, t["pillar"])
+        b.put(x, 5, z, "lantern[hanging=false]")
+    b.spawner(5, 2, 16, n)
+    b.spawner(27, 2, 16, n)
+    heart(b, p, 16, 2, 17)
+
+
 # where "traps" go, per piece (block on the floor)
 TRAP_SPOTS = {"camp": ((9, 9), (19, 9), (9, 19), (19, 19), (14, 25), (14, 11)), "tower": ((5, 8), (9, 6), (7, 10)),
               "gatehouse": ((9, 4), (11, 5), (10, 2)), "crater": ((8, 6), (13, 13), (7, 13)), "arena": ((10, 10), (16, 16))}
 
 
-PIECES = {"hamlet": hamlet, "gatehouse": gatehouse, "crater": crater, "camp": camp, "tower": tower, "tunnel": tunnel, "arena": arena,
+PIECES = {"pass": pass_road, "keep": keep, "hamlet": hamlet, "gatehouse": gatehouse, "crater": crater, "camp": camp, "tower": tower, "tunnel": tunnel, "arena": arena,
           "hall": hall}
 
 

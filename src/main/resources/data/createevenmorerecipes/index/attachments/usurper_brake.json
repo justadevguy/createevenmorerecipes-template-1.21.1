@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.usurper_brake.name",
+  "display": "createevenmorerecipes:usurper_brake_display",
+  "data": "createevenmorerecipes:usurper_brake_data",
+  "tooltip": "createevenmorerecipes.attachment.usurper_brake.desc",
+  "type": "muzzle",
+  "sort": 260
+}

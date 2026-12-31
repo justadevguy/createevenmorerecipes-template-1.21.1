@@ -46,7 +46,10 @@ final class GeneratedWeapons {
             List.of(WeaponSpec.h("fire", 5))),
         new WeaponSpec("militia", "#createevenmorerecipes:gated/plates/steel", 1100, 5.0F, 2.5F, 12, "diamond", false,
             List.of("halberd:cleaver", "flail"),
-            List.of(WeaponSpec.h("knockback", 0.8))));
+            List.of(WeaponSpec.h("knockback", 0.8))),
+        new WeaponSpec("usurper", "createevenmorerecipes:usurpers_sigil", 1800, 8.0F, 4.5F, 18, "diamond", true,
+            List.of("sword"),
+            List.of(WeaponSpec.h("effect", "minecraft:weakness", 4, 0))));
 
     private GeneratedWeapons() {
     }

@@ -111,6 +111,10 @@ TREASURE = [
    "found": [("mob", "phantom", 0.5, 2), ("mob", "ghast", 0.5)], "info": "Tough cloth from a flyer's wing. Work it on a War Salvage Bench."},
   {"id": "salvaged_altimeter", "rarity": "uncommon", "look": ("coin", (196, 164, 80), (60, 70, 90)),
    "found": [("mob", "phantom", 0.15), ("mob", "ghast", 0.3), ("mob", "vex", 0.2)], "info": "A cracked height gauge from a flyer. Work it on a War Salvage Bench."},
+    # Village Siege II chat 4: what the Usurper leaves
+    {"id": "usurpers_sigil", "name": "Usurper's Sigil", "rarity": "epic", "look": ("coin", (220, 180, 62), (132, 28, 36)),
+     "found": [("mob", "createevenmorerecipes:usurper", 1.0)], "trades": [("weaponsmith", 3, "buys", 1, 20)],
+     "info": "The mark of a stolen crown. A Gun Smith Table makes a muzzle of it; a weaponsmith pays dearly."},
 ]
 
 SPARES = [
@@ -149,4 +153,8 @@ SPARES = [
      "trades": [("cleric", 4, "sells", 1, 8)]},
     {"item": "createevenmorerecipes:field_dressing", "info": "Freed villagers sell dressings.", "found": [],
      "trades": [("leatherworker", 3, "sells", 2, 6)]},
+    {"item": "createevenmorerecipes:peace_banner", "info": "The peace banner flies where a land is free: beat the Usurper, or buy one.", "found": [],
+     "trades": [("cartographer", 4, "sells", 1, 16)]},
+    {"item": "createevenmorerecipes:hamlet_bunting", "info": "Freed villagers sell bunting for the feast.", "found": [],
+     "trades": [("mason", 2, "sells", 4, 3)]},
 ]

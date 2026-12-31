@@ -941,6 +941,22 @@
    "createevenmorerecipes.attachment.warlord_compensator.desc"
   ]
  },
+ "usurper_brake": {
+  "hash": "dac33156c2b2",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/usurper_brake.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/usurper_brake_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/usurper_brake_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/usurper_brake.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/uv/usurper_brake.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/usurper_brake.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.usurper_brake.name",
+   "createevenmorerecipes.attachment.usurper_brake.desc"
+  ]
+ },
  "pages": {
   "hash": "5018ac9aaa62",
   "files": [],

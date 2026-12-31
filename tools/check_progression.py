@@ -71,6 +71,7 @@ OWN_NATURAL_SOURCES = {
     MOD + ":tide_key_shard", MOD + ":harbourmaster_core", MOD + ":brine_pearl",  # Drowned Vaults: loot only
     MOD + ":rimewarden_core",  # Frozen Vaults: dropped by the Rimewarden
     MOD + ":toll_seal", MOD + ":beast_seal", MOD + ":pit_seal",  # Village Siege II: two captains drop one, the pit event gives one
+    MOD + ":usurpers_sigil",  # Village Siege II: dropped by the Usurper
     MOD + ":hoarfrost_heart",  # Frozen Vaults: dropped by the Hoarfrost Engine
     MOD + ":leviathan_heart",  # Drowned Vaults: dropped by the Clockwork Leviathan
     # Dread trials: loot only, from Dread vaults and the Dread Guardian (tools/dread/gen_dread.py)
