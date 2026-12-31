@@ -170,6 +170,7 @@ public final class GeneratedItems {
         add("beast_seal", new Item.Properties().stacksTo(16));
         add("pit_seal", new Item.Properties().stacksTo(16));
         add("usurpers_writ", new Item.Properties().stacksTo(16));
+        add("swivel_shot", new Item.Properties());
     }
 
     private GeneratedItems() {}

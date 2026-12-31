@@ -742,6 +742,32 @@ public final class GeneratedDecor {
             new double[] {3, 0, 3, 13, 2, 13},
             new double[] {3, 10, 3, 13, 12, 13},
             new double[] {4, 12, 4, 12, 15, 12});
+        shaped("hamlet_bunting", BoxDecorBlock.Facing::new, Blocks.WHITE_WOOL, 0, false,
+            new double[] {0, 14, 7, 16, 15, 9},
+            new double[] {1, 10, 7.5, 5, 14, 8.5},
+            new double[] {2, 8, 7.5, 4, 10, 8.5},
+            new double[] {6, 10, 7.5, 10, 14, 8.5},
+            new double[] {7, 8, 7.5, 9, 10, 8.5},
+            new double[] {11, 10, 7.5, 15, 14, 8.5},
+            new double[] {12, 8, 7.5, 14, 10, 8.5});
+        shaped("leaning_wheel", BoxDecorBlock.Facing::new, Blocks.OAK_PLANKS, 0, false,
+            new double[] {2, 0, 12, 14, 2, 15},
+            new double[] {2, 12, 12, 14, 14, 15},
+            new double[] {0, 2, 12, 2, 12, 15},
+            new double[] {14, 2, 12, 16, 12, 15},
+            new double[] {7, 2, 13, 9, 12, 14},
+            new double[] {2, 6, 13, 14, 8, 14},
+            new double[] {6, 5, 11, 10, 9, 15});
+        shaped("watch_lamp", BoxDecorBlock::new, Blocks.ANDESITE, 15, false,
+            new double[] {5, 1, 5, 11, 9, 11},
+            new double[] {4, 9, 4, 12, 11, 12},
+            new double[] {4, 0, 4, 12, 1, 12},
+            new double[] {7, 11, 7, 9, 16, 9});
+        shaped("hamlet_barricade", BoxDecorBlock.Facing::new, Blocks.OAK_PLANKS, 0, false,
+            new double[] {1, 0, 7, 4, 14, 10},
+            new double[] {12, 0, 7, 15, 14, 10},
+            new double[] {0, 3, 5, 16, 6, 7},
+            new double[] {0, 9, 5, 16, 12, 7});
     }
 
     private GeneratedDecor() {}

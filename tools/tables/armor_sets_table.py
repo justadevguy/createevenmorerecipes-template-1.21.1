@@ -95,4 +95,9 @@ ARMOR_SETS = [
      "knockback": 0.1, "repair": "borer_scale", "craft": {"P": "#createevenmorerecipes:gated/plates/steel", "C": "deepguard_core"},
      "resists": [("#minecraft:is_explosion", 0.7), ("#minecraft:is_fire", 0.3)], "blocks": ["minecraft:poison", "minecraft:nausea", "minecraft:wither"],
      "info": "Plate made for the deep: it takes the blast out of a charge and keeps the gas out."},
+    # Village Siege II chat 3
+    {"id": "liberator", "points": (2, 6, 5, 2), "durability": 28, "look": ("14301C", "2E6A3C", "68A860", "F0C85A"), "tough": 1.0,
+     "repair": "create:brass_sheet", "craft": {"P": "create:brass_sheet", "C": "fire_mechanism"},
+     "resists": [("#minecraft:is_projectile", 0.35)], "does": [("effect", "minecraft:hero_of_the_village", 15, 1)],
+     "info": "The colours of the freed hamlets: arrows count for less and villagers trade kindly."},
 ]

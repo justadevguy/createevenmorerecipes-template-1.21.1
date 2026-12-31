@@ -149,5 +149,7 @@ public final class GeneratedGear {
         TravelKit.glider("dreadite_wings", 2400, 1.0, 2.6, "createevenmorerecipes:dreadite_shard");
         GearKit.gear("liberators_standard", GearSpec.cast().uses(20).cooldown(1800)
                 .does(GearAction.effect("minecraft:strength", 20, 0)));
+        GearKit.gear("signal_brazier", GearSpec.cast().uses(12).cooldown(2400)
+                .does(GearAction.effect("minecraft:resistance", 15, 0)));
     }
 }

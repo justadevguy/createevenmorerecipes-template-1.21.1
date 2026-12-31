@@ -82,4 +82,9 @@ SETS = [
      "durability": 1200, "speed": 7.0, "bonus": 3.0, "enchant": 16, "colours": ((60, 14, 14), (224, 184, 80)),
      "on_hit": [("knockback", 1.0)], "hooks": {"use": [("cooldown", 12), ("ward", 6), ("sound", "minecraft:entity.ravager.roar", 1.5, 1.2)]},
      "about": "The Warlord's maul. Use it to throw back everything around you and brace yourself."},
+    # Village Siege II chat 3
+    {"set": "militia", "name": "Militia", "material": "#createevenmorerecipes:gated/plates/steel", "pieces": ["halberd:cleaver", "flail"],
+     "names": {"flail": "Militia War Flail"}, "durability": 1100, "speed": 5.0, "bonus": 2.5, "enchant": 12, "stick": "minecraft:spruce_log",
+     "colours": ((70, 78, 90), (200, 206, 214)), "on_hit": [("knockback", 0.8)],
+     "about": "The militia's long arms. Each blow drives the foe back."},
 ]

@@ -40,7 +40,10 @@ final class GeneratedWeapons {
             List.of(WeaponSpec.h("effect", "minecraft:wither", 3, 1), WeaponSpec.h("lifesteal", 1))),
         new WeaponSpec("warchief", "createevenmorerecipes:warband_pennant", 1200, 7.0F, 3.0F, 16, "diamond", false,
             List.of("hammer"),
-            List.of(WeaponSpec.h("knockback", 1.0))));
+            List.of(WeaponSpec.h("knockback", 1.0))),
+        new WeaponSpec("militia", "#createevenmorerecipes:gated/plates/steel", 1100, 5.0F, 2.5F, 12, "diamond", false,
+            List.of("halberd:cleaver", "flail"),
+            List.of(WeaponSpec.h("knockback", 0.8))));
 
     private GeneratedWeapons() {
     }

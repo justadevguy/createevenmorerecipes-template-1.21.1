@@ -273,5 +273,43 @@
    "item.createevenmorerecipes.warchief_hammer.tooltip.summary",
    "createevenmorerecipes.info.item.warchief_hammer"
   ]
+ },
+ "militia_halberd": {
+  "hash": "6db50990db81",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/militia_halberd.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/militia_halberd.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/militia_halberd.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:militia_halberd"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.militia_halberd",
+   "item.createevenmorerecipes.militia_halberd.tooltip.summary",
+   "createevenmorerecipes.info.item.militia_halberd"
+  ]
+ },
+ "militia_flail": {
+  "hash": "f585a33268ba",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/militia_flail.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/militia_flail.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/militia_flail.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:militia_flail"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.militia_flail",
+   "item.createevenmorerecipes.militia_flail.tooltip.summary",
+   "createevenmorerecipes.info.item.militia_flail"
+  ]
  }
 }

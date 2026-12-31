@@ -15,7 +15,7 @@ Drafted 2026-12-30. Names can change. Follows `archive/village-siege-plan.md`; r
   needs Java gets the nearest table version instead.
 - No mob or engine breaks player or village blocks. Every fight is opt-in (banner, horn, event block or entering a structure).
 
-**Status:** chats 1-2 built. Chats 3-4 left. Chat 4: the finale event takes `usurpers_writ` as its `key`.
+**Status:** chats 1-3 built. Chat 4 left. Chat 4: the finale event takes `usurpers_writ` as its `key`.
 
 ## Features and chats
 Built with: (E) events_table, (P) PREFABS, (M) enemies_table, (G) gear/weapons/armor_sets, (O) owned_table, (T) triggers_table,
@@ -29,7 +29,7 @@ Built with: (E) events_table, (P) PREFABS, (M) enemies_table, (G) gear/weapons/a
    (11) Gladiator Pit where prisoners are held (P arena, E); (12) Iron Quartermaster, mini boss with phases (M); (13) Beast Master,
    mini boss with war hounds (M); (14) captains' seals: three taken from the three sites open the finale (items_table, E `key`);
    (15) hamlet finds and new trades from freed villagers (treasure); (16) alarm gong, trip wire and barred gate traps (T).
-3. Chat 3 (Sonnet medium; holding what you took, 8): (17) Militia Pikeman, posted guard kit (O `guard`); (18) Militia Crossbowman
+3. Chat 3 (Sonnet medium; holding what you took, 8; DONE; the Signal Brazier became a handheld gear item, as a trigger block has no wielder for `guard`): (17) Militia Pikeman, posted guard kit (O `guard`); (18) Militia Crossbowman
    (O `guard`); (19) Signal Brazier, calls bound allies (T, `guard` action); (20) Swivel Gun, hand-loaded defence (O `gun`);
    (21) Counter-Siege at a freed hamlet, endless with milestones (E); (22) Liberator armour set (G); (23) Halberd and War Flail
    shapes (weapons_table, icons_table); (24) hamlet decor set: bunting, cart wheel, sandbags, watch lamp (gen_decor).

@@ -297,4 +297,7 @@ ITEMS = [
      {"name": "Pit Seal", "tip": "Won in the Gladiator Pit.", "stack": 16}),
     ("usurpers_writ", "minecraft:item/paper@#e8d8a8", ("shapeless", ["toll_seal", "beast_seal", "pit_seal"], 1),
      {"name": "Usurper's Writ", "tip": "The three seals of the captains, bound as one. It names their master.", "stack": 16}),
+    # Village Siege II chat 3
+    ("swivel_shot", ("can", (70, 74, 82), (196, 140, 70)), ("shapeless", ["#c:nuggets/iron", "#c:nuggets/iron", "#c:nuggets/iron", "minecraft:gunpowder", "minecraft:paper"], 4),
+     {"tip": "Grape for the _Swivel Gun_."}),
 ]

@@ -829,5 +829,72 @@
    "item.createevenmorerecipes.deepguard_boots.tooltip.behaviour2",
    "createevenmorerecipes.info.item.deepguard_boots"
   ]
+ },
+ "liberator": {
+  "hash": "105e98407ded",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/liberator_layer_1.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/liberator_layer_2.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/liberator_helmet.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/liberator_helmet.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/liberator_helmet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/liberator_chestplate.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/liberator_chestplate.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/liberator_chestplate.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/liberator_leggings.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/liberator_leggings.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/liberator_leggings.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/liberator_boots.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/liberator_boots.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/liberator_boots.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/head_armor",
+    "createevenmorerecipes:liberator_helmet"
+   ],
+   [
+    "minecraft:item/chest_armor",
+    "createevenmorerecipes:liberator_chestplate"
+   ],
+   [
+    "minecraft:item/leg_armor",
+    "createevenmorerecipes:liberator_leggings"
+   ],
+   [
+    "minecraft:item/foot_armor",
+    "createevenmorerecipes:liberator_boots"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.liberator_helmet",
+   "item.createevenmorerecipes.liberator_helmet.tooltip.summary",
+   "item.createevenmorerecipes.liberator_helmet.tooltip.condition1",
+   "item.createevenmorerecipes.liberator_helmet.tooltip.behaviour1",
+   "item.createevenmorerecipes.liberator_helmet.tooltip.condition2",
+   "item.createevenmorerecipes.liberator_helmet.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.liberator_helmet",
+   "item.createevenmorerecipes.liberator_chestplate",
+   "item.createevenmorerecipes.liberator_chestplate.tooltip.summary",
+   "item.createevenmorerecipes.liberator_chestplate.tooltip.condition1",
+   "item.createevenmorerecipes.liberator_chestplate.tooltip.behaviour1",
+   "item.createevenmorerecipes.liberator_chestplate.tooltip.condition2",
+   "item.createevenmorerecipes.liberator_chestplate.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.liberator_chestplate",
+   "item.createevenmorerecipes.liberator_leggings",
+   "item.createevenmorerecipes.liberator_leggings.tooltip.summary",
+   "item.createevenmorerecipes.liberator_leggings.tooltip.condition1",
+   "item.createevenmorerecipes.liberator_leggings.tooltip.behaviour1",
+   "item.createevenmorerecipes.liberator_leggings.tooltip.condition2",
+   "item.createevenmorerecipes.liberator_leggings.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.liberator_leggings",
+   "item.createevenmorerecipes.liberator_boots",
+   "item.createevenmorerecipes.liberator_boots.tooltip.summary",
+   "item.createevenmorerecipes.liberator_boots.tooltip.condition1",
+   "item.createevenmorerecipes.liberator_boots.tooltip.behaviour1",
+   "item.createevenmorerecipes.liberator_boots.tooltip.condition2",
+   "item.createevenmorerecipes.liberator_boots.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.liberator_boots"
+  ]
  }
 }

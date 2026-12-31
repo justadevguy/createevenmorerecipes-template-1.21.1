@@ -350,6 +350,17 @@ BLOCKS = [
                + [((x, 14, 4), (x + 2, 16, 6), 1) for x in (1, 7, 13)] + [((x, 14, 10), (x + 2, 16, 12), 1) for x in (4, 10)]}),
     ("watch_brazier", "boxes", "minecraft:spruce_log", "minecraft:block/iron_block@#50545c|minecraft:block/shroomlight", "Watch Brazier",
      {"light": 14, "turns": "none", "boxes": [((7, 0, 7), (9, 10, 9), 0), ((3, 0, 3), (13, 2, 13), 0), ((3, 10, 3), (13, 12, 13), 0), ((4, 12, 4), (12, 15, 12), 1)]}),
+    # Village Siege II chat 3: a freed hamlet
+    ("hamlet_bunting", "boxes", "minecraft:white_wool", "minecraft:block/green_wool|minecraft:block/yellow_wool", "Hamlet Bunting",
+     {"render": "cutout", "turns": "facing", "like": "WHITE_WOOL", "boxes": [((0, 14, 7), (16, 15, 9), 1), ((1, 10, 7.5), (5, 14, 8.5), 0),
+      ((2, 8, 7.5), (4, 10, 8.5), 0), ((6, 10, 7.5), (10, 14, 8.5), 1), ((7, 8, 7.5), (9, 10, 8.5), 1), ((11, 10, 7.5), (15, 14, 8.5), 0), ((12, 8, 7.5), (14, 10, 8.5), 0)]}),
+    ("leaning_wheel", "boxes", "minecraft:oak_planks", "minecraft:block/stripped_spruce_log|minecraft:block/iron_block@#50545c", "Leaning Cart Wheel",
+     {"tool": "axe", "like": "OAK_PLANKS", "turns": "facing", "boxes": [((2, 0, 12), (14, 2, 15), 1), ((2, 12, 12), (14, 14, 15), 1),
+      ((0, 2, 12), (2, 12, 15), 1), ((14, 2, 12), (16, 12, 15), 1), ((7, 2, 13), (9, 12, 14), 0), ((2, 6, 13), (14, 8, 14), 0), ((6, 5, 11), (10, 9, 15), 0)]}),
+    ("watch_lamp", "lamp", "minecraft:iron_ingot", "minecraft:block/glowstone@#ffd070|minecraft:block/stripped_spruce_log", "Watch Lamp", {"light": 15}),
+    ("hamlet_barricade", "boxes", "minecraft:oak_planks", "minecraft:block/spruce_log|minecraft:block/spruce_planks", "Hamlet Barricade",
+     {"tool": "axe", "like": "OAK_PLANKS", "turns": "facing", "boxes": [((1, 0, 7), (4, 14, 10), 0), ((12, 0, 7), (15, 14, 10), 0),
+      ((0, 3, 5), (16, 6, 7), 1), ((0, 9, 5), (16, 12, 7), 1)]}),
 ]
 
 SHAPES = {"cube": "Block::new", "pillar": "RotatedPillarBlock::new", "stairs": None, "slab": "SlabBlock::new",

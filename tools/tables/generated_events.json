@@ -156,5 +156,28 @@
    "block.createevenmorerecipes.pit_gate.tooltip.summary",
    "createevenmorerecipes.info.item.pit_gate"
   ]
+ },
+ "counter_siege_post": {
+  "hash": "371fea3ba9c8",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/counter_siege_post.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/counter_siege_post.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/counter_siege_post.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/events/counter_siege_post.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/counter_siege_post.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/event/counter_siege_post_milestone.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/event/counter_siege_post.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:counter_siege_post"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.counter_siege_post",
+   "block.createevenmorerecipes.counter_siege_post.tooltip.summary",
+   "createevenmorerecipes.info.item.counter_siege_post"
+  ]
  }
 }

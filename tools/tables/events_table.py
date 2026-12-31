@@ -21,7 +21,7 @@ b.put(x, y, z, "createevenmorerecipes:<id>") (or "event" of prefabs.py), or craf
   start wave win lose   action lists (tools/tables/acts.py), at the block on the players near ("drop", "explode", "summon",
                     ("blocks", ...) for a tide, ("advancement", "tree/id") on a win)
   key               item the block takes to start (handed back if the fight is left)
-  bar "red"  reach 32 (who counts)  spawn (6, 12) (how far out mobs appear)  rest 30 (minutes after a win)
+  bar "red"  reach 32 (who counts)  spawn (6, 12) (how far out mobs appear)  rest 30 (minutes after a win, or an endless fight that beat a full round)
   break_ 3 (seconds between waves)  scale 0.0 (share of a wave added for each player after the first)
   look              {"boxes": [((x1,y1,z1), (x2,y2,z2), texture)], "art": {...}} as in triggers_table.py; left out: a plinth
   craft             (pattern, key) as in gear_table.py; left out: not craftable and unbreakable (found in a structure)
@@ -113,4 +113,14 @@ EVENTS = [
      "look": {"boxes": [((1, 0, 7), (3, 16, 9), "minecraft:block/iron_block"), ((13, 0, 7), (15, 16, 9), "minecraft:block/iron_block"),
                         ((3, 13, 7), (13, 16, 9), "minecraft:block/polished_blackstone"), ((5, 0, 7), (6, 13, 9), "minecraft:block/netherite_block"),
                         ((10, 0, 7), (11, 13, 9), "minecraft:block/netherite_block")]}},
+    # Village Siege II chat 3: holding what you took
+    {"id": "counter_siege_post", "name": "Counter-Siege Post", "goal": "endless", "rest": 45, "bar": "red", "spawn": (10, 16), "reach": 40,
+     "about": "Set it in a freed hamlet and right-click: the warband comes back, wave after wave, ever stronger. Every third wave held pays the defenders. Once a full round is beaten it must rest.",
+     "waves": [[("minecraft:pillager", 3), (M + "warband_skirmisher", 2)], [(M + "warband_hound", 2), ("minecraft:vindicator", 2), (M + "warband_torchbearer", 1)],
+               [(M + "warband_shield_bearer", 2), (M + "warband_sergeant", 1), ("minecraft:pillager", 3)]],
+     "reward": [],
+     "milestones": (3, [("minecraft:emerald", 4, 8), ("minecraft:bread", 3, 6), (M + "swivel_shot", 2, 4), (M + "rally_flask", 1, 1, 0.5)]),
+     "look": {"boxes": [((6, 0, 6), (10, 14, 10), "minecraft:block/stripped_oak_log"), ((2, 9, 7), (14, 13, 9), "minecraft:block/red_wool"),
+                        ((3, 0, 3), (13, 3, 13), "minecraft:block/cobblestone")]},
+     "craft": ([" R ", "PFP", "CCC"], {"R": "minecraft:red_wool", "P": "#minecraft:planks", "F": "fire_mechanism", "C": "minecraft:cobblestone"})},
 ]

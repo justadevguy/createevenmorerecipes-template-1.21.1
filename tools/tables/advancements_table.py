@@ -348,4 +348,12 @@ ADVANCEMENTS = [
      {"kill": "createevenmorerecipes:warband_beastmaster", "frame": "goal"}),
     ("village_siege/pit_cleared", "pit_seal", "village_siege/hamlet_freed", "Nobody's Sport", "Win the prisoners free in the Gladiator Pit", {"frame": "goal"}),
     ("village_siege/writ", "usurpers_writ", "village_siege/hamlet_freed", "Three Seals", "Bind the captains' seals into the Usurper's Writ", {"frame": "challenge"}),
+    # Village Siege II chat 3
+    ("village_siege/militia", "militia_pikeman", "village_siege/guard", "Call Up the Militia", "Muster a Militia Pikeman and a Crossbowman",
+     {"get": ["createevenmorerecipes:militia_pikeman", "createevenmorerecipes:militia_crossbowman"]}),
+    ("village_siege/counter", "counter_siege_post", "village_siege/militia", "Hold What You Took", "Make a Counter-Siege Post",
+     {"get": ["createevenmorerecipes:counter_siege_post"]}),
+    ("village_siege/liberator_kit", "liberator_chestplate", "village_siege/militia", "Wearing the Colours", "Make the whole Liberator set",
+     {"get": ["createevenmorerecipes:liberator_helmet", "createevenmorerecipes:liberator_chestplate",
+              "createevenmorerecipes:liberator_leggings", "createevenmorerecipes:liberator_boots"], "frame": "goal"}),
 ]

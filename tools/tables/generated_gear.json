@@ -798,5 +798,23 @@
    "item.createevenmorerecipes.liberators_standard.tooltip.behaviour2",
    "createevenmorerecipes.info.item.liberators_standard"
   ]
+ },
+ "signal_brazier": {
+  "hash": "70afe1b494d5",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/signal_brazier.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/signal_brazier.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/signal_brazier.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.signal_brazier",
+   "item.createevenmorerecipes.signal_brazier.tooltip.summary",
+   "item.createevenmorerecipes.signal_brazier.tooltip.condition1",
+   "item.createevenmorerecipes.signal_brazier.tooltip.behaviour1",
+   "item.createevenmorerecipes.signal_brazier.tooltip.condition2",
+   "item.createevenmorerecipes.signal_brazier.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.signal_brazier"
+  ]
  }
 }

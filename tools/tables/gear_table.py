@@ -243,4 +243,11 @@ GEAR = [
                        ("self_effect", "minecraft:hero_of_the_village", 60, 0),
                        ("sound", "minecraft:block.bell.resonate", 3.0, 1.0)]},
      "craft": ([" WW", " FW", "S  "], {"W": "minecraft:green_wool", "F": "fire_mechanism", "S": "minecraft:stick"}, 1)},
+    # Village Siege II chat 3
+    {"id": "signal_brazier", "name": "Signal Brazier", "kind": "cast", "does": [("effect", "minecraft:resistance", 15, 1)],
+     "runs": ("uses", 12), "cooldown": 2400, "look": ("handle", (60, 56, 60), (255, 150, 50)),
+     "info": "Light it to signal the militia: two iron defenders answer and fight for you for a short while. They drop nothing.",
+     "hooks": {"use": [("guard", "minecraft:iron_golem", 2, 30), ("sound", "minecraft:item.firecharge.use", 1.5, 0.8),
+                       ("particles", "minecraft:flame", 24)]},
+     "craft": ([" B ", "IFI", " S "], {"B": "minecraft:blaze_powder", "I": "minecraft:iron_ingot", "F": "fire_mechanism", "S": "minecraft:stick"}, 1)},
 ]

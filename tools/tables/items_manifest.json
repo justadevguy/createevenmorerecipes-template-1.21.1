@@ -2108,5 +2108,18 @@
    "item.createevenmorerecipes.usurpers_writ",
    "item.createevenmorerecipes.usurpers_writ.tooltip.summary"
   ]
+ },
+ "swivel_shot": {
+  "hash": "39122b158533",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/swivel_shot.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/swivel_shot.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/swivel_shot.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.swivel_shot",
+   "item.createevenmorerecipes.swivel_shot.tooltip.summary"
+  ]
  }
 }
