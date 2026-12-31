@@ -217,6 +217,56 @@
    "createevenmorerecipes.info.item.ruin_current_jet"
   ]
  },
+ "ruin_flame_jet": {
+  "hash": "68e17c476672",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_flame_jet_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_flame_jet_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_flame_jet_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/ruin_flame_jet/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/ruin_flame_jet.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/ruin_flame_jet.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/ruin_flame_jet.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:ruin_flame_jet"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.ruin_flame_jet",
+   "block.createevenmorerecipes.ruin_flame_jet.tooltip.summary",
+   "block.createevenmorerecipes.ruin_flame_jet.tooltip.condition1",
+   "block.createevenmorerecipes.ruin_flame_jet.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.ruin_flame_jet"
+  ]
+ },
+ "ruin_slag_drop": {
+  "hash": "0584d5c2e06d",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_slag_drop_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_slag_drop_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_slag_drop_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/ruin_slag_drop/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/ruin_slag_drop.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/ruin_slag_drop.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/ruin_slag_drop.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:ruin_slag_drop"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.ruin_slag_drop",
+   "block.createevenmorerecipes.ruin_slag_drop.tooltip.summary",
+   "block.createevenmorerecipes.ruin_slag_drop.tooltip.condition1",
+   "block.createevenmorerecipes.ruin_slag_drop.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.ruin_slag_drop"
+  ]
+ },
  "ruin_rime_vent": {
   "hash": "b09f2762e849",
   "files": [

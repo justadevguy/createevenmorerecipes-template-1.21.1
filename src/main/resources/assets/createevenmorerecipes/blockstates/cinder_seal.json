@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "on=false": {
+      "model": "createevenmorerecipes:block/cinder_seal"
+    },
+    "on=true": {
+      "model": "createevenmorerecipes:block/cinder_seal"
+    }
+  }
+}

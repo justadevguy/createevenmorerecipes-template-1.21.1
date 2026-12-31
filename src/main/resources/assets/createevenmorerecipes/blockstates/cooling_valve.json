@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "on=false": {
+      "model": "createevenmorerecipes:block/cooling_valve"
+    },
+    "on=true": {
+      "model": "createevenmorerecipes:block/cooling_valve"
+    }
+  }
+}
