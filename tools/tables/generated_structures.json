@@ -1,6 +1,6 @@
 {
  "shared": {
-  "hash": "de29f11605b4",
+  "hash": "e8df779615f4",
   "files": [
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/camp.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/trench.json",
@@ -44,6 +44,7 @@
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/spire.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/spire_shrine.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/rift.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/occupied_hamlet.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/trial_ember.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/trial_ember_barrel.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/vault/trial_frozen.json",
@@ -72,6 +73,7 @@
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/vault/warcamp_stronghold.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/vault/trial_drowned.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/vault/trial_drowned_ominous.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/vault/occupied_hamlet.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/vault/trial_ember.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/vault/trial_ember_ominous.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/arena/gauntlet.json",
@@ -690,6 +692,22 @@
   "lang": [
    "advancements.createevenmorerecipes.dread.dread_rift.title",
    "advancements.createevenmorerecipes.dread.dread_rift.description"
+  ]
+ },
+ "occupied_hamlet": {
+  "hash": "3c124dab958a",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/occupied_hamlet/main.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/occupied_hamlet/start.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure/occupied_hamlet.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure_set/occupied_hamlet.json",
+   "src/main/resources/data/createevenmorerecipes/tags/worldgen/biome/has_structure/occupied_hamlet.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/occupied_hamlet.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.occupied_hamlet.title",
+   "advancements.createevenmorerecipes.village_siege.occupied_hamlet.description"
   ]
  },
  "trial_frost_gate": {

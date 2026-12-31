@@ -9,6 +9,8 @@ b.put(x, y, z, "createevenmorerecipes:<id>") (or "event" of prefabs.py), or craf
   goal              left out: beat every wave
                     ("hold", seconds)     the waves loop; live that long
                     ("defend", health)    mobs go for the block; each near it takes 1 health twice a second
+                    ("protect", mob, count[, health x])  those mobs stand near the block; keep one alive through the waves
+                    ("escort", mob, count, blocks[, health x])  they walk that far the way you face; waves loop; get one there
                     "endless"             waves loop, +25% each turn; ends when nobody is left (see "milestones")
   per_player        True: the reward goes to every player near, not onto the floor
   milestones        (every N rounds, reward list): paid to each player near ("endless")
@@ -29,5 +31,30 @@ Example:
    "reward": [("minecraft:emerald", 4, 8), ("minecraft:golden_apple", 1, 1, 0.5)]},
 """
 
+M = "createevenmorerecipes:"
+
 EVENTS = [
+    # Village Siege II chat 1: the occupied hamlets
+    {"id": "hamlet_banner", "name": "Occupied Hamlet Banner", "about": "Right-click to raise the hamlet. Its three villagers stand by the banner: keep at least one alive through the warband.",
+     "goal": ("protect", "minecraft:villager", 3, 3), "rest": 60, "bar": "green", "spawn": (9, 15),
+     "waves": [[("minecraft:pillager", 4), (M + "warband_skirmisher", 1)], [(M + "warband_torchbearer", 2), ("minecraft:vindicator", 2), (M + "warband_hound", 2)],
+               [(M + "warband_sergeant", 1), (M + "warband_shield_bearer", 2), ("minecraft:pillager", 3)]],
+     "reward": [("minecraft:emerald", 8, 14), ("minecraft:bread", 4, 10), (M + "rally_flask", 1, 2), (M + "liberators_standard", 1, 1, 0.35)],
+     "win": [("advancement", "village_siege/hamlet_freed"), ("sound", "minecraft:block.bell.use", 3.0, 1.0)],
+     "look": {"boxes": [((6, 0, 6), (10, 16, 10), "minecraft:block/stripped_oak_log"), ((3, 8, 7), (13, 15, 9), "minecraft:block/green_wool")]}},
+    {"id": "supply_caravan", "name": "Supply Caravan Post", "about": "Face the way the caravan should go and right-click. Stay near the trader for 48 blocks while raiders attack.",
+     "goal": ("escort", "minecraft:wandering_trader", 1, 48, 4), "rest": 45, "bar": "yellow", "spawn": (8, 14),
+     "waves": [[("minecraft:pillager", 3)], [(M + "warband_skirmisher", 2), (M + "warband_hound", 2)], [(M + "warband_torchbearer", 1), ("minecraft:vindicator", 2)]],
+     "reward": [("minecraft:emerald", 6, 12), ("minecraft:cooked_beef", 3, 8), ("minecraft:arrow", 8, 24), (M + "field_dressing", 1, 2, 0.5)],
+     "win": [("advancement", "village_siege/safe_passage")],
+     "look": {"boxes": [((1, 2, 3), (15, 8, 13), "minecraft:block/barrel_side"), ((2, 8, 4), (14, 12, 12), "minecraft:block/white_wool"),
+                        ((2, 0, 2), (5, 3, 4), "minecraft:block/spruce_planks"), ((11, 0, 12), (14, 3, 14), "minecraft:block/spruce_planks")]},
+     "craft": ([" W ", "PFP", "L L"], {"W": "minecraft:white_wool", "P": "#minecraft:planks", "F": "fire_mechanism", "L": "#minecraft:logs"})},
+    {"id": "baggage_train", "name": "Warband Baggage Train Marker", "about": "Right-click to ambush the warband's baggage train. Beat its escort to take the loot.",
+     "rest": 45, "bar": "red", "spawn": (7, 13),
+     "waves": [[(M + "warband_skirmisher", 2), ("minecraft:pillager", 3)], [(M + "warband_sergeant", 1), (M + "warband_shield_bearer", 2), (M + "warband_torchbearer", 1)]],
+     "reward": [("minecraft:emerald", 6, 14), ("minecraft:cooked_porkchop", 3, 8), ("minecraft:gunpowder", 2, 6), (M + "rally_flask", 1, 1, 0.5)],
+     "look": {"boxes": [((2, 0, 2), (14, 6, 14), "minecraft:block/barrel_side"), ((4, 6, 4), (12, 10, 12), "minecraft:block/hay_block_side"),
+                        ((7, 10, 7), (9, 16, 9), "minecraft:block/red_wool")]},
+     "craft": ([" R ", "PFP", " L "], {"R": "minecraft:red_wool", "P": "#minecraft:planks", "F": "fire_mechanism", "L": "#minecraft:logs"})},
 ]

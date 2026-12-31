@@ -320,6 +320,9 @@ ADVANCEMENTS = [
      {"kill": "createevenmorerecipes:warband_warlord", "frame": "challenge", "xp": 200}),
     ("village_siege/protection", "village_ward_banner", "village_siege/great", "Under Our Banner", "Raise a Banner of Protection",
      {"place": "village_ward_banner"}),
+    # Village Siege II chat 1
+    ("village_siege/hamlet_freed", "hamlet_banner", "village_siege/root", "Free at Last", "Free an occupied hamlet", {"frame": "goal"}),
+    ("village_siege/safe_passage", "minecraft:wandering_trader_spawn_egg", "village_siege/hamlet_freed", "Safe Passage", "Get a supply caravan through"),
     # War Ruins V chat 1: anti-air
     ("war_ruins/air_salvage", "salvaged_wingcloth", "war_ruins/borer", "Fallen From Above", "Take salvage from something that flew",
      {"get": ["salvaged_rotor", "salvaged_wingcloth", "salvaged_altimeter"]}),

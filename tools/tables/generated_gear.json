@@ -781,6 +781,24 @@
    "createevenmorerecipes.info.item.dreadite_wings"
   ]
  },
+ "liberators_standard": {
+  "hash": "02426cbbd585",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/liberators_standard.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/liberators_standard.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/liberators_standard.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.liberators_standard",
+   "item.createevenmorerecipes.liberators_standard.tooltip.summary",
+   "item.createevenmorerecipes.liberators_standard.tooltip.condition1",
+   "item.createevenmorerecipes.liberators_standard.tooltip.behaviour1",
+   "item.createevenmorerecipes.liberators_standard.tooltip.condition2",
+   "item.createevenmorerecipes.liberators_standard.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.liberators_standard"
+  ]
+ },
  "harpoon_winch": {
   "hash": "d18706299b06",
   "files": [

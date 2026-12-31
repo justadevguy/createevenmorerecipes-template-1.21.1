@@ -42,8 +42,8 @@ def write(owned, e):
     if set(e) - KEYS or missing or e.get("bar", "red") not in BARS:
         sys.exit("%s: needs %s; takes %s; bar is one of %s" % (where, missing, ", ".join(sorted(KEYS)), ", ".join(BARS)))
     goal = e.get("goal")
-    if goal not in (None, "endless") and goal[0] not in ("hold", "defend"):
-        sys.exit('%s: goal is "endless", ("hold", seconds) or ("defend", health)' % where)
+    if goal not in (None, "endless") and goal[0] not in ("hold", "defend", "protect", "escort"):
+        sys.exit('%s: goal is "endless", ("hold", seconds), ("defend", health), ("protect", mob, count[, health x]) or ("escort", mob, count, blocks[, health x])' % where)
     key = "block.%s.%s" % (M, uid)
     owned.new(uid, e, key)
     look = e.get("look", {"boxes": PLINTH})
@@ -81,10 +81,15 @@ def write(owned, e):
     affixes, affix_every = e.get("affixes", ([], 0))
     champion = e.get("champion", (0, 1, 1))
     spawn = e.get("spawn", (6, 12))
+    wards = "EventSpec.Wards.NONE"
+    if goal and goal != "endless" and goal[0] in ("protect", "escort"):
+        escort = goal[3] if goal[0] == "escort" else 0
+        rest = goal[4 if escort else 3:]
+        wards = 'new EventSpec.Wards("%s", %d, %d, %sD)' % (g.ref(goal[1]), goal[2], escort, float(rest[0] if rest else 1))
     waves = ", ".join("List.of(%s)" % ", ".join('new EventSpec.Squad(%s, %d)' % (json.dumps(mob), n) for mob, n in wave) for wave in e["waves"])
     spec = ('new EventSpec("%s", BossEvent.BossBarColor.%s, %d, %d, %d, %dL, %d, "%s", %s,\n'
             '            List.of(%s), %sD, %d, %d, %s,\n            List.of(%s), %d, new EventSpec.Champion(%d, %sD, %sD), %d, "%s",\n'
-            '            "%s", List.of(%s),\n            %s, %s,\n            %s, %s)' % (
+            '            "%s", List.of(%s),\n            %s, %s,\n            %s, %s, %s)' % (
                 uid, e.get("bar", "red").upper(), e.get("reach", 32), spawn[0], spawn[1], e.get("rest", 30) * 1200,
                 e.get("break_", 3) * 20, g.ref(e["key"]) if "key" in e else "", str(bool(e.get("per_player"))).lower(), waves,
                 float(e.get("scale", 0)), goal[1] * 20 if isinstance(goal, tuple) and goal[0] == "hold" else 0,
@@ -93,7 +98,7 @@ def write(owned, e):
                 every, table(owned, "event/%s_milestone" % uid, milestone) if milestone else "",
                 table(owned, "event/" + uid, e["reward"]), ", ".join(pacts),
                 java("start", e.get("start", [])), java("wave", e.get("wave", [])), java("win", e.get("win", [])),
-                java("lose", e.get("lose", []))))
+                java("lose", e.get("lose", [])), wards))
     owned.lang({key: e["name"], **lang, **g.tooltip(key, e["about"]), **g.info(uid, e["about"])})
     boxes = look["boxes"]
     box = [min(b[0][i] for b in boxes) for i in range(3)] + [max(b[1][i] for b in boxes) for i in range(3)]

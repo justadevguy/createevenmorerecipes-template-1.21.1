@@ -147,6 +147,8 @@ public final class GeneratedGear {
         GearKit.gear("dread_blade", GearSpec.cast().uses(300).cooldown(30)
                 .does(GearAction.effect("minecraft:speed", 3, 0)));
         TravelKit.glider("dreadite_wings", 2400, 1.0, 2.6, "createevenmorerecipes:dreadite_shard");
+        GearKit.gear("liberators_standard", GearSpec.cast().uses(20).cooldown(1800)
+                .does(GearAction.effect("minecraft:strength", 20, 0)));
         GearKit.gear("harpoon_winch", GearSpec.cast().uses(100).cooldown(100));
     }
 }
