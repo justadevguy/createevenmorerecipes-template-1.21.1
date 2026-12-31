@@ -1914,7 +1914,7 @@
   ]
  },
  "trial_rooms_ember_shard": {
-  "hash": "e5b6e84f6e02",
+  "hash": "c88c18cda685",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/ember_shard.json"
   ],
@@ -1925,7 +1925,7 @@
   ]
  },
  "trial_rooms_ember_key": {
-  "hash": "7457e483fe5b",
+  "hash": "40e577483223",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/ember_key.json"
   ],
@@ -1936,7 +1936,7 @@
   ]
  },
  "trial_rooms_ember_folk": {
-  "hash": "e1cd908e1548",
+  "hash": "b51abcac528f",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/ember_folk.json"
   ],
@@ -1947,7 +1947,7 @@
   ]
  },
  "trial_rooms_overheat": {
-  "hash": "78db1176587c",
+  "hash": "1e5db41d1b34",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/overheat.json"
   ],
@@ -1958,7 +1958,7 @@
   ]
  },
  "trial_rooms_forgemaster": {
-  "hash": "36d18e1a27ec",
+  "hash": "cae13c8cca15",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/forgemaster.json"
   ],
