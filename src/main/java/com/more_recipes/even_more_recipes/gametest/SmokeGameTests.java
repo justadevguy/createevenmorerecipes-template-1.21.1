@@ -1033,6 +1033,13 @@ public class SmokeGameTests {
                 "sunken_archive", "divers_barracks", "abyssal_lock"));
     }
 
+    /** The same for the Furnace Gate and the Ember Foundry behind it. */
+    @GameTest(template = TEMPLATE, batch = "smoke_structures", timeoutTicks = 1200)
+    public static void theEmberFoundryGeneratesBehindItsGate(GameTestHelper helper) {
+        wingGenerates(helper, "furnace_gate", List.of("slag_galleries", "damper_hall", "sealed_melt_store"),
+            List.of("overflow_passage", "chain_bridge"));
+    }
+
     private static void wingGenerates(GameTestHelper helper, String gate, List<String> branches, List<String> deep) {
         List<String> all = new ArrayList<>(deep);
         all.addAll(branches);
@@ -1090,6 +1097,28 @@ public class SmokeGameTests {
             helper.fail("filling did not restore the basin, or washed the clam away");
         }
         helper.succeed();
+    }
+
+    /** A damper lever drains a lava channel to light (flowing lava too) and it does not come back. */
+    @GameTest(template = TEMPLATE, batch = "smoke_structures", timeoutTicks = 200)
+    public static void theDampersDrainALavaChannel(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos from = helper.absolutePos(REL);
+        for (BlockPos at : BlockPos.betweenClosed(from.offset(-1, -1, -1), from.offset(5, 1, 1))) {
+            boolean inside = at.getX() >= from.getX() && at.getX() < from.getX() + 5 && at.getY() >= from.getY()
+                && at.getZ() == from.getZ();
+            level.setBlockAndUpdate(at, inside ? (at.getY() == from.getY() ? Blocks.LAVA : Blocks.AIR).defaultBlockState()
+                : Blocks.STONE.defaultBlockState());
+        }
+        Acts.blocks(level, from.west(), "minecraft:lava", "minecraft:light", 2);
+        helper.runAfterDelay(60, () -> {
+            for (int x = 0; x < 5; x++) {
+                if (!level.getFluidState(from.east(x)).isEmpty()) {
+                    helper.fail("lava left after draining, " + x + " along");
+                }
+            }
+            helper.succeed();
+        });
     }
 
     private static void checkSpawnerConfig(Problems p, ServerLevel level, String what, CompoundTag config) {

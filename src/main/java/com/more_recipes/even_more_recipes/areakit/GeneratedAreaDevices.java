@@ -34,6 +34,12 @@ public final class GeneratedAreaDevices {
                 .does(GearAction.effect("minecraft:slow_falling", 8, 0)).when(AreaDeviceSpec.Trigger.NEAR).spares(AreaDeviceSpec.Spares.MOBS).every(5).particle("minecraft:small_gust"), false, MapColor.METAL);
         AreaKit.device("ruin_current_jet", AreaDeviceSpec.beam(7, 1)
                 .does(GearAction.push(1.4)).when(AreaDeviceSpec.Trigger.NEAR).spares(AreaDeviceSpec.Spares.MOBS).every(8).particle("minecraft:bubble_pop"), false, MapColor.METAL);
+        AreaKit.device("ruin_flame_jet", AreaDeviceSpec.beam(6, 1)
+                .does(GearAction.damage(3f))
+                .does(GearAction.burn(3)).when(AreaDeviceSpec.Trigger.NEAR).spares(AreaDeviceSpec.Spares.MOBS).every(30).particle("minecraft:flame"), false, MapColor.METAL);
+        AreaKit.device("ruin_slag_drop", AreaDeviceSpec.beam(7, 1)
+                .does(GearAction.damage(6f))
+                .does(GearAction.burn(2)).when(AreaDeviceSpec.Trigger.NEAR).spares(AreaDeviceSpec.Spares.MOBS).every(50).particle("minecraft:lava"), false, MapColor.METAL);
         AreaKit.device("ruin_rime_vent", AreaDeviceSpec.beam(6, 1)
                 .does(GearAction.damage(2f))
                 .does(GearAction.chill(4)).when(AreaDeviceSpec.Trigger.NEAR).spares(AreaDeviceSpec.Spares.MOBS).every(30).particle("minecraft:snowflake"), false, MapColor.METAL);

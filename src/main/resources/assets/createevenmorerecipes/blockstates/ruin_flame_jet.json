@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/ruin_flame_jet/block"
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/ruin_flame_jet/block",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/ruin_flame_jet/block",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/ruin_flame_jet/block",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "createevenmorerecipes:block/ruin_flame_jet/block",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "createevenmorerecipes:block/ruin_flame_jet/block",
+      "x": 90
+    }
+  }
+}
