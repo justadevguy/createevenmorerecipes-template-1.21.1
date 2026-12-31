@@ -3323,6 +3323,14 @@ STRUCTURES.append(
 
 # Ready-made structures (tools/tables/prefabs.py): one line each, no layout code. Keep this block last.
 PREFABS = [
+    # War Ruins V chat 2: where one of the Legion's airships came down
+    {"id": "downed_zeppelin", "name": "Downed Zeppelin", "piece": "wreck", "boss": [[("rocket_trooper", 2), ("paratrooper", 2)],
+     [("air_marshal", 1), ("scout_kite", 1)]], "mobs": [("paratrooper", 3), ("rocket_trooper", 2), ("legion_marksman", 1)],
+     "elites": [("gunship_drone", 1)], "prize": "createevenmorerecipes:war_gyro", "spacing": 48,
+     "loot": [("createevenmorerecipes:salvaged_rotor", 1, 3, 4), ("createevenmorerecipes:salvaged_wingcloth", 1, 3, 4),
+              ("createevenmorerecipes:salvaged_altimeter", 1, 2, 2), ("minecraft:emerald", 2, 8, 4), ("minecraft:gunpowder", 2, 6, 3),
+              ("minecraft:golden_apple", 1, 1, 1)],
+     "about": "Find the Downed Zeppelin"},
     # Dread Trials III chat 1: the incursion on the surface
     {"id": "dread_gatehouse", "name": "Dread Gatehouse", "piece": "gatehouse", "theme": "blackstone", "event": "dread_waygate",
      "mobs": [("dread_hound", 3), ("dread_priest", 1), ("dread_sapper", 2)], "elites": [("dread_howler", 1)], "traps": ["dread_snare"],

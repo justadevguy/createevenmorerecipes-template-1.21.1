@@ -239,3 +239,10 @@ Unbreakable in survival terms (hardness 50, no drop); a drum placed by hand has 
 - New actions (`acts.py`): `("ground", s)`, `("flyers", r, [..])`, `("burst", r, [..])`. Owned turrets take `"only": "#tag"`; they deal x1.5 to a glowing flyer (the Searchlight). Hand-gun shells burst within 2.5 blocks of a flyer.
 - Sensor reading `flyers` (Air Raid Siren, range 48). Salvage (`salvaged_rotor`, `_wingcloth`, `_altimeter`, treasure table, from phantom/ghast/blaze/vex) -> War Salvage Bench -> `war_rotor`, `war_canvas`, `war_gyro`.
 - Blocks: `flak_turret`, `flak_cannon` (`flak_round`, `net_round`), `harpoon_winch`, `searchlight`, `air_raid_siren`, `barrage_balloon` (trigger block); decor `camouflage_netting`, `gun_pit_boards` (sandbags already existed). Fights not tried by hand.
+
+## War in the Air: the Legion air force (War Ruins V chat 2)
+- `scout_kite` (circles, calls paratroopers), `legion_bomber` (passes overhead, drops charges), `gunship_drone` (passes, arrow bursts), `paratrooper` (floats down), `rocket_trooper` (jet hops), `balloon_spotter` (marks you), mid-boss `air_marshal`. Table lines in `enemies_table.py`; the flying ones are in `entity_type/flyers`.
+- Body key `"flight"`: `("run", n)` passes, `("circle", n)` orbits (`BodyEntity.fly`; grounded stops it). Powers `bombs`, `strafe`, `spot`, `jet`, `paradrop` (`MobAttacks`).
+- `downed_zeppelin`: prefab piece `"wreck"` (`prefabs.py`), Air Marshal in the second drum wave.
+- `probe.py` force-loads chunks round its arena so flyers keep ticking. Fights not tried by hand.
+
