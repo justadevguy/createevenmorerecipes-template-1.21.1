@@ -58,6 +58,12 @@ public final class GeneratedArmorSets {
             .blocks("minecraft:wither"));
         ArmorSetKit.set("foundry", ArmorSetSpec.of(3, 8, 5, 3, 30, "createevenmorerecipes:forge_ember").tough(1.0f, 0.05f).enchant(10)
             .resists("#minecraft:is_fire", 0.8f));
+        ArmorSetKit.set("nightveil", ArmorSetSpec.of(3, 6, 5, 3, 34, "createevenmorerecipes:dreadite_shard").tough(1.5f, 0f).enchant(18)
+            .resists("#minecraft:is_fall", 0.7f)
+            .resists("#minecraft:is_projectile", 0.3f)
+            .blocks("minecraft:slowness")
+                .does(GearAction.effect("minecraft:speed", 15, 0))
+                .does(GearAction.effect("minecraft:night_vision", 16, 0)));
         // </table>
     }
 }

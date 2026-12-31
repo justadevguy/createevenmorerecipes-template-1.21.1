@@ -2099,5 +2099,60 @@
    "advancements.createevenmorerecipes.village_siege.writ.title",
    "advancements.createevenmorerecipes.village_siege.writ.description"
   ]
+ },
+ "war_ruins_air_salvage": {
+  "hash": "6568548c272a",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/air_salvage.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.air_salvage.title",
+   "advancements.createevenmorerecipes.war_ruins.air_salvage.description"
+  ]
+ },
+ "war_ruins_flak": {
+  "hash": "d9ec29a63a99",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/flak.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.flak.title",
+   "advancements.createevenmorerecipes.war_ruins.flak.description"
+  ]
+ },
+ "war_ruins_harpoon": {
+  "hash": "f033cb6d922a",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/harpoon.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.harpoon.title",
+   "advancements.createevenmorerecipes.war_ruins.harpoon.description"
+  ]
+ },
+ "war_ruins_searchlight": {
+  "hash": "7cb61cb570a4",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/searchlight.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.searchlight.title",
+   "advancements.createevenmorerecipes.war_ruins.searchlight.description"
+  ]
+ },
+ "war_ruins_early_warning": {
+  "hash": "483a820739d6",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/early_warning.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.early_warning.title",
+   "advancements.createevenmorerecipes.war_ruins.early_warning.description"
+  ]
  }
 }

@@ -125,6 +125,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.minecraft.world.level.block.SoundType;
+import com.more_recipes.even_more_recipes.skywar.SkyWar;
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
 @Mod(CreateEvenMoreRecipes.MODID)
@@ -593,6 +594,7 @@ public class CreateEvenMoreRecipes {
         LOOT_MODIFIERS.register(modEventBus);
         // Bulk Sweetening: recipe type, serializer and the fan processing type
         Sweetening.register(modEventBus);
+        SkyWar.register(modEventBus);
         // Bulk Growing and Bulk Sanding: the same for two more fan processing types
         Growing.register(modEventBus);
         Sanding.register(modEventBus);

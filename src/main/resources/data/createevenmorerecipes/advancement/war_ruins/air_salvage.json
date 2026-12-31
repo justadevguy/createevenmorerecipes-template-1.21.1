@@ -1,0 +1,63 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:salvaged_wingcloth"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.air_salvage.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.air_salvage.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:war_ruins/borer",
+  "criteria": {
+    "salvaged_rotor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:salvaged_rotor"
+            ]
+          }
+        ]
+      }
+    },
+    "salvaged_wingcloth": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:salvaged_wingcloth"
+            ]
+          }
+        ]
+      }
+    },
+    "salvaged_altimeter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:salvaged_altimeter"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "salvaged_rotor",
+      "salvaged_wingcloth",
+      "salvaged_altimeter"
+    ]
+  ]
+}

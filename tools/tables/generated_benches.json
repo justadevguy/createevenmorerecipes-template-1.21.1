@@ -1,6 +1,6 @@
 {
  "war_salvage_bench": {
-  "hash": "b152cbb88490",
+  "hash": "0a6d8abe870e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/war_salvage_bench/block.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/war_salvage_bench.json",
@@ -13,7 +13,10 @@
    "src/main/resources/data/createevenmorerecipes/recipe/war_salvage_bench/benches/arc_coil.json",
    "src/main/resources/data/createevenmorerecipes/recipe/war_salvage_bench/benches/war_drill.json",
    "src/main/resources/data/createevenmorerecipes/recipe/war_salvage_bench/benches/war_lens.json",
-   "src/main/resources/data/createevenmorerecipes/recipe/war_salvage_bench/benches/war_filter.json"
+   "src/main/resources/data/createevenmorerecipes/recipe/war_salvage_bench/benches/war_filter.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/war_salvage_bench/benches/war_rotor.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/war_salvage_bench/benches/war_canvas.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/war_salvage_bench/benches/war_gyro.json"
   ],
   "tags": [
    [

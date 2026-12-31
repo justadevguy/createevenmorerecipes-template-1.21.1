@@ -171,14 +171,6 @@ final class GeneratedTriggers {
             List.of(Act.a("sound", "minecraft:block.basalt.break", 1.0D, 0.5D), Act.a("particles", "minecraft:smoke", 10)), List.of(Act.a("blocks", "createevenmorerecipes:cracking_crust", "minecraft:air", 0)), List.of(), List.of(),
             null, 0.0D, 0.0D, false, SoundType.STONE, 1.5F, 6.0F, false, new double[][] {{0, 0, 0, 16, 16, 16}},
             "player", "solid", 0.0D, false, 0),
-        new TriggerSpec("dread_mine", TriggerSpec.When.TOUCH, "", 0.0, 1.0, 6, 20, true, 0, 0, false, 0,
-            List.of(Act.a("sound", "minecraft:block.amethyst_block.resonate", 1.5D, 0.6D)), List.of(Act.a("near", 4.0D, List.of(Act.a("damage", 18.0D, "explosion"), Act.a("effect", "minecraft:wither", 5, 1), Act.a("knock", "up", 0.8D))), Act.a("particles", "minecraft:explosion", 6), Act.a("particles", "minecraft:witch", 60), Act.a("sound", "minecraft:entity.generic.explode", 1.2D, 0.8D), Act.a("blocks", "createevenmorerecipes:dread_mine", "minecraft:air", 0)), List.of(), List.of(),
-            null, 0.0D, 0.0D, false, SoundType.METAL, 1.0F, 2.0F, true, new double[][] {{3, 0, 3, 13, 2, 13}, {5, 2, 5, 11, 3, 11}},
-            "enemy", "none", 0.0D, false, 0),
-        new TriggerSpec("dread_wire", TriggerSpec.When.TOUCH, "", 0.0, 1.0, 0, 20, false, 0, 0, false, 0,
-            List.of(), List.of(Act.a("damage", 3.0D, "owner"), Act.a("effect", "minecraft:wither", 2, 0)), List.of(), List.of(),
-            null, 0.0D, 0.0D, false, SoundType.METAL, 0.8F, 1.0F, true, new double[][] {{0, 0, 0, 16, 12, 16}},
-            "enemy", "none", 0.3D, false, 0),
         new TriggerSpec("casting_ladle", TriggerSpec.When.USE, "", 0.0, 6.0, 0, 20, false, 0, 20, true, 0,
             List.of(), List.of(Act.a("sound", "minecraft:item.bucket.empty_lava", 1.0D, 0.8D), Act.a("blocks", "minecraft:light", "minecraft:lava", 3)), List.of(Act.a("say", "createevenmorerecipes.trigger.casting_ladle.say0"), Act.a("sound", "minecraft:block.iron_door.open", 2.0D, 0.5D), Act.a("blocks", "createevenmorerecipes:cinder_seal", "minecraft:air", 14)), List.of(Act.a("say", "createevenmorerecipes.trigger.casting_ladle.say1"), Act.a("sound", "minecraft:block.anvil.land", 1.0D, 0.6D), Act.a("blocks", "minecraft:lava", "minecraft:light", 20)),
             null, 0.0D, 0.0D, false, SoundType.METAL, 50.0F, 1200.0F, false, new double[][] {{6, 0, 6, 10, 8, 10}, {3, 8, 3, 13, 13, 13}, {4, 12, 4, 12, 14, 12}},
@@ -194,7 +186,19 @@ final class GeneratedTriggers {
         new TriggerSpec("barred_gate", TriggerSpec.When.USE, "", 0.0, 8.0, 0, 20, true, 0, 0, false, 0,
             List.of(), List.of(Act.a("sound", "minecraft:block.iron_door.open", 1.5D, 0.7D), Act.a("blocks", "createevenmorerecipes:barred_gate", "minecraft:air", 4), Act.a("summon", "createevenmorerecipes:warband_hound", 1)), List.of(), List.of(),
             null, 0.0D, 0.0D, false, SoundType.METAL, 50.0F, 1200.0F, false, new double[][] {{1, 0, 1, 3, 16, 3}, {13, 0, 1, 15, 16, 3}, {7, 0, 7, 9, 16, 9}, {1, 0, 13, 3, 16, 15}, {13, 0, 13, 15, 16, 15}, {0, 3, 7, 16, 4, 9}, {0, 12, 7, 16, 13, 9}, {7, 3, 0, 9, 4, 16}, {7, 12, 0, 9, 13, 16}},
-            "player", "solid", 0.0D, false, 0));
+            "player", "solid", 0.0D, false, 0),
+        new TriggerSpec("barrage_balloon", TriggerSpec.When.NEAR, "", 10.0, 10.0, 0, 10, false, 0, 0, false, 0,
+            List.of(), List.of(Act.a("flyers", 10.0D, List.of(Act.a("effect", "minecraft:slowness", 3, 2), Act.a("knock", "away", 0.8D)))), List.of(), List.of(),
+            null, 0.0D, 0.0D, false, SoundType.STONE, 50.0F, 1200.0F, false, new double[][] {{2, 6, 2, 14, 16, 14}, {4, 4, 4, 12, 6, 12}, {7, 0, 7, 9, 4, 9}},
+            "enemy", "solid", 0.0D, false, 0),
+        new TriggerSpec("dread_mine", TriggerSpec.When.TOUCH, "", 0.0, 1.0, 6, 20, true, 0, 0, false, 0,
+            List.of(Act.a("sound", "minecraft:block.amethyst_block.resonate", 1.5D, 0.6D)), List.of(Act.a("near", 4.0D, List.of(Act.a("damage", 18.0D, "explosion"), Act.a("effect", "minecraft:wither", 5, 1), Act.a("knock", "up", 0.8D))), Act.a("particles", "minecraft:explosion", 6), Act.a("particles", "minecraft:witch", 60), Act.a("sound", "minecraft:entity.generic.explode", 1.2D, 0.8D), Act.a("blocks", "createevenmorerecipes:dread_mine", "minecraft:air", 0)), List.of(), List.of(),
+            null, 0.0D, 0.0D, false, SoundType.METAL, 1.0F, 2.0F, true, new double[][] {{3, 0, 3, 13, 2, 13}, {5, 2, 5, 11, 3, 11}},
+            "enemy", "none", 0.0D, false, 0),
+        new TriggerSpec("dread_wire", TriggerSpec.When.TOUCH, "", 0.0, 1.0, 0, 20, false, 0, 0, false, 0,
+            List.of(), List.of(Act.a("damage", 3.0D, "owner"), Act.a("effect", "minecraft:wither", 2, 0)), List.of(), List.of(),
+            null, 0.0D, 0.0D, false, SoundType.METAL, 0.8F, 1.0F, true, new double[][] {{0, 0, 0, 16, 12, 16}},
+            "enemy", "none", 0.3D, false, 0));
 
     private GeneratedTriggers() {
     }

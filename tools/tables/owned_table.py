@@ -16,6 +16,7 @@ walker / hover / turret (the item unfolds it; right-click: stay / follow, with "
   every, does         seconds (may be a fraction) and actions (acts.py) on the hostile mobs it sees; ("damage", n, "owner")
                       counts as its owner's kill
   range               how far it sees (16)          all  True: every one in range, not the nearest
+  only                turret: "#entity tag" it shoots at and nothing else
   beam                a particle drawn from it to each target
   fly                 hover: height over you (2.6)
 
@@ -87,6 +88,29 @@ OWNED = [
      "cubes": [("core", (-3, 1, -3), (6, 6, 6), "soul"), ("cap", (-4, 7, -4), (8, 2, 8), "frame"), ("foot", (-4, -1, -4), (8, 2, 8), "frame"),
                ("eye", (-2, 4, 3), (4, 2, 1), "frame")],
      "craft": (["SHS", " L ", " S "], {"S": "dreadite_shard", "H": "rift_heart", "L": "minecraft:soul_lantern"})},
+    # War Ruins V chat 1: anti-air
+    {"id": "flak_turret", "name": "Flak Turret", "kind": "turret", "size": (1.0, 1.2), "health": 40, "armor": 8, "every": 2.0, "range": 32,
+     "only": "#createevenmorerecipes:flyers",
+     "about": "Only shoots at flyers, far up: each shot bursts round its target. Use it on open ground. Iron ingots mend it.",
+     "does": [("burst", 4, [("damage", 8, "owner"), ("particles", "minecraft:explosion", 2)]), ("sound", "minecraft:entity.firework_rocket.blast", 1.2, 0.7)],
+     "beam": "minecraft:smoke", "colors": {"plate": (88, 96, 72), "dark": (52, 56, 48), "brass": (196, 156, 72), "eye": (255, 110, 50)},
+     "cubes": [("foot", (-8, 0, -8), (16, 2, 16), "dark"), ("post", (-2, 2, -2), (4, 7, 4), "plate"),
+               ("cradle", (-5, 9, -5), (10, 5, 9), "plate", "head"), ("barrel_l", (-4, 11, 4), (2, 2, 12), "dark", "head"),
+               ("barrel_r", (2, 11, 4), (2, 2, 12), "dark", "head"), ("drum", (-6, 9, -7), (3, 6, 6), "brass", "head"),
+               ("sight", (-1, 14, -1), (2, 3, 2), "eye", "head")],
+     "craft": ([" G ", "RBR", "PCP"], {"G": "war_gyro", "R": "war_rotor", "B": "war_barrel",
+                                       "P": "#createevenmorerecipes:gated/plates/steel", "C": "combustion_mechanism"})},
+    {"id": "flak_cannon", "name": "Flak Cannon", "kind": "gun", "reload": 1.5,
+     "about": "Right-click with a round to load it, again to fire the way you look. Flak Rounds burst in the air near flyers; Net Rounds drag them down.",
+     "boxes": [((2, 0, 2), (14, 3, 14), "art:dark"), ((6, 3, 7), (10, 9, 11), "art:plate"), ((5, 8, 4), (11, 13, 13), "art:plate"),
+               ((6, 9, -6), (10, 12, 4), "art:dark")],
+     "art": {"plate": (88, 96, 72), "dark": (52, 56, 48)},
+     "ammo": {"createevenmorerecipes:flak_round": {"radius": 4, "particle": "minecraft:explosion",
+                                                   "does": [("damage", 12, "owner"), ("sound", "minecraft:entity.generic.explode", 0.8, 1.4)]},
+              "createevenmorerecipes:net_round": {"radius": 3, "particle": "minecraft:poof",
+                                                  "does": [("ground", 8), ("damage", 2, "owner"), ("sound", "minecraft:entity.fishing_bobber.throw", 1.0, 0.5)]}},
+     "craft": ([" B ", "RGR", "PCP"], {"B": "war_barrel", "R": "war_rotor", "G": "war_gyro",
+                                       "P": "#createevenmorerecipes:gated/plates/steel", "C": "combustion_mechanism"})},
     # Dread Trials III chat 2: the arsenal
     {"id": "dread_arbalest", "name": "Dread Arbalest", "kind": "turret", "size": (0.9, 1.1), "health": 44, "armor": 8, "every": 3.0, "range": 28,
      "about": "A long-sighted Dread bow: use it to set it down. It drives one heavy bolt into a far hostile mob and drags at it. Dreadite Shards mend it.",

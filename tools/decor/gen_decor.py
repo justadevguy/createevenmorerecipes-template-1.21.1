@@ -356,6 +356,11 @@ BLOCKS = [
     ("foundry_grate", "bars", "minecraft:iron_block", "minecraft:block/iron_bars@#c87848", "Foundry Grate"),
     ("furnace_lamp", "lamp", "minecraft:blackstone", "minecraft:block/shroomlight@#ffa050|minecraft:block/polished_blackstone+rivets:#c8884c",
      "Furnace Lamp", {"light": 15}),
+    # War Ruins V chat 1: gun pits
+    ("camouflage_netting", "boxes", None, "minecraft:block/moss_block+checker:#4a4a30", "Camouflage Netting",
+     {"boxes": [((0, 14, 0), (16, 16, 16), 0)], "turns": "none", "render": "cutout", "craft": (["SVS", " S "], {"S": "minecraft:string", "V": "minecraft:vine"}, 4),
+      "like": "OAK_LEAVES", "tool": "hoe"}),
+    ("gun_pit_boards", "set", "minecraft:spruce_planks", "minecraft:block/spruce_planks@#6a5536+slats:#3a2e1c", "Gun Pit Boards", {"like": "OAK_PLANKS", "tool": "axe"}),
 ]
 
 SHAPES = {"cube": "Block::new", "pillar": "RotatedPillarBlock::new", "stairs": None, "slab": "SlabBlock::new",

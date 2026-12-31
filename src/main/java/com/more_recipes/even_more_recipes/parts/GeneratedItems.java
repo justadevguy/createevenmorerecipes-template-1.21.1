@@ -173,6 +173,11 @@ public final class GeneratedItems {
         add("beast_seal", new Item.Properties().stacksTo(16));
         add("pit_seal", new Item.Properties().stacksTo(16));
         add("usurpers_writ", new Item.Properties().stacksTo(16));
+        add("war_rotor", new Item.Properties());
+        add("war_canvas", new Item.Properties());
+        add("war_gyro", new Item.Properties());
+        add("flak_round", new Item.Properties());
+        add("net_round", new Item.Properties());
     }
 
     private GeneratedItems() {}

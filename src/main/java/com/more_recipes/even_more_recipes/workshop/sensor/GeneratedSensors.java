@@ -33,6 +33,7 @@ public final class GeneratedSensors {
         sensor("vibration_monitor", SensorReading.VIBRATION, Output.ANALOG, 1, 2, 10, 8, null);
         sensor("omen_sensor", SensorReading.OMEN, Output.ANALOG, 1, 2, 10, 16, null);
         sensor("raid_siren", SensorReading.RAID, Output.SWITCH, 1, 2, 10, 8, () -> BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("minecraft:event.raid.horn")));
+        sensor("air_raid_siren", SensorReading.FLYERS, Output.SWITCH, 1, 2, 10, 48, () -> BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("minecraft:event.raid.horn")));
         DisplayKit.attach(OmenReadout.OMEN, sensors.get("omen_sensor"));
         DisplayKit.attach(OmenReadout.RAID, sensors.get("raid_siren"));
     }
