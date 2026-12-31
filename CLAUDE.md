@@ -27,7 +27,7 @@
 
 **Token-saving tools** (`python3 tools/<name>.py`, `-h` for usage; use them instead of raw reads): `build_quiet.py [task]`, `lang_find.py <regex>` / `lang_add.py KEY=VALUE ...` (never Read or Edit `en_us.json`), `guide_find.py` / `guide_section.py`, `plan_section.py <plan> [N]`, `java_outline.py <Class>` then `java_src.py <Class> -s REGEX` (our Java without imports and comments), `java_new.py` (writes new Java files, all of a feature in one call: leave out package and imports; `--imports --changed` after edits), `py_outline.py <script>` (then Read a range), `create_src.py <CreateClass>` (Create's source: never unzip the jar), `which_gen.py <path|name>`, `reg_find.py <name>` (every use of an id), `tag_find.py` / `tag_add.py <tag> ...`.
 
-**Decor blocks** (cube, pillar, stairs, slab, wall, fence, bars, stock shapes such as railing, catwalk, chimney, lamp, porthole, or your own boxes): never write their JSON, registration or a new generator; add one line each to `BLOCKS` in `tools/decor/gen_decor.py` (format in its docstring) and run it.
+**Decor blocks** (cube, pillar, stairs, slab, wall, fence, bars, `partial` and `full` (Scorchia-like) families, stock shapes such as railing, catwalk, chimney, lamp, porthole, or your own boxes): never write their JSON, registration or a new generator; add one line each to `BLOCKS` in `tools/decor/gen_decor.py` (format in its docstring) and run it.
 
 **Recipes:** never write recipe JSON by hand: one line each in `tools/tables/recipes_table.py`, or one bulk entry for many metals, woods or colours; run `gen_recipes.py` (`guide/create_recipe_guide.md` explains the types).
 

@@ -8,7 +8,9 @@ walls), the lang name, a recoloured texture if asked for, and the registration i
 included). Deleting or renaming a line removes what it wrote (tracked in tools/decor/manifest.json).
 
 A line is (id, shape, source, texture, name[, options]):
-  shape    cube | pillar | stairs | slab | wall | fence | gate | bars, or "set": the cube with its _slab, _stairs and _wall from one line
+  shape    cube | pillar | stairs | slab | wall | fence | gate | bars, or a family from one line:
+           "partial" (or "set", the same): the cube with its _slab, _stairs and _wall
+           "full": a whole family like Create's Scorchia, 19 blocks (below)
            a stock shape of shapes.py: catwalk railing pipe flanged_pipe chimney chimney_cap drainpipe gutter lamp wall_lamp
            porthole barrels cylinders plinth statue table; or "boxes" with the options "boxes" and "turns" (format in shapes.py)
   source   the stonecutter input: "minecraft:andesite", "create:..." or one of our block ids
@@ -24,6 +26,13 @@ A line is (id, shape, source, texture, name[, options]):
            {"blink": 20}: the first texture (a lamp's light) flashes, 20 ticks on and 20 off; {"blink": [4, 4, 4, 30]} on, off, on, off
            for a double flash. Stock shapes and "boxes"; the block's "light" stays on.
 
+"full": the id and name are the material ("cocoa", "Cocoa") and the texture is a Create stone type, recoloured if you like:
+"scorchia@#7a5c48" (just "#7a5c48" means scorchia), "limestone", "andesite@#6b7280+rivets". Stone types: asurine crimsite
+limestone ochrum scorchia scoria veridium andesite calcite deepslate diorite dripstone granite tuff. It makes, as Create does:
+  X, layered_X, X_pillar                                    one block each (X itself has no slab, stairs or wall)
+  polished_cut_X, cut_X, cut_X_bricks, small_X_bricks       each with slab, stairs and wall (cut_X_brick_slab, ...)
+`source` (or "craft") makes X; X is stonecut into the six other full blocks, and each of those into its slab, stairs and wall.
+
 Patterns: any texture may end in "+name" or "+name:#rrggbb" (more than one is fine), with or without "@#...":
 rivets hazard stripes bands band frame grid checker slats tread dots chevron (patterns.py), e.g.
   "minecraft:block/iron_block@#8a9098+rivets:#c8c8d0"   "minecraft:block/yellow_concrete+hazard:#202020"
@@ -31,7 +40,8 @@ rivets hazard stripes bands band frame grid checker slats tread dots chevron (pa
 Example:
   ("slate_column", "pillar", "minecraft:andesite",
    "minecraft:block/quartz_pillar@#6b7280|minecraft:block/quartz_pillar_top@#6b7280", "Slate Column"),
-  ("slate_tile", "set", "minecraft:andesite", "minecraft:block/stone@#6b7280", "Slate Tile"),
+  ("slate_tile", "partial", "minecraft:andesite", "minecraft:block/stone@#6b7280", "Slate Tile"),
+  ("cocoa", "full", "minecraft:andesite", "scorchia@#7a5c48", "Cocoa"),
   ("steel_railing", "railing", "steel_plating", "minecraft:block/iron_block@#80868f|minecraft:block/iron_block@#c8a03c", "Steel Railing"),
   ("slate_column_slab", "slab", "slate_column", "createevenmorerecipes:block/decor/slate_column_end", "Slate Column Slab"),
 """
@@ -393,6 +403,13 @@ SHAPES = {"cube": "Block::new", "pillar": "RotatedPillarBlock::new", "stairs": N
           "wall": "WallBlock::new", "fence": "FenceBlock::new", "bars": "IronBarsBlock::new", "gate": "p -> new FenceGateBlock(WoodType.SPRUCE, p)"}
 PLURAL = {"stairs": "stairs", "slab": "slabs", "wall": "walls", "fence": "fences", "gate": "fence_gates"}
 SET = (("slab", "Slab"), ("stairs", "Stairs"), ("wall", "Wall"))
+FAMILIES = ("set", "partial", "full")
+# Create's stone types, with the texture of the untouched stone
+STONE_TYPES = "create:block/palettes/stone_types/"
+STONES = {**{s: STONE_TYPES + s for s in ("limestone", "scorchia", "scoria")},
+          **{s: STONE_TYPES + "natural/%s_0" % s for s in ("asurine", "crimsite", "ochrum", "veridium")},
+          **{s: "minecraft:block/" + s for s in ("andesite", "calcite", "deepslate", "diorite", "granite", "tuff")},
+          "dripstone": "minecraft:block/dripstone_block"}
 OPTIONS = {"like", "tool", "craft", "light", "smoke", "render", "boxes", "turns", "blink", "found"}
 MANIFEST = Path(__file__).resolve().parent / "manifest.json"
 JAVA = ROOT / "src/main/java/com/more_recipes/even_more_recipes/decor/GeneratedDecor.java"
@@ -463,25 +480,70 @@ def boxed(shape, opts):
     return opts.get("turns", "none"), opts["boxes"]
 
 
+def parts(bid, name, tex, opts, slab_id=None, slab_name=None, side=None):
+    """The slab, stairs and wall of the cube `bid`. `side` gives the slab a side texture of its own."""
+    own = "%s:block/decor/%s" % (MOD, bid) if "@" in tex else tex
+    child = {k: v for k, v in opts.items() if k != "craft"}
+    for part, word in SET:
+        slab = part == "slab"
+        yield ("%s_%s" % (slab_id or bid, part), part, bid, "%s|%s" % (side, own) if slab and side else own,
+               "%s %s" % (slab_name or name, word), child)
+
+
+def full_family(bid, source, tex, name, opts):
+    """Create's Scorchia family in one stone type and colour: see the docstring."""
+    if tex.startswith("#"):
+        tex = "scorchia@" + tex
+    base, plus, marks = tex.partition("+")
+    stone, at, colour = base.partition("@")
+    if stone not in STONES:
+        sys.exit('%s: "full" takes a stone type, not %r (%s)' % (bid, stone, " ".join(STONES)))
+    paint = at + colour + plus + marks
+    child = {k: v for k, v in opts.items() if k != "craft"}
+
+    def look(folder, end=""):
+        return "%s%s/%s_cut%s%s" % (STONE_TYPES, folder, stone, end, paint)
+
+    def made(block_id):
+        return "%s:block/decor/%s" % (MOD, block_id) if paint else None
+
+    yield bid, "cube", source, STONES[stone] + paint, name, opts
+    cap = look("cap", "_cap")
+    for cube, cube_name, slab_id, slab_name, texture_, side in (
+            ("polished_cut_" + bid, "Polished Cut " + name, "polished_cut_" + bid, "Polished Cut " + name,
+             look("polished", "_polished"), look("slab", "_slab")),
+            ("cut_" + bid, "Cut " + name, "cut_" + bid, "Cut " + name, look("cut"), None),
+            ("cut_%s_bricks" % bid, "Cut %s Bricks" % name, "cut_%s_brick" % bid, "Cut %s Brick" % name,
+             look("brick", "_brick"), None),
+            ("small_%s_bricks" % bid, "Small %s Bricks" % name, "small_%s_brick" % bid, "Small %s Brick" % name,
+             look("small_brick", "_small_brick"), None)):
+        yield cube, "cube", bid, texture_, cube_name, child
+        yield from parts(cube, cube_name, made(cube) or texture_, child, slab_id, slab_name, side)
+    yield "layered_" + bid, "cube", bid, look("layered", "_layered") + "|" + cap, "Layered " + name, child
+    yield bid + "_pillar", "pillar", bid, look("pillar", "_pillar") + "|" + cap, name + " Pillar", child
+
+
 def lines():
-    """BLOCKS with each "set" written out."""
+    """BLOCKS with each family ("set", "partial", "full") written out."""
     for bid, shape, source, tex, name, *rest in BLOCKS:
         opts = rest[0] if rest else {}
         if set(opts) - OPTIONS:
             sys.exit("%s: unknown options %s" % (bid, sorted(set(opts) - OPTIONS)))
-        if shape not in SHAPES and shape not in BOXES and shape not in ("set", "boxes"):
+        if shape not in SHAPES and shape not in BOXES and shape not in FAMILIES + ("boxes",):
             sys.exit("%s: unknown shape %r" % (bid, shape))
         if shape == "boxes" and (not opts.get("boxes") or opts.get("turns", "none") not in ("none", "facing", "axis")):
             sys.exit('%s: "boxes" needs the options "boxes" and "turns" (tools/decor/shapes.py)' % bid)
-        if set(opts) & {"light", "smoke", "render", "blink"} and (shape in SHAPES or shape == "set"):
+        if set(opts) & {"light", "smoke", "render", "blink"} and (shape in SHAPES or shape in FAMILIES):
             sys.exit("%s: light, smoke and render are for stock shapes and boxes" % bid)
         if (source is None) != ("craft" in opts or "found" in opts):
             sys.exit('%s: give a stonecutting source, or None and "craft"' % bid)
-        yield bid, "cube" if shape == "set" else shape, source, tex, name, opts
-        if shape == "set":
-            own = "%s:block/decor/%s" % (MOD, bid) if "@" in tex else tex
-            for part, word in SET:
-                yield "%s_%s" % (bid, part), part, bid, own, "%s %s" % (name, word), {k: v for k, v in opts.items() if k != "craft"}
+        if shape == "full":
+            yield from full_family(bid, source, tex, name, opts)
+            continue
+        yield bid, "cube" if shape in FAMILIES else shape, source, tex, name, opts
+        if shape in FAMILIES:
+            # parts() reuses the cube's recoloured PNG rather than writing three more
+            yield from parts(bid, name, tex, opts)
 
 
 def block(bid, shape, source, tex, files, opts):
@@ -515,10 +577,16 @@ def block(bid, shape, source, tex, files, opts):
         state = {"variants": {"axis=x": {"model": flat, "x": 90, "y": 90}, "axis=y": {"model": ref},
                               "axis=z": {"model": flat, "x": 90}}}
     else:
-        tex = texture(tex, bid, "", files)
-        sides = {"bottom": tex, "side": tex, "top": tex}
+        column = None
+        if shape in ("cube", "slab") and "|" in tex:  # sides of its own: "side|end"
+            side, tex = (texture(t, bid, s, files) for t, s in zip(tex.split("|"), ("_side", "_end")))
+            column = {"end": tex, "side": side}
+        else:
+            tex = texture(tex, bid, "", files)
+            side = tex
+        sides = {"bottom": tex, "side": side, "top": tex}
         if shape == "cube":
-            model("", "cube_all", {"all": tex})
+            model("", *(("cube_column", column) if column else ("cube_all", {"all": tex})))
             state = {"variants": {"": {"model": ref}}}
         elif shape == "stairs":
             for suffix, parent in (("", "stairs"), ("_inner", "inner_stairs"), ("_outer", "outer_stairs")):
@@ -527,7 +595,7 @@ def block(bid, shape, source, tex, files, opts):
         elif shape == "slab":
             model("", "slab", sides)
             model("_top", "slab_top", sides)
-            model("_double", "cube_all", {"all": tex})
+            model("_double", *(("cube_column", column) if column else ("cube_all", {"all": tex})))
             state = vanilla_state("slab", [("stone_brick_slab", ref), ("stone_bricks", ref + "_double")])
         elif shape == "wall":
             for suffix, parent in (("_post", "template_wall_post"), ("_side", "template_wall_side"),

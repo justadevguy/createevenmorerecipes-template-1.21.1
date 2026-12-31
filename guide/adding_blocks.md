@@ -4,7 +4,7 @@
 
 | You want | Do this |
 | :--- | :--- |
-| Decor: cube, pillar, stairs, slab, wall (all from one `"set"` line), fence, bars, or a stock shape (catwalk, railing, pipe, chimney, drainpipe, gutter, lamp, porthole, barrels, cylinders, plinth, statue, table) or your own boxes | One line in `BLOCKS` in `tools/decor/gen_decor.py`, run it; stock shapes live in `tools/decor/shapes.py` |
+| Decor: cube, pillar, stairs, slab, wall (all from one `"partial"`/`"set"` line; a `"full"` line makes a whole Scorchia-style family), fence, bars, or a stock shape (catwalk, railing, pipe, chimney, drainpipe, gutter, lamp, porthole, barrels, cylinders, plinth, statue, table) or your own boxes | One line in `BLOCKS` in `tools/decor/gen_decor.py`, run it; stock shapes live in `tools/decor/shapes.py` |
 | Plain food or ingredient | One line in `FOODS` in `tools/culinary/foods_table.py`, run `tools/culinary/gen_foods.py` |
 | Plain item or part | One line in `ITEMS` in `tools/tables/items_table.py`, run `tools/tables/gen_items.py` |
 | Processing machine with its own recipe type, plus its Compressed and Supercompressed versions, JEI and Ponder | One entry in `MACHINES` in `tools/tables/machines_table.py`, run `tools/tables/gen_machines.py` |
