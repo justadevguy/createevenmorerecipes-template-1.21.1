@@ -150,7 +150,7 @@ public final class Dread {
     }
 
     public static List<Item> tabItems() {
-        return Stream.concat(Stream.of(SWORD.get(), PICKAXE.get(), AXE.get(), SHOVEL.get(), HOE.get(), WARD.get(), BOTTLE.get(), BOTTLE_2.get(), BOTTLE_3.get(), ALTAR_ITEM.get(), CHART.get(), DreadSpire.CHART.get(), DreadSpire.RIFT_CHART.get(), DreadSpire.GATEHOUSE_CHART.get(), DreadSpire.INCURSION_CHART.get(), SPAWNER_ITEM.get(), VAULT_ITEM.get(), GUARDIAN_EGG.get()),
+        return Stream.concat(Stream.of(SWORD.get(), PICKAXE.get(), AXE.get(), SHOVEL.get(), HOE.get(), WARD.get(), BOTTLE.get(), BOTTLE_2.get(), BOTTLE_3.get(), ALTAR_ITEM.get(), CHART.get(), DreadSpire.CHART.get(), DreadSpire.RIFT_CHART.get(), DreadSpire.GATEHOUSE_CHART.get(), DreadSpire.INCURSION_CHART.get(), DreadSpire.BASTION_CHART.get(), SPAWNER_ITEM.get(), VAULT_ITEM.get(), GUARDIAN_EGG.get()),
             STRONG_WARDS.stream().map(DeferredItem::get)).map(Item.class::cast).toList();
     }
 

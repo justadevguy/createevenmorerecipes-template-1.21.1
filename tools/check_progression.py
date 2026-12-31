@@ -56,6 +56,7 @@ OWN_NATURAL_SOURCES = {
     MOD + ":salvaged_drill_bit", MOD + ":salvaged_lamp", MOD + ":salvaged_canister",  # War Ruins IV: from Legion diggers
     MOD + ":salvaged_rotor", MOD + ":salvaged_wingcloth", MOD + ":salvaged_altimeter",  # War Ruins V: from flyers
     MOD + ":warforged_plate", MOD + ":legion_insignia", MOD + ":warlord_sigil",  # War Ruins: loot only, from ruin chests, vaults, arenas and the Iron Marshal
+    MOD + ":steward_seal", MOD + ":executioner_edge",  # Dread Trials III: dropped by the Bastion's keepers
     MOD + ":everfrost_shard",  # Frozen Vaults: loot only
     MOD + ":dread_splinter",  # Dread incursions: loot only
     MOD + ":overseer_key_fragment",  # Trial Chambers: loot only, from the new rooms (structures_table.py)

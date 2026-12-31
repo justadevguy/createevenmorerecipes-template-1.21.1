@@ -118,6 +118,8 @@
     "createevenmorerecipes:sovereign_bricks_wall",
     "createevenmorerecipes:ember_brick_wall",
     "createevenmorerecipes:foundry_plating_wall",
-    "createevenmorerecipes:gun_pit_boards_wall"
+    "createevenmorerecipes:gun_pit_boards_wall",
+    "createevenmorerecipes:hollow_stone_wall",
+    "createevenmorerecipes:hollow_bricks_wall"
   ]
 }

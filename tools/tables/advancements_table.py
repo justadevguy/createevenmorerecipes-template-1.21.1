@@ -400,6 +400,13 @@ ADVANCEMENTS = [
      {"kill": "createevenmorerecipes:usurper", "frame": "challenge", "xp": 200}),
     ("village_siege/peace", "peace_banner", "village_siege/usurper", "Peace in the Land", "Win the last fight at the Usurper's Keep", {"code": True, "frame": "challenge", "xp": 200}),
     ("village_siege/blade", "usurper_sword", "village_siege/usurper", "Crown's Edge", "Carry the Usurper's Blade"),
+    # Dread Trials III chat 4
+    ("dread/bastion_chart", "bastion_chart", "dread/dread_shrine", "Where the King Waits", "Get a Bastion Chart",
+     {"get": ["createevenmorerecipes:bastion_chart"]}),
+    ("dread/steward", "steward_seal", "dread/dread_bastion", "Sealed Orders", "Beat the Hollow Steward", {"kill": "createevenmorerecipes:hollow_steward", "frame": "goal"}),
+    ("dread/executioner", "executioner_edge", "dread/dread_bastion", "Off With Their Head", "Beat the Hollow Executioner", {"kill": "createevenmorerecipes:hollow_executioner", "frame": "goal"}),
+    ("dread/hollow_key", "hollow_key", "dread/steward", "Both Halves", "Make a Hollow Key", {"get": ["createevenmorerecipes:hollow_key"]}),
+    ("dread/hollow_king", "hollow_crown", "dread/hollow_key", "The Hollow Crown", "Beat the Hollow King", {"kill": "createevenmorerecipes:hollow_king", "frame": "challenge", "xp": 500}),
     ("war_ruins/raid_held", "air_raid_post", "war_ruins/air_salvage", "Raid Weathered", "Hold an Air Raid Post through every wave",
      {"code": True}),
     ("war_ruins/signal_held", "salvaged_altimeter", "war_ruins/raid_held", "Signal Held", "Hold a Radio Mast Post to the end", {"code": True}),

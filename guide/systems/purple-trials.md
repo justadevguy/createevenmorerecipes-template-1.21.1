@@ -156,3 +156,15 @@ Spawners and vaults on Sable sub-levels are not found by the chunk lookup.
   trades and loot via `SPARES`). The Bastion's chart comes with the Bastion in chat 4.
 - **Trial chambers**: `dread_breach` and `dread_reliquary` hallway rooms (end of `structures_table.py`, `TRIAL_ROOMS`).
 - **Loot only**, from the reliquary's vault: Dread Flywheel and Bearing (upgrades), Dread Whetstone and Ram (fittings).
+
+## The Hollow King (Dread Trials III chat 4)
+
+- **Dread Bastion** (`dread_bastion` in `structures_table.py`, 47 x 32 x 47, surface, `own_map`): walls and gate, the siege stone in
+  the yard, the Hollow Steward's hall west and the Hollow Executioner's east (war drums, no key), and a keep: trap floor
+  (Hollow Maws, vents, darts), candle floor (four Hollow Candles in order open the Hollow Bars) and the throne.
+- **Hollow King**: the throne's seal takes a **Hollow Key** (Steward Seal + Executioner Edge + Dread Key). Weak points: crown
+  (summons), one hand each (drag, quake); phases at 75, 50 and 25 %. His Dreadite (6-10, arena 2-4) stays below the Sovereign's.
+- **Bastion Siege Stone** (`events_table.py`, endless): milestones every 5th round, `"once": True`, so each round pays a player
+  only the first time (kept in persisted player data). Pacts (Howler Horn, Hollow Idol, Dread Splinter) add rolls. No Dreadite,
+  sigils or relics.
+- Also: Hollow Stone decor set, Dread Codex II (book + splinter), **Bastion Chart** (camps, watch towers, cartographers).

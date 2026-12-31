@@ -58,6 +58,10 @@ public final class DreadSpire {
     public static final DeferredItem<DreadChartItem> INCURSION_CHART = CreateEvenMoreRecipes.ITEMS.register("incursion_chart",
         () -> new DreadChartItem(new Item.Properties().stacksTo(16), "dread_incursion", "incursion_chart"));
 
+    /** Dread Trials III chat 4: the way to the Hollow King. */
+    public static final DeferredItem<DreadChartItem> BASTION_CHART = CreateEvenMoreRecipes.ITEMS.register("bastion_chart",
+        () -> new DreadChartItem(new Item.Properties().stacksTo(16), "dread_bastion", "bastion_chart"));
+
     private DreadSpire() {
     }
 

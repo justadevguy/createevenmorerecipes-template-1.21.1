@@ -10,7 +10,7 @@ from events_table import EVENTS
 M = g.MOD
 JAVA = g.JAVA / "eventkit/GeneratedEvents.java"
 KEYS = {"id", "name", "about", "waves", "reward", "goal", "per_player", "milestones", "champion", "affixes", "pacts", "start",
-        "wave", "win", "lose", "key", "bar", "reach", "spawn", "rest", "break_", "scale", "look", "craft"}
+        "wave", "win", "lose", "key", "bar", "reach", "spawn", "rest", "break_", "scale", "look", "craft", "once"}
 BARS = ("red", "purple", "white", "yellow", "green", "blue", "pink")
 PLINTH = [((2, 0, 2), (14, 3, 14), "minecraft:block/polished_deepslate"),
           ((5, 3, 5), (11, 11, 11), "minecraft:block/chiseled_polished_blackstone"),
@@ -89,7 +89,7 @@ def write(owned, e):
     waves = ", ".join("List.of(%s)" % ", ".join('new EventSpec.Squad(%s, %d)' % (json.dumps(mob), n) for mob, n in wave) for wave in e["waves"])
     spec = ('new EventSpec("%s", BossEvent.BossBarColor.%s, %d, %d, %d, %dL, %d, "%s", %s,\n'
             '            List.of(%s), %sD, %d, %d, %s,\n            List.of(%s), %d, new EventSpec.Champion(%d, %sD, %sD), %d, "%s",\n'
-            '            "%s", List.of(%s),\n            %s, %s,\n            %s, %s, %s)' % (
+            '            "%s", List.of(%s),\n            %s, %s,\n            %s, %s, %s, %s)' % (
                 uid, e.get("bar", "red").upper(), e.get("reach", 32), spawn[0], spawn[1], e.get("rest", 30) * 1200,
                 e.get("break_", 3) * 20, g.ref(e["key"]) if "key" in e else "", str(bool(e.get("per_player"))).lower(), waves,
                 float(e.get("scale", 0)), goal[1] * 20 if isinstance(goal, tuple) and goal[0] == "hold" else 0,
@@ -98,7 +98,8 @@ def write(owned, e):
                 every, table(owned, "event/%s_milestone" % uid, milestone) if milestone else "",
                 table(owned, "event/" + uid, e["reward"]), ", ".join(pacts),
                 java("start", e.get("start", [])), java("wave", e.get("wave", [])), java("win", e.get("win", [])),
-                java("lose", e.get("lose", [])), wards))
+                java("lose", e.get("lose", [])), wards,
+                str(bool(e.get("once"))).lower()))
     owned.lang({key: e["name"], **lang, **g.tooltip(key, e["about"]), **g.info(uid, e["about"])})
     boxes = look["boxes"]
     box = [min(b[0][i] for b in boxes) for i in range(3)] + [max(b[1][i] for b in boxes) for i in range(3)]

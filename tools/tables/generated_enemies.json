@@ -1950,5 +1950,70 @@
    "createevenmorerecipes.body.crucible_engine.0",
    "createevenmorerecipes.body.crucible_engine.1"
   ]
+ },
+ "hollow_steward": {
+  "hash": "81e8df1ed278",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/hollow_steward.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/hollow_steward.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/hollow_steward_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:hollow_steward"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.hollow_steward",
+   "item.createevenmorerecipes.hollow_steward_spawn_egg",
+   "createevenmorerecipes.info.item.hollow_steward_spawn_egg",
+   "createevenmorerecipes.body.hollow_steward.0"
+  ]
+ },
+ "hollow_executioner": {
+  "hash": "d92ef82c7cf4",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/hollow_executioner.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/hollow_executioner.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/hollow_executioner_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:hollow_executioner"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.hollow_executioner",
+   "item.createevenmorerecipes.hollow_executioner_spawn_egg",
+   "createevenmorerecipes.info.item.hollow_executioner_spawn_egg",
+   "createevenmorerecipes.body.hollow_executioner.0"
+  ]
+ },
+ "hollow_king": {
+  "hash": "2375c7b3a3fd",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/hollow_king.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/hollow_king.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/hollow_king_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:hollow_king"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.hollow_king",
+   "item.createevenmorerecipes.hollow_king_spawn_egg",
+   "createevenmorerecipes.info.item.hollow_king_spawn_egg",
+   "createevenmorerecipes.phase.hollow_king.0",
+   "createevenmorerecipes.phase.hollow_king.1",
+   "createevenmorerecipes.phase.hollow_king.2",
+   "createevenmorerecipes.body.hollow_king.0",
+   "createevenmorerecipes.body.hollow_king.1",
+   "createevenmorerecipes.body.hollow_king.2"
+  ]
  }
 }

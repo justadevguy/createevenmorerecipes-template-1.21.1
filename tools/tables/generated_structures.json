@@ -182,7 +182,11 @@
    "src/main/resources/data/createevenmorerecipes/advancement/court/dread_raid.json",
    "src/main/resources/data/createevenmorerecipes/advancement/court/dread_raid_won.json",
    "src/main/resources/data/createevenmorerecipes/advancement/court/liberator.json",
-   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/liberator.json"
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/liberator.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/bastion.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/arena/hollow_steward.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/arena/hollow_executioner.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/arena/hollow_king.json"
   ],
   "tags": [],
   "lang": [
@@ -751,6 +755,22 @@
   "lang": [
    "advancements.createevenmorerecipes.dread.dread_rift.title",
    "advancements.createevenmorerecipes.dread.dread_rift.description"
+  ]
+ },
+ "dread_bastion": {
+  "hash": "eb39d7b2b972",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/dread_bastion/main.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/dread_bastion/start.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure/dread_bastion.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure_set/dread_bastion.json",
+   "src/main/resources/data/createevenmorerecipes/tags/worldgen/biome/has_structure/dread_bastion.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/dread_bastion.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.dread_bastion.title",
+   "advancements.createevenmorerecipes.dread.dread_bastion.description"
   ]
  },
  "legion_airfield": {

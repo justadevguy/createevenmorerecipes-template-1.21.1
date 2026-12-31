@@ -372,6 +372,22 @@ public final class GeneratedDecor {
             new double[] {14, 0, 14, 16, 16, 16},
             new double[] {2, 14, 14, 14, 16, 16},
             new double[] {2, 7, 14.5, 14, 8.5, 15.5});
+        add("hollow_stone", Block::new, Blocks.ANDESITE);
+        add("hollow_stone_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("hollow_stone_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("hollow_stone_wall", WallBlock::new, Blocks.ANDESITE);
+        add("hollow_bricks", Block::new, Blocks.ANDESITE);
+        add("hollow_bricks_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("hollow_bricks_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("hollow_bricks_wall", WallBlock::new, Blocks.ANDESITE);
+        add("chiseled_hollow_stone", Block::new, Blocks.ANDESITE);
+        add("hollow_pillar", RotatedPillarBlock::new, Blocks.ANDESITE);
+        shaped("hollow_lamp", BoxDecorBlock::new, Blocks.ANDESITE, 14, false,
+            new double[] {5, 1, 5, 11, 9, 11},
+            new double[] {4, 9, 4, 12, 11, 12},
+            new double[] {4, 0, 4, 12, 1, 12},
+            new double[] {7, 11, 7, 9, 16, 9});
+        add("hollow_bars", IronBarsBlock::new, Blocks.ANDESITE);
         add("scorched_brick", Block::new, Blocks.ANDESITE);
         add("scorched_brick_slab", SlabBlock::new, Blocks.ANDESITE);
         add("scorched_brick_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
