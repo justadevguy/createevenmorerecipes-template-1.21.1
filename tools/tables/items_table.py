@@ -297,4 +297,8 @@ ITEMS = [
      {"name": "Pit Seal", "tip": "Won in the Gladiator Pit.", "stack": 16}),
     ("usurpers_writ", "minecraft:item/paper@#e8d8a8", ("shapeless", ["toll_seal", "beast_seal", "pit_seal"], 1),
      {"name": "Usurper's Writ", "tip": "The three seals of the captains, bound as one. It names their master.", "stack": 16}),
+    # Trial Chambers IV chat 4
+    ("crucible_key", "minecraft:item/trial_key@#ffb428", ("shaped", ["SS", "SC"], {"S": "furnace_key_shard", "C": "forgemaster_core"}, 1),
+     {"tip": "Wakes _the Crucible Engine_ at the lever of its hall.", "stack": 16, "fireproof": True}),
+    ("crucible_heart", ("gear", (255, 150, 30), (255, 230, 150)), [], {"tip": "The core of _the Crucible Engine_. It still hums with heat.", "fireproof": True}),
 ]

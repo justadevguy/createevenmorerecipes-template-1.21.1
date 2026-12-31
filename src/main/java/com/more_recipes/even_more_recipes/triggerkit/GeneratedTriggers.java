@@ -186,6 +186,14 @@ final class GeneratedTriggers {
         new TriggerSpec("barred_gate", TriggerSpec.When.USE, "", 0.0, 8.0, 0, 20, true, 0, 0, false, 0,
             List.of(), List.of(Act.a("sound", "minecraft:block.iron_door.open", 1.5D, 0.7D), Act.a("blocks", "createevenmorerecipes:barred_gate", "minecraft:air", 4), Act.a("summon", "createevenmorerecipes:warband_hound", 1)), List.of(), List.of(),
             null, 0.0D, 0.0D, false, SoundType.METAL, 50.0F, 1200.0F, false, new double[][] {{1, 0, 1, 3, 16, 3}, {13, 0, 1, 15, 16, 3}, {7, 0, 7, 9, 16, 9}, {1, 0, 13, 3, 16, 15}, {13, 0, 13, 15, 16, 15}, {0, 3, 7, 16, 4, 9}, {0, 12, 7, 16, 13, 9}, {7, 3, 0, 9, 4, 16}, {7, 12, 0, 9, 13, 16}},
+            "player", "solid", 0.0D, false, 0),
+        new TriggerSpec("hoist_crank", TriggerSpec.When.USE, "", 0.0, 6.0, 0, 20, true, 0, 20, false, 0,
+            List.of(), List.of(Act.a("sound", "minecraft:block.chain.place", 2.0D, 0.6D), Act.a("say", "createevenmorerecipes.trigger.hoist_crank.say0")), List.of(Act.a("say", "createevenmorerecipes.trigger.hoist_crank.say1"), Act.a("sound", "minecraft:block.iron_door.open", 2.0D, 0.5D), Act.a("blocks", "createevenmorerecipes:hoist_cage", "minecraft:air", 14)), List.of(),
+            null, 0.0D, 0.0D, false, SoundType.METAL, 50.0F, 1200.0F, false, new double[][] {{3, 0, 3, 13, 3, 13}, {6, 3, 6, 10, 9, 10}, {2, 9, 7, 14, 11, 9}, {2, 11, 7, 4, 15, 9}},
+            "player", "solid", 0.0D, false, 0),
+        new TriggerSpec("hoist_cage", TriggerSpec.When.REDSTONE, "", 0.0, 6.0, 0, 20, false, 0, 0, false, 0,
+            List.of(), List.of(Act.a("sound", "minecraft:block.iron_door.close", 1.0D, 0.5D)), List.of(), List.of(),
+            null, 0.0D, 0.0D, false, SoundType.METAL, 50.0F, 1200.0F, false, new double[][] {{0, 0, 0, 2, 16, 2}, {14, 0, 0, 16, 16, 2}, {0, 0, 14, 2, 16, 16}, {14, 0, 14, 16, 16, 16}, {7, 0, 7, 9, 16, 9}, {0, 2, 7, 16, 3, 9}, {0, 8, 7, 16, 9, 9}, {0, 14, 7, 16, 15, 9}},
             "player", "solid", 0.0D, false, 0));
 
     private GeneratedTriggers() {

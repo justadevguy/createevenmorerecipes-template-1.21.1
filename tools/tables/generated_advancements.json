@@ -2066,5 +2066,60 @@
    "advancements.createevenmorerecipes.village_siege.writ.title",
    "advancements.createevenmorerecipes.village_siege.writ.description"
   ]
+ },
+ "trial_rooms_ember_idol": {
+  "hash": "790a018dcee4",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/ember_idol.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.ember_idol.title",
+   "advancements.createevenmorerecipes.trial_rooms.ember_idol.description"
+  ]
+ },
+ "trial_rooms_stoker_medal": {
+  "hash": "0492f977d397",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/stoker_medal.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.stoker_medal.title",
+   "advancements.createevenmorerecipes.trial_rooms.stoker_medal.description"
+  ]
+ },
+ "trial_rooms_crucible_key": {
+  "hash": "71f63d9f71c7",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/crucible_key.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.crucible_key.title",
+   "advancements.createevenmorerecipes.trial_rooms.crucible_key.description"
+  ]
+ },
+ "trial_rooms_crucible_engine": {
+  "hash": "8dcfec9ae8ed",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/crucible_engine.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.crucible_engine.title",
+   "advancements.createevenmorerecipes.trial_rooms.crucible_engine.description"
+  ]
+ },
+ "trial_rooms_slag_launcher": {
+  "hash": "e80949e49ebc",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/slag_launcher.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.slag_launcher.title",
+   "advancements.createevenmorerecipes.trial_rooms.slag_launcher.description"
+  ]
  }
 }

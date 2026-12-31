@@ -163,5 +163,9 @@ public final class GeneratedGear {
         GearKit.gear("coal_tonic", GearSpec.drink()
                 .does(GearAction.effect("minecraft:haste", 60, 1))
                 .does(GearAction.effect("minecraft:speed", 30, 0)));
+        GearKit.gear("slag_launcher", GearSpec.spray(14).fluid("minecraft:lava", 4000, 100).cooldown(30)
+                .does(GearAction.damage(8f))
+                .does(GearAction.burn(5))
+                .does(GearAction.push(1.2)));
     }
 }
