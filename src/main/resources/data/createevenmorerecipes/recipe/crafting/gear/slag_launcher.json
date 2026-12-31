@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPC",
+    " FH",
+    "  S"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "C": {
+      "item": "create:copper_casing"
+    },
+    "F": {
+      "item": "createevenmorerecipes:fire_mechanism"
+    },
+    "H": {
+      "item": "createevenmorerecipes:crucible_heart"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:slag_launcher"
+  }
+}

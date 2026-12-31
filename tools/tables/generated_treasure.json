@@ -526,13 +526,15 @@
   ]
  },
  "forge_ember": {
-  "hash": "3df975434a65",
+  "hash": "2b597ec98b60",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/forge_ember.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/forge_ember.json",
    "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/forge_ember_0.json",
    "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/forge_ember_1.json",
-   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/forge_ember_2.json"
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/forge_ember_2.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/forge_ember_3.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/forge_ember_4.json"
   ],
   "tags": [],
   "lang": [
@@ -557,6 +559,74 @@
     "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
     "entries",
     "createevenmorerecipes:find/forge_ember_2"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/forge_ember_3"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/forge_ember_4"
+   ]
+  ]
+ },
+ "ember_idol": {
+  "hash": "2c3e7ad7f2ad",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/ember_idol.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/ember_idol.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/ember_idol_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/ember_idol_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.ember_idol",
+   "item.createevenmorerecipes.ember_idol.tooltip.summary",
+   "item.createevenmorerecipes.ember_idol.tooltip.condition1",
+   "item.createevenmorerecipes.ember_idol.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.ember_idol"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/ember_idol_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/ember_idol_1"
+   ]
+  ]
+ },
+ "stoker_medal": {
+  "hash": "9545f79509be",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/stoker_medal.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/stoker_medal.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/stoker_medal_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/stoker_medal_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.stoker_medal",
+   "item.createevenmorerecipes.stoker_medal.tooltip.summary",
+   "item.createevenmorerecipes.stoker_medal.tooltip.condition1",
+   "item.createevenmorerecipes.stoker_medal.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.stoker_medal"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/stoker_medal_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/stoker_medal_1"
    ]
   ]
  },
@@ -909,6 +979,29 @@
   "tags": [],
   "lang": [
    "createevenmorerecipes.info.other.createevenmorerecipes.field_dressing"
+  ]
+ },
+ "createevenmorerecipes_furnace_key_shard": {
+  "hash": "71c8d2f8e4d8",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/createevenmorerecipes_furnace_key_shard_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/createevenmorerecipes_furnace_key_shard_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.info.other.createevenmorerecipes.furnace_key_shard"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/createevenmorerecipes_furnace_key_shard_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/createevenmorerecipes_furnace_key_shard_1"
+   ]
   ]
  }
 }

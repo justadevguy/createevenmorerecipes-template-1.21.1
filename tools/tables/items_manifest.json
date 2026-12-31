@@ -2145,6 +2145,31 @@
    "item.createevenmorerecipes.usurpers_writ.tooltip.summary"
   ]
  },
+ "crucible_key": {
+  "hash": "3f37eaeb7c7a",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/crucible_key.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/crucible_key.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/crucible_key.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.crucible_key",
+   "item.createevenmorerecipes.crucible_key.tooltip.summary"
+  ]
+ },
+ "crucible_heart": {
+  "hash": "834718c77843",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/crucible_heart.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/crucible_heart.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.crucible_heart",
+   "item.createevenmorerecipes.crucible_heart.tooltip.summary"
+  ]
+ },
  "war_rotor": {
   "hash": "f11995deb0e3",
   "files": [
