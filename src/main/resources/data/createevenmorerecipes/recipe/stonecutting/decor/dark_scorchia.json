@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "create:scorchia"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:dark_scorchia"
+  }
+}

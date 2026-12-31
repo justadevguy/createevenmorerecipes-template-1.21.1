@@ -818,6 +818,10 @@ public final class GeneratedDecor {
             new double[] {7, 0, 13, 9, 16, 15},
             new double[] {1, 13, 13, 15, 15, 15},
             new double[] {2, 2, 12, 14, 13, 13});
+        add("dark_scorchia", Block::new, Blocks.ANDESITE);
+        add("dark_scorchia_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("dark_scorchia_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("dark_scorchia_wall", WallBlock::new, Blocks.ANDESITE);
     }
 
     private GeneratedDecor() {}
