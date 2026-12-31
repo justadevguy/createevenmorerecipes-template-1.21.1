@@ -56,6 +56,13 @@
     "createevenmorerecipes:ruin_map/outpost_spoils",
     "createevenmorerecipes:find/brine_pearl_0",
     "createevenmorerecipes:find/brine_pearl_1",
-    "createevenmorerecipes:find/village_deed_0"
+    "createevenmorerecipes:find/village_deed_0",
+    "createevenmorerecipes:find/salvaged_rotor_0",
+    "createevenmorerecipes:find/salvaged_rotor_1",
+    "createevenmorerecipes:find/salvaged_wingcloth_0",
+    "createevenmorerecipes:find/salvaged_wingcloth_1",
+    "createevenmorerecipes:find/salvaged_altimeter_0",
+    "createevenmorerecipes:find/salvaged_altimeter_1",
+    "createevenmorerecipes:find/salvaged_altimeter_2"
   ]
 }

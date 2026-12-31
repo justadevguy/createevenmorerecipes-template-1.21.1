@@ -138,7 +138,11 @@ final class GeneratedTriggers {
         new TriggerSpec("village_ward_banner", TriggerSpec.When.NEAR, "", 10.0, 12.0, 0, 80, false, 60, 0, false, 0,
             List.of(), List.of(Act.a("allies", "#createevenmorerecipes:town_folk", "minecraft:resistance", 6, 0, 12)), List.of(), List.of(),
             null, 0.0D, 0.0D, false, SoundType.WOOD, 1.0F, 3.0F, true, new double[][] {{6, 0, 6, 10, 2, 10}, {7, 2, 7, 9, 16, 9}, {3, 7, 7, 13, 15, 9}},
-            "player", "solid", 0.0D, false, 0));
+            "player", "solid", 0.0D, false, 0),
+        new TriggerSpec("barrage_balloon", TriggerSpec.When.NEAR, "", 10.0, 10.0, 0, 10, false, 0, 0, false, 0,
+            List.of(), List.of(Act.a("flyers", 10.0D, List.of(Act.a("effect", "minecraft:slowness", 3, 2), Act.a("knock", "away", 0.8D)))), List.of(), List.of(),
+            null, 0.0D, 0.0D, false, SoundType.STONE, 50.0F, 1200.0F, false, new double[][] {{2, 6, 2, 14, 16, 14}, {4, 4, 4, 12, 6, 12}, {7, 0, 7, 9, 4, 9}},
+            "enemy", "solid", 0.0D, false, 0));
 
     private GeneratedTriggers() {
     }

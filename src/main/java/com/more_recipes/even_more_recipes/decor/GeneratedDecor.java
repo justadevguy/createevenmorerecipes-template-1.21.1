@@ -732,6 +732,12 @@ public final class GeneratedDecor {
             new double[] {3, 0, 3, 13, 2, 13},
             new double[] {3, 10, 3, 13, 12, 13},
             new double[] {4, 12, 4, 12, 15, 12});
+        shaped("camouflage_netting", BoxDecorBlock::new, Blocks.OAK_LEAVES, 0, false,
+            new double[] {0, 14, 0, 16, 16, 16});
+        add("gun_pit_boards", Block::new, Blocks.OAK_PLANKS);
+        add("gun_pit_boards_slab", SlabBlock::new, Blocks.OAK_PLANKS);
+        add("gun_pit_boards_stairs", p -> new StairBlock(Blocks.OAK_PLANKS.defaultBlockState(), p), Blocks.OAK_PLANKS);
+        add("gun_pit_boards_wall", WallBlock::new, Blocks.OAK_PLANKS);
     }
 
     private GeneratedDecor() {}

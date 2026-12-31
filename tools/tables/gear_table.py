@@ -235,4 +235,11 @@ GEAR = [
     {"id": "dreadite_wings", "name": "Dreadite Wings", "kind": ("glide", 2400, 1.0, 2.6, "createevenmorerecipes:dreadite_shard"),
      "colour": (110, 50, 160), "info": "Dreadite wings: the longest, fastest glide there is.",
      "craft": (["IHI", "M M", "I I"], {"I": "#createevenmorerecipes:gated/ingots/dreadite", "H": "rift_heart", "M": "minecraft:phantom_membrane"})},
+    # War Ruins V chat 1
+    {"id": "harpoon_winch", "kind": "cast", "runs": ("uses", 100), "cooldown": 100, "look": ("pistol", (86, 92, 70), (190, 190, 200)),
+     "hooks": {"use": [("aim", 40, [("damage", 4, "owner"), ("ground", 8), ("particles", "minecraft:crit", 12)]),
+                       ("sound", "minecraft:item.trident.throw", 1.0, 0.6)]},
+     "info": "Fires a barbed line at the flyer you look at (40 blocks) and winches it to the ground for 8 seconds.",
+     "craft": ([" R ", "WCH", " P "], {"R": "war_rotor", "W": "minecraft:chain", "C": "combustion_mechanism", "H": "minecraft:tripwire_hook",
+                                       "P": "#createevenmorerecipes:gated/plates/steel"}, 1)},
 ]

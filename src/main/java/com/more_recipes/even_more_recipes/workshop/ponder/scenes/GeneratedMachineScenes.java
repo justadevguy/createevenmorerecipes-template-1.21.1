@@ -403,6 +403,7 @@ public final class GeneratedMachineScenes {
         "compressed_tar_spout",
         "field_kitchen",
         "compressed_field_kitchen",
+        "searchlight",
         "museum_case",
         "museum_plinth",
         "offcut_bin",
@@ -415,6 +416,7 @@ public final class GeneratedMachineScenes {
         "yield_monitor",
         "omen_sensor",
         "raid_siren",
+        "air_raid_siren",
     };
 
     private GeneratedMachineScenes() {}
@@ -772,6 +774,8 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("tar_spout", GeneratedMachineScenes::tarSpout, tag);
         helper.forComponents(id("field_kitchen"), id("compressed_field_kitchen"))
             .addStoryBoard("field_kitchen", GeneratedMachineScenes::fieldKitchen, tag);
+        helper.forComponents(id("searchlight"))
+            .addStoryBoard("searchlight", GeneratedMachineScenes::searchlight, tag);
         helper.forComponents(id("museum_case"))
             .addStoryBoard("museum_case", GeneratedMachineScenes::museumCase, tag);
         helper.forComponents(id("museum_plinth"))
@@ -796,6 +800,8 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("omen_sensor", GeneratedMachineScenes::omenSensor, AllCreatePonderTags.REDSTONE, tag);
         helper.forComponents(id("raid_siren"))
             .addStoryBoard("raid_siren", GeneratedMachineScenes::raidSiren, AllCreatePonderTags.REDSTONE, tag);
+        helper.forComponents(id("air_raid_siren"))
+            .addStoryBoard("air_raid_siren", GeneratedMachineScenes::airRaidSiren, AllCreatePonderTags.REDSTONE, tag);
     }
 
     private static ResourceLocation id(String path) {
@@ -9693,6 +9699,41 @@ public final class GeneratedMachineScenes {
         scene.markAsFinished();
     }
 
+    public static void searchlight(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("searchlight", "Working an area with the Searchlight");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.idle(10);
+        scene.overlay().showText(101)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Picks out flyers in the sky: they glow through the dark, and your turrets hit them half as hard again.");
+        scene.idle(111);
+        scene.world().showSection(util.select().position(3, 1, 2), Direction.WEST);
+        scene.idle(10);
+        scene.world().setKineticSpeed(util.select().fromTo(2, 1, 2, 3, 1, 2), 64);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
+            .text("It needs a shaft at its back.");
+        scene.idle(70);
+        scene.overlay().showOutline(PonderPalette.GREEN, new Object(), util.select().fromTo(0, 1, 0, 4, 1, 4), 60);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(0, 1, 0)))
+            .text("It works on everything within 32 blocks of it.");
+        scene.idle(70);
+        scene.markAsFinished();
+    }
+
     public static void museumCase(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("museum_case", "Storing with the Museum Case");
@@ -10187,6 +10228,61 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().topOf(2, 1, 3))
             .text("It reads the raid around it: 1 before the first wave, then 2 a wave.");
         scene.idle(84);
+        scene.world().showSection(util.select().position(1, 1, 2), Direction.EAST);
+        scene.idle(10);
+        scene.world().modifyBlock(pos, s -> s.setValue(BlockStateProperties.POWER, 15), false);
+        scene.world().modifyBlock(util.grid().at(1, 1, 2), s -> s.setValue(BlockStateProperties.LIT, true), false);
+        scene.effects().indicateRedstone(pos);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().topOf(1, 1, 2))
+            .text("From 1 of 15 on, it gives a full signal.");
+        scene.idle(70);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(1, 1, 2))
+            .text("Every side but the watched one gives the signal.");
+        scene.idle(70);
+        scene.overlay().showControls(util.vector().topOf(pos), Pointing.DOWN, 40).rightClick();
+        scene.idle(10);
+        scene.world().modifyBlock(pos, s -> s.setValue(BlockStateProperties.POWER, 0), false);
+        scene.world().modifyBlock(util.grid().at(1, 1, 2), s -> s.setValue(BlockStateProperties.LIT, false), false);
+        scene.overlay().showText(64)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(pos))
+            .text("A click with an empty hand turns its signal inside out.");
+        scene.idle(74);
+        scene.markAsFinished();
+    }
+
+    public static void airRaidSiren(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("air_raid_siren", "Watching with the Air Raid Siren");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        BlockPos pos = util.grid().at(2, 1, 2);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 3), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(pos), Direction.SOUTH);
+        scene.idle(10);
+        scene.overlay().showText(123)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(pos))
+            .text("Place the Air Raid Siren against the block it should watch. Wails when flyers come and tells players near which side they are on.");
+        scene.idle(133);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(2, 1, 3))
+            .text("flyers within 48 blocks");
+        scene.idle(70);
         scene.world().showSection(util.select().position(1, 1, 2), Direction.EAST);
         scene.idle(10);
         scene.world().modifyBlock(pos, s -> s.setValue(BlockStateProperties.POWER, 15), false);

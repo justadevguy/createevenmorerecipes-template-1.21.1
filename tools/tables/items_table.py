@@ -283,4 +283,12 @@ ITEMS = [
      {"name": "Deepguard Core", "tip": "The heart of each piece of _Deepguard_ armour."}),
     # Dread Trials II chat 3
     ("rift_heart", ("crystal", (130, 30, 90), (255, 130, 200)), [], {"tip": "Beats slowly. The Rift and the Dread bosses give them up.", "stack": 16, "fireproof": True}),
+    # War Ruins V chat 1: air parts (Salvage Bench) and flak rounds
+    ("war_rotor", ("gear", (110, 118, 128), (220, 180, 70)), [], {"tip": "A rebuilt rotor for anti-air machines."}),
+    ("war_canvas", ("plate", (112, 118, 84), (210, 190, 130)), [], {"tip": "Doped canvas for balloons and nets."}),
+    ("war_gyro", ("coil", (206, 166, 82), (90, 100, 120)), [], {"tip": "Keeps a gun or a lamp on a flyer."}),
+    ("flak_round", ("can", (70, 76, 70), (230, 120, 50)), ("shapeless", ["#c:nuggets/iron", "minecraft:gunpowder", "minecraft:gunpowder", "minecraft:paper"], 4),
+     {"tip": "Bursts in the air. For the _Flak Cannon_."}),
+    ("net_round", ("can", (120, 108, 80), (220, 220, 200)), ("shapeless", ["war_canvas", "minecraft:string", "minecraft:string", "minecraft:gunpowder"], 4),
+     {"tip": "Wraps flyers and drags them down. For the _Flak Cannon_."}),
 ]

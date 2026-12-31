@@ -52,5 +52,7 @@ public final class GeneratedAreaDevices {
                 .does(GearAction.effect("minecraft:weakness", 5, 0)).when(AreaDeviceSpec.Trigger.NEAR).spares(AreaDeviceSpec.Spares.PLAYERS).every(30).stress(4.0).fluid("createevenmorerecipes:crude_oil", 4000, 50).particle("minecraft:squid_ink"), true, MapColor.METAL);
         AreaKit.device("field_kitchen", AreaDeviceSpec.around(8)
                 .does(GearAction.heal(2f)).only("createevenmorerecipes:town_folk").every(40).stress(2.0).fluid("minecraft:water", 2000, 25).particle("minecraft:happy_villager"), true, MapColor.METAL);
+        AreaKit.device("searchlight", AreaDeviceSpec.around(32)
+                .does(GearAction.effect("minecraft:glowing", 3, 0)).only("createevenmorerecipes:flyers").every(40).stress(4).particle("minecraft:end_rod"), false, MapColor.METAL);
     }
 }

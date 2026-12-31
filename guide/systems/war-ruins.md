@@ -233,3 +233,9 @@ Unbreakable in survival terms (hardness 50, no drop); a drum placed by hand has 
   reward `ruins/siege/deep`. Model, recipe, reward, manual and text: `tools/ruins/gen_deep.py`.
 - Body cube anim `roll` turns a drill about its front-to-back axis (`spin` is a rotor).
 - Not tried by hand: the Borer fight and its pathing, the Deep Charge's difficulty, walking the two structures.
+
+## War in the Air: anti-air kit (War Ruins V chat 1)
+- Flyers: entity tag `createevenmorerecipes:flyers` (hand-written file; **chat 2 adds its mobs**, and their loot drops the air salvage). `skywar/SkyWar`: the tag, `flyers()`, the siren's direction message and the `grounded` effect (moves the mob down by hand each tick, so no flight AI beats it).
+- New actions (`acts.py`): `("ground", s)`, `("flyers", r, [..])`, `("burst", r, [..])`. Owned turrets take `"only": "#tag"`; they deal x1.5 to a glowing flyer (the Searchlight). Hand-gun shells burst within 2.5 blocks of a flyer.
+- Sensor reading `flyers` (Air Raid Siren, range 48). Salvage (`salvaged_rotor`, `_wingcloth`, `_altimeter`, treasure table, from phantom/ghast/blaze/vex) -> War Salvage Bench -> `war_rotor`, `war_canvas`, `war_gyro`.
+- Blocks: `flak_turret`, `flak_cannon` (`flak_round`, `net_round`), `harpoon_winch`, `searchlight`, `air_raid_siren`, `barrage_balloon` (trigger block); decor `camouflage_netting`, `gun_pit_boards` (sandbags already existed). Fights not tried by hand.

@@ -348,6 +348,11 @@ BLOCKS = [
                + [((x, 14, 4), (x + 2, 16, 6), 1) for x in (1, 7, 13)] + [((x, 14, 10), (x + 2, 16, 12), 1) for x in (4, 10)]}),
     ("watch_brazier", "boxes", "minecraft:spruce_log", "minecraft:block/iron_block@#50545c|minecraft:block/shroomlight", "Watch Brazier",
      {"light": 14, "turns": "none", "boxes": [((7, 0, 7), (9, 10, 9), 0), ((3, 0, 3), (13, 2, 13), 0), ((3, 10, 3), (13, 12, 13), 0), ((4, 12, 4), (12, 15, 12), 1)]}),
+    # War Ruins V chat 1: gun pits
+    ("camouflage_netting", "boxes", None, "minecraft:block/moss_block+checker:#4a4a30", "Camouflage Netting",
+     {"boxes": [((0, 14, 0), (16, 16, 16), 0)], "turns": "none", "render": "cutout", "craft": (["SVS", " S "], {"S": "minecraft:string", "V": "minecraft:vine"}, 4),
+      "like": "OAK_LEAVES", "tool": "hoe"}),
+    ("gun_pit_boards", "set", "minecraft:spruce_planks", "minecraft:block/spruce_planks@#6a5536+slats:#3a2e1c", "Gun Pit Boards", {"like": "OAK_PLANKS", "tool": "axe"}),
 ]
 
 SHAPES = {"cube": "Block::new", "pillar": "RotatedPillarBlock::new", "stairs": None, "slab": "SlabBlock::new",

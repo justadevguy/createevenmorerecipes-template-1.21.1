@@ -463,5 +463,31 @@
    "block.createevenmorerecipes.compressed_field_kitchen.tooltip.behaviour1",
    "createevenmorerecipes.info.item.compressed_field_kitchen"
   ]
+ },
+ "searchlight": {
+  "hash": "8d39939b2965",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/area_devices/searchlight.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/searchlight_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/searchlight_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/searchlight_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/searchlight/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/searchlight.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/searchlight.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/searchlight.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:searchlight"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.searchlight",
+   "block.createevenmorerecipes.searchlight.tooltip.summary",
+   "block.createevenmorerecipes.searchlight.tooltip.condition1",
+   "block.createevenmorerecipes.searchlight.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.searchlight"
+  ]
  }
 }

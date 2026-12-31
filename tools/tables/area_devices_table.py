@@ -102,4 +102,9 @@ DEVICES = [
      "every": 40, "stress": 2.0, "fluid": ("minecraft:water", 2000, 25), "particle": "minecraft:happy_villager",
      "look": ("bronze", (220, 160, 80)), "compressed": True, "info": "Ladles out hot broth that mends the defenders round it.",
      "craft": (["PLP", "PMP", "PSP"], {"P": "#gated/plates/bronze", "L": "minecraft:smoker", "M": "fire_mechanism", "S": "create:shaft"})},
+    # War Ruins V chat 1
+    {"id": "searchlight", "area": ("around", 32), "does": [("effect", "minecraft:glowing", 3, 1)], "every": 40, "only": "#createevenmorerecipes:flyers",
+     "only_says": "flyers", "stress": 4, "look": ("steel", (240, 230, 160)), "particle": "minecraft:end_rod",
+     "craft": (["PLP", "PGP", "PCP"], {"P": "#gated/plates/steel", "L": "minecraft:redstone_lamp", "G": "war_gyro", "C": "combustion_mechanism"}),
+     "info": "Picks out flyers in the sky: they glow through the dark, and your turrets hit them half as hard again."},
 ]

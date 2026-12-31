@@ -163,6 +163,11 @@ public final class GeneratedItems {
         add("borer_drill_bit", new Item.Properties());
         add("deepguard_core", new Item.Properties());
         add("rift_heart", new Item.Properties().stacksTo(16).fireResistant());
+        add("war_rotor", new Item.Properties());
+        add("war_canvas", new Item.Properties());
+        add("war_gyro", new Item.Properties());
+        add("flak_round", new Item.Properties());
+        add("net_round", new Item.Properties());
     }
 
     private GeneratedItems() {}

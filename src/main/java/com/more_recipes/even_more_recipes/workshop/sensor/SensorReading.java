@@ -25,6 +25,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import com.more_recipes.even_more_recipes.workshop.sifter.SifterBlockEntity;
 import com.more_recipes.even_more_recipes.industry5.RotorHost;
+import com.more_recipes.even_more_recipes.skywar.SkyWar;
 
 /** What a table sensor ({@code tools/tables/sensors_table.py}) reads from the block in front of it or its surroundings, as 0 to 15. */
 public enum SensorReading {
@@ -121,6 +122,13 @@ public enum SensorReading {
         @Override
         int read(ServerLevel level, BlockPos self, BlockPos at, Direction towards, int range) {
             return count(level, self, range, Mob.class, mob -> mob instanceof Enemy);
+        }
+    },
+    /** Flyers within the range. */
+    FLYERS {
+        @Override
+        int read(ServerLevel level, BlockPos self, BlockPos at, Direction towards, int range) {
+            return count(level, self, range, Mob.class, mob -> mob.getType().is(SkyWar.FLYERS) && mob instanceof Enemy);
         }
     },
     /** Items lying on the ground within the range. */

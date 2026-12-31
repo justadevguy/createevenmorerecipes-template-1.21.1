@@ -38,6 +38,8 @@ import net.minecraft.world.phys.Vec3;
 import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.List;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
 
 /** A "walker", "guard", "hover" or "turret" of the table. Every few ticks it runs the line's actions on hostile mobs it can see. */
 public class KitMachine extends OwnedMachine {
@@ -207,7 +209,8 @@ public class KitMachine extends OwnedMachine {
 
     private void act(ServerLevel server, OwnedSpec spec) {
         List<Mob> seen = Acts.hostiles(server, position(), spec.range()).stream()
-            .filter(m -> m.distanceToSqr(this) <= spec.range() * spec.range() && hasLineOfSight(m))
+            .filter(m -> m.distanceToSqr(this) <= spec.range() * spec.range() && hasLineOfSight(m)
+                && (spec.only().isEmpty() || m.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.parse(spec.only())))))
             .sorted(Comparator.comparingDouble(this::distanceToSqr)).limit(spec.all() ? 64 : 1).toList();
         if (seen.isEmpty())
             return;

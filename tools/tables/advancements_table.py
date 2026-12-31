@@ -320,4 +320,12 @@ ADVANCEMENTS = [
      {"kill": "createevenmorerecipes:warband_warlord", "frame": "challenge", "xp": 200}),
     ("village_siege/protection", "village_ward_banner", "village_siege/great", "Under Our Banner", "Raise a Banner of Protection",
      {"place": "village_ward_banner"}),
+    # War Ruins V chat 1: anti-air
+    ("war_ruins/air_salvage", "salvaged_wingcloth", "war_ruins/borer", "Fallen From Above", "Take salvage from something that flew",
+     {"get": ["salvaged_rotor", "salvaged_wingcloth", "salvaged_altimeter"]}),
+    ("war_ruins/flak", "flak_turret", "war_ruins/air_salvage", "Eyes Up", "Build a Flak Turret or a Flak Cannon", {"get": ["flak_turret", "flak_cannon"], "frame": "goal"}),
+    ("war_ruins/harpoon", "harpoon_winch", "war_ruins/air_salvage", "Come Down Here", "Make a Harpoon Winch"),
+    ("war_ruins/searchlight", "searchlight", "war_ruins/air_salvage", "Caught in the Beam", "Place a Searchlight", {"place": "searchlight"}),
+    ("war_ruins/early_warning", "air_raid_siren", "war_ruins/air_salvage", "Early Warning", "Place an Air Raid Siren and a Barrage Balloon",
+     {"get": ["air_raid_siren", "barrage_balloon"], "every": True}),
 ]
