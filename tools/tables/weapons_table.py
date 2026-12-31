@@ -82,4 +82,10 @@ SETS = [
      "durability": 1200, "speed": 7.0, "bonus": 3.0, "enchant": 16, "colours": ((60, 14, 14), (224, 184, 80)),
      "on_hit": [("knockback", 1.0)], "hooks": {"use": [("cooldown", 12), ("ward", 6), ("sound", "minecraft:entity.ravager.roar", 1.5, 1.2)]},
      "about": "The Warlord's maul. Use it to throw back everything around you and brace yourself."},
+    # Dread Trials III chat 2
+    {"set": "gloam", "name": "Gloam", "material": "#createevenmorerecipes:gated/ingots/dreadite", "pieces": ["glaive:sword", "flail"],
+     "durability": 2000, "speed": 7.0, "bonus": 4.0, "enchant": 18, "fireproof": True, "stick": "minecraft:breeze_rod", "colours": ((28, 22, 66), (150, 190, 255)),
+     "on_hit": [("effect", "minecraft:slowness", 3, 1)],
+     "hooks": {"hit": [("chance", 0.3, [("arc", 4, 4, 2), ("sound", "minecraft:block.amethyst_block.hit", 1.0, 0.5)])]},
+     "about": "Twilight steel. What it hits is slowed, and now and then the dusk leaps to two foes nearby."},
 ]

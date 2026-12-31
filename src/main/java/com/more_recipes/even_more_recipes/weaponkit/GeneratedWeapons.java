@@ -40,7 +40,10 @@ final class GeneratedWeapons {
             List.of(WeaponSpec.h("effect", "minecraft:wither", 3, 1), WeaponSpec.h("lifesteal", 1))),
         new WeaponSpec("warchief", "createevenmorerecipes:warband_pennant", 1200, 7.0F, 3.0F, 16, "diamond", false,
             List.of("hammer"),
-            List.of(WeaponSpec.h("knockback", 1.0))));
+            List.of(WeaponSpec.h("knockback", 1.0))),
+        new WeaponSpec("gloam", "#createevenmorerecipes:gated/ingots/dreadite", 2000, 7.0F, 4.0F, 18, "diamond", true,
+            List.of("glaive:sword", "flail"),
+            List.of(WeaponSpec.h("effect", "minecraft:slowness", 3, 1))));
 
     private GeneratedWeapons() {
     }

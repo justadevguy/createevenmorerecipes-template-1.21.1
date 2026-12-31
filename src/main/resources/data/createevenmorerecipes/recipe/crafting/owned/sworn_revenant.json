@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " K ",
+    "ISI",
+    " W "
+  ],
+  "key": {
+    "K": {
+      "item": "createevenmorerecipes:dread_key"
+    },
+    "I": {
+      "tag": "createevenmorerecipes:gated/ingots/dreadite"
+    },
+    "S": {
+      "item": "minecraft:skeleton_skull"
+    },
+    "W": {
+      "item": "minecraft:iron_sword"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:sworn_revenant"
+  }
+}

@@ -64,6 +64,15 @@ GUNS = [
      "desc": "Fires bronze rivets: slow, but they punch through armour.",
      "info": "The Rivet Driver fires Rivets, made from Bronze Rivets and gunpowder at a Gun Smith Table. Rivets ignore 25% "
              "more armour and go through 2 targets. Build it around a Rivet Gun."},
+    # Dread Trials III chat 2: Dreadite skins of the line guns
+    {"id": "gloam_line_rifle", "name": "Gloam Line Rifle", "base": "ak12", "tier": 3,
+     "color": {"color": "dreadite", "pattern": "splinter", "second": (150, 190, 255)}, "desc": "A rifle in twilight splinter.",
+     "materials": [("#createevenmorerecipes:gated/plates/dreadite", 6), ("#createevenmorerecipes:gated/rods/dreadite", 2),
+                   ("createevenmorerecipes:dread_splinter", 2), ("#minecraft:planks", 4)]},
+    {"id": "banisher_carbine", "name": "Banisher Carbine", "base": "urgi", "tier": 3,
+     "color": {"color": "dreadite", "pattern": "bands", "second": (240, 220, 140)}, "desc": "A carbine banded in pale gold.",
+     "materials": [("#createevenmorerecipes:gated/plates/dreadite", 6), ("#createevenmorerecipes:gated/gears/dreadite", 2),
+                   ("createevenmorerecipes:dread_splinter", 2), ("minecraft:gold_ingot", 2)]},
 ]
 
 AMMO = [

@@ -63,6 +63,7 @@ NO_BEAM = {"default_color": "0x000000", "can_edit": False, "length": 0, "width":
 NO_MAG = {"extended_mag_level": None, "pierce": None, "armor_ignore": None, "ignite": None}
 
 PAGES = {
+    "dread": "Dreadite attachments: a night scope, a brake that saps what it hits and a bayonet that slows.",
     "kits": "Ammo kits go in the magazine slot, so a gun with a kit has no extended magazine. Match: tighter and faster, "
             "more head damage. Overpressure: 30% more damage but harder to control. Subsonic: quiet and slow, 15% less "
             "damage, little recoil. Slug: a shotgun fires one solid slug.",
@@ -356,4 +357,18 @@ MODS = [
     {"id": "warlord_compensator", "name": "Warlord's Compensator", "desc": "Heavy steel that pins what it hits.",
      "base": "muzzle_compensator_trident", "color": "desert", "page": "hit_muzzles", "tags": HIT_MUZZLE, "recipe": None,
      "hit": {"effects": [("slowness", 2, 2), ("glowing", 4, 1)]}, "data": {"weight": 0.3}},
+    # ---- Dread Trials III chat 2
+    {"id": "dreadnight_sight", "name": "Dreadnight Scope", "desc": "Sees what hides in the dark.",
+     "base": "scope_standard_8x", "color": {"color": "dreadite", "pattern": "splinter", "second": (232, 190, 255)}, "page": "dread",
+     "tags": SCOPE, "vision": "NIGHT_VISION_WHITE", "recipe": [(_P + "plates/dreadite", 3), ("minecraft:spyglass", 1)],
+     "data": {"weight": 0.4, "ads": add(0.02)}},
+    {"id": "banishers_brake", "name": "Banisher's Brake", "desc": "Shots sap the strength of what they hit.",
+     "base": "muzzle_brake_pioneer", "color": {"color": "dreadite", "pattern": "bands", "second": (240, 220, 140)}, "page": "dread",
+     "tags": HIT_MUZZLE, "recipe": [(_P + "plates/dreadite", 2), (_P + "rods/dreadite", 1), (_M + "dread_splinter", 2)],
+     "hit": {"effects": [("weakness", 4, 2), ("glowing", 4, 1)]}, "data": {"weight": 0.3, "recoil": recoil(0.75, 0.75)}},
+    {"id": "gloam_bayonet", "name": "Gloam Bayonet", "desc": "A blade of twilight. Its cuts slow.",
+     "base": "bayonet_m9", "color": {"color": "dreadite", "pattern": "stripes", "second": (150, 190, 255)}, "page": "dread",
+     "tags": BAYONET, "recipe": [(_P + "plates/dreadite", 3), (_M + "dread_splinter", 1)],
+     "melee": {"distance": 3.0, "range_angle": 40, "cooldown": 0.6, "damage": 10, "knockback": 0.6, "prep": 0.1},
+     "effects": [("slowness", 4, 2)], "data": {"weight": 0.4}},
 ]

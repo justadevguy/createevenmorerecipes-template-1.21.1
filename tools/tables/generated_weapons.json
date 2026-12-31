@@ -273,5 +273,43 @@
    "item.createevenmorerecipes.warchief_hammer.tooltip.summary",
    "createevenmorerecipes.info.item.warchief_hammer"
   ]
+ },
+ "gloam_glaive": {
+  "hash": "d2758410d10e",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gloam_glaive.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/gloam_glaive.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/gloam_glaive.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:gloam_glaive"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.gloam_glaive",
+   "item.createevenmorerecipes.gloam_glaive.tooltip.summary",
+   "createevenmorerecipes.info.item.gloam_glaive"
+  ]
+ },
+ "gloam_flail": {
+  "hash": "46052619de00",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gloam_flail.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/gloam_flail.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/gloam_flail.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:gloam_flail"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.gloam_flail",
+   "item.createevenmorerecipes.gloam_flail.tooltip.summary",
+   "createevenmorerecipes.info.item.gloam_flail"
+  ]
  }
 }

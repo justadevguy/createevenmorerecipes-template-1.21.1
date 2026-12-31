@@ -9,6 +9,7 @@ import java.util.Map;
 public final class GeneratedGunMods {
     /** JEI info page key and the attachments listed on it. */
     public static final Map<String, List<String>> PAGES = Map.ofEntries(
+        Map.entry("dread", List.of("dreadnight_sight", "banishers_brake", "gloam_bayonet")),
         Map.entry("kits", List.of("match_ammo_kit", "overpressure_ammo_kit", "subsonic_ammo_kit", "slug_ammo_kit")),
         Map.entry("bayonets", List.of("bronze_barbed_bayonet", "red_alloy_shock_bayonet", "blazesteel_searing_bayonet", "cryosteel_rime_bayonet")),
         Map.entry("suppressors", List.of("bronze_muffler", "hardened_suppressor", "titanium_monocore_suppressor", "cryosteel_whisper_suppressor")),
@@ -37,7 +38,8 @@ public final class GeneratedGunMods {
         Map.entry("cryosteel_frost_muzzle", new GeneratedRounds.Round(1f, 0f, 0f, 0, 0, false, 1f, 140, 0.0f, 0, 0, List.of(new GeneratedRounds.Effect("slowness", 60, 1)))),
         Map.entry("red_alloy_shock_muzzle", new GeneratedRounds.Round(1f, 0f, 0f, 0, 0, false, 1f, 0, 2.0f, 4, 2, List.of(new GeneratedRounds.Effect("slowness", 20, 2)))),
         Map.entry("gaolers_muzzle", new GeneratedRounds.Round(1f, 0f, 0f, 0, 0, false, 1f, 0, 0.0f, 0, 0, List.of(new GeneratedRounds.Effect("slowness", 40, 2)))),
-        Map.entry("warlord_compensator", new GeneratedRounds.Round(1f, 0f, 0f, 0, 0, false, 1f, 0, 0.0f, 0, 0, List.of(new GeneratedRounds.Effect("slowness", 40, 1), new GeneratedRounds.Effect("glowing", 80, 0)))));
+        Map.entry("warlord_compensator", new GeneratedRounds.Round(1f, 0f, 0f, 0, 0, false, 1f, 0, 0.0f, 0, 0, List.of(new GeneratedRounds.Effect("slowness", 40, 1), new GeneratedRounds.Effect("glowing", 80, 0)))),
+        Map.entry("banishers_brake", new GeneratedRounds.Round(1f, 0f, 0f, 0, 0, false, 1f, 0, 0.0f, 0, 0, List.of(new GeneratedRounds.Effect("weakness", 80, 1), new GeneratedRounds.Effect("glowing", 80, 0)))));
     /** The casing a round came from, by ammo id: cartridge class and how many rounds one casing makes. */
     public static final Map<String, Casing> CASINGS = Map.ofEntries(
         Map.entry("createevenmorerecipes:ap_556x45", new Casing("RIFLE", 15)),

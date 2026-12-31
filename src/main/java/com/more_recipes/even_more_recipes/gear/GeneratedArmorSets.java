@@ -56,6 +56,12 @@ public final class GeneratedArmorSets {
             .blocks("minecraft:poison")
             .blocks("minecraft:nausea")
             .blocks("minecraft:wither"));
+        ArmorSetKit.set("nightveil", ArmorSetSpec.of(3, 6, 5, 3, 34, "createevenmorerecipes:dreadite_shard").tough(1.5f, 0f).enchant(18)
+            .resists("#minecraft:is_fall", 0.7f)
+            .resists("#minecraft:is_projectile", 0.3f)
+            .blocks("minecraft:slowness")
+                .does(GearAction.effect("minecraft:speed", 15, 0))
+                .does(GearAction.effect("minecraft:night_vision", 16, 0)));
         // </table>
     }
 }

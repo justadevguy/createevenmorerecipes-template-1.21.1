@@ -268,6 +268,42 @@
    "createevenmorerecipes.info.gun.rivet_driver"
   ]
  },
+ "gloam_line_rifle": {
+  "hash": "24fd2b147729",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/data/guns/gloam_line_rifle_data.json",
+   "src/main/resources/data/createevenmorerecipes/index/guns/gloam_line_rifle.json",
+   "src/main/resources/assets/createevenmorerecipes/display/guns/gloam_line_rifle_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/gloam_line_rifle.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/gun/uv/gloam_line_rifle.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/gun/hud/gloam_line_rifle.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/gun/slot/gloam_line_rifle.png",
+   "src/main/resources/data/createevenmorerecipes/tacz_tags/attachments/allow_attachments/gloam_line_rifle.json"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.gun.gloam_line_rifle.name",
+   "createevenmorerecipes.gun.gloam_line_rifle.desc"
+  ]
+ },
+ "banisher_carbine": {
+  "hash": "4151d5a8da8a",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/data/guns/banisher_carbine_data.json",
+   "src/main/resources/data/createevenmorerecipes/index/guns/banisher_carbine.json",
+   "src/main/resources/assets/createevenmorerecipes/display/guns/banisher_carbine_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/banisher_carbine.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/gun/uv/banisher_carbine.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/gun/hud/banisher_carbine.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/gun/slot/banisher_carbine.png",
+   "src/main/resources/data/createevenmorerecipes/tacz_tags/attachments/allow_attachments/banisher_carbine.json"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.gun.banisher_carbine.name",
+   "createevenmorerecipes.gun.banisher_carbine.desc"
+  ]
+ },
  "titanium_holo_sight": {
   "hash": "32b0f828d420",
   "files": [
@@ -394,7 +430,7 @@
   ]
  },
  "advancements": {
-  "hash": "26c38caaac4f",
+  "hash": "ad46d437e3cf",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/new_guns/root.json",
    "src/main/resources/data/createevenmorerecipes/advancement/new_guns/capacitor_rifle.json",

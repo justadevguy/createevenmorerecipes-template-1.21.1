@@ -95,4 +95,10 @@ ARMOR_SETS = [
      "knockback": 0.1, "repair": "borer_scale", "craft": {"P": "#createevenmorerecipes:gated/plates/steel", "C": "deepguard_core"},
      "resists": [("#minecraft:is_explosion", 0.7), ("#minecraft:is_fire", 0.3)], "blocks": ["minecraft:poison", "minecraft:nausea", "minecraft:wither"],
      "info": "Plate made for the deep: it takes the blast out of a charge and keeps the gas out."},
+    # Dread Trials III chat 2
+    {"id": "nightveil", "name": "Nightveil", "points": (3, 6, 5, 3), "durability": 34, "look": ("0C0A1E", "1E2458", "3E5CA8", "A8C8FF"),
+     "tough": 1.5, "enchant": 18, "repair": "dreadite_shard", "craft": {"P": "dreadite_shard", "C": "minecraft:phantom_membrane"},
+     "resists": [("#minecraft:is_fall", 0.7), ("#minecraft:is_projectile", 0.3)], "blocks": ["minecraft:slowness"],
+     "does": [("effect", "minecraft:speed", 15, 1), ("effect", "minecraft:night_vision", 16, 1)],
+     "info": "Stalker's weave of the Dread: fleet, quiet-footed, and it sees in the dark."},
 ]

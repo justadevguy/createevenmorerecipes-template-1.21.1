@@ -149,5 +149,23 @@ public final class GeneratedGear {
         TravelKit.glider("dreadite_wings", 2400, 1.0, 2.6, "createevenmorerecipes:dreadite_shard");
         GearKit.gear("liberators_standard", GearSpec.cast().uses(20).cooldown(1800)
                 .does(GearAction.effect("minecraft:strength", 20, 0)));
+        GearKit.gear("dread_throwing_knife", GearSpec.thrown(1.5).cooldown(8).hostile()
+                .does(GearAction.damage(9f))
+                .does(GearAction.effect("minecraft:wither", 3, 0)));
+        GearKit.gear("dread_death_charm", GearSpec.charm()
+                .does(GearAction.effect("minecraft:resistance", 8, 2))
+                .does(GearAction.effect("minecraft:regeneration", 8, 1))
+                .does(GearAction.push(2.0)));
+        GearKit.gear("banishing_horn", GearSpec.cast().uses(40).cooldown(700)
+                .does(GearAction.ward(6)));
+        GearKit.gear("shadow_cloak", GearSpec.worn(EquipmentSlot.CHEST).uses(1200)
+                .does(GearAction.effect("minecraft:invisibility", 15, 0)));
+        GearKit.gear("banishing_bomb", GearSpec.thrown(4).cooldown(30).hostile()
+                .does(GearAction.damage(12f))
+                .does(GearAction.push(1.4)));
+        GearKit.gear("binding_ward", GearSpec.thrown(5).cooldown(30).hostile()
+                .does(GearAction.effect("minecraft:slowness", 8, 3))
+                .does(GearAction.effect("minecraft:weakness", 8, 1))
+                .does(GearAction.effect("minecraft:glowing", 8, 0)));
     }
 }

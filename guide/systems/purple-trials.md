@@ -133,3 +133,14 @@ Spawners and vaults on Sable sub-levels are not found by the chunk lookup.
   floor. Sapper, Howler, Priest, Hound and three champions are `enemies_table.py` lines.
 - **Dread Snare**, **Dread Pyre** and **Ward Brazier** are `triggers_table.py` lines. **Dread Splinter**, **Howler Horn**
   and **Hollow Idol** are `treasure_table.py` salvage (loot only).
+
+## The arsenal (Dread Trials III chat 2)
+
+- **Defenders** (`owned_table.py`): Dread Arbalest (long range), Dread Pylon (hits all nearby), Sworn Revenant (posted guard).
+- **Dread Mine** (goes off once, under hostile mobs only) and **Dread Wire** (`triggers_table.py`).
+- **Weapons**: Gloam Glaive and Flail (`weapons_table.py`); throwing knife, Death Charm, Banishing Horn, Shadow Cloak,
+  Banishing Bomb and Binding Ward (`gear_table.py`); **Nightveil** armour (`armor_sets_table.py`).
+- **Sigils** Ruin, Thorns and Lantern (`dread/sigils.py`, names also in `DreadSigils`). `gen_dread.py` weighs loot pools so
+  more sigil kinds do not mean more sigils.
+- **TaCZ**: Dreadnight Scope, Banisher's Brake, Gloam Bayonet (`gun_mods_table.py`); Gloam Line Rifle and Banisher Carbine
+  skins (`guns_table.py`). All need Dreadite; none gives it back.

@@ -861,5 +861,48 @@
    "block.createevenmorerecipes.cracking_crust.tooltip.summary",
    "createevenmorerecipes.info.item.cracking_crust"
   ]
+ },
+ "dread_mine": {
+  "hash": "0d3de570eca1",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/dread_mine.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_mine.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/dread_mine.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dread_mine.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/triggers/dread_mine.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:dread_mine"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.dread_mine",
+   "block.createevenmorerecipes.dread_mine.tooltip.summary",
+   "createevenmorerecipes.info.item.dread_mine"
+  ]
+ },
+ "dread_wire": {
+  "hash": "dfdb23c686e9",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/dread_wire_wire.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/dread_wire.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_wire.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/dread_wire.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dread_wire.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/triggers/dread_wire.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:dread_wire"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.dread_wire",
+   "block.createevenmorerecipes.dread_wire.tooltip.summary",
+   "createevenmorerecipes.info.item.dread_wire"
+  ]
  }
 }

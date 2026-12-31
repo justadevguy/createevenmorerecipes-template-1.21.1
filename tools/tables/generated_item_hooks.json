@@ -23,6 +23,12 @@
   "tags": [],
   "lang": []
  },
+ "banishing_horn": {
+  "hash": "3fc3fc736469",
+  "files": [],
+  "tags": [],
+  "lang": []
+ },
  "pavise": {
   "hash": "fc81151e023b",
   "files": [],
@@ -59,6 +65,12 @@
   "tags": [],
   "lang": []
  },
+ "gloam": {
+  "hash": "855838fdc9bd",
+  "files": [],
+  "tags": [],
+  "lang": []
+ },
  "sigil_embers": {
   "hash": "6e21c1071914",
   "files": [],
@@ -83,6 +95,12 @@
   "tags": [],
   "lang": []
  },
+ "sigil_ruin": {
+  "hash": "6b0e727a33ba",
+  "files": [],
+  "tags": [],
+  "lang": []
+ },
  "sigil_bulwark": {
   "hash": "7f5801970d3a",
   "files": [],
@@ -101,8 +119,20 @@
   "tags": [],
   "lang": []
  },
+ "sigil_thorns": {
+  "hash": "b18c588d5f08",
+  "files": [],
+  "tags": [],
+  "lang": []
+ },
  "sigil_delving": {
   "hash": "31ae64c6c896",
+  "files": [],
+  "tags": [],
+  "lang": []
+ },
+ "sigil_lantern": {
+  "hash": "9157c88721a4",
   "files": [],
   "tags": [],
   "lang": []
