@@ -111,5 +111,29 @@
    "block.createevenmorerecipes.baggage_train.tooltip.summary",
    "createevenmorerecipes.info.item.baggage_train"
   ]
+ },
+ "overheat_boiler": {
+  "hash": "4a5f316b1cc1",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/overheat_boiler.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/overheat_boiler.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/overheat_boiler.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/overheat_boiler.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/event/overheat_boiler.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:overheat_boiler"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.overheat_boiler",
+   "createevenmorerecipes.event.overheat_boiler.start.say0",
+   "createevenmorerecipes.event.overheat_boiler.wave.say0",
+   "createevenmorerecipes.event.overheat_boiler.win.say0",
+   "block.createevenmorerecipes.overheat_boiler.tooltip.summary",
+   "createevenmorerecipes.info.item.overheat_boiler"
+  ]
  }
 }

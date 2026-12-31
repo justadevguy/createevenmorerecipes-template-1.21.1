@@ -158,7 +158,17 @@ public final class GeneratedMobs {
         new MobSpec("warband_sergeant", "pillager", 0x6A4424, 0x4A70B0, 40.0, 6.0, 0.0, 0.0, 0.0, 1.0, 0, "minecraft:crossbow", null,
             List.of(MobSpec.p("buff", 8, "minecraft:resistance", 0), MobSpec.p("attack", new AttackSpec("line", 18.0D, 9.0D, 2.0D, 60.0D, 5, 6.0D, 32, 140, 20.0D, 0.0D, true, "minecraft:item.crossbow.loading_middle", "minecraft:item.crossbow.shoot", "minecraft:crit", List.of(Act.a("damage", 9.0D), Act.a("effect", "minecraft:slowness", 3, 1)))))),
         new MobSpec("warband_torchbearer", "vindicator", 0x6A4424, 0xF07818, 34.0, 2.0, 0.0, 0.0, 0.0, 1.0, 0, "minecraft:torch", null,
-            List.of(MobSpec.p("attack", new AttackSpec("target", 3.0D, 1.5D, 2.0D, 60.0D, 5, 6.0D, 32, 140, 14.0D, 0.0D, true, "minecraft:item.firecharge.use", "minecraft:entity.blaze.shoot", "minecraft:flame", List.of(Act.a("damage", 5.0D, "fire"), Act.a("fire", 4)))))));
+            List.of(MobSpec.p("attack", new AttackSpec("target", 3.0D, 1.5D, 2.0D, 60.0D, 5, 6.0D, 32, 140, 14.0D, 0.0D, true, "minecraft:item.firecharge.use", "minecraft:entity.blaze.shoot", "minecraft:flame", List.of(Act.a("damage", 5.0D, "fire"), Act.a("fire", 4)))))),
+        new MobSpec("cinder_husk", "husk", 0x2B1A14, 0xF07820, 30.0, 4.0, 0.0, 0.0, 0.0, 1.0, 0, "", null,
+            List.of(MobSpec.p("resist", "fire", 0.0D), MobSpec.p("on_hit", "minecraft:hunger", 6, 1), MobSpec.p("death_blast", 1))),
+        new MobSpec("forge_sentry", "vindicator", 0x33282A, 0xD08A3A, 36.0, 8.0, 0.0, 0.0, 0.0, 1.0, 0, "minecraft:iron_axe", null,
+            List.of(MobSpec.p("resist", "fire", 0.0D), MobSpec.p("shield"), MobSpec.p("on_hit", "minecraft:weakness", 4, 0))),
+        new MobSpec("soot_weaver", "spider", 0x222022, 0x8A7A72, 22.0, 2.0, 0.0, 0.0, 0.0, 1.0, 0, "", null,
+            List.of(MobSpec.p("resist", "fire", 0.0D), MobSpec.p("web", 12, 130), MobSpec.p("on_hit", "minecraft:blindness", 3, 0), MobSpec.p("leap", 90))),
+        new MobSpec("ember_breeze", "breeze", 0x8A2A14, 0xFFC060, 30.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0, "", null,
+            List.of(MobSpec.p("resist", "fire", 0.0D), MobSpec.p("attack", new AttackSpec("target", 2.5D, 1.25D, 2.0D, 60.0D, 5, 6.0D, 30, 140, 16.0D, 0.0D, true, "", "", "minecraft:flame", List.of(Act.a("damage", 5.0D), Act.a("fire", 4)))))),
+        new MobSpec("forgemaster", "body", 0x2A1C18, 0xFF8A24, 400.0, 12.0, 0.23, 10.0, 0.95, 1.0, 40, "", BossEvent.BossBarColor.RED,
+            List.of(MobSpec.p("resist", "fire", 0.0D), MobSpec.p("slam", 5, 9, 150), MobSpec.p("attack", new AttackSpec("cone", 7.0D, 3.5D, 2.0D, 70.0D, 5, 6.0D, 30, 160, 7.0D, 0.0D, true, "minecraft:block.anvil.land", "", "", List.of(Act.a("damage", 9.0D), Act.a("fire", 4), Act.a("knock", "away", 1.0D)))), MobSpec.p("phase", 0.66D, "createevenmorerecipes.phase.forgemaster.0"), MobSpec.p("below", 0.66D, "summon", "createevenmorerecipes:cinder_husk", 3, 320), MobSpec.p("below", 0.66D, "attack", new AttackSpec("target", 3.0D, 1.5D, 2.0D, 60.0D, 5, 6.0D, 40, 180, 24.0D, 0.0D, true, "", "", "minecraft:lava", List.of(Act.a("damage", 8.0D), Act.a("fire", 5)))), MobSpec.p("phase", 0.33D, "createevenmorerecipes.phase.forgemaster.1"), MobSpec.p("below", 0.33D, "attack", new AttackSpec("rain", 2.0D, 1.0D, 2.0D, 60.0D, 6, 7.0D, 30, 140, 24.0D, 0.0D, true, "", "", "minecraft:flame", List.of(Act.a("damage", 9.0D)))), MobSpec.p("below", 0.33D, "summon", "createevenmorerecipes:forge_sentry", 2, 500), MobSpec.p("below", 0.33D, "enrage", 0.25D))));
 
     private GeneratedMobs() {
     }
