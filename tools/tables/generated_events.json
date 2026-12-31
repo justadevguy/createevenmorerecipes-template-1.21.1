@@ -226,7 +226,7 @@
   ]
  },
  "air_raid_post": {
-  "hash": "e85ef672baca",
+  "hash": "d86a5f50dd14",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/air_raid_post.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/air_raid_post.json",
@@ -249,7 +249,7 @@
   ]
  },
  "radio_mast": {
-  "hash": "fdc006ff3c75",
+  "hash": "2c60e7b6eab5",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/radio_mast.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/radio_mast.json",
