@@ -88,4 +88,10 @@ SETS = [
      "on_hit": [("effect", "minecraft:slowness", 3, 1)],
      "hooks": {"hit": [("chance", 0.3, [("arc", 4, 4, 2), ("sound", "minecraft:block.amethyst_block.hit", 1.0, 0.5)])]},
      "about": "Twilight steel. What it hits is slowed, and now and then the dusk leaps to two foes nearby."},
+    # Trial Chambers IV chat 3
+    {"set": "slag", "name": "Slag", "names": {"hammer": "Slag Maul"}, "material": "forge_ember", "pieces": ["hammer"], "durability": 1100,
+     "speed": 6.0, "bonus": 3.5, "enchant": 14, "fireproof": True, "colours": ((92, 40, 28), (255, 150, 50)), "on_hit": [("fire", 5)],
+     "hooks": {"hit": [("chance", 0.3, [("near", 3, [("knock", "up", 0.6), ("damage", 4, "owner"), ("fire", 3)]),
+                                        ("particles", "minecraft:lava", 12), ("sound", "minecraft:block.anvil.land", 0.5, 0.7)])]},
+     "about": "Sets what it hits alight. Now and then a blow slams the floor and throws up every hostile mob close by."},
 ]

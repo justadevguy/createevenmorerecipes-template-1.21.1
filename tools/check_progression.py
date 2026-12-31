@@ -65,10 +65,11 @@ OWN_NATURAL_SOURCES = {
     *(MOD + ":relic_" + n for n in ("medal", "seal", "standard", "charm")),  # Court relics: loot only, from the ruins and trial rooms
     MOD + ":rime_key_shard",  # Frozen Vaults: loot only
     MOD + ":tide_key_shard", MOD + ":harbourmaster_core",  # Drowned Vaults: loot only
-    MOD + ":furnace_key_shard", MOD + ":forgemaster_core",  # Ember Foundry: loot only
+    MOD + ":furnace_key_shard", MOD + ":forgemaster_core", MOD + ":forge_ember",  # Ember Foundry: loot only
     MOD + ":borer_scale", MOD + ":borer_heart", MOD + ":command_map_scrap",  # War Underground: the Borer and the tunnel War Chests
     MOD + ":tide_key_shard", MOD + ":harbourmaster_core", MOD + ":brine_pearl",  # Drowned Vaults: loot only
     MOD + ":rimewarden_core",  # Frozen Vaults: dropped by the Rimewarden
+    MOD + ":toll_seal", MOD + ":beast_seal", MOD + ":pit_seal",  # Village Siege II: two captains drop one, the pit event gives one
     MOD + ":hoarfrost_heart",  # Frozen Vaults: dropped by the Hoarfrost Engine
     MOD + ":leviathan_heart",  # Drowned Vaults: dropped by the Clockwork Leviathan
     # Dread trials: loot only, from Dread vaults and the Dread Guardian (tools/dread/gen_dread.py)

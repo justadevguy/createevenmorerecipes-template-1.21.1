@@ -292,4 +292,13 @@ ITEMS = [
     ("furnace_key", "minecraft:item/trial_key@#e0701f", ("shaped", ["FF", "FF"], {"F": "furnace_key_shard"}, 1),
      {"tip": "Wakes _the Forgemaster_ at the lever of their hall.", "stack": 16, "fireproof": True}),
     ("forgemaster_core", ("gear", (222, 110, 40), (255, 214, 120)), [], {"tip": "Taken from _the Forgemaster_. It is still warm.", "fireproof": True}),
+    # Village Siege II chat 2: the captains' seals
+    ("toll_seal", "minecraft:item/heart_of_the_sea@#c8a048", [],
+     {"name": "Toll Seal", "tip": "Taken from the Iron Quartermaster.", "stack": 16}),
+    ("beast_seal", "minecraft:item/heart_of_the_sea@#70a050", [],
+     {"name": "Beast Seal", "tip": "Taken from the Beast Master.", "stack": 16}),
+    ("pit_seal", "minecraft:item/heart_of_the_sea@#b04838", [],
+     {"name": "Pit Seal", "tip": "Won in the Gladiator Pit.", "stack": 16}),
+    ("usurpers_writ", "minecraft:item/paper@#e8d8a8", ("shapeless", ["toll_seal", "beast_seal", "pit_seal"], 1),
+     {"name": "Usurper's Writ", "tip": "The three seals of the captains, bound as one. It names their master.", "stack": 16}),
 ]

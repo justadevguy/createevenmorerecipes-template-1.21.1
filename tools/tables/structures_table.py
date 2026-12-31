@@ -3344,11 +3344,32 @@ PREFABS = [
               ("minecraft:diamond", 1, 2, 2)],
      "prize": "createevenmorerecipes:hollow_idol", "tree": "dread", "group": "dread", "spacing": 56, "about": "Find a Dread Watch Tower"},
     # Village Siege II chat 1
-    {"id": "occupied_hamlet", "name": "Occupied Hamlet", "piece": "hamlet", "theme": "mud", "event": "hamlet_banner", "tree": "village_siege",
+    {"id": "occupied_hamlet", "name": "Occupied Hamlet", "piece": "hamlet", "theme": "mud", "event": "hamlet_banner", "tree": "village_siege", "group": "reclaim",
      "about": "Find a hamlet the warband holds", "mobs": [("pillager", 3), ("warband_skirmisher", 2), ("warband_hound", 1)],
      "elites": [("warband_sergeant", 1), ("warband_torchbearer", 2)], "spacing": 48,
      "loot": [("minecraft:emerald", 2, 8, 5), ("minecraft:bread", 3, 8, 6), ("minecraft:arrow", 8, 24, 4),
               ("minecraft:golden_apple", 1, 1, 1)]},
+    # Village Siege II chat 2: the captains' three holds
+    {"id": "captains_toll_tower", "name": "Captain's Toll Tower", "piece": "tower", "theme": "stone", "boss": "warband_quartermaster",
+     "tree": "village_siege", "group": "reclaim", "about": "Find the toll tower of the Iron Quartermaster", "spacing": 56,
+     "mobs": [("pillager", 3), ("warband_skirmisher", 2), ("warband_shield_bearer", 1)], "elites": [("warband_sergeant", 1)],
+     "loot": [("minecraft:emerald", 3, 10, 5), ("minecraft:arrow", 8, 24, 4), ("createevenmorerecipes:field_dressing", 1, 2, 2),
+              ("createevenmorerecipes:toll_coin", 1, 4, 3), ("minecraft:golden_apple", 1, 1, 1)],
+     # the toll gate across the door, a snare behind it
+     "traps": [("barred_gate", x, y, 13) for x in (6, 7, 8) for y in (2, 3, 4)] + [("trip_wire_snare", x, 2, 11) for x in (6, 7, 8)]},
+    {"id": "smugglers_tunnel", "name": "Smuggler Tunnel", "piece": "tunnel", "theme": "mud", "boss": "warband_beastmaster",
+     "tree": "village_siege", "group": "reclaim", "about": "Find the smugglers' tunnel under the warband's land", "spacing": 52,
+     "mobs": [("warband_hound", 3), ("warband_skirmisher", 2), ("pillager", 2)], "elites": [("warband_torchbearer", 1)],
+     "loot": [("minecraft:emerald", 2, 8, 5), ("minecraft:gunpowder", 2, 6, 3), ("minecraft:lead", 1, 2, 2),
+              ("createevenmorerecipes:rally_flask", 1, 1, 1), ("createevenmorerecipes:smugglers_ledger", 1, 1, 2)],
+     "traps": [("trip_wire_snare", 4, 2, z) for z in (9, 10, 11)] + [("alarm_gong", 18, 2, 9)]
+              + [("barred_gate", 32, y, z) for y in (2, 3, 4) for z in (9, 10, 11)]},
+    {"id": "gladiator_pit", "name": "Gladiator Pit", "piece": "arena", "theme": "blackstone", "event": "pit_gate",
+     "tree": "village_siege", "group": "reclaim", "about": "Find the pit where the warband holds its prisoners", "spacing": 56,
+     "mobs": [("vindicator", 2), ("warband_hound", 2), ("warband_skirmisher", 2)], "elites": [("warband_shield_bearer", 1)],
+     "loot": [("minecraft:emerald", 2, 8, 5), ("minecraft:cooked_beef", 3, 8, 4), ("minecraft:iron_sword", 1, 1, 2),
+              ("createevenmorerecipes:pit_token", 1, 2, 3), ("minecraft:golden_apple", 1, 1, 1)],
+     "traps": [("trip_wire_snare", x, 2, 23) for x in (12, 13, 14)] + [("alarm_gong", 10, 2, 21)]},
 ]
 from prefabs import expand  # noqa: E402
 
@@ -3376,15 +3397,19 @@ LOADOUTS.update({
 CHESTS.update({
     "trial_ember": (4, [("cooked_beef", 2, 5, 6), ("arrow", 6, 14, 4), ("emerald", 2, 5, 4), ("magma_cream", 1, 3, 3),
                         ("fire_charge", 2, 5, 2), ("experience_bottle", 1, 3, 2), ("golden_carrot", 2, 4, 2), ("book+enchant", 1, 1, 1),
-                        (_EMBER_SHARD, 1, 2, 3)]),
+                        (_EMBER_SHARD, 1, 2, 3),
+                        ("createevenmorerecipes:forge_ember", 1, 2, 3), ("createevenmorerecipes:quench_bomb", 1, 3, 3)]),
     "trial_ember_barrel": (4, [("bread", 2, 5, 5), ("charcoal", 3, 8, 4), ("baked_potato", 2, 4, 3), ("glass_bottle", 1, 4, 2),
-                               ("magma_cream", 1, 2, 2)]),
+                               ("magma_cream", 1, 2, 2),
+                        ("createevenmorerecipes:forge_flatbread", 1, 3, 4), ("createevenmorerecipes:cinder_skewer", 1, 2, 3), ("createevenmorerecipes:furnace_toffee", 2, 4, 3), ("createevenmorerecipes:coal_tonic", 1, 2, 2)]),
 })
 VAULTS.update({
     "trial_ember": (3, [("emerald", 4, 12, 6), ("experience_bottle", 3, 6, 4), ("golden_apple", 1, 2, 3), ("book+enchant", 1, 1, 4),
-                        ("magma_cream", 2, 4, 3), (_EMBER_SHARD, 1, 2, 4)]),
+                        ("magma_cream", 2, 4, 3), (_EMBER_SHARD, 1, 2, 4),
+                        ("createevenmorerecipes:forge_ember", 1, 3, 4), ("createevenmorerecipes:ember_tongs", 1, 1, 1), ("createevenmorerecipes:quench_flask", 1, 1, 2)]),
     "trial_ember_ominous": (4, [("emerald", 8, 18, 5), ("experience_bottle", 6, 12, 4), ("diamond", 1, 3, 3),
-                                ("enchanted_golden_apple", 1, 1, 1), ("book+enchant", 1, 2, 5), ("golden_apple", 1, 3, 4)]),
+                                ("enchanted_golden_apple", 1, 1, 1), ("book+enchant", 1, 2, 5), ("golden_apple", 1, 3, 4),
+                        ("createevenmorerecipes:forge_ember", 2, 4, 4), ("createevenmorerecipes:slag_hammer", 1, 1, 2), ("createevenmorerecipes:foundry_chestplate", 1, 1, 1), ("createevenmorerecipes:foundry_boots", 1, 1, 1)]),
 })
 
 

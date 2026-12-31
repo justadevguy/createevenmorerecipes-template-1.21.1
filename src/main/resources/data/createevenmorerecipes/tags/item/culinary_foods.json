@@ -461,6 +461,9 @@
     "createevenmorerecipes:ember_dumpling",
     "createevenmorerecipes:kelp_wrap",
     "createevenmorerecipes:diver_pasty",
-    "createevenmorerecipes:sea_salt_taffy"
+    "createevenmorerecipes:sea_salt_taffy",
+    "createevenmorerecipes:forge_flatbread",
+    "createevenmorerecipes:cinder_skewer",
+    "createevenmorerecipes:furnace_toffee"
   ]
 }

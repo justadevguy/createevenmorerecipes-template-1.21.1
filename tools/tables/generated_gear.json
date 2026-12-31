@@ -799,6 +799,74 @@
    "createevenmorerecipes.info.item.liberators_standard"
   ]
  },
+ "ember_tongs": {
+  "hash": "3489d18b614a",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/ember_tongs.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/ember_tongs.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/ember_tongs.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.ember_tongs",
+   "item.createevenmorerecipes.ember_tongs.tooltip.summary",
+   "item.createevenmorerecipes.ember_tongs.tooltip.condition1",
+   "item.createevenmorerecipes.ember_tongs.tooltip.behaviour1",
+   "item.createevenmorerecipes.ember_tongs.tooltip.condition2",
+   "item.createevenmorerecipes.ember_tongs.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.ember_tongs"
+  ]
+ },
+ "quench_flask": {
+  "hash": "aedcdabe6d62",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/quench_flask.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/quench_flask.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/quench_flask.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.quench_flask",
+   "item.createevenmorerecipes.quench_flask.tooltip.summary",
+   "item.createevenmorerecipes.quench_flask.tooltip.condition1",
+   "item.createevenmorerecipes.quench_flask.tooltip.behaviour1",
+   "item.createevenmorerecipes.quench_flask.tooltip.condition2",
+   "item.createevenmorerecipes.quench_flask.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.quench_flask"
+  ]
+ },
+ "quench_bomb": {
+  "hash": "8987ebd59c09",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/quench_bomb.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/quench_bomb.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/quench_bomb.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.quench_bomb",
+   "item.createevenmorerecipes.quench_bomb.tooltip.summary",
+   "item.createevenmorerecipes.quench_bomb.tooltip.condition1",
+   "item.createevenmorerecipes.quench_bomb.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.quench_bomb"
+  ]
+ },
+ "coal_tonic": {
+  "hash": "f531d7b7349f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/coal_tonic.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/coal_tonic.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/coal_tonic.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.coal_tonic",
+   "item.createevenmorerecipes.coal_tonic.tooltip.summary",
+   "item.createevenmorerecipes.coal_tonic.tooltip.condition1",
+   "item.createevenmorerecipes.coal_tonic.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.coal_tonic"
+  ]
+ },
  "dread_throwing_knife": {
   "hash": "3edaeaae0254",
   "files": [

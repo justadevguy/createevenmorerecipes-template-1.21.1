@@ -149,23 +149,19 @@ public final class GeneratedGear {
         TravelKit.glider("dreadite_wings", 2400, 1.0, 2.6, "createevenmorerecipes:dreadite_shard");
         GearKit.gear("liberators_standard", GearSpec.cast().uses(20).cooldown(1800)
                 .does(GearAction.effect("minecraft:strength", 20, 0)));
-        GearKit.gear("dread_throwing_knife", GearSpec.thrown(1.5).cooldown(8).hostile()
-                .does(GearAction.damage(9f))
-                .does(GearAction.effect("minecraft:wither", 3, 0)));
-        GearKit.gear("dread_death_charm", GearSpec.charm()
-                .does(GearAction.effect("minecraft:resistance", 8, 2))
-                .does(GearAction.effect("minecraft:regeneration", 8, 1))
-                .does(GearAction.push(2.0)));
-        GearKit.gear("banishing_horn", GearSpec.cast().uses(40).cooldown(700)
-                .does(GearAction.ward(6)));
-        GearKit.gear("shadow_cloak", GearSpec.worn(EquipmentSlot.CHEST).uses(1200)
-                .does(GearAction.effect("minecraft:invisibility", 15, 0)));
-        GearKit.gear("banishing_bomb", GearSpec.thrown(4).cooldown(30).hostile()
-                .does(GearAction.damage(12f))
-                .does(GearAction.push(1.4)));
-        GearKit.gear("binding_ward", GearSpec.thrown(5).cooldown(30).hostile()
-                .does(GearAction.effect("minecraft:slowness", 8, 3))
-                .does(GearAction.effect("minecraft:weakness", 8, 1))
-                .does(GearAction.effect("minecraft:glowing", 8, 0)));
+        GearKit.gear("ember_tongs", GearSpec.spray(8).uses(300).cooldown(30)
+                .does(GearAction.pull(1.4))
+                .does(GearAction.damage(3f))
+                .does(GearAction.burn(2)));
+        GearKit.gear("quench_flask", GearSpec.drink().fluid("minecraft:water", 1000, 250).cooldown(200)
+                .does(GearAction.douse())
+                .does(GearAction.effect("minecraft:fire_resistance", 15, 0)));
+        GearKit.gear("quench_bomb", GearSpec.thrown(4).hostile()
+                .does(GearAction.douse())
+                .does(GearAction.damage(8f))
+                .does(GearAction.effect("minecraft:slowness", 5, 2)));
+        GearKit.gear("coal_tonic", GearSpec.drink()
+                .does(GearAction.effect("minecraft:haste", 60, 1))
+                .does(GearAction.effect("minecraft:speed", 30, 0)));
     }
 }

@@ -243,6 +243,7 @@ GEAR = [
                        ("self_effect", "minecraft:hero_of_the_village", 60, 0),
                        ("sound", "minecraft:block.bell.resonate", 3.0, 1.0)]},
      "craft": ([" WW", " FW", "S  "], {"W": "minecraft:green_wool", "F": "fire_mechanism", "S": "minecraft:stick"}, 1)},
+<<<<<<< HEAD
     # Dread Trials III chat 2
     {"id": "dread_throwing_knife", "name": "Dread Throwing Knife", "kind": ("throw", 1.5), "hostile": True, "cooldown": 8,
      "does": [("damage", 9), ("effect", "minecraft:wither", 3, 1)], "look": ("handle", (60, 30, 96), (232, 190, 255)),
@@ -269,4 +270,21 @@ GEAR = [
      "does": [("effect", "minecraft:slowness", 8, 4), ("effect", "minecraft:weakness", 8, 2), ("effect", "minecraft:glowing", 8, 1)],
      "look": ("disc", (120, 90, 180), (255, 240, 180)), "info": "A thrown ward that roots and saps every foe it reaches.",
      "craft": ([" A ", "ASA", " A "], {"A": "minecraft:amethyst_shard", "S": "dread_splinter"}, 4)},
+=======
+    # Trial Chambers IV chat 3
+    {"id": "ember_tongs", "name": "Forge Tongs", "kind": ("spray", 8), "does": [("pull", 1.4), ("damage", 3), ("burn", 2)],
+     "runs": ("uses", 300), "cooldown": 30, "look": ("nozzle", (70, 60, 58), (255, 140, 50)),
+     "info": "Long hot tongs: what they reach within eight blocks is burned and dragged to you.",
+     "craft": (["P P", " E ", "S S"], {"P": "#gated/plates/bronze", "E": "forge_ember", "S": "minecraft:stick"}, 1)},
+    {"id": "quench_flask", "kind": "drink", "does": ["douse", ("effect", "minecraft:fire_resistance", 15, 1)],
+     "runs": ("fluid", "minecraft:water", 1000, 250), "cooldown": 200, "look": ("can", (110, 90, 70), (120, 190, 240)),
+     "info": "A lined flask of quench water: a drink puts you out and keeps fire off for a short while.",
+     "craft": ([" C ", "CGC", " E "], {"C": "#c:ingots/copper", "G": "minecraft:glass_bottle", "E": "forge_ember"}, 1)},
+    {"id": "quench_bomb", "kind": ("throw", 4), "does": ["douse", ("damage", 8), ("effect", "minecraft:slowness", 5, 3)], "hostile": True,
+     "look": ("bomb", (60, 100, 150), (200, 232, 255)), "info": "A thrown charge of quench water: it hurts and stiffens hostile mobs and puts out fires.",
+     "craft": ([" S ", "GBG", " G "], {"S": "minecraft:snowball", "B": "minecraft:water_bucket", "G": "minecraft:glass_pane"}, 4)},
+    {"id": "coal_tonic", "kind": "drink", "does": [("effect", "minecraft:haste", 60, 2), ("effect", "minecraft:speed", 30, 1)],
+     "look": ("bottle", (60, 52, 48), (255, 160, 60)), "info": "A black, bitter shot for a long shift: you work and walk faster.",
+     "craft": ([" C ", "SBS"], {"C": "minecraft:charcoal", "S": "minecraft:sugar", "B": "minecraft:glass_bottle"}, 2)},
+>>>>>>> origin/main
 ]

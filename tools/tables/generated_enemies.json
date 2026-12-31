@@ -1669,5 +1669,50 @@
    "createevenmorerecipes.body.forgemaster.0",
    "createevenmorerecipes.body.forgemaster.1"
   ]
+ },
+ "warband_quartermaster": {
+  "hash": "dd05cfb9b0bc",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/warband_quartermaster.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/warband_quartermaster.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warband_quartermaster_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:warband_quartermaster"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.warband_quartermaster",
+   "item.createevenmorerecipes.warband_quartermaster_spawn_egg",
+   "createevenmorerecipes.info.item.warband_quartermaster_spawn_egg",
+   "createevenmorerecipes.phase.warband_quartermaster.0",
+   "createevenmorerecipes.phase.warband_quartermaster.1"
+  ]
+ },
+ "warband_beastmaster": {
+  "hash": "139d2cd6c639",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/warband_beastmaster.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/warband_beastmaster.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warband_beastmaster_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:warband_beastmaster"
+   ],
+   [
+    "minecraft:entity_type/raiders",
+    "createevenmorerecipes:warband_beastmaster"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.warband_beastmaster",
+   "item.createevenmorerecipes.warband_beastmaster_spawn_egg",
+   "createevenmorerecipes.info.item.warband_beastmaster_spawn_egg",
+   "createevenmorerecipes.phase.warband_beastmaster.0"
+  ]
  }
 }

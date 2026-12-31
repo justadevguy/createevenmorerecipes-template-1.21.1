@@ -43,7 +43,10 @@ final class GeneratedWeapons {
             List.of(WeaponSpec.h("knockback", 1.0))),
         new WeaponSpec("gloam", "#createevenmorerecipes:gated/ingots/dreadite", 2000, 7.0F, 4.0F, 18, "diamond", true,
             List.of("glaive:sword", "flail"),
-            List.of(WeaponSpec.h("effect", "minecraft:slowness", 3, 1))));
+            List.of(WeaponSpec.h("effect", "minecraft:slowness", 3, 1))),
+        new WeaponSpec("slag", "createevenmorerecipes:forge_ember", 1100, 6.0F, 3.5F, 14, "diamond", true,
+            List.of("hammer"),
+            List.of(WeaponSpec.h("fire", 5))));
 
     private GeneratedWeapons() {
     }

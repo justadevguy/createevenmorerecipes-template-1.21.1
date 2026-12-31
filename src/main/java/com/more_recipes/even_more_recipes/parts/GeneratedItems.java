@@ -169,6 +169,10 @@ public final class GeneratedItems {
         add("furnace_key_shard", new Item.Properties());
         add("furnace_key", new Item.Properties().stacksTo(16).fireResistant());
         add("forgemaster_core", new Item.Properties().fireResistant());
+        add("toll_seal", new Item.Properties().stacksTo(16));
+        add("beast_seal", new Item.Properties().stacksTo(16));
+        add("pit_seal", new Item.Properties().stacksTo(16));
+        add("usurpers_writ", new Item.Properties().stacksTo(16));
     }
 
     private GeneratedItems() {}

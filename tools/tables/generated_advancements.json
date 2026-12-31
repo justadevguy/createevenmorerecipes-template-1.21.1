@@ -2000,5 +2000,104 @@
    "advancements.createevenmorerecipes.trial_rooms.forgemaster.title",
    "advancements.createevenmorerecipes.trial_rooms.forgemaster.description"
   ]
+ },
+ "trial_rooms_forge_ember": {
+  "hash": "7aa83cfcd9e6",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/forge_ember.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.forge_ember.title",
+   "advancements.createevenmorerecipes.trial_rooms.forge_ember.description"
+  ]
+ },
+ "trial_rooms_slag_maul": {
+  "hash": "c1a9b0e3c155",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/slag_maul.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.slag_maul.title",
+   "advancements.createevenmorerecipes.trial_rooms.slag_maul.description"
+  ]
+ },
+ "trial_rooms_foundry_armor": {
+  "hash": "f63df2380f94",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/foundry_armor.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.foundry_armor.title",
+   "advancements.createevenmorerecipes.trial_rooms.foundry_armor.description"
+  ]
+ },
+ "trial_rooms_forge_tongs": {
+  "hash": "8f572239439b",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/forge_tongs.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.forge_tongs.title",
+   "advancements.createevenmorerecipes.trial_rooms.forge_tongs.description"
+  ]
+ },
+ "trial_rooms_quench": {
+  "hash": "2a3f5851a442",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/quench.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.quench.title",
+   "advancements.createevenmorerecipes.trial_rooms.quench.description"
+  ]
+ },
+ "village_siege_quartermaster": {
+  "hash": "7f5cb3dd5119",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/quartermaster.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.quartermaster.title",
+   "advancements.createevenmorerecipes.village_siege.quartermaster.description"
+  ]
+ },
+ "village_siege_beastmaster": {
+  "hash": "8c18f3cd9d80",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/beastmaster.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.beastmaster.title",
+   "advancements.createevenmorerecipes.village_siege.beastmaster.description"
+  ]
+ },
+ "village_siege_pit_cleared": {
+  "hash": "cad9dc2fb9e7",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/pit_cleared.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.pit_cleared.title",
+   "advancements.createevenmorerecipes.village_siege.pit_cleared.description"
+  ]
+ },
+ "village_siege_writ": {
+  "hash": "e6c6184be3c3",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/writ.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.writ.title",
+   "advancements.createevenmorerecipes.village_siege.writ.description"
+  ]
  }
 }

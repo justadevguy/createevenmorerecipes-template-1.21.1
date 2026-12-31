@@ -15,7 +15,7 @@ Drafted 2026-12-30. Names can change. Follows `archive/village-siege-plan.md`; r
   needs Java gets the nearest table version instead.
 - No mob or engine breaks player or village blocks. Every fight is opt-in (banner, horn, event block or entering a structure).
 
-**Status:** chat 1 built (escort and protect goals are in the events table). Chats 2-4 left.
+**Status:** chats 1-2 built. Chats 3-4 left. Chat 4: the finale event takes `usurpers_writ` as its `key`.
 
 ## Features and chats
 Built with: (E) events_table, (P) PREFABS, (M) enemies_table, (G) gear/weapons/armor_sets, (O) owned_table, (T) triggers_table,
@@ -25,7 +25,7 @@ Built with: (E) events_table, (P) PREFABS, (M) enemies_table, (G) gear/weapons/a
    function in prefabs.py); (4) Occupied Hamlet, freed by the protect fight (P, E); (5) Supply Caravan, escort or ambush for loot
    (E); (6) Warband Crossbow Sergeant, leads a volley along a warned line (M); (7) Warband Torchbearer, warned fire circles that hurt
    players only (M); (8) Liberator's Standard, raises hamlet morale: rewards and a short buff (E, `"hooks"`).
-2. Chat 2 (Sonnet medium; the captains, 8): (9) Captain's Toll Tower (P tower); (10) Smuggler Tunnel under a hamlet (P tunnel);
+2. Chat 2 (Sonnet medium; the captains, 8; DONE 2026-12-31): (9) Captain's Toll Tower (P tower); (10) Smuggler Tunnel under a hamlet (P tunnel);
    (11) Gladiator Pit where prisoners are held (P arena, E); (12) Iron Quartermaster, mini boss with phases (M); (13) Beast Master,
    mini boss with war hounds (M); (14) captains' seals: three taken from the three sites open the finale (items_table, E `key`);
    (15) hamlet finds and new trades from freed villagers (treasure); (16) alarm gong, trip wire and barred gate traps (T).
