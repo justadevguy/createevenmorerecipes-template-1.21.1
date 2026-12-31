@@ -723,6 +723,29 @@
    ]
   ]
  },
+ "usurpers_sigil": {
+  "hash": "3bb4841c8c2b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/usurpers_sigil.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/usurpers_sigil.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/usurpers_sigil_0.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.usurpers_sigil",
+   "item.createevenmorerecipes.usurpers_sigil.tooltip.summary",
+   "item.createevenmorerecipes.usurpers_sigil.tooltip.condition1",
+   "item.createevenmorerecipes.usurpers_sigil.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.usurpers_sigil"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/usurpers_sigil_0"
+   ]
+  ]
+ },
  "create_shaft": {
   "hash": "2249d77e6083",
   "files": [
@@ -979,6 +1002,22 @@
   "tags": [],
   "lang": [
    "createevenmorerecipes.info.other.createevenmorerecipes.field_dressing"
+  ]
+ },
+ "createevenmorerecipes_peace_banner": {
+  "hash": "c8c83dea4eb0",
+  "files": [],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.info.other.createevenmorerecipes.peace_banner"
+  ]
+ },
+ "createevenmorerecipes_hamlet_bunting": {
+  "hash": "06ad92fec55c",
+  "files": [],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.info.other.createevenmorerecipes.hamlet_bunting"
   ]
  },
  "createevenmorerecipes_furnace_key_shard": {

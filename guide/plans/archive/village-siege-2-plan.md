@@ -15,7 +15,7 @@ Drafted 2026-12-30. Names can change. Follows `archive/village-siege-plan.md`; r
   needs Java gets the nearest table version instead.
 - No mob or engine breaks player or village blocks. Every fight is opt-in (banner, horn, event block or entering a structure).
 
-**Status:** chats 1-3 built. Chat 4 left. Chat 4: the finale event takes `usurpers_writ` as its `key`.
+**Status:** all 4 chats built. Chat 4: the finale event takes `usurpers_writ` as its `key`.
 
 ## Features and chats
 Built with: (E) events_table, (P) PREFABS, (M) enemies_table, (G) gear/weapons/armor_sets, (O) owned_table, (T) triggers_table,
@@ -33,7 +33,7 @@ Built with: (E) events_table, (P) PREFABS, (M) enemies_table, (G) gear/weapons/a
    (O `guard`); (19) Signal Brazier, calls bound allies (T, `guard` action); (20) Swivel Gun, hand-loaded defence (O `gun`);
    (21) Counter-Siege at a freed hamlet, endless with milestones (E); (22) Liberator armour set (G); (23) Halberd and War Flail
    shapes (weapons_table, icons_table); (24) hamlet decor set: bunting, cart wheel, sandbags, watch lamp (gen_decor).
-4. Chat 4 (Sonnet medium; the Usurper, 8): (25) War Wagon, boss body with breakable wheels (M `body`); (26) Fortified Pass, the road to
+4. Chat 4 (Sonnet medium; the Usurper, 8; DONE): (25) War Wagon, boss body with breakable wheels (M `body`); (26) Fortified Pass, the road to
    the fort (P or text map); (27) Usurper's Keep, finale structure (P tower + arena, text map only if needed); (28) the Usurper,
    three-phase boss who calls the militia's enemies (M); (29) Usurper's blade and a TaCZ round or attachment (G, special_ammo or
    gun_mods); (30) final great fight with champions and pacts (E); (31) peace rewards: trophies, banner, villager trades (treasure);

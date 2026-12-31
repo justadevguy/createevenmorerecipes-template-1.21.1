@@ -177,7 +177,12 @@
    "src/main/resources/data/createevenmorerecipes/advancement/court/dread_raid.json",
    "src/main/resources/data/createevenmorerecipes/advancement/court/dread_raid_won.json",
    "src/main/resources/data/createevenmorerecipes/advancement/court/liberator.json",
-   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/liberator.json"
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/liberator.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/fortified_pass.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/usurpers_keep.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/vault/fortified_pass.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/vault/usurpers_keep.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/arena/fortified_pass.json"
   ],
   "tags": [],
   "lang": [
@@ -938,6 +943,38 @@
   "lang": [
    "advancements.createevenmorerecipes.village_siege.gladiator_pit.title",
    "advancements.createevenmorerecipes.village_siege.gladiator_pit.description"
+  ]
+ },
+ "fortified_pass": {
+  "hash": "fd9fd49f79c9",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/fortified_pass/main.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/fortified_pass/start.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure/fortified_pass.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure_set/fortified_pass.json",
+   "src/main/resources/data/createevenmorerecipes/tags/worldgen/biome/has_structure/fortified_pass.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/fortified_pass.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.fortified_pass.title",
+   "advancements.createevenmorerecipes.village_siege.fortified_pass.description"
+  ]
+ },
+ "usurpers_keep": {
+  "hash": "3d9fbc85f487",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/usurpers_keep/main.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/usurpers_keep/start.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure/usurpers_keep.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure_set/usurpers_keep.json",
+   "src/main/resources/data/createevenmorerecipes/tags/worldgen/biome/has_structure/usurpers_keep.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/usurpers_keep.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.usurpers_keep.title",
+   "advancements.createevenmorerecipes.village_siege.usurpers_keep.description"
   ]
  },
  "trial_frost_gate": {

@@ -3398,6 +3398,19 @@ PREFABS = [
      "loot": [("minecraft:emerald", 2, 8, 5), ("minecraft:cooked_beef", 3, 8, 4), ("minecraft:iron_sword", 1, 1, 2),
               ("createevenmorerecipes:pit_token", 1, 2, 3), ("minecraft:golden_apple", 1, 1, 1)],
      "traps": [("trip_wire_snare", x, 2, 23) for x in (12, 13, 14)] + [("alarm_gong", 10, 2, 21)]},
+    # Village Siege II chat 4: the road to the keep, and the keep
+    {"id": "fortified_pass", "name": "Fortified Pass", "piece": "pass", "theme": "stone", "boss": "war_wagon",
+     "tree": "village_siege", "group": "reclaim", "about": "Find the pass where the War Wagon bars the road", "spacing": 64,
+     "mobs": [("pillager", 3), ("warband_skirmisher", 2), ("warband_shield_bearer", 1)], "elites": [("warband_sergeant", 1)],
+     "loot": [("minecraft:emerald", 3, 10, 5), ("minecraft:arrow", 8, 24, 4), ("createevenmorerecipes:swivel_shot", 2, 4, 2),
+              ("createevenmorerecipes:field_dressing", 1, 2, 2), ("minecraft:golden_apple", 1, 1, 1)],
+     "traps": [("barred_gate", x, y, 24) for x in (10, 11, 13, 14) for y in (2, 3)] + [("trip_wire_snare", x, 2, 27) for x in (11, 12, 13)]},
+    {"id": "usurpers_keep", "name": "Usurper's Keep", "piece": "keep", "theme": "blackstone", "event": "usurpers_banner",
+     "tree": "village_siege", "group": "reclaim", "about": "Reach the keep of the Usurper", "spacing": 72,
+     "mobs": [("vindicator", 2), ("warband_skirmisher", 2), ("warband_shield_bearer", 1)], "elites": [("warband_brute", 1), ("warband_sergeant", 1)],
+     "loot": [("minecraft:emerald", 4, 12, 5), ("minecraft:golden_apple", 1, 2, 2), ("minecraft:diamond", 1, 2, 2),
+              ("createevenmorerecipes:rally_flask", 1, 2, 2), ("createevenmorerecipes:toll_coin", 1, 4, 3), ("createevenmorerecipes:pit_token", 1, 2, 2)],
+     "traps": [("alarm_gong", 14, 2, 30), ("trip_wire_snare", 16, 2, 29), ("trip_wire_snare", 17, 2, 29)]},
 ]
 from prefabs import expand  # noqa: E402
 

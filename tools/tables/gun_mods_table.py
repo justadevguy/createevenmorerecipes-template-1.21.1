@@ -357,6 +357,11 @@ MODS = [
     {"id": "warlord_compensator", "name": "Warlord's Compensator", "desc": "Heavy steel that pins what it hits.",
      "base": "muzzle_compensator_trident", "color": "desert", "page": "hit_muzzles", "tags": HIT_MUZZLE, "recipe": None,
      "hit": {"effects": [("slowness", 2, 2), ("glowing", 4, 1)]}, "data": {"weight": 0.3}},
+    # Village Siege II chat 4
+    {"id": "usurper_brake", "name": "Usurper's Brake", "desc": "A gilded brake that saps the strength of what it hits.",
+     "base": "muzzle_compensator_trident", "color": "desert", "page": "hit_muzzles", "tags": HIT_MUZZLE,
+     "recipe": [(_M + "usurpers_sigil", 1), p("steel", 2), bush("bronze", 1)],
+     "hit": {"effects": [("weakness", 4, 0), ("glowing", 4, 0)]}, "data": {"weight": 0.3, "recoil": recoil(0.8, 0.8)}},
     # ---- Dread Trials III chat 2
     {"id": "dreadnight_sight", "name": "Dreadnight Scope", "desc": "Sees what hides in the dark.",
      "base": "scope_standard_8x", "color": {"color": "dreadite", "pattern": "splinter", "second": (232, 190, 255)}, "page": "dread",

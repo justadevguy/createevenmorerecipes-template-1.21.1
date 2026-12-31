@@ -2298,6 +2298,50 @@
    "advancements.createevenmorerecipes.village_siege.liberator_kit.description"
   ]
  },
+ "village_siege_wagon": {
+  "hash": "7a5951b7b4d5",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/wagon.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.wagon.title",
+   "advancements.createevenmorerecipes.village_siege.wagon.description"
+  ]
+ },
+ "village_siege_usurper": {
+  "hash": "89c643f4944b",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/usurper.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.usurper.title",
+   "advancements.createevenmorerecipes.village_siege.usurper.description"
+  ]
+ },
+ "village_siege_peace": {
+  "hash": "980dfe3da792",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/peace.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.peace.title",
+   "advancements.createevenmorerecipes.village_siege.peace.description"
+  ]
+ },
+ "village_siege_blade": {
+  "hash": "6712f81d9b05",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/blade.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.blade.title",
+   "advancements.createevenmorerecipes.village_siege.blade.description"
+  ]
+ },
  "war_ruins_raid_held": {
   "hash": "d26022ff4d9a",
   "files": [

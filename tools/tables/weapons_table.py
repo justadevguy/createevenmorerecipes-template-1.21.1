@@ -93,6 +93,13 @@ SETS = [
      "names": {"flail": "Militia War Flail"}, "durability": 1100, "speed": 5.0, "bonus": 2.5, "enchant": 12, "stick": "minecraft:spruce_log",
      "colours": ((70, 78, 90), (200, 206, 214)), "on_hit": [("knockback", 0.8)],
      "about": "The militia's long arms. Each blow drives the foe back."},
+    # Village Siege II chat 4
+    {"set": "usurper", "name": "Usurper's", "material": "usurpers_sigil", "pieces": ["sword"], "craft": False, "names": {"sword": "Usurper's Blade"},
+     "durability": 1800, "speed": 8.0, "bonus": 4.5, "enchant": 18, "fireproof": True, "colours": ((74, 20, 48), (232, 190, 74)),
+     "on_hit": [("effect", "minecraft:weakness", 4, 0)],
+     "hooks": {"use": [("cooldown", 10), ("dash", 1.4), ("sound", "minecraft:entity.player.attack.sweep", 1.0, 0.7)],
+               "kill": [("effect", "minecraft:strength", 5, 0)]},
+     "about": "The blade of a stolen crown. Use it to dash forward; every kill makes you stronger for a moment."},
     # Dread Trials III chat 2
     {"set": "gloam", "name": "Gloam", "material": "#createevenmorerecipes:gated/ingots/dreadite", "pieces": ["glaive:sword", "flail"],
      "durability": 2000, "speed": 7.0, "bonus": 4.0, "enchant": 18, "fireproof": True, "stick": "minecraft:breeze_rod", "colours": ((28, 22, 66), (150, 190, 255)),

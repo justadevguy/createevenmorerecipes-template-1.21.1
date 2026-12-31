@@ -393,6 +393,13 @@ ADVANCEMENTS = [
     ("village_siege/liberator_kit", "liberator_chestplate", "village_siege/militia", "Wearing the Colours", "Make the whole Liberator set",
      {"get": ["createevenmorerecipes:liberator_helmet", "createevenmorerecipes:liberator_chestplate",
               "createevenmorerecipes:liberator_leggings", "createevenmorerecipes:liberator_boots"], "frame": "goal"}),
+    # Village Siege II chat 4
+    ("village_siege/wagon", "war_wagon_trophy", "village_siege/writ", "Wheels Off", "Break the War Wagon",
+     {"kill": "createevenmorerecipes:war_wagon", "frame": "goal"}),
+    ("village_siege/usurper", "usurper_trophy", "village_siege/writ", "No More Crowns", "Defeat the Usurper",
+     {"kill": "createevenmorerecipes:usurper", "frame": "challenge", "xp": 200}),
+    ("village_siege/peace", "peace_banner", "village_siege/usurper", "Peace in the Land", "Win the last fight at the Usurper's Keep", {"code": True, "frame": "challenge", "xp": 200}),
+    ("village_siege/blade", "usurper_sword", "village_siege/usurper", "Crown's Edge", "Carry the Usurper's Blade"),
     ("war_ruins/raid_held", "air_raid_post", "war_ruins/air_salvage", "Raid Weathered", "Hold an Air Raid Post through every wave",
      {"code": True}),
     ("war_ruins/signal_held", "salvaged_altimeter", "war_ruins/raid_held", "Signal Held", "Hold a Radio Mast Post to the end", {"code": True}),
