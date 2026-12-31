@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/cut_gray_scorchia_brick_slab"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/cut_gray_scorchia_brick_slab_double"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/cut_gray_scorchia_brick_slab_top"
+    }
+  }
+}
