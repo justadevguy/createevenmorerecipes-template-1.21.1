@@ -4145,5 +4145,51 @@
       "src/main/resources/data/createevenmorerecipes/loot_table/blocks/gun_pit_boards_wall.json",
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/gun_pit_boards_wall.json"
     ]
+  },
+  "hamlet_bunting": {
+    "shape": "boxes",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/hamlet_bunting.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/hamlet_bunting.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/hamlet_bunting.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hamlet_bunting.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/hamlet_bunting.json"
+    ]
+  },
+  "leaning_wheel": {
+    "shape": "boxes",
+    "tool": "axe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/leaning_wheel_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/leaning_wheel.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/leaning_wheel.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/leaning_wheel.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/leaning_wheel.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/leaning_wheel.json"
+    ]
+  },
+  "watch_lamp": {
+    "shape": "lamp",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/watch_lamp.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/watch_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/watch_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/watch_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/watch_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/watch_lamp.json"
+    ]
+  },
+  "hamlet_barricade": {
+    "shape": "boxes",
+    "tool": "axe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/hamlet_barricade.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/hamlet_barricade.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/hamlet_barricade.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hamlet_barricade.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/hamlet_barricade.json"
+    ]
   }
 }

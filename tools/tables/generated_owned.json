@@ -117,5 +117,58 @@
    "block.createevenmorerecipes.flak_cannon.tooltip.summary",
    "createevenmorerecipes.info.item.flak_cannon"
   ]
+ },
+ "militia_pikeman": {
+  "hash": "ebbcef1d56ce",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/militia_pikeman.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/militia_pikeman.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/militia_pikeman.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/owned/militia_pikeman.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.militia_pikeman",
+   "item.createevenmorerecipes.militia_pikeman.tooltip.summary",
+   "createevenmorerecipes.info.item.militia_pikeman",
+   "entity.createevenmorerecipes.militia_pikeman"
+  ]
+ },
+ "militia_crossbowman": {
+  "hash": "ff57b0f0139b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/militia_crossbowman.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/militia_crossbowman.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/militia_crossbowman.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/owned/militia_crossbowman.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.militia_crossbowman",
+   "item.createevenmorerecipes.militia_crossbowman.tooltip.summary",
+   "createevenmorerecipes.info.item.militia_crossbowman",
+   "entity.createevenmorerecipes.militia_crossbowman"
+  ]
+ },
+ "swivel_gun": {
+  "hash": "e72de1afb956",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/swivel_gun.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/swivel_gun.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/swivel_gun.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/swivel_gun.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/owned/swivel_gun.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:swivel_gun"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.swivel_gun",
+   "block.createevenmorerecipes.swivel_gun.tooltip.summary",
+   "createevenmorerecipes.info.item.swivel_gun"
+  ]
  }
 }

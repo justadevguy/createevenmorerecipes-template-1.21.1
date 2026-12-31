@@ -2121,5 +2121,38 @@
    "advancements.createevenmorerecipes.war_ruins.early_warning.title",
    "advancements.createevenmorerecipes.war_ruins.early_warning.description"
   ]
+ },
+ "village_siege_militia": {
+  "hash": "9470de7050d5",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/militia.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.militia.title",
+   "advancements.createevenmorerecipes.village_siege.militia.description"
+  ]
+ },
+ "village_siege_counter": {
+  "hash": "0b5043e88fb6",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/counter.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.counter.title",
+   "advancements.createevenmorerecipes.village_siege.counter.description"
+  ]
+ },
+ "village_siege_liberator_kit": {
+  "hash": "344725b68bf1",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/liberator_kit.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.liberator_kit.title",
+   "advancements.createevenmorerecipes.village_siege.liberator_kit.description"
+  ]
  }
 }

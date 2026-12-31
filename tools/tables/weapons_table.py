@@ -88,4 +88,9 @@ SETS = [
      "hooks": {"hit": [("chance", 0.3, [("near", 3, [("knock", "up", 0.6), ("damage", 4, "owner"), ("fire", 3)]),
                                         ("particles", "minecraft:lava", 12), ("sound", "minecraft:block.anvil.land", 0.5, 0.7)])]},
      "about": "Sets what it hits alight. Now and then a blow slams the floor and throws up every hostile mob close by."},
+    # Village Siege II chat 3
+    {"set": "militia", "name": "Militia", "material": "#createevenmorerecipes:gated/plates/steel", "pieces": ["halberd:cleaver", "flail"],
+     "names": {"flail": "Militia War Flail"}, "durability": 1100, "speed": 5.0, "bonus": 2.5, "enchant": 12, "stick": "minecraft:spruce_log",
+     "colours": ((70, 78, 90), (200, 206, 214)), "on_hit": [("knockback", 0.8)],
+     "about": "The militia's long arms. Each blow drives the foe back."},
 ]

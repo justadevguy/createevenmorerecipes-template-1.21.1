@@ -363,4 +363,12 @@ ADVANCEMENTS = [
     ("war_ruins/searchlight", "searchlight", "war_ruins/air_salvage", "Caught in the Beam", "Place a Searchlight", {"place": "searchlight"}),
     ("war_ruins/early_warning", "air_raid_siren", "war_ruins/air_salvage", "Early Warning", "Place an Air Raid Siren and a Barrage Balloon",
      {"get": ["air_raid_siren", "barrage_balloon"], "every": True}),
+    # Village Siege II chat 3
+    ("village_siege/militia", "militia_pikeman", "village_siege/guard", "Call Up the Militia", "Muster a Militia Pikeman and a Crossbowman",
+     {"get": ["createevenmorerecipes:militia_pikeman", "createevenmorerecipes:militia_crossbowman"]}),
+    ("village_siege/counter", "counter_siege_post", "village_siege/militia", "Hold What You Took", "Make a Counter-Siege Post",
+     {"get": ["createevenmorerecipes:counter_siege_post"]}),
+    ("village_siege/liberator_kit", "liberator_chestplate", "village_siege/militia", "Wearing the Colours", "Make the whole Liberator set",
+     {"get": ["createevenmorerecipes:liberator_helmet", "createevenmorerecipes:liberator_chestplate",
+              "createevenmorerecipes:liberator_leggings", "createevenmorerecipes:liberator_boots"], "frame": "goal"}),
 ]
