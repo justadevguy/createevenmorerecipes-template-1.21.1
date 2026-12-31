@@ -867,6 +867,24 @@
    "createevenmorerecipes.info.item.coal_tonic"
   ]
  },
+ "slag_launcher": {
+  "hash": "178bbbb67b14",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/slag_launcher.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/slag_launcher.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/slag_launcher.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.slag_launcher",
+   "item.createevenmorerecipes.slag_launcher.tooltip.summary",
+   "item.createevenmorerecipes.slag_launcher.tooltip.condition1",
+   "item.createevenmorerecipes.slag_launcher.tooltip.behaviour1",
+   "item.createevenmorerecipes.slag_launcher.tooltip.condition2",
+   "item.createevenmorerecipes.slag_launcher.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.slag_launcher"
+  ]
+ },
  "harpoon_winch": {
   "hash": "d18706299b06",
   "files": [

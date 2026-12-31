@@ -1,0 +1,14 @@
+{
+  "fallback": "createevenmorerecipes:ember_foundry/end",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "createevenmorerecipes:trial/pattern_loft",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

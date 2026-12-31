@@ -183,6 +183,7 @@ MAP = "createevenmorerecipes:ruins/field_map"
 CHART = "createevenmorerecipes:ruins/chamber_chart"
 FROST_CHART = "createevenmorerecipes:ruins/frost_chart"
 DROWNED_CHART = "createevenmorerecipes:ruins/drowned_chart"
+EMBER_CHART = "createevenmorerecipes:ruins/ember_chart"
 _SIGHT = "tacz:attachment@createevenmorerecipes:overseers_optic"
 _MUZZLE = "tacz:attachment@createevenmorerecipes:gale_muzzle"
 _PIECE = "createevenmorerecipes:overseer_key_fragment"
@@ -3587,7 +3588,7 @@ def overheat_yard(b):
     """An open floor round the boiler; the gilded plates glow once it is started."""
     r = b.room(0, 0, 21, 21, h=11, theme="ember")
     b.entrance(r)
-    b.way_on(r)
+    b.way_on(r, "s", _EMBER_POOL + "hoist")
     y = r.feet
     for x, z in ((5, 6), (14, 6), (5, 13), (14, 13), (9, 4), (9, 15)):  # the plates
         b.fill((x, r.y + 1, z), (x + 1, r.y + 1, z + 1), "gilded_blackstone")
@@ -3645,4 +3646,129 @@ TRIAL_ROOMS.extend([
     {"id": "overheat_yard", "size": (21, 11, 21), "weight": 1, "pool": _EMBER_POOL + "gauntlet", "build": overheat_yard},
     {"id": "mould_floor", "size": (17, 8, 19), "weight": 1, "pool": _EMBER_POOL + "puzzle", "build": mould_floor},
     {"id": "forgemaster_hall", "size": (21, 12, 21), "weight": 60, "build": forgemaster_hall},
+])
+
+
+# ---- Trial Chambers IV chat 4: the deep works and the Crucible Engine ----
+
+_CAGE = "createevenmorerecipes:hoist_cage[facing=north,on=false,order=1,waterlogged=false]"
+LOADOUTS.update({
+    "trial_hoist": {"normal": [("forge_sentry", 2), ("cinder_husk", 2), ("soot_weaver", 1)],
+                    "ominous": [("forge_sentry", 3), ("ember_breeze", 2), ("cinder_husk", 2)], "total": 6, "at_once": 2, "reward": "trial"},
+    "trial_loft": {"normal": [("soot_weaver", 2), ("skeleton", 2)],
+                   "ominous": [("soot_weaver", 3), ("ember_breeze", 2)], "total": 5, "at_once": 2, "reward": "trial"},
+    "trial_barracks_ember": {"normal": [("cinder_husk", 3), ("forge_sentry", 1)],
+                             "ominous": [("cinder_husk", 3), ("forge_sentry", 2), ("blaze", 1)], "total": 6, "at_once": 3, "reward": "trial"},
+})
+ARENAS.update({
+    "crucible_engine": {
+        "block": "gauntlet_lever", "per_player": True, "key": "createevenmorerecipes:crucible_key",
+        "waves": [[("crucible_engine", 1)]],
+        "reward": (7, [("emerald", 12, 24, 6), ("experience_bottle", 12, 20, 5), ("golden_apple", 2, 4, 4), ("book+enchant", 2, 3, 6),
+                       ("diamond", 2, 4, 4), ("enchanted_golden_apple", 1, 1, 2), ("createevenmorerecipes:forge_ember", 2, 4, 4),
+                       (EMBER_CHART, 1, 1, 1)]),
+    },
+})
+CHESTS["trial_ember"][1].append((EMBER_CHART, 1, 1, 1))
+
+
+def ore_hoist(b):
+    """The great hoist over a lava shaft: two cranks lift the cages off the far store."""
+    r = b.room(0, 0, 19, 19, h=12, theme="ember")
+    b.entrance(r)
+    b.way_on(r, "s", _EMBER_POOL + "loft")
+    y = r.feet
+    b.fill((7, r.y + 1, 7), (11, r.y + 1, 11), "lava")
+    for x, z in ((6, 6), (12, 6), (6, 12), (12, 12)):
+        b.column(x, z, y, r.y + r.h - 2, "polished_blackstone_bricks")
+    b.column(9, 9, r.y + 5, r.y + r.h - 2, "chain[axis=y]")
+    b.put(9, r.y + 4, 9, "createevenmorerecipes:foundry_plating")
+    b.trigger(2, y, 4, "hoist_crank")
+    b.trigger(16, y, 4, "hoist_crank")
+    b.fill((1, y, 14), (17, r.y + r.h - 2, 14), "polished_blackstone_bricks|deepslate_tiles")
+    b.fill((7, y, 14), (11, y + 2, 14), _CAGE)
+    b.trigger(13, y, 2, "foundry_bellows")
+    r.lights()
+    b.spawner(4, y, 9, "trial_hoist")
+    b.spawner(14, y, 9, "trial_hoist")
+    b.vault(1, y, 16, "east", "trial_ember")
+    b.vault(17, y, 16, "west", "trial_ember_ominous")
+    b.barrel(5, y, 17, "trial_ember_barrel")
+
+
+def pattern_loft(b):
+    """Casting patterns stacked on a loft, up a ladder."""
+    r = b.room(0, 0, 13, 17, h=10, theme="ember")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    loft = y + 3
+    b.fill((1, loft, 10), (11, loft, 15), "waxed_oxidized_cut_copper")
+    for yy in range(y, loft + 1):
+        b.put(2, yy, 9, "ladder[facing=north]")
+    for x in (3, 6, 9):
+        b.fill((x, y, 12), (x, y + 1, 13), "polished_basalt[axis=y]")
+    for x, z in ((3, 14), (5, 14), (9, 13)):
+        b.put(x, loft + 1, z, "createevenmorerecipes:foundry_plating")
+    r.lights()
+    b.spawner(6, y, 5, "trial_loft")
+    b.chest(11, loft + 1, 15, "north", "trial_ember")
+    b.vault(1, loft + 1, 13, "east", "trial_ember")
+
+
+def stokers_barracks(b):
+    r = b.room(0, 0, 13, 15, h=7, theme="ember")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    r.furnish("barracks")
+    r.lights()
+    b.spawner(6, y, 7, "trial_barracks_ember")
+    b.barrel(11, y, 13, "trial_ember_barrel")
+
+
+def crucible_antechamber(b):
+    """The Crucible Lock: two dampers on either side drop the seals across the way to the Engine."""
+    r = b.room(0, 0, 17, 17, h=9, theme="ember")
+    b.entrance(r)
+    b.way_on(r, "s", _EMBER_POOL + "crucible")
+    y = r.feet
+    for x in (2, 13):
+        b.fill((x, r.y + 1, 6), (x + 1, r.y + 1, 9), "lava")
+    b.fill((1, y, 11), (15, r.y + r.h - 2, 11), "polished_blackstone_bricks|deepslate_tiles")
+    b.fill((6, y, 11), (10, y + 2, 11), _CINDER)
+    b.trigger(2, y, 3, "damper_lever")
+    b.trigger(14, y, 3, "damper_lever")
+    b.trigger(13, y, 2, "foundry_bellows")
+    r.lights()
+    b.chest(1, y, 15, "north", "trial_ember")
+
+
+def crucible_hall(b):
+    """The Engine's hall: a ring of channels around the lever that takes the Crucible Key."""
+    r = b.room(0, 0, 23, 23, h=14, theme="ember")
+    b.entrance(r)
+    y = r.feet
+    for x in (3, 18):
+        b.fill((x, r.y + 1, 5), (x + 1, r.y + 1, 17), "lava")
+    for z in (3, 19):
+        b.fill((7, r.y + 1, z), (15, r.y + 1, z), "lava")
+    for x in (2, 20):
+        for z in (2, 11, 20):
+            b.column(x, z, y, r.y + r.h - 2, "polished_basalt[axis=y]")
+    b.fill((8, y, 21), (14, y + 5, 21), "polished_blackstone_bricks")
+    b.fill((10, y, 21), (12, y + 2, 21), _FURNACE)
+    b.fill((9, y + 6, 21), (13, y + 6, 21), "waxed_oxidized_cut_copper")
+    r.lights()
+    b.drum(11, y, 11, "crucible_engine")
+    b.chest(1, y, 1, "south", "trial_ember")
+
+
+POOL_FALLBACKS.update({_EMBER_POOL + n: _EMBER_POOL + "end" for n in ("hoist", "loft", "crucible")})
+TRIAL_ROOMS.extend([
+    {"id": "ore_hoist", "size": (19, 12, 19), "weight": 1, "pool": _EMBER_POOL + "hoist", "build": ore_hoist},
+    {"id": "pattern_loft", "size": (13, 10, 17), "weight": 1, "pool": _EMBER_POOL + "loft", "build": pattern_loft},
+    {"id": "stokers_barracks", "size": (13, 7, 15), "weight": 6, "build": stokers_barracks},
+    {"id": "crucible_antechamber", "size": (17, 9, 17), "weight": 45, "build": crucible_antechamber},
+    {"id": "crucible_hall", "size": (23, 14, 23), "weight": 1, "pool": _EMBER_POOL + "crucible", "build": crucible_hall},
 ])

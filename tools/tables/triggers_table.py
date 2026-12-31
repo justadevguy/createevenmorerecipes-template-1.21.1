@@ -366,6 +366,18 @@ TRIGGERS = [
      "when": ("use",), "once": True, "reach": 8, "sound": "metal",
      "do": [("sound", "minecraft:block.iron_door.open", 1.5, 0.7), ("blocks", "createevenmorerecipes:barred_gate", "minecraft:air", 4),
             ("summon", "createevenmorerecipes:warband_hound", 1)]},
+    # Trial Chambers IV chat 4: the Ore Hoist
+    {"id": "hoist_crank", "name": "Hoist Crank", "about": "Winds the ore hoist. With every crank near turning, the cage seals lift.",
+     "boxes": [((3, 0, 3), (13, 3, 13), "minecraft:block/polished_blackstone"), ((6, 3, 6), (10, 9, 10), "minecraft:block/cut_copper"),
+               ((2, 9, 7), (14, 11, 9), "minecraft:block/iron_block"), ((2, 11, 7), (4, 15, 9), "minecraft:block/spruce_planks")],
+     "when": ("use",), "group": 20, "once": True, "sound": "metal",
+     "do": [("sound", "minecraft:block.chain.place", 2.0, 0.6), ("say", "The hoist creaks into motion")],
+     "done": [("say", "The hoist runs: the cages lift"), ("sound", "minecraft:block.iron_door.open", 2.0, 0.5),
+              ("blocks", "createevenmorerecipes:hoist_cage", "minecraft:air", 14)]},
+    {"id": "hoist_cage", "name": "Hoist Cage", "about": "A cage hauled up and down by the ore hoist. It lifts only when the cranks turn.",
+     "boxes": [((x, 0, z), (x + 2, 16, z + 2), "minecraft:block/iron_block") for x, z in ((0, 0), (14, 0), (0, 14), (14, 14), (7, 7))]
+              + [((0, y, 7), (16, y + 1, 9), "minecraft:block/cut_copper") for y in (2, 8, 14)],
+     "when": ("redstone",), "sound": "metal", "do": [("sound", "minecraft:block.iron_door.close", 1.0, 0.5)]},
     # War Ruins V chat 1
     {"id": "barrage_balloon", "name": "Barrage Balloon", "about": "A tethered balloon: flyers that come within 10 blocks snag its cable, slow down and are thrown off their dive.",
      "art": {"cloth": (128, 132, 100), "cable": (60, 62, 68)},

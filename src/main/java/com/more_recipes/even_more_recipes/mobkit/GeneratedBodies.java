@@ -247,6 +247,28 @@ public final class GeneratedBodies {
             List.of(new BodySpec.Part(1.6D, 0.6D, 0.0D, 0.9F, 0.6F, 45.0F, "strafe", List.of("rotor_l", "mast_l"), List.of("createevenmorerecipes:salvaged_rotor"), "createevenmorerecipes.body.air_marshal.0"),
                 new BodySpec.Part(-1.6D, 0.6D, 0.0D, 0.9F, 0.6F, 45.0F, "summon", List.of("rotor_r", "mast_r"), List.of("createevenmorerecipes:salvaged_rotor"), "createevenmorerecipes.body.air_marshal.1"),
                 new BodySpec.Part(0.0D, 0.1D, 0.0D, 0.9F, 0.5F, 45.0F, "bombs", List.of("rack"), List.of("createevenmorerecipes:salvaged_altimeter"), "createevenmorerecipes.body.air_marshal.2"))));
+        map.put("crucible_engine", new BodySpec(2.2F, 3.2F, 0.0D, "", 0D, 1.4F, 0.25F,
+            new BoxSpec(256, 256, List.of(
+                new BoxSpec.Cube("leg_l", "leg_l", 0, 0, 5.0F, 0.0F, -5.0F, 9, 16, 10),
+                new BoxSpec.Cube("leg_r", "leg_r", 38, 0, -14.0F, 0.0F, -5.0F, 9, 16, 10),
+                new BoxSpec.Cube("hips", "", 76, 0, -13.0F, 14.0F, -8.0F, 26, 6, 16),
+                new BoxSpec.Cube("bowl", "", 0, 26, -18.0F, 20.0F, -14.0F, 36, 18, 28),
+                new BoxSpec.Cube("rim", "", 0, 72, -20.0F, 36.0F, -16.0F, 40, 4, 32),
+                new BoxSpec.Cube("melt", "", 144, 72, -16.0F, 37.0F, -12.0F, 32, 4, 24),
+                new BoxSpec.Cube("eye_l", "", 0, 108, 4.0F, 28.0F, 14.0F, 5, 4, 1),
+                new BoxSpec.Cube("eye_r", "", 12, 108, -9.0F, 28.0F, 14.0F, 5, 4, 1),
+                new BoxSpec.Cube("spout", "", 24, 108, -5.0F, 32.0F, 16.0F, 10, 6, 9),
+                new BoxSpec.Cube("pour", "", 62, 108, -3.0F, 24.0F, 23.0F, 6, 9, 2),
+                new BoxSpec.Cube("furnace", "", 78, 108, -12.0F, 20.0F, -23.0F, 24, 16, 9),
+                new BoxSpec.Cube("fire", "", 144, 108, -7.0F, 23.0F, -24.0F, 14, 8, 2),
+                new BoxSpec.Cube("stack_l", "", 176, 108, 8.0F, 40.0F, -14.0F, 7, 14, 7),
+                new BoxSpec.Cube("stack_r", "", 204, 108, -15.0F, 40.0F, -14.0F, 7, 14, 7),
+                new BoxSpec.Cube("ladle_arm", "arm_l", 232, 108, 19.0F, 24.0F, -3.0F, 6, 16, 6),
+                new BoxSpec.Cube("ladle", "arm_l", 0, 133, 17.0F, 16.0F, -6.0F, 11, 9, 12),
+                new BoxSpec.Cube("ram_arm", "arm_r", 46, 133, -25.0F, 24.0F, -3.0F, 6, 16, 6),
+                new BoxSpec.Cube("ram", "arm_r", 70, 133, -28.0F, 12.0F, -6.0F, 12, 13, 12))),
+            List.of(new BodySpec.Part(0.0D, 0.9D, -1.5D, 1.2F, 1.0F, 90.0F, "summon", List.of("furnace", "fire"), List.of(), "createevenmorerecipes.body.crucible_engine.0"),
+                new BodySpec.Part(0.0D, 1.4D, 1.5D, 0.9F, 0.9F, 80.0F, "mortar", List.of("spout", "pour"), List.of(), "createevenmorerecipes.body.crucible_engine.1"))));
     }
 
     private GeneratedBodies() {

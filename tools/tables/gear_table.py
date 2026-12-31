@@ -258,6 +258,11 @@ GEAR = [
     {"id": "coal_tonic", "kind": "drink", "does": [("effect", "minecraft:haste", 60, 2), ("effect", "minecraft:speed", 30, 1)],
      "look": ("bottle", (60, 52, 48), (255, 160, 60)), "info": "A black, bitter shot for a long shift: you work and walk faster.",
      "craft": ([" C ", "SBS"], {"C": "minecraft:charcoal", "S": "minecraft:sugar", "B": "minecraft:glass_bottle"}, 2)},
+    {"id": "slag_launcher", "kind": ("spray", 14), "does": [("damage", 8), ("burn", 5), ("push", 1.2)],
+     "runs": ("fluid", "minecraft:lava", 4000, 100), "cooldown": 30, "look": ("pistol", (92, 62, 52), (255, 140, 40)),
+     "info": "Flings a gob of slag down a line of fourteen blocks. It runs on lava from a Spout or tank.",
+     "craft": (["PPC", " FH", "  S"], {"P": "#gated/plates/steel", "C": "create:copper_casing", "F": "fire_mechanism",
+                                      "H": "crucible_heart", "S": "minecraft:stick"}, 1)},
     # War Ruins V chat 1
     {"id": "harpoon_winch", "kind": "cast", "runs": ("uses", 100), "cooldown": 100, "look": ("pistol", (86, 92, 70), (190, 190, 200)),
      "hooks": {"use": [("aim", 40, [("damage", 4, "owner"), ("ground", 8), ("particles", "minecraft:crit", 12)]),
