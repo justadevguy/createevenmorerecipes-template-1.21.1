@@ -1,0 +1,78 @@
+# Cheat sheet: add content yourself, without Claude
+
+For your Mac. One line in a table, run its generator, test. No Java.
+
+**Build chats edit the same table files.** Pull right before you start, keep your change on your own branch, and keep it short.
+
+## 1. Get up to date
+
+```bash
+cd /Users/knaik/Code/Minecraft/createevenmorerecipes-template-1.21.1
+git switch main
+git pull fork main          # fork = your repo. origin is the old one: never pull it
+git switch -c my-decor      # your own branch
+python3 -c "import PIL; print(PIL.__version__)"   # want 11.3.0, else: python3 -m pip install pillow==11.3.0
+```
+
+The generators read vanilla and Create textures from Gradle's cache, so run `./gradlew build` once first if this is a new machine.
+
+## 2. Worked example: a brown tile block with slab, stairs and wall
+
+Open `tools/decor/gen_decor.py`. Add this line just above the `]` that closes `BLOCKS`:
+
+```python
+    ("cocoa_tile", "set", "minecraft:andesite", "minecraft:block/stone@#7a5c48", "Cocoa Tile"),
+```
+
+The fields are: id, shape, stonecutter input, texture (`@#rrggbb` recolours it), name. The file's top comment lists every shape.
+
+## 3. Generate, check, test
+
+```bash
+python3 tools/decor/gen_decor.py                     # writes models, recipes, loot, tags, name, registration
+python3 tools/build_quiet.py build                   # prints OK or the errors
+python3 tools/check_all.py --fast --changed --no-warn
+./gradlew runClient                                  # the game, with your change
+```
+
+In a creative world, search the inventory for "Cocoa", or put andesite in a stonecutter.
+
+## 4. Undo (before you commit)
+
+Delete your line and run the generator again. It removes everything it wrote, and `git status` shows no changes under `src/` or `tools/`.
+
+If something is badly broken: `git stash push -u -- src tools` puts all changes there aside (`git stash pop` brings them back).
+
+## 5. Keep it
+
+```bash
+git add src tools
+git commit -m "Add cocoa tile"
+git push -u fork my-decor
+```
+
+Then open <https://github.com/krishnaik2031/createevenmorerecipes-template-1.21.1/compare/main...my-decor>, create the pull request and merge it when its checks pass.
+
+If GitHub reports a conflict, don't fix generated files by hand. Update `main` (step 1), make a new branch, add your line again and rerun the generator. Done with a branch: `git switch main`, then `git branch -D my-decor`.
+
+## Other things you can add this way
+
+The comment at the top of each table file explains its fields. Copy an existing entry and change it.
+
+| Want | Edit | Then run |
+|---|---|---|
+| Recipe | `tools/tables/recipes_table.py` | `python3 tools/tables/gen_recipes.py` |
+| Plain item or part | `tools/tables/items_table.py` | `python3 tools/tables/gen_items.py` |
+| Food | `tools/culinary/foods_table.py` and its icon in `food_art_table.py` | `python3 tools/culinary/gen_foods.py`, then `gen_food_art.py` |
+| Weapon or tool set | `tools/tables/weapons_table.py` | `python3 tools/tables/gen_weapons.py` |
+| Mob | `tools/tables/enemies_table.py` | `python3 tools/tables/gen_enemies.py` |
+| Wave fight or siege | `tools/tables/events_table.py` | `python3 tools/tables/gen_events.py` |
+
+After any of them, do step 3 from `build_quiet.py` on. Machines, fluids, metals, crops, structures and more have tables too: see the lists in `CLAUDE.md`.
+
+## What still needs Java (ask Claude)
+
+- A block or machine that behaves in a new way, its own screen or renderer.
+- New kinds of mob movement, or a new action beyond those in `tools/tables/acts.py`.
+- A puzzle lock that compares block states.
+- Any change to how Create or TaCZ themselves work (mixins).
