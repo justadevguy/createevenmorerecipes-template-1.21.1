@@ -1,0 +1,76 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:liberator_chestplate"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.village_siege.liberator_kit.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.village_siege.liberator_kit.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:village_siege/militia",
+  "criteria": {
+    "liberator_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:liberator_helmet"
+            ]
+          }
+        ]
+      }
+    },
+    "liberator_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:liberator_chestplate"
+            ]
+          }
+        ]
+      }
+    },
+    "liberator_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:liberator_leggings"
+            ]
+          }
+        ]
+      }
+    },
+    "liberator_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:liberator_boots"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "liberator_helmet",
+      "liberator_chestplate",
+      "liberator_leggings",
+      "liberator_boots"
+    ]
+  ]
+}

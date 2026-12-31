@@ -177,6 +177,7 @@ public final class GeneratedItems {
         add("war_gyro", new Item.Properties());
         add("flak_round", new Item.Properties());
         add("net_round", new Item.Properties());
+        add("swivel_shot", new Item.Properties());
     }
 
     private GeneratedItems() {}

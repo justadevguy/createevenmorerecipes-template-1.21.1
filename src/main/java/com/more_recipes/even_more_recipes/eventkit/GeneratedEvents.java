@@ -58,7 +58,14 @@ final class GeneratedEvents {
             "createevenmorerecipes:event/pit_gate", List.of(),
             List.of(), List.of(),
             List.of(Act.a("advancement", "village_siege/pit_cleared"), Act.a("sound", "minecraft:block.bell.use", 3.0D, 0.8D)), List.of(), new EventSpec.Wards("minecraft:villager", 3, 0, 3.0D)),
-            false, new double[] {1, 0, 7, 15, 16, 9}));
+            false, new double[] {1, 0, 7, 15, 16, 9}),
+        new Entry(new EventSpec("counter_siege_post", BossEvent.BossBarColor.RED, 40, 10, 16, 54000L, 60, "", false,
+            List.of(List.of(new EventSpec.Squad("minecraft:pillager", 3), new EventSpec.Squad("createevenmorerecipes:warband_skirmisher", 2)), List.of(new EventSpec.Squad("createevenmorerecipes:warband_hound", 2), new EventSpec.Squad("minecraft:vindicator", 2), new EventSpec.Squad("createevenmorerecipes:warband_torchbearer", 1)), List.of(new EventSpec.Squad("createevenmorerecipes:warband_shield_bearer", 2), new EventSpec.Squad("createevenmorerecipes:warband_sergeant", 1), new EventSpec.Squad("minecraft:pillager", 3))), 0.0D, 0, 0, true,
+            List.of(), 0, new EventSpec.Champion(0, 1.0D, 1.0D), 3, "createevenmorerecipes:event/counter_siege_post_milestone",
+            "createevenmorerecipes:event/counter_siege_post", List.of(),
+            List.of(), List.of(),
+            List.of(), List.of(), EventSpec.Wards.NONE),
+            true, new double[] {2, 0, 3, 14, 14, 13}));
 
     private GeneratedEvents() {
     }

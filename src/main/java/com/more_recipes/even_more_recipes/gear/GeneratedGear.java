@@ -168,5 +168,7 @@ public final class GeneratedGear {
                 .does(GearAction.burn(5))
                 .does(GearAction.push(1.2)));
         GearKit.gear("harpoon_winch", GearSpec.cast().uses(100).cooldown(100));
+        GearKit.gear("signal_brazier", GearSpec.cast().uses(12).cooldown(2400)
+                .does(GearAction.effect("minecraft:resistance", 15, 0)));
     }
 }

@@ -43,7 +43,10 @@ final class GeneratedWeapons {
             List.of(WeaponSpec.h("knockback", 1.0))),
         new WeaponSpec("slag", "createevenmorerecipes:forge_ember", 1100, 6.0F, 3.5F, 14, "diamond", true,
             List.of("hammer"),
-            List.of(WeaponSpec.h("fire", 5))));
+            List.of(WeaponSpec.h("fire", 5))),
+        new WeaponSpec("militia", "#createevenmorerecipes:gated/plates/steel", 1100, 5.0F, 2.5F, 12, "diamond", false,
+            List.of("halberd:cleaver", "flail"),
+            List.of(WeaponSpec.h("knockback", 0.8))));
 
     private GeneratedWeapons() {
     }

@@ -101,4 +101,9 @@ ARMOR_SETS = [
      "craft": {"P": "#createevenmorerecipes:gated/plates/bronze", "C": "forge_ember"},
      "resists": [("#minecraft:is_fire", 0.8)],
      "info": "A smelter's apron in iron: fire and lava do far less. It does nothing against a furnace's heat bursts."},
+    # Village Siege II chat 3
+    {"id": "liberator", "points": (2, 6, 5, 2), "durability": 28, "look": ("14301C", "2E6A3C", "68A860", "F0C85A"), "tough": 1.0,
+     "repair": "create:brass_sheet", "craft": {"P": "create:brass_sheet", "C": "fire_mechanism"},
+     "resists": [("#minecraft:is_projectile", 0.35)], "does": [("effect", "minecraft:hero_of_the_village", 15, 1)],
+     "info": "The colours of the freed hamlets: arrows count for less and villagers trade kindly."},
 ]
