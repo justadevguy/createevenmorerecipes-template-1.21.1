@@ -696,7 +696,7 @@
   ]
  },
  "dread_snare": {
-  "hash": "f2cfa5b5934c",
+  "hash": "b27082b194de",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/dread_snare_barbs.png",
    "src/main/resources/assets/createevenmorerecipes/models/block/dread_snare.json",
@@ -717,7 +717,7 @@
   ]
  },
  "dread_pyre": {
-  "hash": "87266948c3f2",
+  "hash": "953cd4bd807c",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/dread_pyre.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/dread_pyre.json",
@@ -737,7 +737,7 @@
   ]
  },
  "ward_brazier": {
-  "hash": "db89b2ac936e",
+  "hash": "99c6ad3ee6d5",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/ward_brazier.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/ward_brazier.json",
@@ -860,6 +860,28 @@
    "block.createevenmorerecipes.cracking_crust",
    "block.createevenmorerecipes.cracking_crust.tooltip.summary",
    "createevenmorerecipes.info.item.cracking_crust"
+  ]
+ },
+ "casting_ladle": {
+  "hash": "ffc561724e10",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/casting_ladle.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/casting_ladle.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/casting_ladle.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/casting_ladle.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:casting_ladle"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.casting_ladle",
+   "createevenmorerecipes.trigger.casting_ladle.say0",
+   "createevenmorerecipes.trigger.casting_ladle.say1",
+   "block.createevenmorerecipes.casting_ladle.tooltip.summary",
+   "createevenmorerecipes.info.item.casting_ladle"
   ]
  },
  "barrage_balloon": {

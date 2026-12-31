@@ -3359,28 +3359,30 @@ expand(PREFABS, globals())
 # Lava is sealed inside its piece like water (gen_structures.py check_sealed). A drained channel is left as light[level=0].
 
 _EMBER_POOL = "createevenmorerecipes:ember_foundry/"
+_EMBER_SHARD = "createevenmorerecipes:furnace_key_shard"
 _CINDER = "createevenmorerecipes:cinder_seal[on=false,order=1,waterlogged=false]"
 _FURNACE = "blast_furnace[facing=south,lit=true]"
 
 LOADOUTS.update({
-    "trial_furnace_gate": {"normal": [("husk", 3), ("skeleton", 2)], "ominous": [("husk", 3), ("blaze", 2), ("wither_skeleton", 1)],
-                           "total": 4, "at_once": 2, "reward": "trial"},
-    "trial_slag": {"normal": [("magma_cube", 2), ("husk", 2)], "ominous": [("blaze", 2), ("magma_cube", 2)],
+    "trial_furnace_gate": {"normal": [("husk", 2), ("cinder_husk", 2), ("skeleton", 1)],
+                           "ominous": [("cinder_husk", 3), ("blaze", 2), ("forge_sentry", 1)], "total": 4, "at_once": 2, "reward": "trial"},
+    "trial_slag": {"normal": [("magma_cube", 1), ("cinder_husk", 2), ("soot_weaver", 1)], "ominous": [("blaze", 2), ("ember_breeze", 2)],
                    "total": 4, "at_once": 2, "reward": "trial"},
-    "trial_dampers": {"normal": [("husk", 3), ("skeleton", 2), ("blaze", 1)], "ominous": [("husk", 2), ("blaze", 3), ("wither_skeleton", 2)],
-                      "total": 5, "at_once": 2, "reward": "trial"},
-    "trial_melt": {"normal": [("skeleton", 3), ("blaze", 1)], "ominous": [("wither_skeleton", 3), ("blaze", 2)],
-                   "total": 4, "at_once": 2, "reward": "trial"},
+    "trial_dampers": {"normal": [("cinder_husk", 2), ("soot_weaver", 2), ("forge_sentry", 1)],
+                      "ominous": [("cinder_husk", 2), ("ember_breeze", 2), ("forge_sentry", 2)], "total": 5, "at_once": 2, "reward": "trial"},
+    "trial_melt": {"normal": [("forge_sentry", 2), ("ember_breeze", 1), ("skeleton", 1)],
+                   "ominous": [("forge_sentry", 3), ("ember_breeze", 2)], "total": 4, "at_once": 2, "reward": "trial"},
 })
 CHESTS.update({
     "trial_ember": (4, [("cooked_beef", 2, 5, 6), ("arrow", 6, 14, 4), ("emerald", 2, 5, 4), ("magma_cream", 1, 3, 3),
-                        ("fire_charge", 2, 5, 2), ("experience_bottle", 1, 3, 2), ("golden_carrot", 2, 4, 2), ("book+enchant", 1, 1, 1)]),
+                        ("fire_charge", 2, 5, 2), ("experience_bottle", 1, 3, 2), ("golden_carrot", 2, 4, 2), ("book+enchant", 1, 1, 1),
+                        (_EMBER_SHARD, 1, 2, 3)]),
     "trial_ember_barrel": (4, [("bread", 2, 5, 5), ("charcoal", 3, 8, 4), ("baked_potato", 2, 4, 3), ("glass_bottle", 1, 4, 2),
                                ("magma_cream", 1, 2, 2)]),
 })
 VAULTS.update({
     "trial_ember": (3, [("emerald", 4, 12, 6), ("experience_bottle", 3, 6, 4), ("golden_apple", 1, 2, 3), ("book+enchant", 1, 1, 4),
-                        ("magma_cream", 2, 4, 3)]),
+                        ("magma_cream", 2, 4, 3), (_EMBER_SHARD, 1, 2, 4)]),
     "trial_ember_ominous": (4, [("emerald", 8, 18, 5), ("experience_bottle", 6, 12, 4), ("diamond", 1, 3, 3),
                                 ("enchanted_golden_apple", 1, 1, 1), ("book+enchant", 1, 2, 5), ("golden_apple", 1, 3, 4)]),
 })
@@ -3415,6 +3417,7 @@ def slag_galleries(b):
         b.fill((1, y + 2, z1), (19, deck, z2), "polished_blackstone_bricks")
     b.fill((1, y + 2, 5), (19, y + 2, 15), "lava")
     b.entrance(r)
+    b.way_on(r, "s", _EMBER_POOL + "gauntlet")
     for a, c in (((7, 5), (7, 8)), ((8, 8), (13, 8)), ((13, 9), (13, 12)), ((7, 12), (12, 12)), ((7, 13), (7, 15))):
         b.fill((a[0], deck, a[1]), (c[0], deck, c[1]), "polished_blackstone")
     for x, z in ((9, 5), (9, 10), (15, 9), (4, 9), (10, 14)):  # crust, in separate pieces
@@ -3426,7 +3429,7 @@ def slag_galleries(b):
     b.trigger(4, r.feet, 3, "foundry_bellows")
     r.lights()
     b.spawner(10, r.feet, 17, "trial_slag")
-    b.vault(10, r.feet, 19, "north", "trial_ember")
+    b.vault(19, r.feet, 18, "west", "trial_ember")
     b.chest(1, r.feet, 19, "north", "trial_ember")
 
 
@@ -3436,6 +3439,7 @@ def damper_hall(b):
     y = r.feet
     b.fill((1, r.y + 1, 8), (19, r.y + 1, 12), "lava")
     b.entrance(r)
+    b.way_on(r, "s", _EMBER_POOL + "puzzle")
     b.trap(1, y, 10, "ruin_flame_jet", "east")
     b.trap(19, y, 9, "ruin_flame_jet", "west")
     b.trap(10, y, 15, "ruin_flame_jet", "north")
@@ -3447,7 +3451,7 @@ def damper_hall(b):
     b.trigger(14, y, 2, "foundry_bellows")
     r.lights()
     b.spawner(10, y, 5, "trial_dampers")
-    b.vault(10, y, 19, "north", "trial_ember")
+    b.vault(19, y, 17, "west", "trial_ember")
     b.chest(1, y, 19, "north", "trial_ember")
     b.barrel(19, y, 19, "trial_ember_barrel")
 
@@ -3526,4 +3530,86 @@ TRIAL_ROOMS.extend([
     {"id": "ember_alcove", "size": (7, 7, 5), "weight": 1, "pool": _EMBER_POOL + "end", "build": ember_alcove},
     {"id": "overflow_passage", "size": (11, 7, 17), "weight": 6, "build": overflow_passage},
     {"id": "chain_bridge", "size": (11, 11, 21), "weight": 6, "build": chain_bridge},
+])
+
+
+# ---- Trial Chambers IV chat 2: the Overheat Yard, the Mould Floor and the Forgemaster's Hall ----
+
+LOADOUTS.update({
+    "trial_moulds": {"normal": [("cinder_husk", 2), ("soot_weaver", 2), ("forge_sentry", 1)],
+                     "ominous": [("cinder_husk", 2), ("forge_sentry", 2), ("ember_breeze", 2)], "total": 4, "at_once": 2, "reward": "trial"},
+})
+ARENAS.update({
+    "forgemaster": {
+        "block": "gauntlet_lever", "per_player": True, "key": "createevenmorerecipes:furnace_key",
+        "waves": [[("forgemaster", 1)]],
+        "reward": (6, [("emerald", 8, 16, 6), ("experience_bottle", 8, 16, 5), ("golden_apple", 1, 3, 4), ("book+enchant", 1, 2, 6),
+                       ("diamond", 1, 3, 3), ("enchanted_golden_apple", 1, 1, 1), ("magma_cream", 3, 8, 3)],
+                   "createevenmorerecipes:forgemaster_trophy"),
+    },
+})
+
+
+def overheat_yard(b):
+    """An open floor round the boiler; the gilded plates glow once it is started."""
+    r = b.room(0, 0, 21, 21, h=11, theme="ember")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    for x, z in ((5, 6), (14, 6), (5, 13), (14, 13), (9, 4), (9, 15)):  # the plates
+        b.fill((x, r.y + 1, z), (x + 1, r.y + 1, z + 1), "gilded_blackstone")
+    for x in (2, 18):
+        b.column(x, 10, y, y + 1, _FURNACE)
+        b.column(x, 10, y + 2, r.y + r.h - 2, "polished_basalt[axis=y]")
+    for x, z in ((6, 10), (14, 10)):  # cover
+        b.column(x, z, y, y + 1, "polished_blackstone_bricks")
+    r.lights()
+    b.put(10, y, 10, "createevenmorerecipes:overheat_boiler")
+    b.chest(1, y, 19, "north", "trial_ember")
+
+
+def mould_floor(b):
+    """Four moulds sunk in the floor, each longer than the last: cast them from the smallest up."""
+    r = b.room(0, 0, 17, 19, h=8, theme="ember")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    for x, z, order in ((2, 4, 3), (14, 4, 1), (2, 10, 2), (14, 9, 4)):
+        for dz in range(order):
+            b.put(x, r.y + 1, z + dz - 1, _DRY)
+        inward = 1 if x < 8 else -1
+        b.trigger(x + 2 * inward, y, z, "casting_ladle", order=order)
+    b.fill((1, y, 14), (15, r.y + r.h - 2, 14), _CINDER)
+    r.lights()
+    b.spawner(8, y, 8, "trial_moulds")
+    b.vault(3, y, 16, "east", "trial_ember")
+    b.vault(13, y, 16, "west", "trial_ember_ominous")
+    b.chest(8, y, 17, "north", "trial_ember")
+
+
+def forgemaster_hall(b):
+    r = b.room(0, 0, 21, 21, h=12, theme="ember")
+    b.entrance(r)
+    y = r.feet
+    for x in (2, 16):  # casting troughs
+        for z in (4, 14):
+            b.fill((x, r.y + 1, z), (x + 2, r.y + 1, z + 2), "lava")
+    for x in (3, 17):
+        for z in (2, 10, 18):
+            b.column(x, z, y, r.y + r.h - 2, "polished_basalt[axis=y]")
+    # the great furnace and its anvil against the far wall
+    b.fill((7, y, 19), (13, y + 4, 19), "polished_blackstone_bricks")
+    b.fill((9, y, 19), (11, y + 2, 19), _FURNACE)
+    b.fill((8, y + 5, 19), (12, y + 5, 19), "waxed_oxidized_cut_copper")
+    b.put(8, y, 17, "anvil[facing=east]")
+    r.lights()
+    b.drum(10, y, 11, "forgemaster")
+    b.chest(1, y, 1, "south", "trial_ember")
+
+
+POOL_FALLBACKS.update({_EMBER_POOL + n: _EMBER_POOL + "end" for n in ("gauntlet", "puzzle")})
+TRIAL_ROOMS.extend([
+    {"id": "overheat_yard", "size": (21, 11, 21), "weight": 1, "pool": _EMBER_POOL + "gauntlet", "build": overheat_yard},
+    {"id": "mould_floor", "size": (17, 8, 19), "weight": 1, "pool": _EMBER_POOL + "puzzle", "build": mould_floor},
+    {"id": "forgemaster_hall", "size": (21, 12, 21), "weight": 60, "build": forgemaster_hall},
 ])

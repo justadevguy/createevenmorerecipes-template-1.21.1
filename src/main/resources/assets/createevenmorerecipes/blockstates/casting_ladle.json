@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "on=false": {
+      "model": "createevenmorerecipes:block/casting_ladle"
+    },
+    "on=true": {
+      "model": "createevenmorerecipes:block/casting_ladle"
+    }
+  }
+}

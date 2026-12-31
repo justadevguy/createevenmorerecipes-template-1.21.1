@@ -283,6 +283,11 @@ ITEMS = [
      {"name": "Deepguard Core", "tip": "The heart of each piece of _Deepguard_ armour."}),
     # Dread Trials II chat 3
     ("rift_heart", ("crystal", (130, 30, 90), (255, 130, 200)), [], {"tip": "Beats slowly. The Rift and the Dread bosses give them up.", "stack": 16, "fireproof": True}),
+    # Trial Chambers IV chat 2
+    ("furnace_key_shard", ("chip", (222, 110, 40), (255, 200, 110)), [], {"tip": "A shard of the _Forgemaster's_ key. Found in the Ember Foundry."}),
+    ("furnace_key", "minecraft:item/trial_key@#e0701f", ("shaped", ["FF", "FF"], {"F": "furnace_key_shard"}, 1),
+     {"tip": "Wakes _the Forgemaster_ at the lever of their hall.", "stack": 16, "fireproof": True}),
+    ("forgemaster_core", ("gear", (222, 110, 40), (255, 214, 120)), [], {"tip": "Taken from _the Forgemaster_. It is still warm.", "fireproof": True}),
     # War Ruins V chat 1: air parts (Salvage Bench) and flak rounds
     ("war_rotor", ("gear", (110, 118, 128), (220, 180, 70)), [], {"tip": "A rebuilt rotor for anti-air machines."}),
     ("war_canvas", ("plate", (112, 118, 84), (210, 190, 130)), [], {"tip": "Doped canvas for balloons and nets."}),

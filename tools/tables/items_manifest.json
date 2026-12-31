@@ -2023,6 +2023,43 @@
    "item.createevenmorerecipes.rift_heart.tooltip.summary"
   ]
  },
+ "furnace_key_shard": {
+  "hash": "98ee10ba928b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/furnace_key_shard.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/furnace_key_shard.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.furnace_key_shard",
+   "item.createevenmorerecipes.furnace_key_shard.tooltip.summary"
+  ]
+ },
+ "furnace_key": {
+  "hash": "8d77bc62f4e1",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/furnace_key.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/furnace_key.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/furnace_key.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.furnace_key",
+   "item.createevenmorerecipes.furnace_key.tooltip.summary"
+  ]
+ },
+ "forgemaster_core": {
+  "hash": "4cbfb00ebb98",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/forgemaster_core.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/forgemaster_core.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.forgemaster_core",
+   "item.createevenmorerecipes.forgemaster_core.tooltip.summary"
+  ]
+ },
  "war_rotor": {
   "hash": "f11995deb0e3",
   "files": [

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FF",
+    "FF"
+  ],
+  "key": {
+    "F": {
+      "item": "createevenmorerecipes:furnace_key_shard"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:furnace_key"
+  }
+}
