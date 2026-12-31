@@ -424,5 +424,23 @@
    "item.createevenmorerecipes.boarding_axe.tooltip.summary",
    "createevenmorerecipes.info.item.boarding_axe"
   ]
+ },
+ "flagship_cannon": {
+  "hash": "fd9b850b6887",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/flagship_cannon.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/flagship_cannon.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:flagship_cannon"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.flagship_cannon",
+   "item.createevenmorerecipes.flagship_cannon.tooltip.summary",
+   "createevenmorerecipes.info.item.flagship_cannon"
+  ]
  }
 }

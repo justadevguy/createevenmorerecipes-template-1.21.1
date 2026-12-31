@@ -4352,6 +4352,104 @@
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/hamlet_barricade.json"
     ]
   },
+  "flagship_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/flagship_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/flagship_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/flagship_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/flagship_trophy.json"
+    ]
+  },
+  "legion_air_banner": {
+    "shape": "boxes",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/legion_air_banner.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/legion_air_banner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/legion_air_banner.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/legion_air_banner.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/legion_air_banner.json"
+    ]
+  },
+  "hangar_sheeting": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/hangar_sheeting.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hangar_sheeting.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/hangar_sheeting.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/hangar_sheeting.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hangar_sheeting.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/hangar_sheeting.json"
+    ]
+  },
+  "hangar_sheeting_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/hangar_sheeting_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hangar_sheeting_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hangar_sheeting_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/hangar_sheeting_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/hangar_sheeting_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hangar_sheeting_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/hangar_sheeting_slab.json"
+    ]
+  },
+  "hangar_sheeting_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/hangar_sheeting_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hangar_sheeting_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hangar_sheeting_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/hangar_sheeting_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/hangar_sheeting_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hangar_sheeting_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/hangar_sheeting_stairs.json"
+    ]
+  },
+  "hangar_sheeting_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/hangar_sheeting_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hangar_sheeting_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hangar_sheeting_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hangar_sheeting_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/hangar_sheeting_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/hangar_sheeting_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hangar_sheeting_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/hangar_sheeting_wall.json"
+    ]
+  },
+  "runway_lamp": {
+    "shape": "lamp",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/runway_lamp.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/runway_lamp.png.mcmeta",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/runway_lamp_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/runway_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/runway_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/runway_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/runway_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/runway_lamp.json"
+    ]
+  },
+  "windsock": {
+    "shape": "boxes",
+    "tool": "axe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/windsock.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/windsock.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/windsock.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/windsock.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/windsock.json"
+    ]
+  },
   "war_wagon_trophy": {
     "shape": "statue",
     "tool": "pickaxe",

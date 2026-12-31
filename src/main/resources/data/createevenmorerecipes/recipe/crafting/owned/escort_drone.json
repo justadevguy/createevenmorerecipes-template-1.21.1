@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R ",
+    "PCP",
+    " G "
+  ],
+  "key": {
+    "R": {
+      "item": "createevenmorerecipes:war_rotor"
+    },
+    "P": {
+      "item": "createevenmorerecipes:flagship_plating"
+    },
+    "C": {
+      "item": "createevenmorerecipes:combustion_mechanism"
+    },
+    "G": {
+      "item": "createevenmorerecipes:war_gyro"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:escort_drone"
+  }
+}

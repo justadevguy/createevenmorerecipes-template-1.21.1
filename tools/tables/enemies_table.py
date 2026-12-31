@@ -55,6 +55,7 @@ spawn egg, the texture, loot, entity tags, text and JEI page. No Java.
     ("spot", range, cooldown)                  marks a player (glowing): every hostile mob around turns on them
     ("jet", cooldown)                          a short rocket hop at its target
     ("paradrop", height)                       arrives from that high, floating down
+    ("descend", low)                           body flyers: each part with "stops": "descend" broken brings it nearer this height; harpoons drag it there
     ("below", health share, kind, values...)   another ticking power that only starts once that hurt (boss phases)
       A pillager with "mortar" or "beam" keeps its distance instead of shooting its crossbow.
     ("shield",)                                vindicator only: stops hits from the front until it swings or an axe hits it
@@ -1270,4 +1271,43 @@ ENEMIES = [
      "loot": [("createevenmorerecipes:hollow_crown", 1, 1), ("createevenmorerecipes:dreadite_shard", 6, 10),
               ("minecraft:emerald", 24, 40), ("minecraft:experience_bottle", 12, 20), ("minecraft:echo_shard", 1, 2, 0.5)],
      "about": "The end of the Dread line. Break his crown to stop his court and each hand to stop the drag or the quake; spread out when the floor rains."},
+    # War Ruins V chat 4: the flagship
+    {"id": "sky_leviathan", "name": "The Leviathan", "base": "body", "machine": True, "health": 700, "armor": 10, "speed": 0.24,
+     "knockback": 1.0, "boss": "red", "xp": 500, "egg": (0x5a2a24, 0xe8d8a0),
+     "body": {"size": (4.0, 3.5), "shadow": 4.0, "fly": 14, "flight": ("run", 16), "guarded": 0.5,
+              "colors": {"cloth": (168, 154, 124), "band": (146, 46, 38), "hull": (70, 76, 90), "dark": (42, 40, 48),
+                         "brass": (208, 164, 76), "glow": (255, 190, 60)},
+              "cubes": [("envelope", (-24, 24, 0), (48, 32, 56), "cloth"), ("envelope", (-24, 24, -56), (48, 32, 56), "cloth"),
+                        ("nose", (-16, 28, 56), (32, 24, 10), "band"), ("fin", (-2, 56, -56), (4, 14, 16), "band"),
+                        ("plane", (-40, 38, -58), (80, 3, 16), "band"), ("gondola", (-12, 4, -20), (24, 14, 44), "hull"),
+                        ("rail", (-13, 18, -20), (26, 2, 44), "brass"), ("glass", (-10, 10, 24), (20, 5, 1), "glow"),
+                        ("strut", (-10, 20, -16), (2, 4, 2), "dark"), ("strut", (8, 20, -16), (2, 4, 2), "dark"),
+                        ("strut", (-10, 20, 16), (2, 4, 2), "dark"), ("strut", (8, 20, 16), (2, 4, 2), "dark"),
+                        ("engine_l", (26, 8, -32), (12, 12, 18), "dark"), ("engine_l", (12, 12, -26), (14, 2, 3), "brass"),
+                        ("prop_l", (22, 12, -34), (20, 3, 1), "brass", "roll"),
+                        ("engine_r", (-38, 8, -32), (12, 12, 18), "dark"), ("engine_r", (-26, 12, -26), (14, 2, 3), "brass"),
+                        ("prop_r", (-42, 12, -34), (20, 3, 1), "brass", "roll"),
+                        ("engine_t", (-6, 10, -62), (12, 12, 16), "dark"), ("prop_t", (-10, 15, -64), (20, 3, 1), "brass", "roll"),
+                        ("gun_l", (12, 4, 8), (10, 7, 18), "dark"), ("gun_r", (-22, 4, 8), (10, 7, 18), "dark"),
+                        ("bay", (-7, 0, -10), (14, 4, 24), "dark")],
+              "parts": [{"at": (2.3, 0.85, -1.4), "size": (1.2, 1.0), "health": 55, "cubes": ["engine_l", "prop_l"], "stops": "descend",
+                         "drops": ["createevenmorerecipes:salvaged_rotor"], "say": "An engine dies: the Leviathan sinks!"},
+                        {"at": (-2.3, 0.85, -1.4), "size": (1.2, 1.0), "health": 55, "cubes": ["engine_r", "prop_r"], "stops": "descend",
+                         "drops": ["createevenmorerecipes:salvaged_rotor"], "say": "An engine dies: the Leviathan sinks!"},
+                        {"at": (0, 1.0, -3.6), "size": (1.0, 1.0), "health": 55, "cubes": ["engine_t", "prop_t"], "stops": "descend",
+                         "drops": ["createevenmorerecipes:salvaged_rotor"], "say": "The tail engine dies: the Leviathan sinks!"},
+                        {"at": (1.4, 0.45, 1.1), "size": (0.9, 0.7), "health": 45, "cubes": ["gun_l"], "stops": "strafe",
+                         "drops": ["createevenmorerecipes:salvaged_altimeter"], "say": "The port gondola breaks: no more strafing!"},
+                        {"at": (-1.4, 0.45, 1.1), "size": (0.9, 0.7), "health": 45, "cubes": ["gun_r"], "stops": "mortar",
+                         "drops": ["createevenmorerecipes:salvaged_altimeter"], "say": "The starboard gondola breaks: its deck gun is gone!"},
+                        {"at": (0, 0.0, 0.1), "size": (1.1, 0.6), "health": 50, "cubes": ["bay"], "stops": "bombs",
+                         "drops": ["createevenmorerecipes:flagship_plating"], "say": "The bomb bay jams shut!"}]},
+     "does": [("resist", "explosion", 0.5), ("descend", 3), ("bombs", 3, 12, 60), ("strafe", 32, 5, 90), ("mortar", 3, 10, 140),
+              ("summon", "createevenmorerecipes:gunship_drone", 2, 440), ("death_blast", 3)],
+     "phases": [(0.66, "The Leviathan opens its troop doors!", [("summon", "createevenmorerecipes:paratrooper", 4, 360)]),
+                (0.33, "The Leviathan empties its bomb bay!", [("bombs", 4, 14, 25), ("rally", 0.33)])],
+     "loot": [("createevenmorerecipes:flagship_plating", 4, 6), ("createevenmorerecipes:flagship_cannon", 1, 1),
+              ("createevenmorerecipes:flagship_trophy", 1, 1), ("createevenmorerecipes:salvaged_rotor", 3, 6),
+              ("createevenmorerecipes:salvaged_wingcloth", 3, 6), ("createevenmorerecipes:salvaged_altimeter", 2, 4), ("minecraft:emerald", 12, 24)],
+     "about": "The Legion flagship. It passes over, bombing, strafing and shelling. Shoot out its three engines and it sinks into reach; break its gondolas and bomb bay to silence them. Bring flak."},
 ]

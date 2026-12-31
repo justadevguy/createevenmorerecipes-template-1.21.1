@@ -326,4 +326,6 @@ ITEMS = [
     ("flight_map_scrap", ("sheet", (132, 160, 176)), [], {"name": "Flight Map Scrap", "tip": "Torn from a Legion flight plan. Four make a _Flight Map_.", "stack": 16}),
     ("flight_map", ("sheet", (168, 196, 208)), ("shapeless", ["flight_map_scrap"] * 4, 1),
      {"tip": "_Right-click_ to mark the flagship's airfield.", "stack": 1}),
+    # War Ruins V chat 4
+    ("flagship_plating", ("plate", (70, 76, 90), (208, 164, 76)), [], {"tip": "Hull plate of the _Leviathan_. Builds the _Skyguard Turret_ and the _Escort Drone_.", "stack": 16}),
 ]

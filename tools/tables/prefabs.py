@@ -39,9 +39,9 @@ SURFACE = ["#minecraft:is_forest", "#minecraft:is_taiga", "#minecraft:is_savanna
            "minecraft:meadow", "minecraft:snowy_plains", "#minecraft:is_badlands", "minecraft:desert"]
 M = "createevenmorerecipes:"
 ICONS = {"pass": "cobblestone_wall", "keep": "red_banner", "hamlet": "hay_block", "camp": "campfire", "gatehouse": "crying_obsidian", "crater": "amethyst_block", "tower": "stone_bricks",
-         "tunnel": "lantern", "arena": "iron_sword", "wreck": "campfire", "airfield": "gray_concrete", "mast": "lightning_rod"}
+         "tunnel": "lantern", "arena": "iron_sword", "wreck": "campfire", "airfield": "gray_concrete", "mast": "lightning_rod", "flagship": "red_wool"}
 SIZES = {"pass": (25, 14, 33), "keep": (33, 16, 33), "hamlet": (29, 14, 29), "camp": (29, 14, 29), "gatehouse": (21, 14, 17), "crater": (21, 10, 21), "tower": (15, 26, 15),
-         "tunnel": (45, 10, 21), "arena": (27, 10, 27), "hall": (17, 8, 17), "wreck": (29, 14, 29), "airfield": (45, 18, 31), "mast": (25, 26, 25)}
+         "tunnel": (45, 10, 21), "arena": (27, 10, 27), "hall": (17, 8, 17), "wreck": (29, 14, 29), "airfield": (45, 18, 31), "mast": (25, 26, 25), "flagship": (45, 27, 31)}
 KEYS = {"id", "name", "piece", "mobs", "elites", "loot", "prize", "boss", "event", "theme", "total", "at_once", "about", "icon",
         "biomes", "spacing", "separation", "weight", "heights", "own_map", "group", "tree", "traps"}
 
@@ -319,6 +319,24 @@ def airfield(b, p, t):
     heart(b, p, 22, 2, 20)
 
 
+def flagship(b, p, t):
+    """The airfield with the flagship's own mooring mast, its banners and blinking runway lamps."""
+    airfield(b, p, t)
+    for x in range(3, 43, 4):
+        for z in (16, 24):
+            b.put(x, 1, z, M + "runway_lamp")
+    b.column(42, 26, 2, 22, "iron_block")
+    for x, z in ((41, 25), (43, 25), (41, 27), (43, 27)):
+        b.column(x, z, 2, 14, "iron_bars[east=false,north=false,south=false,waterlogged=false,west=false]")
+    b.fill((40, 16, 24), (44, 16, 28), "spruce_slab[type=bottom,waterlogged=false]")
+    b.put(42, 16, 26, "iron_block")
+    b.column(42, 26, 23, 25, "lightning_rod[facing=up,powered=false,waterlogged=false]")
+    for x in (4, 13, 19, 28):
+        b.put(x, 6, 11, M + "legion_air_banner[facing=south]")
+    for x, z in ((2, 14), (31, 14)):
+        b.put(x, 2, z, M + "windsock[facing=south]")
+
+
 def mast(b, p, t):
     """A tall mooring mast with a gantry, a crew hut and sandbagged ground for the event at its foot."""
     n = p["id"]
@@ -351,7 +369,7 @@ TRAP_SPOTS = {"camp": ((9, 9), (19, 9), (9, 19), (19, 19), (14, 25), (14, 11)), 
 
 PIECES = {"pass": pass_road, "keep": keep, "hamlet": hamlet, "gatehouse": gatehouse, "crater": crater, "camp": camp, "tower": tower, "tunnel": tunnel, "arena": arena,
           "hall": hall, "wreck": wreck,
-          "airfield": airfield, "mast": mast}
+          "airfield": airfield, "mast": mast, "flagship": flagship}
 
 
 def expand(prefabs, tables):

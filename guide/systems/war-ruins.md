@@ -254,3 +254,11 @@ Unbreakable in survival terms (hardness 50, no drop); a drum placed by hand has 
 - Flight Map: 4 `flight_map_scrap` (airfield, tower, mast, zeppelin, both events) -> `flight_map`; `Ruins.MAP_READERS` rolls `ruins/flight_map`. It points at the tag `flagship_airfield` = `legion_airfield` (written in `gen_structures.py`): **chat 4 retargets it to the Leviathan airfield**.
 - Aviator set (`armor_sets_table.py`): the helmet (Flight Goggles) has a `worn` hook that makes flyers within 48 blocks glow. Armour sets now take `"hooks"` and `"names"`.
 - Weapons: Sky Lance (bonus against `#flyers`), Boarding Axe (bonus against `#war_machines`); shapes `lance`, `axe` in `icons_table.py`.
+
+## War in the Air: the flagship (War Ruins V chat 4)
+
+- Structure (`PREFABS`, new piece `flagship` = `airfield` + mast, banners, runway lamps): `leviathan_airfield`, boss waves ending in `sky_leviathan`. The `flagship_airfield` tag (`gen_structures.py`) points the Flight Map at it.
+- The Leviathan (`enemies_table.py` body, 700 health): flies runs 14 up; new power `("descend", 3)` (`BodyEntity.flyHeight`): each of its three engines broken brings it a third of the way down to 3, and a harpoon drags it there (it never falls as other flyers do). Gondolas stop its strafing and shells, the bay its bombs.
+- Drops: `flagship_cannon` (Leviathan Cannon, `weapons_table.py`), `flagship_plating` (4-6, plus the bay's), `flagship_trophy`.
+- From the plating (`owned_table.py`): `skyguard_turret` (flyers only, range 40, grounds them), `escort_drone` (hover).
+- Third field manual "War in the Air" (book + salvaged wingcloth, `tools/ruins/gen_deep.py`).

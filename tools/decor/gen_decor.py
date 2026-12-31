@@ -391,6 +391,16 @@ BLOCKS = [
     ("hamlet_barricade", "boxes", "minecraft:oak_planks", "minecraft:block/spruce_log|minecraft:block/spruce_planks", "Hamlet Barricade",
      {"tool": "axe", "like": "OAK_PLANKS", "turns": "facing", "boxes": [((1, 0, 7), (4, 14, 10), 0), ((12, 0, 7), (15, 14, 10), 0),
       ((0, 3, 5), (16, 6, 7), 1), ((0, 9, 5), (16, 12, 7), 1)]}),
+    # War Ruins V chat 4: the flagship's hangars
+    ("flagship_trophy", "statue", None, "minecraft:block/gold_block|minecraft:block/red_wool", "Leviathan Figurehead", {"found": True}),
+    ("legion_air_banner", "boxes", "minecraft:red_wool", "minecraft:block/red_wool|minecraft:block/spruce_log|minecraft:block/gold_block", "Legion Air Banner",
+     {"render": "cutout", "turns": "facing", "like": "WHITE_WOOL", "boxes": [((2, 14, 7), (14, 16, 9), 1), ((3, 2, 7.5), (13, 14, 8.5), 0),
+      ((6, 7, 7), (10, 11, 9), 2), ((0, 8, 7.5), (3, 10, 8.5), 2), ((13, 8, 7.5), (16, 10, 8.5), 2)]}),
+    ("hangar_sheeting", "set", "minecraft:iron_block", "minecraft:block/iron_block@#5c6658+rivets:#c8b07c", "Hangar Sheeting"),
+    ("runway_lamp", "lamp", "minecraft:iron_ingot", "minecraft:block/glowstone@#ff9030|minecraft:block/iron_block@#4a4e56", "Runway Lamp", {"light": 15, "blink": 20}),
+    ("windsock", "boxes", "minecraft:white_wool", "minecraft:block/spruce_log|minecraft:block/orange_wool|minecraft:block/white_wool", "Windsock",
+     {"tool": "axe", "like": "OAK_PLANKS", "turns": "facing", "render": "cutout", "boxes": [((7, 0, 7), (9, 14, 9), 0), ((6, 11, 9), (10, 15, 12), 1),
+      ((6.5, 11.5, 12), (9.5, 14.5, 14), 2), ((7, 12, 14), (9, 14, 16), 1)]}),
     # Village Siege II chat 4: trophies and the peace banner (found, never crafted)
     ("war_wagon_trophy", "statue", None, "minecraft:block/iron_block@#74788a|minecraft:block/spruce_planks", "War Wagon Trophy", {"found": True}),
     ("usurper_trophy", "statue", None, "minecraft:block/gold_block|minecraft:block/crying_obsidian", "Usurper's Trophy", {"found": True}),

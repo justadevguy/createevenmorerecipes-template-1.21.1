@@ -360,6 +360,37 @@ public final class GeneratedBodies {
             List.of(new BodySpec.Part(0.0D, 3.6D, 0.0D, 0.9F, 0.7F, 90.0F, "summon", List.of("crown", "spike_a", "spike_b", "spike_c", "orb"), List.of("createevenmorerecipes:dreadite_shard"), "createevenmorerecipes.body.hollow_king.0"),
                 new BodySpec.Part(-1.0D, 1.0D, 0.0D, 0.7F, 0.7F, 70.0F, "hook", List.of("hand_r"), List.of("minecraft:experience_bottle"), "createevenmorerecipes.body.hollow_king.1"),
                 new BodySpec.Part(1.0D, 1.0D, 0.0D, 0.7F, 0.7F, 70.0F, "slam", List.of("hand_l"), List.of("minecraft:experience_bottle"), "createevenmorerecipes.body.hollow_king.2"))));
+        map.put("sky_leviathan", new BodySpec(4.0F, 3.5F, 14.0D, "run", 16D, 4.0F, 0.5F,
+            new BoxSpec(256, 512, List.of(
+                new BoxSpec.Cube("envelope", "", 0, 0, -24.0F, 24.0F, 0.0F, 48, 32, 56),
+                new BoxSpec.Cube("envelope", "", 0, 88, -24.0F, 24.0F, -56.0F, 48, 32, 56),
+                new BoxSpec.Cube("nose", "", 0, 176, -16.0F, 28.0F, 56.0F, 32, 24, 10),
+                new BoxSpec.Cube("fin", "", 84, 176, -2.0F, 56.0F, -56.0F, 4, 14, 16),
+                new BoxSpec.Cube("plane", "", 0, 210, -40.0F, 38.0F, -58.0F, 80, 3, 16),
+                new BoxSpec.Cube("gondola", "", 0, 229, -12.0F, 4.0F, -20.0F, 24, 14, 44),
+                new BoxSpec.Cube("rail", "", 0, 287, -13.0F, 18.0F, -20.0F, 26, 2, 44),
+                new BoxSpec.Cube("glass", "", 140, 287, -10.0F, 10.0F, 24.0F, 20, 5, 1),
+                new BoxSpec.Cube("strut", "", 182, 287, -10.0F, 20.0F, -16.0F, 2, 4, 2),
+                new BoxSpec.Cube("strut", "", 190, 287, 8.0F, 20.0F, -16.0F, 2, 4, 2),
+                new BoxSpec.Cube("strut", "", 198, 287, -10.0F, 20.0F, 16.0F, 2, 4, 2),
+                new BoxSpec.Cube("strut", "", 206, 287, 8.0F, 20.0F, 16.0F, 2, 4, 2),
+                new BoxSpec.Cube("engine_l", "", 0, 333, 26.0F, 8.0F, -32.0F, 12, 12, 18),
+                new BoxSpec.Cube("engine_l", "", 60, 333, 12.0F, 12.0F, -26.0F, 14, 2, 3),
+                new BoxSpec.Cube("prop_l", "roll", 94, 333, 22.0F, 12.0F, -34.0F, 20, 3, 1),
+                new BoxSpec.Cube("engine_r", "", 136, 333, -38.0F, 8.0F, -32.0F, 12, 12, 18),
+                new BoxSpec.Cube("engine_r", "", 196, 333, -26.0F, 12.0F, -26.0F, 14, 2, 3),
+                new BoxSpec.Cube("prop_r", "roll", 0, 363, -42.0F, 12.0F, -34.0F, 20, 3, 1),
+                new BoxSpec.Cube("engine_t", "", 42, 363, -6.0F, 10.0F, -62.0F, 12, 12, 16),
+                new BoxSpec.Cube("prop_t", "roll", 98, 363, -10.0F, 15.0F, -64.0F, 20, 3, 1),
+                new BoxSpec.Cube("gun_l", "", 140, 363, 12.0F, 4.0F, 8.0F, 10, 7, 18),
+                new BoxSpec.Cube("gun_r", "", 196, 363, -22.0F, 4.0F, 8.0F, 10, 7, 18),
+                new BoxSpec.Cube("bay", "", 0, 391, -7.0F, 0.0F, -10.0F, 14, 4, 24))),
+            List.of(new BodySpec.Part(2.3D, 0.85D, -1.4D, 1.2F, 1.0F, 55.0F, "descend", List.of("engine_l", "prop_l"), List.of("createevenmorerecipes:salvaged_rotor"), "createevenmorerecipes.body.sky_leviathan.0"),
+                new BodySpec.Part(-2.3D, 0.85D, -1.4D, 1.2F, 1.0F, 55.0F, "descend", List.of("engine_r", "prop_r"), List.of("createevenmorerecipes:salvaged_rotor"), "createevenmorerecipes.body.sky_leviathan.1"),
+                new BodySpec.Part(0.0D, 1.0D, -3.6D, 1.0F, 1.0F, 55.0F, "descend", List.of("engine_t", "prop_t"), List.of("createevenmorerecipes:salvaged_rotor"), "createevenmorerecipes.body.sky_leviathan.2"),
+                new BodySpec.Part(1.4D, 0.45D, 1.1D, 0.9F, 0.7F, 45.0F, "strafe", List.of("gun_l"), List.of("createevenmorerecipes:salvaged_altimeter"), "createevenmorerecipes.body.sky_leviathan.3"),
+                new BodySpec.Part(-1.4D, 0.45D, 1.1D, 0.9F, 0.7F, 45.0F, "mortar", List.of("gun_r"), List.of("createevenmorerecipes:salvaged_altimeter"), "createevenmorerecipes.body.sky_leviathan.4"),
+                new BodySpec.Part(0.0D, 0.0D, 0.1D, 1.1F, 0.6F, 50.0F, "bombs", List.of("bay"), List.of("createevenmorerecipes:flagship_plating"), "createevenmorerecipes.body.sky_leviathan.5"))));
     }
 
     private GeneratedBodies() {

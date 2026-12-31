@@ -58,7 +58,10 @@ final class GeneratedWeapons {
             List.of(WeaponSpec.h("bonus", "#createevenmorerecipes:flyers", 8), WeaponSpec.h("knockback", 0.6))),
         new WeaponSpec("boarding", "#createevenmorerecipes:gated/plates/steel", 1400, 6.0F, 3.5F, 12, "diamond", false,
             List.of("axe:cleaver"),
-            List.of(WeaponSpec.h("bonus", "#createevenmorerecipes:war_machines", 6))));
+            List.of(WeaponSpec.h("bonus", "#createevenmorerecipes:war_machines", 6))),
+        new WeaponSpec("flagship", "createevenmorerecipes:flagship_plating", 1500, 4.0F, 2.0F, 16, "diamond", false,
+            List.of("cannon:hammer"),
+            List.of()));
 
     private GeneratedWeapons() {
     }

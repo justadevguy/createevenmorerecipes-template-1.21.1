@@ -95,6 +95,22 @@
         ]
       }
     },
+    "leviathan_airfield": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "createevenmorerecipes:leviathan_airfield"
+              }
+            }
+          }
+        ]
+      }
+    },
     "legion_airfield": {
       "trigger": "minecraft:location",
       "conditions": {
@@ -175,6 +191,9 @@
     ],
     [
       "siege_citadel"
+    ],
+    [
+      "leviathan_airfield"
     ],
     [
       "legion_airfield"
