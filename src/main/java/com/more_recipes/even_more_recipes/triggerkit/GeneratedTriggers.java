@@ -178,7 +178,11 @@ final class GeneratedTriggers {
         new TriggerSpec("dread_wire", TriggerSpec.When.TOUCH, "", 0.0, 1.0, 0, 20, false, 0, 0, false, 0,
             List.of(), List.of(Act.a("damage", 3.0D, "owner"), Act.a("effect", "minecraft:wither", 2, 0)), List.of(), List.of(),
             null, 0.0D, 0.0D, false, SoundType.METAL, 0.8F, 1.0F, true, new double[][] {{0, 0, 0, 16, 12, 16}},
-            "enemy", "none", 0.3D, false, 0));
+            "enemy", "none", 0.3D, false, 0),
+        new TriggerSpec("casting_ladle", TriggerSpec.When.USE, "", 0.0, 6.0, 0, 20, false, 0, 20, true, 0,
+            List.of(), List.of(Act.a("sound", "minecraft:item.bucket.empty_lava", 1.0D, 0.8D), Act.a("blocks", "minecraft:light", "minecraft:lava", 3)), List.of(Act.a("say", "createevenmorerecipes.trigger.casting_ladle.say0"), Act.a("sound", "minecraft:block.iron_door.open", 2.0D, 0.5D), Act.a("blocks", "createevenmorerecipes:cinder_seal", "minecraft:air", 14)), List.of(Act.a("say", "createevenmorerecipes.trigger.casting_ladle.say1"), Act.a("sound", "minecraft:block.anvil.land", 1.0D, 0.6D), Act.a("blocks", "minecraft:lava", "minecraft:light", 20)),
+            null, 0.0D, 0.0D, false, SoundType.METAL, 50.0F, 1200.0F, false, new double[][] {{6, 0, 6, 10, 8, 10}, {3, 8, 3, 13, 13, 13}, {4, 12, 4, 12, 14, 12}},
+            "player", "solid", 0.0D, false, 0));
 
     private GeneratedTriggers() {
     }

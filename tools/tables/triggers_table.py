@@ -352,4 +352,14 @@ TRIGGERS = [
      "who": "enemy", "when": ("touch",), "reach": 1, "slow": 0.3, "cooldown": 1, "do": [("damage", 3, "owner"), ("effect", "minecraft:wither", 2, 0)],
      "breakable": True, "strength": (0.8, 1.0), "sound": "metal",
      "craft": (["I I", " S ", "I I"], {"I": "minecraft:iron_nugget", "S": "dread_splinter"}, 12)},
+    # Trial Chambers IV chat 2: the Mould Floor
+    {"id": "casting_ladle", "name": "Casting Ladle", "about": "Pours its mould. Fill the moulds from the smallest to the largest.",
+     "boxes": [((6, 0, 6), (10, 8, 10), "minecraft:block/polished_blackstone"), ((3, 8, 3), (13, 13, 13), "minecraft:block/cauldron_side"),
+               ((4, 12, 4), (12, 14, 12), "minecraft:block/magma")],
+     "when": ("use",), "group": 20, "sequence": True, "cooldown": 1, "sound": "metal",
+     "do": [("sound", "minecraft:item.bucket.empty_lava", 1.0, 0.8), ("blocks", "minecraft:light", "minecraft:lava", 3)],
+     "wrong": [("say", "The pour cracks and the moulds run empty"), ("sound", "minecraft:block.anvil.land", 1.0, 0.6),
+               ("blocks", "minecraft:lava", "minecraft:light", 20)],
+     "done": [("say", "Every mould is cast: the seals fall"), ("sound", "minecraft:block.iron_door.open", 2.0, 0.5),
+              ("blocks", "createevenmorerecipes:cinder_seal", "minecraft:air", 14)]},
 ]

@@ -2907,6 +2907,26 @@
       "src/main/resources/data/createevenmorerecipes/loot_table/blocks/harbourmaster_trophy.json"
     ]
   },
+  "overheat_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/overheat_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/overheat_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/overheat_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/overheat_trophy.json"
+    ]
+  },
+  "forgemaster_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/forgemaster_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/forgemaster_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/forgemaster_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/forgemaster_trophy.json"
+    ]
+  },
   "leviathan_trophy": {
     "shape": "statue",
     "tool": "pickaxe",

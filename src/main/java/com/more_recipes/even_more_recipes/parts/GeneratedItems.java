@@ -166,6 +166,9 @@ public final class GeneratedItems {
         add("borer_drill_bit", new Item.Properties());
         add("deepguard_core", new Item.Properties());
         add("rift_heart", new Item.Properties().stacksTo(16).fireResistant());
+        add("furnace_key_shard", new Item.Properties());
+        add("furnace_key", new Item.Properties().stacksTo(16).fireResistant());
+        add("forgemaster_core", new Item.Properties().fireResistant());
     }
 
     private GeneratedItems() {}

@@ -242,6 +242,23 @@ our pools `ember_foundry/galleries` (south), `/dampers` (east) and `/store` (wes
 - Boot test `theEmberFoundryGeneratesBehindItsGate` (first run: 60 chambers, 5 with the gate, 3 with all three branches).
 - Loot is `trial_ember*` in `structures_table.py`; chat 3 adds the gear to it.
 
+## Ember Foundry (chat 2): inhabitants and the Forgemaster
+
+| What | Where it is |
+|---|---|
+| `cinder_husk`, `forge_sentry`, `soot_weaver`, `ember_breeze` | `enemies_table.py`, in the ember loadouts; all `("resist", "fire", 0.0)` (lava and magma) |
+| `overheat_yard` | pool `ember_foundry/gauntlet`, behind the Slag Galleries: the **Overheating Boiler** (`events_table.py`, hold 90 s) |
+| `mould_floor` | pool `ember_foundry/puzzle`, behind the Damper Hall: four `casting_ladle`s, a seal wall, two vaults |
+| `forgemaster_hall` | hallway, weight 60: a lever that takes a `furnace_key` |
+
+- **Boiler:** `start` turns the gilded blackstone plates within 9 blocks into magma, `win` / `lose` turn them back; each wave is a
+  burst of `magic` heat (Fire Resistance does not help).
+- **Casting Ladle** (triggers table, `sequence`): pours lava into its mould (`light[level=0]` cells sunk in the floor, 1-4 long);
+  fill from the shortest. A wrong one drains them all. A ladle's 3-block reach must not touch another mould.
+- **Boss:** `forgemaster` is a `"base": "body"` enemy. Breaking the bellows stops its summons, the maul its slam.
+- Key: four `furnace_key_shard` (ember chests and vaults, the boiler) craft a `furnace_key`. `forgemaster_core` drops from the
+  boss; chat 4 makes the second key from it. Advancements `trial_rooms/ember_*`, `overheat`, `forgemaster`.
+
 ## Not tried in a game
 The fights, the fan lift, the jumps, the puzzle by hand, and finding the rooms in a fresh world. The new rooms were only seen in top-down pictures. Frozen Vaults: walking the thin ice, the stepping stones, the
 brazier and seals, the traps' feel, the Rimewarden fight and the Thaw Puzzle were not tried by hand. Chat 3: walking on ice with cleats, drinking the flask, eating a warming food and the new vault loot were not tried by hand. Chat 4: the engine levers, the
