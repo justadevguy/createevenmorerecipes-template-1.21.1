@@ -26,6 +26,25 @@ Open `tools/decor/gen_decor.py`. Add this line just above the `]` that closes `B
 
 The fields are: id, shape, stonecutter input, texture (`@#rrggbb` recolours it), name. The file's top comment lists every shape.
 
+### A family: `"partial"` or `"full"`
+
+The second field picks how much you get.
+
+`"partial"` (the same as `"set"` above): the block, slab, stairs and wall. Texture: any block texture.
+
+`"full"`: 19 blocks, like Create's Scorchia. The id and name are the material, and the texture is a Create stone type with an optional colour:
+
+```python
+    ("cocoa", "full", "minecraft:andesite", "scorchia@#7a5c48", "Cocoa"),
+```
+
+- One block each: Cocoa, Layered Cocoa, Cocoa Pillar.
+- Block, slab, stairs and wall each: Polished Cut Cocoa, Cut Cocoa, Cut Cocoa Bricks, Small Cocoa Bricks.
+- Stone types (the pattern of the stone): `asurine crimsite limestone ochrum scorchia scoria veridium andesite calcite deepslate diorite dripstone granite tuff`. Leave off `@#...` to keep the stone's own colour. Just `"#7a5c48"` means scorchia.
+- As with Create's, the plain block has no slab, stairs or wall.
+- Stonecutter: andesite makes Cocoa, Cocoa makes the other blocks, and each of those makes its slab, stairs and wall.
+- Changing a line from `"partial"` to `"full"` removes the plain block's slab, stairs and wall, also from worlds where you placed them.
+
 ## 3. Generate, check, test
 
 ```bash
@@ -43,7 +62,7 @@ Delete your line and run the generator again. It removes everything it wrote, an
 
 If something is badly broken: `git stash push -u -- src tools` puts all changes there aside (`git stash pop` brings them back).
 
-## 5. Keep it
+## 5. Keep it: commit, push, publish
 
 ```bash
 git add src tools
@@ -51,9 +70,29 @@ git commit -m "Add cocoa tile"
 git push -u fork my-decor
 ```
 
-Then open <https://github.com/krishnaik2031/createevenmorerecipes-template-1.21.1/compare/main...my-decor>, create the pull request and merge it when its checks pass.
+1. Open <https://github.com/krishnaik2031/createevenmorerecipes-template-1.21.1/compare/krishnaik2031:main...krishnaik2031:my-decor?expand=1>. Check that **base repository** says `krishnaik2031`, not `justadevguy` (your repo is a fork of theirs). On a different branch, change `my-decor` at the end of the link.
+2. **Create pull request**. Wait several minutes for the green checks, then **Merge pull request** and **Confirm merge**. No Merge button means it is in the wrong repo: **Close pull request** and use the link above.
+3. Back on your Mac: `git switch main`, then `git pull fork main`.
 
-If GitHub reports a conflict, don't fix generated files by hand. Update `main` (step 1), make a new branch, add your line again and rerun the generator. Done with a branch: `git switch main`, then `git branch -D my-decor`.
+**A red check:** don't merge. Screenshot it for Claude.
+
+**A conflict:** don't resolve it on GitHub, and don't fix generated files by hand. Copy your table line(s), then:
+
+```bash
+git switch main
+git pull fork main
+git switch -c my-decor-2     # a new name, the old branch still exists
+# paste your line(s) back into the table file
+python3 tools/decor/gen_decor.py
+python3 tools/build_quiet.py build
+git add src tools
+git commit -m "Add cocoa tile"
+git push -u fork my-decor-2
+```
+
+Open a new pull request with `my-decor-2` in the link, and close the old one. For another table, run its generator instead.
+
+Done with a branch: `git switch main`, then `git branch -D my-decor`.
 
 ## Other things you can add this way
 
