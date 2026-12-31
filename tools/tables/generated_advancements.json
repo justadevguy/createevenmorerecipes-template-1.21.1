@@ -1660,6 +1660,39 @@
    "advancements.createevenmorerecipes.dread.rift_chart.description"
   ]
  },
+ "dread_gatehouse_chart": {
+  "hash": "2b44f08b14ff",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/gatehouse_chart.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.gatehouse_chart.title",
+   "advancements.createevenmorerecipes.dread.gatehouse_chart.description"
+  ]
+ },
+ "dread_dread_siege_horn": {
+  "hash": "df610a4c1c47",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/dread_siege_horn.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.dread_siege_horn.title",
+   "advancements.createevenmorerecipes.dread.dread_siege_horn.description"
+  ]
+ },
+ "dread_warded_hound": {
+  "hash": "88fd39c546eb",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/warded_hound.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.warded_hound.title",
+   "advancements.createevenmorerecipes.dread.warded_hound.description"
+  ]
+ },
  "dread_rift_heart": {
   "hash": "e207cab0f089",
   "files": [
@@ -2208,6 +2241,28 @@
   "lang": [
    "advancements.createevenmorerecipes.war_ruins.early_warning.title",
    "advancements.createevenmorerecipes.war_ruins.early_warning.description"
+  ]
+ },
+ "war_ruins_air_force": {
+  "hash": "cb25d8071523",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/air_force.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.air_force.title",
+   "advancements.createevenmorerecipes.war_ruins.air_force.description"
+  ]
+ },
+ "war_ruins_air_marshal": {
+  "hash": "64de07042972",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/air_marshal.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.air_marshal.title",
+   "advancements.createevenmorerecipes.war_ruins.air_marshal.description"
   ]
  },
  "village_siege_militia": {

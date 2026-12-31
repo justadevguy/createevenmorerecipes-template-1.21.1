@@ -1042,5 +1042,51 @@
     "createevenmorerecipes:find/createevenmorerecipes_furnace_key_shard_1"
    ]
   ]
+ },
+ "createevenmorerecipes_gatehouse_chart": {
+  "hash": "ad8b3d810127",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/createevenmorerecipes_gatehouse_chart_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/createevenmorerecipes_gatehouse_chart_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.info.other.createevenmorerecipes.gatehouse_chart"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/createevenmorerecipes_gatehouse_chart_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/createevenmorerecipes_gatehouse_chart_1"
+   ]
+  ]
+ },
+ "createevenmorerecipes_incursion_chart": {
+  "hash": "2e2ec3eeef09",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/createevenmorerecipes_incursion_chart_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/createevenmorerecipes_incursion_chart_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.info.other.createevenmorerecipes.incursion_chart"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/createevenmorerecipes_incursion_chart_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/createevenmorerecipes_incursion_chart_1"
+   ]
+  ]
  }
 }

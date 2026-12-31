@@ -168,4 +168,11 @@ SPARES = [
     # Trial Chambers IV chat 4
     {"item": "createevenmorerecipes:furnace_key_shard", "info": "A shard of the Forgemaster's key, from the Ember Foundry and, rarely, any trial chamber.",
      "found": [("chest", "trial_chambers/supply", 0.1, 2), ("chest", "trial_chambers/reward", 0.04)]},
+    # Dread Trials III chat 3: charts to the surface incursions
+    {"item": "createevenmorerecipes:gatehouse_chart", "info": "Use it for a map to the nearest Dread Gatehouse. Cartographers sell it, and incursion camps and watch towers keep them.",
+     "found": [("chest", "pillager_outpost", 0.2, 1), ("chest", "village/village_cartographer", 0.15, 1)],
+     "trades": [("cartographer", 3, "sells", 1, 8), ("wanderer", 2, "sells", 1, 10)]},
+    {"item": "createevenmorerecipes:incursion_chart", "info": "Use it for a map to the nearest Dread Incursion Camp or Watch Tower. Cartographers sell it, and pillager outposts hold them.",
+     "found": [("chest", "pillager_outpost", 0.2, 1), ("chest", "village/village_cartographer", 0.15, 1)],
+     "trades": [("cartographer", 2, "sells", 1, 6)]},
 ]

@@ -20,6 +20,8 @@ public final class GeneratedFittings {
         // <table>
         fitting("dread_rotor", "rotor", 2048, 1.6f, 1f, false, "kinetic_sifter", "rotary_screen", "shaker_table", "drop_press");
         fitting("dread_catalyst", "catalyst", 1024, 1f, 1.25f, false, "kinetic_sifter", "rotary_screen", "shaker_table");
+        fitting("dread_whetstone", "whetstone", 1024, 1.5f, 1f, false, "surface_grinder", "riveting_press", "press_brake");
+        fitting("dread_ram", "ram", 1024, 1.4f, 1f, false, "drop_press", "membrane_press", "wheel_press");
         // </table>
     }
 

@@ -1,5 +1,10 @@
 package com.more_recipes.even_more_recipes.mobkit;
 
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -262,6 +267,116 @@ public final class MobAttacks {
     }
 
     /** range, damage, cooldown: turns 3 degrees a tick and only fires at what is in front of it. */
+    /** radius, damage, cooldown: once it is overhead, a charge falls to the ground under it (the spot is marked first). */
+    static void bombs(ServerLevel level, Mob mob, MobSpec.Power power) {
+        CompoundTag data = mob.getPersistentData();
+        LivingEntity target = mob.getTarget();
+        double radius = power.d(0);
+        down(data, "bombs");
+        if (data.getInt(KEY + "bomb") > 0) {
+            Vec3 spot = new Vec3(data.getDouble(KEY + "bombX"), data.getDouble(KEY + "bombY"), data.getDouble(KEY + "bombZ"));
+            double height = data.getDouble(KEY + "bombH");
+            int left = down(data, "bomb");
+            level.sendParticles(ParticleTypes.LARGE_SMOKE, spot.x, spot.y + height * left / 30.0, spot.z, 2, 0.05, 0.05, 0.05, 0);
+            if (left % 5 == 0)
+                ring(level, spot, radius);
+            if (left == 0)
+                land(level, spot, radius, (float) power.d(1), mob.damageSources().explosion(mob, mob), mob.getSoundSource());
+        } else if (data.getInt(KEY + "bombs") <= 0 && target != null && target.isAlive()
+                && distanceSqr(mob, new Vec3(target.getX(), mob.getY(), target.getZ())) <= 4) {
+            Vec3 from = mob.position();
+            Vec3 spot = level.clip(new ClipContext(from, from.add(0, -32, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, mob))
+                .getLocation();
+            data.putInt(KEY + "bombs", power.i(2));
+            data.putInt(KEY + "bomb", 30);
+            data.putDouble(KEY + "bombX", spot.x);
+            data.putDouble(KEY + "bombY", spot.y);
+            data.putDouble(KEY + "bombZ", spot.z);
+            data.putDouble(KEY + "bombH", from.y - spot.y);
+            mob.playSound(SoundEvents.TNT_PRIMED, 2.0F, 0.7F);
+        }
+    }
+
+    /** range, damage, cooldown: three arrows, a few ticks apart. */
+    static void strafe(ServerLevel level, Mob mob, MobSpec.Power power) {
+        CompoundTag data = mob.getPersistentData();
+        LivingEntity target = mob.getTarget();
+        int left = down(data, "strafe");
+        if (!within(mob, target, 0, power.d(0)))
+            return;
+        if (left <= 0) {
+            data.putInt(KEY + "strafe", power.i(2));
+            left = power.i(2);
+        }
+        if (power.i(2) - left > 8 || (power.i(2) - left) % 4 != 0)
+            return;
+        Arrow arrow = new Arrow(level, mob, new ItemStack(Items.ARROW), null);
+        Vec3 aim = chest(target).subtract(arrow.position());
+        arrow.shoot(aim.x, aim.y + aim.horizontalDistance() * 0.04, aim.z, 2.2F, 4.0F);
+        arrow.setBaseDamage(power.d(1) / 2.2);
+        arrow.pickup = AbstractArrow.Pickup.DISALLOWED;
+        level.addFreshEntity(arrow);
+        mob.playSound(SoundEvents.CROSSBOW_SHOOT, 1.0F, 1.4F);
+    }
+
+    /** range, cooldown: the player is lit up and every hostile mob around turns on them. */
+    static void spot(ServerLevel level, Mob mob, MobSpec.Power power) {
+        LivingEntity target = mob.getTarget();
+        if (down(mob.getPersistentData(), "spot") > 0 || !(target instanceof Player) || !within(mob, target, 0, power.d(0)))
+            return;
+        mob.getPersistentData().putInt(KEY + "spot", power.i(1));
+        target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 160), mob);
+        for (Mob other : level.getEntitiesOfClass(Mob.class, target.getBoundingBox().inflate(32),
+                m -> m != mob && m.isAlive() && m instanceof Enemy))
+            other.setTarget(target);
+        mob.playSound(SoundEvents.BELL_BLOCK, 3.0F, 1.4F);
+    }
+
+    /** cooldown: a rocket hop at its target; it lands unhurt. */
+    static void jet(ServerLevel level, Mob mob, MobSpec.Power power) {
+        CompoundTag data = mob.getPersistentData();
+        LivingEntity target = mob.getTarget();
+        int left = down(data, "jet");
+        if (data.getBoolean(KEY + "jetting")) {
+            mob.fallDistance = 0;
+            if (mob.onGround() && left < power.i(0) - 5)
+                data.remove(KEY + "jetting");
+            else
+                level.sendParticles(ParticleTypes.FLAME, mob.getX(), mob.getY() + 0.6, mob.getZ(), 2, 0.1, 0.1, 0.1, 0.01);
+        } else if (left <= 0 && mob.onGround() && within(mob, target, 3, 16)) {
+            data.putInt(KEY + "jet", power.i(0));
+            data.putBoolean(KEY + "jetting", true);
+            Vec3 to = target.position().subtract(mob.position()).multiply(1, 0, 1);
+            Vec3 push = to.normalize().scale(Math.min(1.1, to.length() * 0.1));
+            mob.setDeltaMovement(push.x, 0.75, push.z);
+            mob.hurtMarked = true;
+            mob.playSound(SoundEvents.FIREWORK_ROCKET_LAUNCH, 1.5F, 1.0F);
+        }
+    }
+
+    /** Lifts an arrival that stands near the ground up to `height` blocks (as far as there is room) and lets it float. */
+    static void paradrop(Mob mob, int height) {
+        if (!mob.level().noCollision(mob, mob.getBoundingBox().expandTowards(0, -3, 0))) {
+            int up = 0;
+            while (up < height && mob.level().noCollision(mob, mob.getBoundingBox().move(0, up + 1, 0)))
+                up++;
+            mob.setPos(mob.getX(), mob.getY() + up, mob.getZ());
+        }
+        mob.getPersistentData().putBoolean(KEY + "drop", true);
+        mob.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 1200));
+    }
+
+    static void falling(ServerLevel level, Mob mob) {
+        if (!mob.getPersistentData().getBoolean(KEY + "drop"))
+            return;
+        if (mob.onGround()) {
+            mob.getPersistentData().remove(KEY + "drop");
+            mob.removeEffect(MobEffects.SLOW_FALLING);
+        } else if (mob.tickCount % 3 == 0) {
+            level.sendParticles(ParticleTypes.CLOUD, mob.getX(), mob.getY() + mob.getBbHeight() + 0.8, mob.getZ(), 5, 0.6, 0.1, 0.6, 0);
+        }
+    }
+
     static void turret(ServerLevel level, Mob mob, MobSpec.Power power) {
         CompoundTag data = mob.getPersistentData();
         LivingEntity target = mob.getTarget();

@@ -51,6 +51,13 @@ public final class DreadSpire {
     public static final DeferredItem<DreadChartItem> RIFT_CHART = CreateEvenMoreRecipes.ITEMS.register("rift_chart",
         () -> new DreadChartItem(new Item.Properties().stacksTo(16), "dread_rift", "rift_chart"));
 
+    /** Dread Trials III chat 3: the ways to the surface incursions. */
+    public static final DeferredItem<DreadChartItem> GATEHOUSE_CHART = CreateEvenMoreRecipes.ITEMS.register("gatehouse_chart",
+        () -> new DreadChartItem(new Item.Properties().stacksTo(16), "dread_gatehouse", "gatehouse_chart"));
+
+    public static final DeferredItem<DreadChartItem> INCURSION_CHART = CreateEvenMoreRecipes.ITEMS.register("incursion_chart",
+        () -> new DreadChartItem(new Item.Properties().stacksTo(16), "dread_incursion", "incursion_chart"));
+
     private DreadSpire() {
     }
 

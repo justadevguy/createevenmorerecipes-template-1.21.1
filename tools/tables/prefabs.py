@@ -14,6 +14,7 @@ loadouts, chest / vault / arena loot, worldgen and the advancement are all writt
              "hall"   a room added to the vanilla trial chambers (17 x 17)
              "gatehouse"  two towers and an arch around the event block (21 x 17, open air)
              "crater" a scorched ring with spikes around the event block (21 x 21)
+             "wreck"  a downed airship: broken gondola, envelope ribs and torn cloth (29 x 29, open air)
   mobs       [(mob, weight)]: the spawners (bare id: vanilla, or an enemies_table.py id). elites: added when ominous
   loot       [(item, min, max, weight)]: chests, vault and boss all draw from it
   prize      item the vault always gives (the trophy)
@@ -36,9 +37,9 @@ SURFACE = ["#minecraft:is_forest", "#minecraft:is_taiga", "#minecraft:is_savanna
            "minecraft:meadow", "minecraft:snowy_plains", "#minecraft:is_badlands", "minecraft:desert"]
 M = "createevenmorerecipes:"
 ICONS = {"pass": "cobblestone_wall", "keep": "red_banner", "hamlet": "hay_block", "camp": "campfire", "gatehouse": "crying_obsidian", "crater": "amethyst_block", "tower": "stone_bricks",
-         "tunnel": "lantern", "arena": "iron_sword"}
+         "tunnel": "lantern", "arena": "iron_sword", "wreck": "campfire"}
 SIZES = {"pass": (25, 14, 33), "keep": (33, 16, 33), "hamlet": (29, 14, 29), "camp": (29, 14, 29), "gatehouse": (21, 14, 17), "crater": (21, 10, 21), "tower": (15, 26, 15),
-         "tunnel": (45, 10, 21), "arena": (27, 10, 27), "hall": (17, 8, 17)}
+         "tunnel": (45, 10, 21), "arena": (27, 10, 27), "hall": (17, 8, 17), "wreck": (29, 14, 29)}
 KEYS = {"id", "name", "piece", "mobs", "elites", "loot", "prize", "boss", "event", "theme", "total", "at_once", "about", "icon",
         "biomes", "spacing", "separation", "weight", "heights", "own_map", "group", "tree", "traps"}
 
@@ -250,13 +251,38 @@ def keep(b, p, t):
     heart(b, p, 16, 2, 17)
 
 
+def wreck(b, p, t):
+    """A downed airship: the broken gondola in a scorched furrow, the ribs of its envelope behind, torn cloth about."""
+    n = p["id"]
+    b.yard(0, 0, 29, 29, ground="coarse_dirt|gravel|soul_soil", air=12)
+    _scorch(b, 14, 14, 9)
+    b.hull(4, 11, 21, beam=7, plank="spruce_planks|dark_oak_planks", height=4, keep=0.75)
+    for x in (6, 11, 16, 21):  # the envelope's ribs, each leaning its own way
+        h = 5 + (x // 5) % 3
+        for z in (4, 9):
+            b.column(x, z, 2, 1 + h - (z == 9) * 2, "iron_bars[east=false,north=false,south=false,waterlogged=false,west=false]")
+        for z in range(4, 8):
+            b.put(x, 1 + h, z, "white_wool|light_gray_wool|red_wool|air")
+    for x, z in ((3, 6), (9, 2), (18, 3), (24, 7), (25, 20), (5, 22), (12, 25), (20, 23)):
+        b.put(x, 2, z, "white_wool|light_gray_wool")
+    for x, z in ((8, 8), (22, 19), (3, 17)):
+        b.put(x, 2, z, "campfire[facing=north,lit=true,signal_fire=true,waterlogged=false]")
+    b.spawner(7, 2, 20, n)
+    b.spawner(21, 2, 7, n)
+    b.spawner(12, 4, 14, n)
+    b.chest(9, 3, 14, "east", n)
+    b.chest(19, 3, 14, "west", n)
+    b.vault(22, 3, 14, "west", n)
+    heart(b, p, 14, 2, 23)
+
+
 # where "traps" go, per piece (block on the floor)
 TRAP_SPOTS = {"camp": ((9, 9), (19, 9), (9, 19), (19, 19), (14, 25), (14, 11)), "tower": ((5, 8), (9, 6), (7, 10)),
               "gatehouse": ((9, 4), (11, 5), (10, 2)), "crater": ((8, 6), (13, 13), (7, 13)), "arena": ((10, 10), (16, 16))}
 
 
 PIECES = {"pass": pass_road, "keep": keep, "hamlet": hamlet, "gatehouse": gatehouse, "crater": crater, "camp": camp, "tower": tower, "tunnel": tunnel, "arena": arena,
-          "hall": hall}
+          "hall": hall, "wreck": wreck}
 
 
 def expand(prefabs, tables):

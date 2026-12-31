@@ -1,5 +1,10 @@
 package com.more_recipes.even_more_recipes.mobkit;
 
+import com.more_recipes.even_more_recipes.skywar.SkyWar;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.EntitySelector;
 import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -33,6 +38,8 @@ public class BodyEntity extends MobBases.Walkers {
     private final BodyPart[] parts;
     private final float[] health;
     private boolean weakPoint;
+
+    private Vec3 heading;
 
     public BodyEntity(EntityType<? extends MobBases.Walkers> type, Level level) {
         super(type, level);
@@ -88,8 +95,11 @@ public class BodyEntity extends MobBases.Walkers {
     public void aiStep() {
         super.aiStep();
         if (body.fly() > 0 && isAlive()) {
-            setNoGravity(true);
-            if (!level().isClientSide) {
+            boolean grounded = hasEffect(SkyWar.GROUNDED);
+            setNoGravity(!grounded);
+            if (!level().isClientSide && !grounded && !body.flight().isEmpty()) {
+                fly();
+            } else if (!level().isClientSide && !grounded) {
                 Vec3 want = Vec3.ZERO;
                 if (getTarget() != null) {
                     Vec3 to = getTarget().position().add(0, body.fly(), 0).subtract(position());
@@ -109,6 +119,40 @@ public class BodyEntity extends MobBases.Walkers {
             part.zo = part.zOld = part.getZ();
             part.setPos(pos);
         }
+    }
+
+    /** Passes over the target or circles it, at its height above them; climbs over what it runs into. */
+    private void fly() {
+        if (getTarget() == null && tickCount % 20 == 0) { // the usual search only looks 4 blocks up and down
+            Player near = level().getNearestPlayer(getX(), getY(), getZ(), 32, EntitySelector.NO_CREATIVE_OR_SPECTATOR);
+            if (near != null && hasLineOfSight(near))
+                setTarget(near);
+        }
+        LivingEntity target = getTarget();
+        if (target == null || !target.isAlive()) {
+            setDeltaMovement(0, Math.sin(tickCount * 0.1) * 0.01, 0);
+            return;
+        }
+        Vec3 from = position().subtract(target.position()).multiply(1, 0, 1);
+        Vec3 goal;
+        if (body.flight().equals("circle")) {
+            double angle = Math.atan2(from.z, from.x) + 0.4;
+            goal = new Vec3(Math.cos(angle), 0, Math.sin(angle)).scale(body.reach());
+        } else {
+            if (heading == null || from.dot(heading) > body.reach())
+                heading = from.lengthSqr() < 0.01 ? new Vec3(1, 0, 0) : from.normalize().scale(-1);
+            goal = heading.scale(body.reach() + 3);
+        }
+        Vec3 to = target.position().add(goal).add(0, body.fly(), 0).subtract(position());
+        double speed = getAttributeValue(Attributes.MOVEMENT_SPEED);
+        Vec3 want = to.lengthSqr() > 1 ? to.normalize().scale(speed) : to.scale(speed);
+        if (horizontalCollision)
+            want = new Vec3(want.x, speed, want.z);
+        setDeltaMovement(want);
+        float yaw = (float) (Mth.atan2(want.z, want.x) * Mth.RAD_TO_DEG) - 90.0F;
+        setYRot(yaw);
+        setYHeadRot(yaw);
+        setYBodyRot(yaw);
     }
 
     @Override

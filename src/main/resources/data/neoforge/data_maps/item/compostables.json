@@ -257,6 +257,12 @@
     },
     "createevenmorerecipes:gloomroot": {
       "chance": 0.5
+    },
+    "createevenmorerecipes:warding_herb_cuttings": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:warding_herb": {
+      "chance": 0.5
     }
   }
 }

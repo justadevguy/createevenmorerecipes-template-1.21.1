@@ -289,6 +289,12 @@ ADVANCEMENTS = [
     # Dread Trials II chat 3
     ("dread/rift_chart", "rift_chart", "dread/dread_shrine", "Down Below", "Get a Rift Chart",
      {"get": ["createevenmorerecipes:rift_chart"]}),
+    ("dread/gatehouse_chart", "gatehouse_chart", "dread/dread_shrine", "The Way In", "Get a Gatehouse Chart",
+     {"get": ["createevenmorerecipes:gatehouse_chart"]}),
+    ("dread/dread_siege_horn", "dread_siege_horn", "dread/dread_shrine", "Sound the Alarm", "Get a Dread Siege Horn",
+     {"get": ["createevenmorerecipes:dread_siege_horn"]}),
+    ("dread/warded_hound", "warded_hound", "dread/dread_shrine", "Good Dog", "Make a Warded Hound",
+     {"get": ["createevenmorerecipes:warded_hound"]}),
     ("dread/rift_heart", "rift_heart", "dread/dread_rift", "A Beating Stone", "Get a Rift Heart",
      {"get": ["createevenmorerecipes:rift_heart"]}),
     ("dread/ascended", "guardian_skull", "dread/rift_heart", "Ascended No More", "Beat the Ascended Guardian",
@@ -373,6 +379,12 @@ ADVANCEMENTS = [
     ("war_ruins/searchlight", "searchlight", "war_ruins/air_salvage", "Caught in the Beam", "Place a Searchlight", {"place": "searchlight"}),
     ("war_ruins/early_warning", "air_raid_siren", "war_ruins/air_salvage", "Early Warning", "Place an Air Raid Siren and a Barrage Balloon",
      {"get": ["air_raid_siren", "barrage_balloon"], "every": True}),
+    # War Ruins V chat 2: the Legion air force
+    ("war_ruins/air_force", "scout_kite_spawn_egg", "war_ruins/air_salvage", "Clear the Skies", "Kill one of every kind of Legion flyer and air trooper",
+     {"kill": ["createevenmorerecipes:scout_kite", "createevenmorerecipes:legion_bomber", "createevenmorerecipes:gunship_drone",
+               "createevenmorerecipes:paratrooper", "createevenmorerecipes:rocket_trooper", "createevenmorerecipes:balloon_spotter"], "frame": "goal"}),
+    ("war_ruins/air_marshal", "air_marshal_spawn_egg", "war_ruins/air_force", "Grounded for Good", "Defeat the Air Marshal",
+     {"kill": "createevenmorerecipes:air_marshal", "frame": "challenge", "xp": 100}),
     # Village Siege II chat 3
     ("village_siege/militia", "militia_pikeman", "village_siege/guard", "Call Up the Militia", "Muster a Militia Pikeman and a Crossbowman",
      {"get": ["createevenmorerecipes:militia_pikeman", "createevenmorerecipes:militia_crossbowman"]}),

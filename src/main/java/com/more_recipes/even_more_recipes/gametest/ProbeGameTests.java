@@ -154,6 +154,9 @@ public class ProbeGameTests {
     /** A clear stone floor high above the test, with air above it. */
     private static BlockPos arena(GameTestHelper helper) {
         BlockPos centre = helper.absolutePos(new BlockPos(0, 30, 0));
+        for (int x = -3; x <= 3; x++) // flyers leave the test's own chunks and would stop ticking
+            for (int z = -3; z <= 3; z++)
+                helper.getLevel().setChunkForced((centre.getX() >> 4) + x, (centre.getZ() >> 4) + z, true);
         for (BlockPos at : BlockPos.betweenClosed(centre.offset(-HALF, -1, -HALF), centre.offset(HALF, 4, HALF)))
             helper.getLevel().setBlock(at, (at.getY() < centre.getY() ? Blocks.STONE : Blocks.AIR).defaultBlockState(), 2);
         helper.getLevel().getEntitiesOfClass(Entity.class, new net.minecraft.world.phys.AABB(centre).inflate(HALF + 4),

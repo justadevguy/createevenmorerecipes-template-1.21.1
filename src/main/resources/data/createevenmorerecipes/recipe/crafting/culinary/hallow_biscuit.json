@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:wheat_flour"
+    },
+    {
+      "item": "minecraft:honey_bottle"
+    },
+    {
+      "item": "createevenmorerecipes:warding_herb"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:hallow_biscuit"
+  }
+}

@@ -67,7 +67,16 @@ CONTRACTS = [
     {'id': 'diner_supper', 'title': 'Supper Club', 'level': 3, 'items': ['4x sous_vide_steak', '4x potato_gratin', '4x chicken_confit'], 'vouchers': 28, 'reputation': 44},
     {'id': 'diner_banquet', 'title': 'Banquet Booking', 'level': 3, 'items': ['2x whole_roast', '2x seafood_tower'], 'vouchers': 36, 'reputation': 56},
     {'id': 'diner_catering', 'title': 'Catering Van', 'level': 4, 'items': ['8x mixed_grill_platter', '8x bistro_platter'], 'vouchers': 48, 'reputation': 80},
+    # Dread Trials III chat 3: incursion bounties and warding orders
+    {"id": "bounty_splinters", "title": "Bounty: Rift Splinters", "level": 2, "items": ["16x dread_splinter"], "vouchers": 16, "reputation": 24},
+    {"id": "bounty_howlers", "title": "Bounty: Howlers", "level": 3, "items": ["3x howler_horn"], "vouchers": 26, "reputation": 44},
+    {"id": "bounty_idol", "title": "Bounty: The Hollow Idol", "level": 4, "items": ["hollow_idol"], "vouchers": 40, "reputation": 70},
+    {"id": "standing_warding", "title": "Standing Warding Order", "level": 2, "items": ["32x warding_herb"], "vouchers": 8, "reputation": 10, "standing": True},
+    {"id": "warding_rations", "title": "Warding Rations", "level": 3, "items": ["8x warding_bread", "4x warding_broth"], "vouchers": 24, "reputation": 36},
 ]
 
 EXCHANGE = [
+    {"id": "ward_candles", "item": "minecraft:purple_candle", "count": 4, "cost": 4, "level": 1},
+    {"id": "ward_glass", "item": "minecraft:purple_stained_glass", "count": 8, "cost": 5, "level": 2},
+    {"id": "ward_obsidian", "item": "minecraft:crying_obsidian", "count": 2, "cost": 10, "level": 3},
 ]

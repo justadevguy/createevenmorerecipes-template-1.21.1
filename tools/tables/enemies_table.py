@@ -20,6 +20,9 @@ spawn egg, the texture, loot, entity tags, text and JEI page. No Java.
   body      with base "body": a boss (or any mob) with its own box model and weak points (boxmodel.py: cubes, colours, anims)
               "size": (width, height) of the hitbox in blocks     "cubes": [...]   "colors": {name: (r, g, b)}
               "fly": height it keeps over its target (default 0: it walks)     "shadow": radius
+              "flight": how a flyer moves (needs "fly"): ("run", n) passes over its target and turns n blocks beyond it,
+                        ("circle", n) rounds it n blocks out. Such flyers also pick up players below them. Left out: it hangs
+                        over its target. A new flyer also goes into data/.../tags/entity_type/flyers.json by hand.
               "guarded": share of damage the body takes while a part holds (0.3)
               "parts": [{"at": (left, up, forward) blocks from the feet, "size": (w, h), "health": hp,
                          "cubes": [names hidden when broken], "stops": "beam" | "mortar" | "summon" | any power of "does",
@@ -47,6 +50,11 @@ spawn egg, the texture, loot, entity tags, text and JEI page. No Java.
     ("hook", range, cooldown)                  chains one player and drags them in
     ("turret", range, damage, cooldown)        turns slowly and shoots what is in front of it
     ("front_armor", front share, back share)   damage it takes from the front / side and from behind
+    ("bombs", radius, damage, cooldown)        flyers: a charge dropped from overhead onto the ground below, the spot marked
+    ("strafe", range, damage, cooldown)        a burst of three arrows at its target
+    ("spot", range, cooldown)                  marks a player (glowing): every hostile mob around turns on them
+    ("jet", cooldown)                          a short rocket hop at its target
+    ("paradrop", height)                       arrives from that high, floating down
     ("below", health share, kind, values...)   another ticking power that only starts once that hurt (boss phases)
       A pillager with "mortar" or "beam" keeps its distance instead of shooting its crossbow.
     ("shield",)                                vindicator only: stops hits from the front until it swings or an axe hits it
@@ -1073,6 +1081,89 @@ ENEMIES = [
               ("minecraft:enchanted_golden_apple", 1, 1)],
      "about": "The one who took the Warlord's seat. A sweeping blade first; then the warband is called in and charges are cut "
               "across the court; last, fire and rings. Break the standard to stop the calls and the blade to stop the slams."},
+    # War Ruins V chat 2: the Legion takes to the sky
+    {"id": "scout_kite", "name": "Legion Scout Kite", "base": "body", "machine": True, "health": 14, "speed": 0.3,
+     "egg": (0xb0a080, 0xd03028),
+     "body": {"size": (1.0, 0.7), "shadow": 0.5, "fly": 7, "flight": ("circle", 9),
+              "colors": {"cloth": (176, 160, 128), "frame": (96, 72, 48), "brass": (200, 156, 72), "glow": (255, 60, 40)},
+              "cubes": [("wing", (-18, 6, -3), (36, 1, 8), "cloth"), ("body", (-2, 4, -6), (4, 4, 12), "frame"),
+                        ("tail", (-6, 6, -10), (12, 1, 4), "cloth"), ("eye", (-1, 5, 6), (2, 2, 1), "glow"),
+                        ("prop", (-4, 5, 7), (8, 2, 1), "brass", "roll")]},
+     "does": [("summon", "createevenmorerecipes:paratrooper", 1, 300)],
+     "loot": [("createevenmorerecipes:salvaged_wingcloth", 0, 2)],
+     "about": "A frail spy plane that circles overhead and calls down paratroopers. Shoot it first: one good hit or two will do."},
+    {"id": "legion_bomber", "name": "Legion Bomber", "base": "body", "machine": True, "health": 44, "armor": 6, "speed": 0.28,
+     "egg": (0x3b3f46, 0xb04020),
+     "body": {"size": (2.0, 1.0), "shadow": 1.3, "fly": 10, "flight": ("run", 14), "guarded": 0.6,
+              "colors": {"hull": (84, 92, 80), "dark": (44, 44, 50), "cloth": (170, 156, 128), "brass": (200, 156, 72)},
+              "cubes": [("hull", (-5, 3, -12), (10, 8, 24), "hull"), ("wing", (-24, 8, -2), (48, 2, 10), "cloth"),
+                        ("tail", (-9, 9, -16), (18, 1, 5), "cloth"), ("fin", (-1, 10, -16), (2, 6, 5), "hull"),
+                        ("engine_l", (11, 5, 1), (6, 6, 8), "dark"), ("engine_r", (-17, 5, 1), (6, 6, 8), "dark"),
+                        ("prop_l", (9, 7, 9), (10, 2, 1), "brass", "roll"), ("prop_r", (-19, 7, 9), (10, 2, 1), "brass", "roll"),
+                        ("bay", (-4, 0, -5), (8, 3, 10), "dark")],
+              "parts": [{"at": (0, 0.15, 0), "size": (0.7, 0.4), "health": 16, "cubes": ["bay"], "stops": "bombs",
+                         "say": "Its bomb bay jams shut!"}]},
+     "does": [("resist", "explosion", 0.5), ("bombs", 3, 10, 40), ("death_blast", 2)],
+     "loot": [("createevenmorerecipes:salvaged_rotor", 1, 2), ("createevenmorerecipes:salvaged_wingcloth", 0, 2)],
+     "about": "Flies straight over you and drops charges: step off the marked ring. Break its bomb bay, or ground it."},
+    {"id": "gunship_drone", "name": "Gunship Drone", "base": "body", "machine": True, "health": 30, "armor": 6, "speed": 0.3,
+     "egg": (0x40444c, 0xe0a030),
+     "body": {"size": (1.3, 0.9), "shadow": 0.8, "fly": 5, "flight": ("run", 9),
+              "colors": {"hull": (96, 104, 118), "dark": (46, 44, 48), "brass": (200, 156, 72), "glow": (255, 130, 20)},
+              "cubes": [("hull", (-6, 3, -7), (12, 8, 14), "hull"), ("eye", (-4, 7, 7), (8, 2, 1), "glow"),
+                        ("gun_l", (6, 3, 0), (3, 3, 10), "dark"), ("gun_r", (-9, 3, 0), (3, 3, 10), "dark"),
+                        ("mast", (-1, 11, -1), (2, 3, 2), "dark"), ("rotor", (-12, 14, -1), (24, 1, 2), "brass", "spin")]},
+     "does": [("resist", "projectile", 0.7), ("strafe", 20, 4, 60)],
+     "loot": [("createevenmorerecipes:salvaged_rotor", 1, 1), ("createevenmorerecipes:salvaged_altimeter", 0, 1)],
+     "about": "Makes low passes and fires bursts of three arrows. Hit it as it goes by, or drag it down with a harpoon."},
+    {"id": "paratrooper", "name": "Legion Paratrooper", "base": "pillager", "health": 24, "armor": 2, "egg": (0x56603c, 0xe8e0d0),
+     "paint": {"body": ((34, 42, 26), (112, 124, 84)), "helmet": (84, 92, 60), "belt": (196, 184, 150)},
+     "does": [("paradrop", 10)],
+     "loot": [("createevenmorerecipes:salvaged_wingcloth", 0, 1), ("minecraft:arrow", 1, 3), ("minecraft:emerald", 0, 1)],
+     "about": "Floats down from above and fights on foot. It is an easy mark until it lands."},
+    {"id": "rocket_trooper", "name": "Legion Rocket Trooper", "base": "vindicator", "health": 30, "armor": 4,
+     "egg": (0x56603c, 0xff7020),
+     "paint": {"body": ((40, 34, 30), (132, 110, 90)), "helmet": (110, 100, 96), "sash": (220, 110, 30), "eyes": (255, 170, 40)},
+     "does": [("jet", 70)],
+     "loot": [("createevenmorerecipes:salvaged_altimeter", 0, 1), ("minecraft:gunpowder", 0, 2), ("minecraft:emerald", 0, 1)],
+     "about": "Rocket hops across the gap to you, axe first. Step aside as it comes down, then hit it while it recharges."},
+    {"id": "balloon_spotter", "name": "Legion Balloon Spotter", "base": "body", "machine": True, "health": 24, "speed": 0.14,
+     "egg": (0xb0a080, 0x50c8ff),
+     "body": {"size": (1.4, 2.2), "shadow": 0.9, "fly": 9, "flight": ("circle", 12), "guarded": 0.7,
+              "colors": {"cloth": (188, 172, 136), "band": (150, 56, 40), "wood": (116, 84, 52), "rope": (70, 60, 48), "glow": (90, 210, 255)},
+              "cubes": [("balloon", (-11, 20, -11), (22, 16, 22), "cloth"), ("balloon", (-8, 36, -8), (16, 4, 16), "band"),
+                        ("rope", (-6, 8, -6), (1, 12, 1), "rope"), ("rope", (5, 8, -6), (1, 12, 1), "rope"),
+                        ("rope", (-6, 8, 5), (1, 12, 1), "rope"), ("rope", (5, 8, 5), (1, 12, 1), "rope"),
+                        ("basket", (-7, 0, -7), (14, 8, 14), "wood"), ("glass", (-2, 9, 6), (4, 3, 5), "glow")],
+              "parts": [{"at": (0, 0.55, 0.45), "size": (0.5, 0.4), "health": 10, "cubes": ["glass"], "stops": "spot",
+                         "say": "Its spyglass shatters: it cannot mark you!"}]},
+     "does": [("spot", 32, 200)],
+     "loot": [("createevenmorerecipes:salvaged_wingcloth", 1, 2), ("createevenmorerecipes:salvaged_altimeter", 0, 1)],
+     "about": "Marks you with a glow and turns every hostile mob around onto you. Smash its spyglass or burst the balloon."},
+    {"id": "air_marshal", "name": "The Air Marshal", "base": "body", "machine": True, "health": 320, "armor": 8, "speed": 0.26,
+     "knockback": 1.0, "boss": "yellow", "xp": 180, "egg": (0x2a3a52, 0xe0a030),
+     "body": {"size": (2.4, 1.6), "shadow": 1.6, "fly": 6, "flight": ("circle", 8), "guarded": 0.5,
+              "colors": {"hull": (58, 68, 96), "dark": (40, 40, 48), "cloth": (170, 156, 128), "brass": (208, 164, 76),
+                         "glow": (255, 190, 40)},
+              "cubes": [("deck", (-10, 4, -14), (20, 6, 28), "hull"), ("rail", (-10, 10, -14), (2, 3, 28), "brass"),
+                        ("rail", (8, 10, -14), (2, 3, 28), "brass"), ("marshal", (-4, 10, -2), (8, 10, 6), "dark"),
+                        ("head", (-4, 20, -3), (8, 8, 8), "hull", "head"), ("eye", (-3, 23, 5), (6, 2, 1), "glow"),
+                        ("cap", (-5, 28, -4), (10, 2, 10), "brass"), ("wing", (-30, 6, -4), (20, 2, 12), "cloth"),
+                        ("wing", (10, 6, -4), (20, 2, 12), "cloth"), ("rotor_l", (14, 12, -1), (22, 1, 2), "brass", "spin"),
+                        ("rotor_r", (-36, 12, -1), (22, 1, 2), "brass", "spin"), ("mast_l", (24, 8, -1), (2, 4, 2), "dark"),
+                        ("mast_r", (-26, 8, -1), (2, 4, 2), "dark"), ("rack", (-6, 0, -8), (12, 4, 16), "dark")],
+              "parts": [{"at": (1.6, 0.6, 0), "size": (0.9, 0.6), "health": 45, "cubes": ["rotor_l", "mast_l"], "stops": "strafe",
+                         "drops": ["createevenmorerecipes:salvaged_rotor"], "say": "The left rotor breaks: its guns fall silent!"},
+                        {"at": (-1.6, 0.6, 0), "size": (0.9, 0.6), "health": 45, "cubes": ["rotor_r", "mast_r"], "stops": "summon",
+                         "drops": ["createevenmorerecipes:salvaged_rotor"], "say": "The right rotor breaks: no more drones!"},
+                        {"at": (0, 0.1, 0), "size": (0.9, 0.5), "health": 45, "cubes": ["rack"], "stops": "bombs",
+                         "drops": ["createevenmorerecipes:salvaged_altimeter"], "say": "The bomb rack drops away!"}]},
+     "does": [("resist", "explosion", 0.5), ("strafe", 24, 5, 80), ("summon", "createevenmorerecipes:gunship_drone", 2, 360)],
+     "phases": [(0.66, "The Air Marshal calls in paratroopers!", [("summon", "createevenmorerecipes:paratrooper", 3, 400)]),
+                (0.33, "The Air Marshal opens the bomb rack!", [("bombs", 3, 12, 30), ("rally", 0.33)])],
+     "loot": [("createevenmorerecipes:salvaged_rotor", 2, 4), ("createevenmorerecipes:salvaged_wingcloth", 2, 4),
+              ("createevenmorerecipes:salvaged_altimeter", 1, 3), ("minecraft:emerald", 6, 12)],
+     "about": "Commands the sky from a rotor platform, strafing and calling drones and troops. Break its rotors and bomb rack, and bring flak."},
     # Trial Chambers IV chat 4: the deep works' boss
     {"id": "crucible_engine", "name": "The Crucible Engine", "base": "body", "health": 520, "armor": 14, "damage": 12,
      "speed": 0.19, "knockback": 1.0, "boss": "yellow", "xp": 120, "machine": True, "egg": (0x35282a, 0xffb040),
