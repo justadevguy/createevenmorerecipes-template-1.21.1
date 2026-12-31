@@ -2109,6 +2109,68 @@
    "item.createevenmorerecipes.usurpers_writ.tooltip.summary"
   ]
  },
+ "war_rotor": {
+  "hash": "f11995deb0e3",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/war_rotor.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/war_rotor.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.war_rotor",
+   "item.createevenmorerecipes.war_rotor.tooltip.summary"
+  ]
+ },
+ "war_canvas": {
+  "hash": "2511dea0fc85",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/war_canvas.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/war_canvas.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.war_canvas",
+   "item.createevenmorerecipes.war_canvas.tooltip.summary"
+  ]
+ },
+ "war_gyro": {
+  "hash": "eb8b4e6414c0",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/war_gyro.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/war_gyro.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.war_gyro",
+   "item.createevenmorerecipes.war_gyro.tooltip.summary"
+  ]
+ },
+ "flak_round": {
+  "hash": "0c679ba5a6d2",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/flak_round.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/flak_round.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/flak_round.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.flak_round",
+   "item.createevenmorerecipes.flak_round.tooltip.summary"
+  ]
+ },
+ "net_round": {
+  "hash": "28f417e1a960",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/net_round.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/net_round.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/net_round.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.net_round",
+   "item.createevenmorerecipes.net_round.tooltip.summary"
+  ]
+ },
  "swivel_shot": {
   "hash": "39122b158533",
   "files": [

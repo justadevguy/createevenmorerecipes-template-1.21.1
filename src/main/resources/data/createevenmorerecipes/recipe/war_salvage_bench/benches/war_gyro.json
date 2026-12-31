@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:war_salvage_bench",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:salvaged_altimeter"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "tag": "c:plates/copper"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:war_gyro"
+    }
+  ]
+}

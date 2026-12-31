@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "RBR",
+    "PCP"
+  ],
+  "key": {
+    "G": {
+      "item": "createevenmorerecipes:war_gyro"
+    },
+    "R": {
+      "item": "createevenmorerecipes:war_rotor"
+    },
+    "B": {
+      "item": "createevenmorerecipes:war_barrel"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "C": {
+      "item": "createevenmorerecipes:combustion_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:flak_turret"
+  }
+}

@@ -1,6 +1,6 @@
 {
  "tunnel_sentry": {
-  "hash": "4efcdf5c1d0d",
+  "hash": "9054a370ee55",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/tunnel_sentry.png",
    "src/main/resources/assets/createevenmorerecipes/textures/item/tunnel_sentry.png",
@@ -16,7 +16,7 @@
   ]
  },
  "village_guard": {
-  "hash": "3b53ae58864c",
+  "hash": "50ed4aa90bf6",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/village_guard.png",
    "src/main/resources/assets/createevenmorerecipes/textures/item/village_guard.png",
@@ -32,7 +32,7 @@
   ]
  },
  "watch_ballista": {
-  "hash": "11b969e9ca8f",
+  "hash": "6b6c62773b3a",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/watch_ballista.png",
    "src/main/resources/assets/createevenmorerecipes/textures/item/watch_ballista.png",
@@ -48,7 +48,7 @@
   ]
  },
  "dread_sentry": {
-  "hash": "06337fd4a7f4",
+  "hash": "8cde2dcf688a",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/dread_sentry.png",
    "src/main/resources/assets/createevenmorerecipes/textures/item/dread_sentry.png",
@@ -64,7 +64,7 @@
   ]
  },
  "soul_wisp": {
-  "hash": "bb85092d9b0b",
+  "hash": "36b774d962fc",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/soul_wisp.png",
    "src/main/resources/assets/createevenmorerecipes/textures/item/soul_wisp.png",
@@ -79,8 +79,47 @@
    "entity.createevenmorerecipes.soul_wisp"
   ]
  },
+ "flak_turret": {
+  "hash": "379e329bd304",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/flak_turret.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/flak_turret.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/flak_turret.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/owned/flak_turret.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.flak_turret",
+   "item.createevenmorerecipes.flak_turret.tooltip.summary",
+   "createevenmorerecipes.info.item.flak_turret",
+   "entity.createevenmorerecipes.flak_turret"
+  ]
+ },
+ "flak_cannon": {
+  "hash": "12c2442d9d14",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/flak_cannon_plate.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/flak_cannon_dark.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/flak_cannon.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/flak_cannon.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/flak_cannon.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/flak_cannon.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/owned/flak_cannon.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:flak_cannon"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.flak_cannon",
+   "block.createevenmorerecipes.flak_cannon.tooltip.summary",
+   "createevenmorerecipes.info.item.flak_cannon"
+  ]
+ },
  "militia_pikeman": {
-  "hash": "6c60e1c5228c",
+  "hash": "ebbcef1d56ce",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/militia_pikeman.png",
    "src/main/resources/assets/createevenmorerecipes/textures/item/militia_pikeman.png",
@@ -96,7 +135,7 @@
   ]
  },
  "militia_crossbowman": {
-  "hash": "3e854814061b",
+  "hash": "ff57b0f0139b",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/militia_crossbowman.png",
    "src/main/resources/assets/createevenmorerecipes/textures/item/militia_crossbowman.png",
@@ -112,7 +151,7 @@
   ]
  },
  "swivel_gun": {
-  "hash": "5de109e27ac9",
+  "hash": "e72de1afb956",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/swivel_gun.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/swivel_gun.json",

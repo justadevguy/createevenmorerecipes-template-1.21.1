@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:war_salvage_bench",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:salvaged_wingcloth"
+    },
+    {
+      "item": "createevenmorerecipes:salvaged_wingcloth"
+    },
+    {
+      "item": "minecraft:string"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:war_canvas"
+    }
+  ]
+}

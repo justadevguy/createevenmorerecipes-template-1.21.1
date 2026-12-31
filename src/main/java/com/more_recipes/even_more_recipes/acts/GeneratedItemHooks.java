@@ -14,6 +14,7 @@ final class GeneratedItemHooks {
         map.put("createevenmorerecipes:rift_step_relic|use", List.of(Act.a("blink", 10), Act.a("sound", "minecraft:entity.enderman.teleport", 1.0D, 1.2D)));
         map.put("createevenmorerecipes:dread_blade|use", List.of(Act.a("aim", 20.0D, List.of(Act.a("damage", 10.0D, "owner"), Act.a("effect", "minecraft:wither", 3, 0), Act.a("particles", "minecraft:witch", 24))), Act.a("sound", "minecraft:item.trident.throw", 1.0D, 1.5D)));
         map.put("createevenmorerecipes:liberators_standard|use", List.of(Act.a("allies", "#createevenmorerecipes:town_folk", "minecraft:regeneration", 15, 1, 24), Act.a("self_effect", "minecraft:hero_of_the_village", 60, 0), Act.a("sound", "minecraft:block.bell.resonate", 3.0D, 1.0D)));
+        map.put("createevenmorerecipes:harpoon_winch|use", List.of(Act.a("aim", 40.0D, List.of(Act.a("damage", 4.0D, "owner"), Act.a("ground", 8), Act.a("particles", "minecraft:crit", 12))), Act.a("sound", "minecraft:item.trident.throw", 1.0D, 0.6D)));
         map.put("createevenmorerecipes:signal_brazier|use", List.of(Act.a("guard", "minecraft:iron_golem", 2, 30), Act.a("sound", "minecraft:item.firecharge.use", 1.5D, 0.8D), Act.a("particles", "minecraft:flame", 24)));
         map.put("createevenmorerecipes:pavise_shield|held", List.of(Act.a("self_effect", "minecraft:resistance", 2, 0), Act.a("self_effect", "minecraft:slowness", 2, 0)));
         map.put("createevenmorerecipes:anchor_flail|hit", List.of(Act.a("knock", "toward", 1.0D), Act.a("sound", "minecraft:block.chain.hit", 1.0D, 0.7D)));

@@ -4082,6 +4082,70 @@
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/furnace_lamp.json"
     ]
   },
+  "camouflage_netting": {
+    "shape": "boxes",
+    "tool": "hoe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/camouflage_netting.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/camouflage_netting.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/camouflage_netting.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/camouflage_netting.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/camouflage_netting.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/decor/camouflage_netting.json"
+    ]
+  },
+  "gun_pit_boards": {
+    "shape": "cube",
+    "tool": "axe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/gun_pit_boards.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/gun_pit_boards.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/gun_pit_boards.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/gun_pit_boards.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/gun_pit_boards.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/gun_pit_boards.json"
+    ]
+  },
+  "gun_pit_boards_slab": {
+    "shape": "slab",
+    "tool": "axe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/gun_pit_boards_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/gun_pit_boards_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/gun_pit_boards_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/gun_pit_boards_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/gun_pit_boards_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/gun_pit_boards_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/gun_pit_boards_slab.json"
+    ]
+  },
+  "gun_pit_boards_stairs": {
+    "shape": "stairs",
+    "tool": "axe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/gun_pit_boards_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/gun_pit_boards_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/gun_pit_boards_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/gun_pit_boards_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/gun_pit_boards_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/gun_pit_boards_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/gun_pit_boards_stairs.json"
+    ]
+  },
+  "gun_pit_boards_wall": {
+    "shape": "wall",
+    "tool": "axe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/gun_pit_boards_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/gun_pit_boards_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/gun_pit_boards_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/gun_pit_boards_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/gun_pit_boards_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/gun_pit_boards_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/gun_pit_boards_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/gun_pit_boards_wall.json"
+    ]
+  },
   "hamlet_bunting": {
     "shape": "boxes",
     "tool": "pickaxe",

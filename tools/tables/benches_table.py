@@ -35,5 +35,8 @@ BENCHES = [
                  ("arc_coil", ["war_drive", "war_sight", "#c:plates/copper", "combustion_mechanism"], ["arc_coil"]),
                  ("war_drill", ["salvaged_drill_bit", "#createevenmorerecipes:gated/plates/steel", "#createevenmorerecipes:gated/plates/steel"], ["war_drill"]),
                  ("war_lens", ["salvaged_lamp", "minecraft:redstone", "minecraft:glass_pane"], ["war_lens"]),
-                 ("war_filter", ["salvaged_canister", "minecraft:charcoal", "minecraft:paper"], ["war_filter"])]},
+                 ("war_filter", ["salvaged_canister", "minecraft:charcoal", "minecraft:paper"], ["war_filter"]),
+                 ("war_rotor", ["salvaged_rotor", "salvaged_rotor", "#c:ingots/iron"], ["war_rotor"]),
+                 ("war_canvas", ["salvaged_wingcloth", "salvaged_wingcloth", "minecraft:string"], ["war_canvas"]),
+                 ("war_gyro", ["salvaged_altimeter", "minecraft:redstone", "#c:plates/copper"], ["war_gyro"])]},
 ]

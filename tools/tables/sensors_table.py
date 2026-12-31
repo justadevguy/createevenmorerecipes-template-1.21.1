@@ -58,4 +58,9 @@ SENSORS = [
      "sound": "minecraft:event.raid.horn",
      "craft": (["PBP", "PMP"], {"P": "#c:plates/brass", "B": "minecraft:bell", "M": "create:precision_mechanism"}),
      "info": "Sounds the raid horn and signals while a raid runs here."},
+    # War Ruins V chat 1
+    {"id": "air_raid_siren", "reads": "flyers", "gives": ("switch", 1), "range": 48, "look": ("steel", (200, 70, 50)),
+     "sound": "minecraft:event.raid.horn",
+     "craft": (["PBP", "PCP"], {"P": "#gated/plates/steel", "B": "minecraft:bell", "C": "combustion_mechanism"}),
+     "info": "Wails when flyers come and tells players near which side they are on."},
 ]

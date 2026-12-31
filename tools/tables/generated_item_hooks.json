@@ -1,156 +1,162 @@
 {
  "rally_horn": {
-  "hash": "99c117d225f1",
+  "hash": "0dc7ebd32f76",
   "files": [],
   "tags": [],
   "lang": []
  },
  "rift_step_relic": {
-  "hash": "b6e3d92e3f93",
+  "hash": "1f6f3b369333",
   "files": [],
   "tags": [],
   "lang": []
  },
  "dread_blade": {
-  "hash": "c7f86ea3db12",
+  "hash": "753e772c7302",
   "files": [],
   "tags": [],
   "lang": []
  },
  "liberators_standard": {
-  "hash": "1619bc41d8c9",
+  "hash": "7b0fce3a2b33",
+  "files": [],
+  "tags": [],
+  "lang": []
+ },
+ "harpoon_winch": {
+  "hash": "f4e5271bd120",
   "files": [],
   "tags": [],
   "lang": []
  },
  "signal_brazier": {
-  "hash": "aebb38fef104",
+  "hash": "b3ebf8750a69",
   "files": [],
   "tags": [],
   "lang": []
  },
  "pavise": {
-  "hash": "fc81151e023b",
+  "hash": "d5ed364c679d",
   "files": [],
   "tags": [],
   "lang": []
  },
  "anchor": {
-  "hash": "61bd6bed4601",
+  "hash": "1819c2c0ae24",
   "files": [],
   "tags": [],
   "lang": []
  },
  "arc": {
-  "hash": "b5d6489fcc01",
+  "hash": "b2b694c65dc2",
   "files": [],
   "tags": [],
   "lang": []
  },
  "pneumatic": {
-  "hash": "f8176490a257",
+  "hash": "05ae9d88fde2",
   "files": [],
   "tags": [],
   "lang": []
  },
  "borer": {
-  "hash": "a0f5529e92b1",
+  "hash": "f81919f19af8",
   "files": [],
   "tags": [],
   "lang": []
  },
  "warchief": {
-  "hash": "b2d483745a84",
+  "hash": "df2b21f73ea2",
   "files": [],
   "tags": [],
   "lang": []
  },
  "slag": {
-  "hash": "d6da5d0577ec",
+  "hash": "9a7633ed79a5",
   "files": [],
   "tags": [],
   "lang": []
  },
  "sigil_embers": {
-  "hash": "6e21c1071914",
+  "hash": "7c983a4e8433",
   "files": [],
   "tags": [],
   "lang": []
  },
  "sigil_frost": {
-  "hash": "5c205438bf60",
+  "hash": "0b572ddebb71",
   "files": [],
   "tags": [],
   "lang": []
  },
  "sigil_leech": {
-  "hash": "eb9c50c48beb",
+  "hash": "68ece7740214",
   "files": [],
   "tags": [],
   "lang": []
  },
  "sigil_storm": {
-  "hash": "b2310792f5ca",
+  "hash": "6b70de15d50b",
   "files": [],
   "tags": [],
   "lang": []
  },
  "sigil_bulwark": {
-  "hash": "7f5801970d3a",
+  "hash": "6d591213836e",
   "files": [],
   "tags": [],
   "lang": []
  },
  "sigil_vigor": {
-  "hash": "747f7223f29d",
+  "hash": "65e3bea46a4b",
   "files": [],
   "tags": [],
   "lang": []
  },
  "sigil_swiftness": {
-  "hash": "cbe3ce9b90e5",
+  "hash": "8be9b415ec85",
   "files": [],
   "tags": [],
   "lang": []
  },
  "sigil_delving": {
-  "hash": "31ae64c6c896",
+  "hash": "e2ffbfe895b2",
   "files": [],
   "tags": [],
   "lang": []
  },
  "kelp_wrap": {
-  "hash": "323447c71944",
+  "hash": "b7a4848c6e85",
   "files": [],
   "tags": [],
   "lang": []
  },
  "diver_pasty": {
-  "hash": "22f9de559163",
+  "hash": "726b39709134",
   "files": [],
   "tags": [],
   "lang": []
  },
  "sea_salt_taffy": {
-  "hash": "196fc0cd312c",
+  "hash": "4d6e1b7779b1",
   "files": [],
   "tags": [],
   "lang": []
  },
  "forge_flatbread": {
-  "hash": "6405447696f1",
+  "hash": "591c08017f3e",
   "files": [],
   "tags": [],
   "lang": []
  },
  "cinder_skewer": {
-  "hash": "7c79f73609af",
+  "hash": "6f73e5ad6a8c",
   "files": [],
   "tags": [],
   "lang": []
  },
  "furnace_toffee": {
-  "hash": "a76709eb4a10",
+  "hash": "e88f20ed28d4",
   "files": [],
   "tags": [],
   "lang": []

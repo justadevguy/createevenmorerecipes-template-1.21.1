@@ -16,7 +16,7 @@ from tables_common import Owned
 M = g.MOD
 JAVA = g.JAVA / "ownedkit/GeneratedOwned.java"
 KEYS = {"id", "name", "about", "kind", "craft"}
-MOBILE = {"cubes", "colors", "size", "health", "armor", "damage", "speed", "repair", "every", "does", "range", "all", "beam", "fly"}
+MOBILE = {"cubes", "colors", "size", "health", "armor", "damage", "speed", "repair", "every", "does", "range", "all", "beam", "fly", "only"}
 GUN = {"boxes", "art", "lobbed", "reload", "ammo"}
 AMMO = {"does", "radius", "particle"}
 
@@ -81,12 +81,12 @@ def write(owned, e):
     size = e.get("size", (1, 1))
     ticks = lambda seconds: int(round(seconds * 20))
     return ('        new OwnedSpec("%s", "%s", %sF, %sF, %sD, %sD, %sD, %sD, %sD, %d, %s, "%s", "%s", %sD,\n            %s,\n'
-            '            %s,\n            %s, %d, Map.ofEntries(%s), new double[][] {%s})' % (
+            '            %s,\n            %s, %d, Map.ofEntries(%s), new double[][] {%s}, "%s")' % (
                 uid, e["kind"], float(size[0]), float(size[1]), float(e.get("health", 1)), float(e.get("armor", 0)),
                 float(e.get("damage", 0)), float(e.get("speed", 0.3 if e["kind"] in ("walker", "guard") else 0)), float(e.get("range", 16)),
                 ticks(e.get("every", 0)), str(bool(e.get("all"))).lower(), e.get("beam", ""),
                 g.ref(e.get("repair", "minecraft:iron_ingot")), float(e.get("fly", 2.6)), does, model_java,
-                str(bool(e.get("lobbed"))).lower(), ticks(e.get("reload", 2)), ", ".join(ammo), boxes))
+                str(bool(e.get("lobbed"))).lower(), ticks(e.get("reload", 2)), ", ".join(ammo), boxes, e.get("only", "").lstrip("#")))
 
 
 def main():

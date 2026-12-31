@@ -87,7 +87,7 @@ def at(x, y, z):
     return "util.select().position(%d, %d, %d)" % (x, y, z)
 
 
-WATCH = {
+WATCH = {"flyers": "flyers within %d blocks", 
     "signal": "It reads the redstone coming out of the block.",
     "fluid": "It reads how full the block's tanks are.",
     "items": "It reads how full the block's inventory is.",

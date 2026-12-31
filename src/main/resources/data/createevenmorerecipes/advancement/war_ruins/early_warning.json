@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:air_raid_siren"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.early_warning.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.early_warning.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:war_ruins/air_salvage",
+  "criteria": {
+    "air_raid_siren": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:air_raid_siren"
+            ]
+          }
+        ]
+      }
+    },
+    "barrage_balloon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:barrage_balloon"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "air_raid_siren"
+    ],
+    [
+      "barrage_balloon"
+    ]
+  ]
+}

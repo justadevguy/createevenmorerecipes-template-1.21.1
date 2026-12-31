@@ -67,6 +67,13 @@
     "createevenmorerecipes:find/toll_coin_1",
     "createevenmorerecipes:find/smugglers_ledger_0",
     "createevenmorerecipes:find/smugglers_ledger_1",
-    "createevenmorerecipes:find/pit_token_0"
+    "createevenmorerecipes:find/pit_token_0",
+    "createevenmorerecipes:find/salvaged_rotor_0",
+    "createevenmorerecipes:find/salvaged_rotor_1",
+    "createevenmorerecipes:find/salvaged_wingcloth_0",
+    "createevenmorerecipes:find/salvaged_wingcloth_1",
+    "createevenmorerecipes:find/salvaged_altimeter_0",
+    "createevenmorerecipes:find/salvaged_altimeter_1",
+    "createevenmorerecipes:find/salvaged_altimeter_2"
   ]
 }

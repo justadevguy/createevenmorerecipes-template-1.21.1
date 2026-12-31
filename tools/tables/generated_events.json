@@ -1,6 +1,6 @@
 {
  "rift_tear": {
-  "hash": "abc25f08af68",
+  "hash": "762628e5767d",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/rift_tear.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/rift_tear.json",
@@ -23,7 +23,7 @@
   ]
  },
  "dread_beacon": {
-  "hash": "ef6e3170d4f1",
+  "hash": "19d47091e08d",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/dread_beacon.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/dread_beacon.json",
@@ -48,7 +48,7 @@
   ]
  },
  "hamlet_banner": {
-  "hash": "e9c02ead0192",
+  "hash": "4313d367d39c",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/hamlet_banner.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/hamlet_banner.json",
@@ -69,7 +69,7 @@
   ]
  },
  "supply_caravan": {
-  "hash": "acd383ee9b3e",
+  "hash": "3263e665d6c1",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/supply_caravan.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/supply_caravan.json",
@@ -91,7 +91,7 @@
   ]
  },
  "baggage_train": {
-  "hash": "13eab5aab0ff",
+  "hash": "09ba8b1592f2",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/baggage_train.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/baggage_train.json",
@@ -113,7 +113,7 @@
   ]
  },
  "overheat_boiler": {
-  "hash": "4a5f316b1cc1",
+  "hash": "16fd87db88ba",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/overheat_boiler.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/overheat_boiler.json",
@@ -137,7 +137,7 @@
   ]
  },
  "pit_gate": {
-  "hash": "e4319fbd81fa",
+  "hash": "ba781357975b",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/pit_gate.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/pit_gate.json",
@@ -158,7 +158,7 @@
   ]
  },
  "counter_siege_post": {
-  "hash": "371fea3ba9c8",
+  "hash": "8c23e0088306",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/counter_siege_post.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/counter_siege_post.json",
