@@ -3669,6 +3669,7 @@ def dread_breach(b):
     b.entrance(r)
     b.way_on(r)
     y = r.feet
+    b.fill((1, r.y + 1, 1), (9, r.y + 1, 15), "polished_blackstone_bricks|cracked_polished_blackstone_bricks")  # no gravel: it would fall
     for x, z in ((2, 4), (3, 5), (7, 10), (8, 11), (5, 8), (4, 12), (6, 4)):
         b.put(x, r.y + 1, z, "crying_obsidian")
     for x, z, top in ((2, 8, 3), (8, 6, 2), (8, 13, 4)):
@@ -3687,6 +3688,7 @@ def dread_reliquary(b):
     b.entrance(r)
     b.way_on(r)
     y = r.feet
+    b.fill((1, r.y + 1, 1), (15, r.y + 1, 15), "polished_blackstone_bricks|cracked_polished_blackstone_bricks")  # no gravel: it would fall
     b.fill((5, r.y + 1, 5), (11, r.y + 1, 11), "polished_blackstone")
     b.put(8, r.y + 1, 8, "crying_obsidian")
     for x, z in ((4, 4), (12, 4), (4, 12), (12, 12)):
