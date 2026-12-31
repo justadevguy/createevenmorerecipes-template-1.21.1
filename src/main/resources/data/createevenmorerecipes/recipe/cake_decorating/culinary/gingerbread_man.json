@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:cake_decorating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:gingerbread_cookie"
+    },
+    {
+      "item": "createevenmorerecipes:gingerbread_cookie"
+    },
+    {
+      "item": "createevenmorerecipes:candied_berry"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sugar_glaze",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:gingerbread_man",
+      "count": 2
+    }
+  ]
+}

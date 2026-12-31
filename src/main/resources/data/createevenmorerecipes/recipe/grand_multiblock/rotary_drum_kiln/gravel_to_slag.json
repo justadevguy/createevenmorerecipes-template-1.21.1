@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "rotary_drum_kiln",
+  "ingredients": [
+    {
+      "item": "minecraft:gravel"
+    },
+    {
+      "item": "minecraft:gravel"
+    },
+    {
+      "item": "minecraft:gravel"
+    },
+    {
+      "item": "minecraft:gravel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:slag",
+      "count": 4
+    },
+    {
+      "id": "createevenmorerecipes:carbon_dioxide",
+      "amount": 200
+    }
+  ],
+  "processing_time": 160,
+  "heat_requirement": "heated"
+}

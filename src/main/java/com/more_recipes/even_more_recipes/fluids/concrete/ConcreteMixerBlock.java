@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.fluids.concrete;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlock;
 
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -11,6 +12,11 @@ public class ConcreteMixerBlock extends WorkshopMachineBlock<ConcreteMixerBlockE
         super(properties, false);
     }
 
+    /** The Supercompressed Mixer: a Compressed-flagged block (registered with {@code WorkshopMachines.registerSuper}). */
+    public ConcreteMixerBlock(Properties properties, boolean compressed) {
+        super(properties, compressed);
+    }
+
     @Override
     public Class<ConcreteMixerBlockEntity> getBlockEntityClass() {
         return ConcreteMixerBlockEntity.class;
@@ -18,6 +24,6 @@ public class ConcreteMixerBlock extends WorkshopMachineBlock<ConcreteMixerBlockE
 
     @Override
     public BlockEntityType<? extends ConcreteMixerBlockEntity> getBlockEntityType() {
-        return ConcreteWorks.MIXER.type().get();
+        return WorkshopMachines.typeOf(this, ConcreteWorks.MIXER.type().get());
     }
 }

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "P P",
+    "PPP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/ingots/dreadite"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:dreadite_chestplate"
+  }
+}

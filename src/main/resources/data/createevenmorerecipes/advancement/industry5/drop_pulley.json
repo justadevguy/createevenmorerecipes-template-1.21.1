@@ -1,0 +1,50 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:drop_pulley"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry5.drop_pulley.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry5.drop_pulley.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fluid_industry/root",
+  "criteria": {
+    "drop_pulley": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:drop_pulley"
+            ]
+          }
+        ]
+      }
+    },
+    "line_shaft": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:line_shaft"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "drop_pulley",
+      "line_shaft"
+    ]
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PWP",
+    "SMS",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "W": {
+      "item": "minecraft:iron_bars"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:shale_shaker"
+  }
+}

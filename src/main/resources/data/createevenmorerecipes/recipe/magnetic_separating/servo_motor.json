@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:magnetic_separating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:servo_motor"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:inductor_coil"
+    },
+    {
+      "id": "createevenmorerecipes:ferrite_magnet"
+    },
+    {
+      "id": "createevenmorerecipes:planetary_gear_set",
+      "chance": 0.5
+    }
+  ]
+}

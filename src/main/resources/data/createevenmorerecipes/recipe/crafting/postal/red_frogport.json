@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    [
+      {
+        "item": "create:package_frogport"
+      },
+      {
+        "tag": "createevenmorerecipes:painted_frogports"
+      }
+    ],
+    {
+      "tag": "c:dyes/red"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:red_frogport"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FWF",
+    "WWW",
+    "FWF"
+  ],
+  "key": {
+    "F": {
+      "tag": "createevenmorerecipes:gated/rods/cryosteel"
+    },
+    "W": {
+      "tag": "createevenmorerecipes:gated/wires/cryosteel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:cryosteel_mesh"
+  }
+}

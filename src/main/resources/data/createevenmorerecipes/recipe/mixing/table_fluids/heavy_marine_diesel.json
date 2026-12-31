@@ -1,0 +1,22 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:bunker_fuel",
+      "amount": 750
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:diesel",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:heavy_marine_diesel",
+      "amount": 1000
+    }
+  ]
+}

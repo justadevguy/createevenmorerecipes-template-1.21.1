@@ -1,0 +1,31 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "hot_isostatic_press",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:drop_forged_steel_blank"
+    },
+    {
+      "item": "createevenmorerecipes:drop_forged_steel_blank"
+    },
+    {
+      "item": "createevenmorerecipes:drop_forged_steel_blank"
+    },
+    {
+      "item": "createevenmorerecipes:drop_forged_steel_blank"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:ammonia",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:nitrided_steel_blank",
+      "count": 4
+    }
+  ],
+  "processing_time": 180,
+  "heat_requirement": "superheated"
+}

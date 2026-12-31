@@ -1,0 +1,32 @@
+{
+  "type": "createevenmorerecipes:luthery",
+  "ingredients": [
+    {
+      "tag": "minecraft:planks"
+    },
+    {
+      "tag": "minecraft:planks"
+    },
+    {
+      "tag": "minecraft:planks"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "create:brass_nugget"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:lute"
+    }
+  ],
+  "processing_time": 120
+}

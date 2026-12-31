@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "KFK",
+    "MNM",
+    " C "
+  ],
+  "key": {
+    "K": {
+      "item": "createevenmorerecipes:fastener_pack"
+    },
+    "F": {
+      "item": "createevenmorerecipes:reinforced_frame"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "N": {
+      "item": "createevenmorerecipes:nail_gun"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:fastener_deployer",
+    "count": 1
+  }
+}

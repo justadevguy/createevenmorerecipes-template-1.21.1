@@ -1,0 +1,11 @@
+{
+  "level": 3,
+  "vouchers": 20,
+  "reputation": 36,
+  "fluids": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 64000
+    }
+  ]
+}

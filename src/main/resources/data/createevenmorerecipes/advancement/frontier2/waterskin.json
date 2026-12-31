@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:waterskin"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.waterskin.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.waterskin.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "waterskin": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:waterskin"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "waterskin"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/leather_goods"
+}

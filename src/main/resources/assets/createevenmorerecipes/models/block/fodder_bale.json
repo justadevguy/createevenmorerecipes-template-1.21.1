@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "createevenmorerecipes:block/trades/fodder_bale_top",
+    "side": "createevenmorerecipes:block/trades/fodder_bale"
+  }
+}

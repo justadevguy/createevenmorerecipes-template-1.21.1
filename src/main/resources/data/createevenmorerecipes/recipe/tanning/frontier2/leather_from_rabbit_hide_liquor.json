@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:tanning",
+  "ingredients": [
+    {
+      "item": "minecraft:rabbit_hide"
+    },
+    {
+      "item": "minecraft:rabbit_hide"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:tannin_liquor",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:leather"
+    }
+  ],
+  "processing_time": 60
+}

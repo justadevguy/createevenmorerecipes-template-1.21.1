@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:cryosteel_plating"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:cryosteel_plating_stairs"
+  }
+}

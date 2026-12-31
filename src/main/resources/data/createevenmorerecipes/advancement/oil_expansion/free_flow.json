@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:production_choke"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.oil_expansion.free_flow.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.oil_expansion.free_flow.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:oil_expansion/punching_through",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:production_choke"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

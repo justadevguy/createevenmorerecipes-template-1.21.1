@@ -11,6 +11,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ClickType;
+import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -130,7 +131,10 @@ public class DispatchCoreMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return stillValid(ContainerLevelAccess.create(player.level(), pos), player, Dispatch.CORE.get());
+        // Any Dispatch Core block (the Production Planner is one too), as vanilla's stillValid does for a single block.
+        return ContainerLevelAccess.create(player.level(), pos).evaluate((level, at) ->
+            level.getBlockState(at).getBlock() instanceof DispatchCoreBlock
+                && SableCompat.distanceSqr(level, player.position(), net.minecraft.world.phys.Vec3.atCenterOf(at)) <= 64.0, true);
     }
 
     private static class GhostSlot extends Slot {

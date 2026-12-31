@@ -1,0 +1,46 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "dairy_cannery_plant",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rice"
+    },
+    {
+      "item": "createevenmorerecipes:rice"
+    },
+    {
+      "item": "createevenmorerecipes:rice"
+    },
+    {
+      "item": "createevenmorerecipes:rice"
+    },
+    {
+      "item": "createevenmorerecipes:rice"
+    },
+    {
+      "item": "createevenmorerecipes:rice"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 750
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rice_vinegar",
+      "count": 6
+    }
+  ],
+  "processing_time": 300,
+  "heat_requirement": "none"
+}

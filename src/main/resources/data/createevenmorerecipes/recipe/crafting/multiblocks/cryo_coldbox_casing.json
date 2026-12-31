@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TG",
+    "GT"
+  ],
+  "key": {
+    "T": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    "G": {
+      "item": "minecraft:packed_ice"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:cryo_coldbox_casing",
+    "count": 4
+  }
+}

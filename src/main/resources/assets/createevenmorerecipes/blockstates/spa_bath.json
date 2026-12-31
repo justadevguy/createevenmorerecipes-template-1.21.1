@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "fill=0": {
+      "model": "createevenmorerecipes:block/fluids3/spa_bath_empty"
+    },
+    "fill=1": {
+      "model": "createevenmorerecipes:block/fluids3/spa_bath_water"
+    },
+    "fill=2": {
+      "model": "createevenmorerecipes:block/fluids3/spa_bath_mud"
+    }
+  }
+}

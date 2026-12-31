@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/fortified_steel"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:fortified_steel_nugget",
+    "count": 9
+  }
+}

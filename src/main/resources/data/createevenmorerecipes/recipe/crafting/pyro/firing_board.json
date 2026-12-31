@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "RMR",
+    "WWW"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:clock"
+    },
+    "R": {
+      "item": "minecraft:repeater"
+    },
+    "M": {
+      "item": "createevenmorerecipes:fire_mechanism"
+    },
+    "W": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:firing_board"
+  }
+}

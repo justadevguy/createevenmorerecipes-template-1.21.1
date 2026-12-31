@@ -1,0 +1,96 @@
+{
+  "variants": {
+    "facing=north,linked=false,powered=false": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_packager"
+    },
+    "facing=north,linked=true,powered=false": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_packager"
+    },
+    "facing=north,linked=false,powered=true": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_packager"
+    },
+    "facing=north,linked=true,powered=true": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_packager"
+    },
+    "facing=east,linked=false,powered=false": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_packager",
+      "y": 90
+    },
+    "facing=east,linked=true,powered=false": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_packager",
+      "y": 90
+    },
+    "facing=east,linked=false,powered=true": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_packager",
+      "y": 90
+    },
+    "facing=east,linked=true,powered=true": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_packager",
+      "y": 90
+    },
+    "facing=south,linked=false,powered=false": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_packager",
+      "y": 180
+    },
+    "facing=south,linked=true,powered=false": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_packager",
+      "y": 180
+    },
+    "facing=south,linked=false,powered=true": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_packager",
+      "y": 180
+    },
+    "facing=south,linked=true,powered=true": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_packager",
+      "y": 180
+    },
+    "facing=west,linked=false,powered=false": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_packager",
+      "y": 270
+    },
+    "facing=west,linked=true,powered=false": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_packager",
+      "y": 270
+    },
+    "facing=west,linked=false,powered=true": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_packager",
+      "y": 270
+    },
+    "facing=west,linked=true,powered=true": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_packager",
+      "y": 270
+    },
+    "facing=up,linked=false,powered=false": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_packager",
+      "x": -90
+    },
+    "facing=up,linked=true,powered=false": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_packager",
+      "x": -90
+    },
+    "facing=up,linked=false,powered=true": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_packager",
+      "x": -90
+    },
+    "facing=up,linked=true,powered=true": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_packager",
+      "x": -90
+    },
+    "facing=down,linked=false,powered=false": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_packager",
+      "x": 90
+    },
+    "facing=down,linked=true,powered=false": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_packager",
+      "x": 90
+    },
+    "facing=down,linked=false,powered=true": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_packager",
+      "x": 90
+    },
+    "facing=down,linked=true,powered=true": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_packager",
+      "x": 90
+    }
+  }
+}

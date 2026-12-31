@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,unload=false": {
+      "model": "createevenmorerecipes:block/minecart_station_load"
+    },
+    "facing=north,unload=true": {
+      "model": "createevenmorerecipes:block/minecart_station_unload"
+    },
+    "facing=east,unload=false": {
+      "model": "createevenmorerecipes:block/minecart_station_load",
+      "y": 90
+    },
+    "facing=east,unload=true": {
+      "model": "createevenmorerecipes:block/minecart_station_unload",
+      "y": 90
+    },
+    "facing=south,unload=false": {
+      "model": "createevenmorerecipes:block/minecart_station_load",
+      "y": 180
+    },
+    "facing=south,unload=true": {
+      "model": "createevenmorerecipes:block/minecart_station_unload",
+      "y": 180
+    },
+    "facing=west,unload=false": {
+      "model": "createevenmorerecipes:block/minecart_station_load",
+      "y": 270
+    },
+    "facing=west,unload=true": {
+      "model": "createevenmorerecipes:block/minecart_station_unload",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "createevenmorerecipes:block/kinetic_sifter/sieve",
+  "textures": {
+    "frame": "createevenmorerecipes:block/supercompressed/titanium/compressed_kinetic_sifter_frame",
+    "casing": "createevenmorerecipes:block/supercompressed/titanium/compressed_kinetic_sifter_casing",
+    "particle": "createevenmorerecipes:block/supercompressed/titanium/compressed_kinetic_sifter_casing"
+  }
+}

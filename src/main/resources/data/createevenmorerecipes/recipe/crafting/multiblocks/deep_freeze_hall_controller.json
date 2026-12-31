@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WSW",
+    "SMS",
+    "WSW"
+  ],
+  "key": {
+    "W": {
+      "item": "createevenmorerecipes:deep_freeze_casing"
+    },
+    "S": {
+      "item": "createevenmorerecipes:titanium_sheet_block"
+    },
+    "M": {
+      "item": "createevenmorerecipes:ice_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:deep_freeze_hall_controller",
+    "count": 1
+  }
+}

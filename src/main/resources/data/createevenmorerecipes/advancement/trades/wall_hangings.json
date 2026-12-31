@@ -1,0 +1,74 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:tartan_rug"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.wall_hangings.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.wall_hangings.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tartan_rug": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:tartan_rug"
+          }
+        ]
+      }
+    },
+    "damask_rug": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:damask_rug"
+          }
+        ]
+      }
+    },
+    "brocade_rug": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:brocade_rug"
+          }
+        ]
+      }
+    },
+    "hanging_scroll": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hanging_scroll"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tartan_rug"
+    ],
+    [
+      "damask_rug"
+    ],
+    [
+      "brocade_rug"
+    ],
+    [
+      "hanging_scroll"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/patterned_cloth"
+}

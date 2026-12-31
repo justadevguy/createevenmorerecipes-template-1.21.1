@@ -31,6 +31,7 @@ public class ChurningCategory extends CreateRecipeCategory<ChurningRecipe> {
             .addTypedRecipes(HomesteadDairy.CHURNING)
             .catalyst(HomesteadDairy.DAIRY_CHURN.block()::get)
             .catalyst(HomesteadDairy.COMPRESSED_DAIRY_CHURN.block()::get)
+            .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines.DAIRY_CHURN.block()::get)
             .itemIcon(HomesteadDairy.DAIRY_CHURN.block().get())
             .emptyBackground(178, 72)
             .build(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "churning"), ChurningCategory::new);

@@ -127,7 +127,8 @@ public class CentralLubricatorBlockEntity extends KineticBlockEntity {
     /** The Lubricator's job, on Gear Oil and Synthetic Lubricant. */
     private void networkJob(long now) {
         Lubricant lubricant = lubricant();
-        boolean stressOil = lubricant == Lubricant.GEAR_OIL || lubricant == Lubricant.SYNTHETIC_LUBRICANT;
+        boolean stressOil = lubricant == Lubricant.GEAR_OIL || lubricant == Lubricant.SYNTHETIC_LUBRICANT
+            || lubricant == Lubricant.PERFLUORO_OIL;
         boolean turning = hasNetwork() && getTheoreticalSpeed() != 0;
         if (stressOil && turning && lubricantTank.getFluidAmount() >= OIL_PER_USE) {
             lubricantTank.drain(OIL_PER_USE, IFluidHandler.FluidAction.EXECUTE);

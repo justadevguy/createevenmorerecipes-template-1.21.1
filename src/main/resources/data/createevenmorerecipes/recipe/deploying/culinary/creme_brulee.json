@@ -1,0 +1,17 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:untorched_creme_brulee"
+    },
+    {
+      "item": "createevenmorerecipes:kitchen_torch"
+    }
+  ],
+  "keep_held_item": true,
+  "results": [
+    {
+      "id": "createevenmorerecipes:creme_brulee"
+    }
+  ]
+}

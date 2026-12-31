@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:ion_exchange",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:spent_resin"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ion_exchange_resin"
+    },
+    {
+      "id": "createevenmorerecipes:brine",
+      "amount": 250
+    }
+  ]
+}

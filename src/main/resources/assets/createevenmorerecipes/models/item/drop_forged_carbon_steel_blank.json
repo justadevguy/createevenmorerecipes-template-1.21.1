@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "createevenmorerecipes:item/drop_forged_carbon_steel_blank"
+  }
+}

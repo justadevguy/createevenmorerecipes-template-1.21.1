@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BPB",
+    "RTR",
+    " G "
+  ],
+  "key": {
+    "B": {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "R": {
+      "item": "createevenmorerecipes:bronze_rivets"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "G": {
+      "item": "minecraft:iron_bars"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:safety_shower"
+  }
+}

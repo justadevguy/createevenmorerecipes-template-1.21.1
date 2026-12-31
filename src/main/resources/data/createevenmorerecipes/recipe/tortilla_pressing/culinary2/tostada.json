@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:tortilla_pressing",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:corn_tortilla"
+    },
+    {
+      "item": "createevenmorerecipes:corn_tortilla"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:tostada",
+      "count": 2
+    }
+  ]
+}

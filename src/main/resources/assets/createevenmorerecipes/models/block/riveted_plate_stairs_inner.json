@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/trades/riveted_plate",
+    "top": "createevenmorerecipes:block/trades/riveted_plate",
+    "side": "createevenmorerecipes:block/trades/riveted_plate"
+  }
+}

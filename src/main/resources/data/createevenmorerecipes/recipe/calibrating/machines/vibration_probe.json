@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:calibrating",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "create:electron_tube"
+    },
+    {
+      "item": "createevenmorerecipes:ground_steel_plate"
+    },
+    {
+      "item": "createevenmorerecipes:gauge_block"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:vibration_probe"
+    },
+    {
+      "id": "createevenmorerecipes:gauge_block",
+      "chance": 0.95
+    }
+  ]
+}

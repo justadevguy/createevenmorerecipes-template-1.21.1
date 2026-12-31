@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:water_cooler"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluid5.water_cooler.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluid5.water_cooler.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fluid5/drinking_fountain",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:water_cooler"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

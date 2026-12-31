@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SPS",
+    "PXP",
+    "SCS"
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "P": {
+      "item": "minecraft:packed_ice"
+    },
+    "X": {
+      "item": "minecraft:chest"
+    },
+    "C": {
+      "item": "createevenmorerecipes:chilled_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:ice_chest"
+  }
+}

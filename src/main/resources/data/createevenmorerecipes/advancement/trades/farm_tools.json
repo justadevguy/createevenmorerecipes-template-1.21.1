@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:scythe"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.farm_tools.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.farm_tools.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "scythe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:scythe"
+          }
+        ]
+      }
+    },
+    "billhook": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:billhook"
+          }
+        ]
+      }
+    },
+    "pitchfork": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pitchfork"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "scythe",
+      "billhook",
+      "pitchfork"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/toolwrights_bench"
+}

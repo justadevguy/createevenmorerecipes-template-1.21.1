@@ -1,0 +1,48 @@
+{
+  "type": "createevenmorerecipes:kitting",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "tag": "c:washers/iron"
+    },
+    {
+      "tag": "c:washers/iron"
+    },
+    {
+      "tag": "c:washers/iron"
+    },
+    {
+      "tag": "c:washers/iron"
+    },
+    {
+      "tag": "c:screws/iron"
+    },
+    {
+      "tag": "c:screws/iron"
+    },
+    {
+      "tag": "c:screws/iron"
+    },
+    {
+      "tag": "c:screws/iron"
+    },
+    {
+      "tag": "c:hex_nuts/iron"
+    },
+    {
+      "tag": "c:hex_nuts/iron"
+    },
+    {
+      "tag": "c:hex_nuts/iron"
+    },
+    {
+      "tag": "c:hex_nuts/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fastener_pack",
+      "count": 1
+    }
+  ]
+}

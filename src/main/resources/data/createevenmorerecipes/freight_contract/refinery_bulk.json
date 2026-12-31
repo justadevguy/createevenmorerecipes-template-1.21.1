@@ -1,0 +1,11 @@
+{
+  "level": 5,
+  "vouchers": 50,
+  "reputation": 100,
+  "fluids": [
+    {
+      "fluid": "createevenmorerecipes:synthetic_lubricant",
+      "amount": 24000
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "createevenmorerecipes:block/storage/parts_bin_side",
+    "side": "createevenmorerecipes:block/storage/parts_bin_side",
+    "front": "createevenmorerecipes:block/storage/parts_bin_front"
+  }
+}

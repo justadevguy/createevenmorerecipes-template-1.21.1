@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PTP",
+    " X "
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "X": {
+      "item": "createevenmorerecipes:steel_long_tongue_frogport"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:titanium_long_tongue_frogport"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:riveting_press"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry5.riveting_press.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry5.riveting_press.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fluid_industry/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:riveting_press"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

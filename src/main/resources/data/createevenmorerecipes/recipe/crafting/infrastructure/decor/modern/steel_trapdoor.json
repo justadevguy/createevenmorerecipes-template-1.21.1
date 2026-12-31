@@ -2,12 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "pattern": [
-    "##",
+    "Z#",
     "##"
   ],
   "key": {
     "#": {
       "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "Z": {
+      "item": "minecraft:iron_bars"
     }
   },
   "result": {

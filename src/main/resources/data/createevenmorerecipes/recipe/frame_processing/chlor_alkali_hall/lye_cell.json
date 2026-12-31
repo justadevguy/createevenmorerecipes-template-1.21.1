@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "chlor_alkali_hall",
+  "processing_time": 400,
+  "heat_requirement": "heated",
+  "min_weight": 2,
+  "special": 1,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:purified_brine",
+      "amount": 4000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:lye",
+      "amount": 1000
+    },
+    {
+      "id": "createevenmorerecipes:chlorine",
+      "amount": 800
+    }
+  ]
+}

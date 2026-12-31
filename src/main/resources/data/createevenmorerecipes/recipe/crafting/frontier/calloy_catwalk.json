@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["M M", "MBM"],
+  "key": {"M": {"tag": "createevenmorerecipes:gated/plates/calloy"}, "B": {"item": "createevenmorerecipes:calloy_bars"}},
+  "result": {"count": 4, "id": "createevenmorerecipes:calloy_catwalk"}
+}

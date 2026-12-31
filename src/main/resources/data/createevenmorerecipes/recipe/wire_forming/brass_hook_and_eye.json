@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:wire_forming",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "tag": "c:ingots/brass"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:brass_hook_and_eye",
+      "count": 18
+    }
+  ]
+}

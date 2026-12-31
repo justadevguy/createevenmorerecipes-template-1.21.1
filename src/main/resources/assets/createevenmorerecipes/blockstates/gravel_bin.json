@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/gravel_bin/block"
+    }
+  }
+}

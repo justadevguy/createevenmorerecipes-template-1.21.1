@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PTP",
+    "SBS",
+    "HCH"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "S": {
+      "item": "createevenmorerecipes:heavy_seal_pack"
+    },
+    "B": {
+      "item": "minecraft:barrel"
+    },
+    "H": {
+      "item": "createevenmorerecipes:heavy_fastener_pack"
+    },
+    "C": {
+      "item": "createevenmorerecipes:steel_casing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:plating_barrel"
+  }
+}

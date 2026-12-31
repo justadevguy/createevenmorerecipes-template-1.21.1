@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:stock_link"
+    },
+    {
+      "item": "create:stock_link"
+    },
+    {
+      "item": "createevenmorerecipes:network_mechanism"
+    },
+    {
+      "item": "create:brass_casing"
+    },
+    {
+      "item": "create:transmitter"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:network_gateway"
+  }
+}

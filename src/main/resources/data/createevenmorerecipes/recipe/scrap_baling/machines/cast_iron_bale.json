@@ -1,0 +1,38 @@
+{
+  "type": "createevenmorerecipes:scrap_baling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cast_iron_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_offcuts"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cast_iron_scrap_bale"
+    }
+  ]
+}

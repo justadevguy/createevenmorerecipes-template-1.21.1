@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PB",
+    "BP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/silal"
+    },
+    "B": {
+      "item": "createevenmorerecipes:silal_bolts"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:silal_plating"
+  }
+}

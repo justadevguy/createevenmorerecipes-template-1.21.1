@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compressed_cvd_reactor"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.gemworks.compressed_lab.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.gemworks.compressed_lab.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:gemworks/cvd_reactor",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:compressed_hpht_press",
+              "createevenmorerecipes:compressed_cvd_reactor",
+              "createevenmorerecipes:compressed_verneuil_furnace",
+              "createevenmorerecipes:compressed_lapidary_bench"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

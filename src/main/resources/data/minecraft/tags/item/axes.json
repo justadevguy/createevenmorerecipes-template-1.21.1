@@ -1,5 +1,10 @@
 {
   "values": [
-    "createevenmorerecipes:copper_axe"
+    "createevenmorerecipes:billhook",
+    "createevenmorerecipes:brass_axe",
+    "createevenmorerecipes:calloy_axe",
+    "createevenmorerecipes:copper_axe",
+    "createevenmorerecipes:dreadite_axe",
+    "createevenmorerecipes:galvanized_iron_axe"
   ]
 }

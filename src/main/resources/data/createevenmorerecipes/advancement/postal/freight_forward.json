@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:freight_cart"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.postal.freight_forward.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.postal.freight_forward.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:postal/rail_post",
+  "criteria": {
+    "freight_cart": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:freight_cart"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "freight_cart"
+    ]
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/racks/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/racks/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/racks/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/racks/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/racks/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/racks/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/racks/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/racks/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/racks/steel"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:steel_rack_keg",
+    "count": 1
+  }
+}

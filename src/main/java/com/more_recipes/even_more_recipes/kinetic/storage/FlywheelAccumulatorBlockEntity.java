@@ -1,5 +1,9 @@
 package com.more_recipes.even_more_recipes.kinetic.storage;
 
+import net.minecraft.core.Direction;
+import net.minecraft.tags.FluidTags;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import java.util.List;
 import java.util.Locale;
 
@@ -111,18 +115,18 @@ public class FlywheelAccumulatorBlockEntity extends GeneratingKineticBlockEntity
     }
 
     public long storageCapacity() {
-        return kind.capacity;
+        return limit();
     }
 
     /** Sets the charge directly (clamped), e.g. from a test or the placed item. */
     public void setStored(long stored) {
-        this.stored = Mth.clamp(stored, 0, kind.capacity);
+        this.stored = Mth.clamp(stored, 0, limit());
         dirtySync = true;
         setChanged();
     }
 
     public float fraction() {
-        return kind.capacity == 0 ? 0 : stored / (float) kind.capacity;
+        return limit() == 0 ? 0 : stored / (float) limit();
     }
 
     public boolean isBackup() {
@@ -214,6 +218,8 @@ public class FlywheelAccumulatorBlockEntity extends GeneratingKineticBlockEntity
         super.tick();
         if (level == null || level.isClientSide)
             return;
+        if (kind == AccumulatorKind.PUMPED && level.getGameTime() % 20 == 0)
+            survey();
 
         powered = kind.manual && level.hasNeighborSignal(worldPosition);
         if (backup)
@@ -221,6 +227,44 @@ public class FlywheelAccumulatorBlockEntity extends GeneratingKineticBlockEntity
         else
             tickMember();
         updateIndicators();
+    }
+
+    /** How far up a Pumped Storage looks for its reservoir. */
+    public static final int RESERVOIR_HEIGHT = 24;
+    /** SU·ticks of capacity per mB of water and block of height. */
+    public static final long PER_MB_PER_BLOCK = 16;
+
+    private long reservoirLimit;
+
+    private long limit() {
+        return kind == AccumulatorKind.PUMPED ? reservoirLimit : kind.capacity;
+    }
+
+    /** The first fluid container above (air and pipes pass) holding water: more water and more height, more storage. */
+    private void survey() {
+        long found = 0;
+        for (int height = 1; height <= RESERVOIR_HEIGHT; height++) {
+            BlockPos at = worldPosition.above(height);
+            if (!level.isLoaded(at))
+                break;
+            IFluidHandler tank = level.getCapability(Capabilities.FluidHandler.BLOCK, at, Direction.DOWN);
+            if (tank == null)
+                continue;
+            long water = 0;
+            for (int i = 0; i < tank.getTanks(); i++)
+                if (tank.getFluidInTank(i).getFluid().is(FluidTags.WATER))
+                    water += tank.getFluidInTank(i).getAmount();
+            if (water > 0) {
+                found = Math.min(kind.capacity, water * height * PER_MB_PER_BLOCK);
+                break;
+            }
+        }
+        if (found != reservoirLimit) {
+            reservoirLimit = found;
+            stored = Math.min(stored, found);
+            setChanged();
+            sendData();
+        }
     }
 
     private boolean mayCharge() {
@@ -265,13 +309,13 @@ public class FlywheelAccumulatorBlockEntity extends GeneratingKineticBlockEntity
             moved = impact * Math.abs(speed);
             long delta;
             if (moved > 0) {
-                delta = Math.min((long) Math.floor(moved), kind.capacity - stored);
+                delta = Math.min((long) Math.floor(moved), Math.max(0, limit() - stored));
             } else {
                 delta = -Math.min((long) Math.ceil(-moved), stored);
             }
-            stored += delta;
+            stored += delta > 0 ? (long) Math.floor(delta * kind.efficiency()) : delta;
             moved = delta;
-            if ((impact > 0 && stored >= kind.capacity) || (impact < 0 && stored <= 0))
+            if ((impact > 0 && stored >= limit()) || (impact < 0 && stored <= 0))
                 regulateNow = true;
         }
         if (moved > 0 && kind.manual && level.getGameTime() % 6 == 0)
@@ -301,7 +345,7 @@ public class FlywheelAccumulatorBlockEntity extends GeneratingKineticBlockEntity
         if (mayDischarge() && stored > 0 && others > low && (impact < 0 || others > high)) {
             float want = Math.min(others - low, kind.maxDischarge);
             target = -Math.min(kind.maxDischarge, (float) Math.ceil(want / step) * step);
-        } else if (mayCharge() && stored < kind.capacity && others < low && !onlyBackupSources()) {
+        } else if (mayCharge() && stored < limit() && others < low && !onlyBackupSources()) {
             float want = Math.min(low - others, kind.maxCharge);
             target = (float) Math.floor(want / step) * step;
         }
@@ -424,6 +468,7 @@ public class FlywheelAccumulatorBlockEntity extends GeneratingKineticBlockEntity
             compound.putFloat("Rate", rate);
             compound.putBoolean("Powered", powered);
         }
+        compound.putLong("Reservoir", reservoirLimit);
         super.write(compound, registries, clientPacket);
     }
 
@@ -438,6 +483,7 @@ public class FlywheelAccumulatorBlockEntity extends GeneratingKineticBlockEntity
             rate = compound.getFloat("Rate");
             powered = compound.getBoolean("Powered");
         }
+        reservoirLimit = compound.getLong("Reservoir");
         super.read(compound, registries, clientPacket);
     }
 
@@ -474,7 +520,7 @@ public class FlywheelAccumulatorBlockEntity extends GeneratingKineticBlockEntity
         line(tooltip, Component.translatable("createevenmorerecipes.accumulator.stored",
             Component.literal(String.format(Locale.ROOT, "%.0f%%", fraction() * 100)).withStyle(ChatFormatting.AQUA),
             Component.literal(suMinutes(stored)).withStyle(ChatFormatting.AQUA),
-            Component.literal(suMinutes(kind.capacity)).withStyle(ChatFormatting.DARK_GRAY)), ChatFormatting.GRAY);
+            Component.literal(suMinutes(limit())).withStyle(ChatFormatting.DARK_GRAY)), ChatFormatting.GRAY);
         Mode mode = mode();
         ChatFormatting colour = switch (mode) {
             case CHARGING -> ChatFormatting.GREEN;

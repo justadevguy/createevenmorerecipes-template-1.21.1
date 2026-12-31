@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "createevenmorerecipes:block/multiblocks/refractory_drum_casing",
+    "front": "createevenmorerecipes:block/multiblocks/rotary_drum_kiln_controller_active",
+    "side": "createevenmorerecipes:block/multiblocks/refractory_drum_casing"
+  }
+}

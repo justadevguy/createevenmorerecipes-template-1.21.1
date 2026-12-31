@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:bronze_riveting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:riveted_plate"
+    },
+    {
+      "item": "createevenmorerecipes:riveted_plate"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/bronze"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:riveted_pillar",
+      "count": 2
+    }
+  ],
+  "processing_time": 100
+}

@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:basket_weaving",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:wicker_strip"
+    },
+    {
+      "item": "createevenmorerecipes:wicker_strip"
+    },
+    {
+      "item": "createevenmorerecipes:wicker_strip"
+    },
+    {
+      "item": "createevenmorerecipes:wicker_strip"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:wicker_weave",
+      "count": 2
+    }
+  ],
+  "processing_time": 80
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "createevenmorerecipes:block/cryosteel_fischer_tropsch_reactor_body"
+  }
+}

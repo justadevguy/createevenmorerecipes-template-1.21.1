@@ -1,0 +1,17 @@
+{
+  "_comment": "USD per million tokens, read by `token_audit.py cost`. Update when Anthropic changes prices (the audit prints the as_of date and warns when it is older than 90 days). cache_write_5m / cache_write_1h are the two cache-creation rates; the transcripts say which one each request used. A model may carry `long_over` (prompt tokens) and `long` (a second rate card used for prompts above it, as Haiku 5.5 does).",
+  "as_of": "2026-12-24",
+  "source": "claude-api skill model table + shared/models.md and shared/model-migration.md pricing notes (first-party API rates); claude-sonnet-5-6 from the pricing page, 2026-12-21; claude-opus-5-6 from the claude-api skill model table, 2026-12-21; all six checked against the pricing page, 2026-12-24",
+  "models": {
+    "claude-sonnet-5-6": {"input": 2.00, "output": 10.00, "cache_read": 0.10, "cache_write_5m": 2.50, "cache_write_1h": 4.00},
+    "claude-sonnet-5-5": {"input": 2.00, "output": 10.00, "cache_read": 0.10, "cache_write_5m": 2.50, "cache_write_1h": 4.00},
+    "claude-opus-5-6": {"input": 4.00, "output": 20.00, "cache_read": 0.20, "cache_write_5m": 5.00, "cache_write_1h": 8.00},
+    "claude-opus-5-5": {"input": 4.00, "output": 20.00, "cache_read": 0.20, "cache_write_5m": 5.00, "cache_write_1h": 8.00},
+    "claude-fable-5-2": {"input": 8.00, "output": 40.00, "cache_read": 0.20, "cache_write_5m": 10.00, "cache_write_1h": 16.00},
+    "claude-haiku-5-5": {
+      "input": 0.10, "output": 0.50, "cache_read": 0.01, "cache_write_5m": 0.125, "cache_write_1h": 0.20,
+      "long_over": 100000,
+      "long": {"input": 0.50, "output": 2.50, "cache_read": 0.05, "cache_write_5m": 0.625, "cache_write_1h": 1.00}
+    }
+  }
+}

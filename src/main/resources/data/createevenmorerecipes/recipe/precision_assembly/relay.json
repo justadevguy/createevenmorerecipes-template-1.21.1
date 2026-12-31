@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:precision_assembly",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:inductor_coil"
+    },
+    {
+      "item": "createevenmorerecipes:iron_spring"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:relay",
+      "count": 2
+    }
+  ]
+}

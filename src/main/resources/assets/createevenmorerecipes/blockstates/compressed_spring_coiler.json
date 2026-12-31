@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/compressed_spring_coiler/block"
+    }
+  }
+}

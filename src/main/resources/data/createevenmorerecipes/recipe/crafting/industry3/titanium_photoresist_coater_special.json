@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:photoresist_coater_special"
+    },
+    {
+      "item": "createevenmorerecipes:certified_titanium_forging"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:titanium_photoresist_coater_special",
+    "count": 1
+  }
+}

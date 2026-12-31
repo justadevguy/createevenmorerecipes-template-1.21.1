@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " P ",
+    "BLB"
+  ],
+  "key": {
+    "P": {
+      "item": "createevenmorerecipes:ptfe_sheet"
+    },
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "L": {
+      "item": "minecraft:lever"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:valve_wheel"
+  }
+}

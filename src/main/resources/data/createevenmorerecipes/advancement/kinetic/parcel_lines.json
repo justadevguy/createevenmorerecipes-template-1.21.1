@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:package_runner"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.parcel_lines.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.parcel_lines.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/ziplines",
+  "criteria": {
+    "package_runner": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:package_runner"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "package_runner"
+    ]
+  ]
+}

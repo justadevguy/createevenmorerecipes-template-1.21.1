@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:spinning_jenny"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.spinning_jenny.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.spinning_jenny.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "spinning_jenny": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:spinning_jenny"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "spinning_jenny"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

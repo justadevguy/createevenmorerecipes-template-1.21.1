@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:fodder"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.fodder.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.fodder.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fodder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fodder"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fodder"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/chaff_cutter"
+}

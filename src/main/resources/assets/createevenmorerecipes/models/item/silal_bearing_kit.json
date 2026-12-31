@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "createevenmorerecipes:item/upgrades/silal_bearing_kit"
+  }
+}

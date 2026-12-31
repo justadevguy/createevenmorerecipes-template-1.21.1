@@ -1,0 +1,31 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "argon_annealing_hall",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:blister_steel_bar"
+    },
+    {
+      "item": "createevenmorerecipes:blister_steel_bar"
+    },
+    {
+      "item": "createevenmorerecipes:blister_steel_bar"
+    },
+    {
+      "item": "createevenmorerecipes:blister_steel_bar"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 400
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:carbon_steel_ingot",
+      "count": 4
+    }
+  ],
+  "processing_time": 200,
+  "heat_requirement": "heated"
+}

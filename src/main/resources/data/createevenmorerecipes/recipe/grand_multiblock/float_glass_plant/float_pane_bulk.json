@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "float_glass_plant",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_glass",
+      "amount": 8000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:float_pane",
+      "count": 30
+    }
+  ],
+  "processing_time": 300,
+  "heat_requirement": "heated"
+}

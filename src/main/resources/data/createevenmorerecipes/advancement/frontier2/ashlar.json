@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:ashlar"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.ashlar.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.ashlar.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "ashlar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ashlar"
+          }
+        ]
+      }
+    },
+    "ashlar_bricks": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ashlar_bricks"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ashlar",
+      "ashlar_bricks"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/stone_dresser"
+}

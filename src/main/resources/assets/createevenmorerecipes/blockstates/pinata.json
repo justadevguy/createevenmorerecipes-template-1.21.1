@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "hits=0": {
+      "model": "createevenmorerecipes:block/culinary/pinata_0"
+    },
+    "hits=1": {
+      "model": "createevenmorerecipes:block/culinary/pinata_1"
+    },
+    "hits=2": {
+      "model": "createevenmorerecipes:block/culinary/pinata_2"
+    },
+    "hits=3": {
+      "model": "createevenmorerecipes:block/culinary/pinata_3"
+    }
+  }
+}

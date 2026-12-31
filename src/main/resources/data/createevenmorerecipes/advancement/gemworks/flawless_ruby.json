@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:flawless_lab_rough_ruby"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.gemworks.flawless_ruby.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.gemworks.flawless_ruby.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:gemworks/lab_ruby",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:flawless_lab_rough_ruby"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:steel_gravity_roller"
+    },
+    {
+      "item": "createevenmorerecipes:steel_gravity_roller"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/blazesteel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/blazesteel"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:blazesteel_gravity_roller"
+  }
+}

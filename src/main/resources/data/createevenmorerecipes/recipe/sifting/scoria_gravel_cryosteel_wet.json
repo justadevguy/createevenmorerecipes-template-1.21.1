@@ -1,0 +1,38 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:scoria_gravel"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:cryosteel_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:magma_cream",
+      "chance": 0.08
+    },
+    {
+      "id": "minecraft:iron_nugget",
+      "count": 2,
+      "chance": 0.6
+    },
+    {
+      "id": "createevenmorerecipes:gravel_tailings",
+      "chance": 0.2
+    }
+  ],
+  "tag_results": [
+    {
+      "tag": "c:nuggets/nickel",
+      "chance": 0.16
+    }
+  ],
+  "processing_time": 18
+}

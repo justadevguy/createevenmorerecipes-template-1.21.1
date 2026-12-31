@@ -1,0 +1,47 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "biorefinery_complex",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:tallow"
+    },
+    {
+      "item": "createevenmorerecipes:tallow"
+    },
+    {
+      "item": "createevenmorerecipes:tallow"
+    },
+    {
+      "item": "createevenmorerecipes:tallow"
+    },
+    {
+      "item": "createevenmorerecipes:tallow"
+    },
+    {
+      "item": "createevenmorerecipes:tallow"
+    },
+    {
+      "item": "createevenmorerecipes:tallow"
+    },
+    {
+      "item": "createevenmorerecipes:tallow"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:methoxide_solution",
+      "amount": 400
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:biodiesel",
+      "amount": 760
+    },
+    {
+      "id": "createevenmorerecipes:glycerin",
+      "amount": 140
+    }
+  ],
+  "processing_time": 240,
+  "heat_requirement": "heated"
+}

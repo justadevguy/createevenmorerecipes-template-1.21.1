@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "createevenmorerecipes:block/water_clock_off"
+    },
+    "powered=true": {
+      "model": "createevenmorerecipes:block/water_clock_on"
+    }
+  }
+}

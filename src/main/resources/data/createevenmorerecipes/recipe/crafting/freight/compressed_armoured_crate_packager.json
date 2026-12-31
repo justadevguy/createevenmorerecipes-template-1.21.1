@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "STS",
+    "SXS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:steel_sheet_block"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "X": {
+      "item": "createevenmorerecipes:armoured_crate_packager"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_armoured_crate_packager"
+  }
+}

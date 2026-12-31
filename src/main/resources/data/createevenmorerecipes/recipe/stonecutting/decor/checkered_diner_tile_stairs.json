@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:checkered_diner_tile"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:checkered_diner_tile_stairs"
+  }
+}

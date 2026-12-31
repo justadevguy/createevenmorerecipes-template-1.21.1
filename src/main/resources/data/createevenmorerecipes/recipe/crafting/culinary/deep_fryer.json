@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IPI",
+    "CTC",
+    "CKC"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_bars"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "C": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "K": {
+      "item": "create:basin"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:deep_fryer"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createevenmorerecipes:block/calloy_torque_converter/block",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "createevenmorerecipes:block/calloy_torque_converter/block"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/calloy_torque_converter/block",
+      "x": 90,
+      "y": 180
+    }
+  }
+}

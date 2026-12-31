@@ -1,0 +1,42 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:hoarfrost_heart"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trial_rooms.hoarfrost_engine.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trial_rooms.hoarfrost_engine.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:trial_rooms/deep_key",
+  "criteria": {
+    "hoarfrost_engine": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:hoarfrost_engine"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hoarfrost_engine"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

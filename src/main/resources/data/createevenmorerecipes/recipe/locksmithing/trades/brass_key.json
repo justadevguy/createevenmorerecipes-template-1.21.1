@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:locksmithing",
+  "ingredients": [
+    {
+      "item": "create:brass_ingot"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:brass_key",
+      "count": 2
+    }
+  ],
+  "processing_time": 80
+}

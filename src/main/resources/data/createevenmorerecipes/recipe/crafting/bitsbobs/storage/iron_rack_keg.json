@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "c:racks/iron"
+    },
+    {
+      "tag": "c:racks/iron"
+    },
+    {
+      "tag": "c:racks/iron"
+    },
+    {
+      "tag": "c:racks/iron"
+    },
+    {
+      "tag": "c:racks/iron"
+    },
+    {
+      "tag": "c:racks/iron"
+    },
+    {
+      "tag": "c:racks/iron"
+    },
+    {
+      "tag": "c:racks/iron"
+    },
+    {
+      "tag": "c:racks/iron"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:iron_rack_keg",
+    "count": 1
+  }
+}

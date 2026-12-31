@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cheeseburger"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.burger_flipper.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.burger_flipper.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "cheeseburger": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cheeseburger"
+          }
+        ]
+      }
+    },
+    "bacon_burger": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bacon_burger"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cheeseburger",
+      "bacon_burger"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/sandwich_station"
+}

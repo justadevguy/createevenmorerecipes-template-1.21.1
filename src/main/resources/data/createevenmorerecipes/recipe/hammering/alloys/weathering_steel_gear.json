@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "processing_time": 4,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/weathering_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/weathering_steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:weathering_steel_gear"
+    }
+  ]
+}

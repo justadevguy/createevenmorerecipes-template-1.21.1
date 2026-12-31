@@ -24,6 +24,15 @@ public class ConcreteMixerBlockEntity extends WorkshopMachineBlockEntity<Concret
         super(type, pos, state, false, LAYOUT);
     }
 
+    /**
+     * The Supercompressed Concrete Mixer (guide/systems/compressed.md, chat 5c): {@code compressed} with a Supercompressed block gives the
+     * SUPER tier, whose layout and speed the Workshop base derives from the Compressed layout. (The Compressed Mixer itself is the plain
+     * class with a doubled tick: see {@code ironworks/tiers/}.)
+     */
+    public ConcreteMixerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
+        super(type, pos, state, compressed, compressed ? LAYOUT.compressed() : LAYOUT);
+    }
+
     @Override
     protected IRecipeTypeInfo recipeTypeInfo() {
         return ConcreteWorks.MIXING;

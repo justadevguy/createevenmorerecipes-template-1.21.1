@@ -1,0 +1,15 @@
+{
+  "level": 2,
+  "vouchers": 9,
+  "reputation": 18,
+  "items": [
+    {
+      "item": "minecraft:cooked_cod",
+      "count": 48
+    },
+    {
+      "item": "minecraft:cooked_salmon",
+      "count": 48
+    }
+  ]
+}

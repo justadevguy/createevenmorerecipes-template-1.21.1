@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:sourdough_crock"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.sourdough_crock.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.sourdough_crock.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "sourdough_crock": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:sourdough_crock"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "sourdough_crock"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/brick_oven"
+}

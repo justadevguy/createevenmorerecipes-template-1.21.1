@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:spinning",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:wool_roving"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:wool_yarn"
+    }
+  ],
+  "processing_time": 40
+}

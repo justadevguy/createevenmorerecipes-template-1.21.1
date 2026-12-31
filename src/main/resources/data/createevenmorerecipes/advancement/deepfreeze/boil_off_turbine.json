@@ -1,0 +1,32 @@
+{
+  "parent": "createevenmorerecipes:deepfreeze/ice_mechanism",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:boil_off_turbine"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.boil_off_turbine.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.boil_off_turbine.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:boil_off_turbine"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

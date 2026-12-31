@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:firing_board"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.firing_board.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.firing_board.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "firing_board": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:firing_board"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "firing_board"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/mortar"
+}

@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.quartz.frost.client;
 
+import com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines;
 import com.more_recipes.even_more_recipes.quartz.frost.FrostMachines;
 import com.more_recipes.even_more_recipes.workshop.client.SpinningPartRenderer;
 
@@ -12,6 +13,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 public final class FrostClient {
 
     public static final PartialModel COMPRESSED_IMPELLER = SpinningPartRenderer.partial("compressed_cryo_chiller/impeller");
+    public static final PartialModel SUPER_IMPELLER = SpinningPartRenderer.partial("supercompressed_cryo_chiller/impeller");
 
     private FrostClient() {}
 
@@ -23,9 +25,11 @@ public final class FrostClient {
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         SpinningPartRenderer.register(event, FrostMachines.COMPRESSED_CHILLER.type().get(), COMPRESSED_IMPELLER);
+        SpinningPartRenderer.register(event, SupercompressedMachines.CRYO_CHILLER.type().get(), SUPER_IMPELLER);
     }
 
     private static void registerVisuals(FMLClientSetupEvent event) {
         SpinningPartRenderer.visual(FrostMachines.COMPRESSED_CHILLER.type().get(), COMPRESSED_IMPELLER);
+        SpinningPartRenderer.visual(SupercompressedMachines.CRYO_CHILLER.type().get(), SUPER_IMPELLER);
     }
 }

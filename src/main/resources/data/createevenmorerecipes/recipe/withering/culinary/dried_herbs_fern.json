@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:withering",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "minecraft:fern"
+    },
+    {
+      "item": "minecraft:fern"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:dried_herbs",
+      "count": 2
+    }
+  ]
+}

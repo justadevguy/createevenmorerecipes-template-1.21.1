@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:rocket_rolling",
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "createevenmorerecipes:black_powder"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:firework_rocket",
+      "count": 2,
+      "components": {
+        "minecraft:fireworks": {
+          "flight_duration": 1
+        }
+      }
+    }
+  ],
+  "processing_time": 60
+}

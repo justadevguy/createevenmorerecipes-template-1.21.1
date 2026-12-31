@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:food_display_case"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.food_display_case.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.food_display_case.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "food_display_case": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:food_display_case"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "food_display_case"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/pantry_cabinet"
+}

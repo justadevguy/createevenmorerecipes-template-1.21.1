@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:air_prepurifier"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids4.root.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids4.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "minecraft:textures/block/smooth_stone.png"
+  },
+  "criteria": {
+    "air_prepurifier": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:air_prepurifier"
+          }
+        ]
+      }
+    },
+    "noble_gas_adsorber": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:noble_gas_adsorber"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "air_prepurifier",
+      "noble_gas_adsorber"
+    ]
+  ]
+}

@@ -85,7 +85,7 @@ def fan_models():
         f: {"uv": [2, 2, 14, 14], "texture": "#back"} for f in ("up", "down")}}
     lattice = {"from": [2, 14.95, 2], "to": [14, 15.1, 14], "faces": {
         f: {"uv": [2, 2, 14, 14], "texture": "#fan_casing"} for f in ("up", "down")}}
-    write_model(base + "block", {"parent": "block/block", "textures": textures_block,
+    write_model(base + "block", {"parent": "block/block", "render_type": "minecraft:cutout", "textures": textures_block,
                                  "elements": [full, inner, back, lattice]})
     # The spinning partial: axle and blades (cutout).
     write_model(base + "propeller", {

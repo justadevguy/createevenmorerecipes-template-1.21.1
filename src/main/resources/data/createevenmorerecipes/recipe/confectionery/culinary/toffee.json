@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:confectionery",
+  "heat_requirement": "heated",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:caramel"
+    },
+    {
+      "item": "createevenmorerecipes:caramel"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:toffee",
+      "count": 3
+    }
+  ]
+}

@@ -44,6 +44,7 @@ public class RetortingCategory extends CreateRecipeCategory<RetortingRecipe> {
             .addTypedRecipes(RedstoneSynthesis.RETORTING)
             .catalyst(CinnabarRetorts.RETORT.block()::get)
             .catalyst(RetortTiers.COMPRESSED.block()::get)
+            .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines.CINNABAR_RETORT.block()::get)
             .catalyst(RetortTiers.PARALLEL.block()::get)
             .catalyst(RetortTiers.ROUTED.block()::get)
             .itemIcon(CinnabarRetorts.RETORT.block().get())

@@ -1,0 +1,20 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:borax"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:dry_hydrogen",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:diborane",
+      "amount": 400
+    }
+  ],
+  "heat_requirement": "heated"
+}

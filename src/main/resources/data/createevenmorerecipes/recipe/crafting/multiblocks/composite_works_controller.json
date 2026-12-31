@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WSW",
+    "SMS",
+    "WSW"
+  ],
+  "key": {
+    "W": {
+      "item": "createevenmorerecipes:composite_works_casing"
+    },
+    "S": {
+      "item": "createevenmorerecipes:carbon_steel_sheet_block"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:composite_works_controller",
+    "count": 1
+  }
+}

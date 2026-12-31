@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:mesh_patch_kit"
+    },
+    {
+      "item": "createevenmorerecipes:steel_wire"
+    },
+    {
+      "item": "createevenmorerecipes:steel_wire"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:reinforced_mesh_patch_kit"
+  }
+}

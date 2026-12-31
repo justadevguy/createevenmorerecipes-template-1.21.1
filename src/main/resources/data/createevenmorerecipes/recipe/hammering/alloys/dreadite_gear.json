@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "processing_time": 4,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/dreadite"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/dreadite"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:dreadite_gear"
+    }
+  ]
+}

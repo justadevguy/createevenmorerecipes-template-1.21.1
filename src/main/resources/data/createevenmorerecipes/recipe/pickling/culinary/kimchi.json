@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:pickling",
+  "processing_time": 400,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:lettuce"
+    },
+    {
+      "item": "createevenmorerecipes:chili_powder"
+    },
+    {
+      "item": "createevenmorerecipes:garlic_powder"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:kimchi",
+      "count": 2
+    }
+  ]
+}

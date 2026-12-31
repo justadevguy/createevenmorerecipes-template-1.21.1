@@ -78,18 +78,31 @@ public class CreateEvenMoreRecipesClient {
         // Do not forget to add translations for your config options to the en_us.json file.
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
 
+        com.more_recipes.even_more_recipes.gametest.WorldShots.init();
         modEventBus.addListener(CreateEvenMoreRecipesClient::registerRenderers);
         modEventBus.addListener(CreateEvenMoreRecipesClient::registerVisuals);
         modEventBus.addListener(NozzlesClient::registerParticles);
+        modEventBus.addListener(com.more_recipes.even_more_recipes.tacz.specialammo.SwitchAmmoClient::registerKeys);
         // Ore refining slurries: tinted fluid textures
         OreProcessingClient.register(modEventBus);
         // Blazesteel: Molten Blaze's tinted fluid textures
         BlazesteelClient.register(modEventBus);
         // Kinetic tier: Gear Oil's tinted fluid textures
         KineticClient.register(modEventBus);
+        com.more_recipes.even_more_recipes.supply.client.SupplyClient.register(modEventBus);
         // Logistics Node: its screen and its model drawn on chain conveyor links
         LogisticsNodeClient.register(modEventBus);
+        com.more_recipes.even_more_recipes.water.client.WaterPower5Client.init(modEventBus); // Fluid Expansion V chat 3
+        com.more_recipes.even_more_recipes.culinary.client.PantryClient.init(modEventBus); // Culinary: Pantry Cabinet screen, Display Case renderer
+        com.more_recipes.even_more_recipes.culinary.client.ParlourClient.init(modEventBus); // Dessert Expansion: parlour and shop
+        com.more_recipes.even_more_recipes.benchkit.client.BenchClient.init(modEventBus); // tools/tables/gen_benches.py
+        com.more_recipes.even_more_recipes.culinary.client.CulinaryStationClient.init(); // Culinary III: turning spit and skewers
+        com.more_recipes.even_more_recipes.culinary2.dining.client.DiningClient.init(modEventBus); // Culinary II: Well Fed HUD, food groups, journal screen
         com.more_recipes.even_more_recipes.network.dispatch.client.DispatchClient.init(modEventBus); // Q14 Dispatch Core
+        com.more_recipes.even_more_recipes.postal.client.PostalClient.init(modEventBus); // Postal: Address Book scroll
+        com.more_recipes.even_more_recipes.awayfactory.client.SurveyToolClient.init(); // Away Factory
+        com.more_recipes.even_more_recipes.travel.client.TravelClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.trolley.client.TrolleyClient.init(modEventBus); // Trolley Expansion: painted trolley band
 
         // Recoloured partial models have to be known before models load.
         // Iron / Compressed / Compressed Iron fluid blocks: partials, connected textures and model swaps.
@@ -104,10 +117,22 @@ public class CreateEvenMoreRecipesClient {
         GaugeTierPartials.init();
         AdvancedLogisticsClient.init();
         NetworkClient.init();
+        com.more_recipes.even_more_recipes.indlog.client.IndLogClient.init(); // Industrial Logistics
+        com.more_recipes.even_more_recipes.logistics2.client.Logistics2Client.init();
+        com.more_recipes.even_more_recipes.transport.client.RouterPartials.init();
         KineticClient.init();
         CentrifugeClient.init();
         // Workshop update: fluids, partials, renderers and visuals of its machines
         WorkshopClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.workshop.client.GeneratorKitClient.init(modEventBus); // every GeneratorKit block
+        com.more_recipes.even_more_recipes.workshop.client.MachineKitClient.init(modEventBus); // every MachineKit machine
+        com.more_recipes.even_more_recipes.nature.client.FarmKitClient.init(modEventBus); // every FarmKit machine
+        com.more_recipes.even_more_recipes.drivekit.client.DriveKitClient.init(modEventBus); // tools/tables/gen_drives.py
+        com.more_recipes.even_more_recipes.util.MetalBlocksClient.init(modEventBus); // every MetalBlocks set
+        com.more_recipes.even_more_recipes.linkkit.client.LinkKitClient.init(modEventBus); // every LinkKit link
+        com.more_recipes.even_more_recipes.areakit.client.AreaKitClient.init(modEventBus); // every AreaKit device with a shaft
+        com.more_recipes.even_more_recipes.devicekit.client.DeviceKitClient.init(modEventBus); // every DeviceKit shaft
+        com.more_recipes.even_more_recipes.storagekit.client.StorageKitClient.init(modEventBus); // every StorageKit block that shows its items
         // Industry update: fluids (and later its machines' partials, renderers and visuals)
         IndustryClient.init(modEventBus);
         // Fabrication update: partials, renderers and visuals of its machines
@@ -118,6 +143,8 @@ public class CreateEvenMoreRecipesClient {
         com.more_recipes.even_more_recipes.frontier.client.FrontierClient.init(modEventBus);
         // Homestead & Frontier Expansion
         com.more_recipes.even_more_recipes.homestead.client.HomesteadClient.init(modEventBus);
+        // Supercompressed tier: partials, renderers and visuals
+        com.more_recipes.even_more_recipes.supercompressed.client.SupercompressedClient.init(modEventBus);
         // Drivetrain & Gearing update: partials, renderers, and visuals
         com.more_recipes.even_more_recipes.drivetrain.client.DrivetrainClient.init(modEventBus);
         // Infrastructure update: partials, renderers and visuals of its blocks
@@ -125,6 +152,7 @@ public class CreateEvenMoreRecipesClient {
         // Redstone Synthesis update: its fluids
         com.more_recipes.even_more_recipes.redstone.client.RedstoneSynthesisClient.init(modEventBus);
         com.more_recipes.even_more_recipes.fluids.client.FluidExpansionClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.gasworks.client.GasworksClient.init(modEventBus);
         com.more_recipes.even_more_recipes.ironworks.client.IronWorksClient.init(modEventBus);
         com.more_recipes.even_more_recipes.ironworks.client.IronWorksBClient.init(modEventBus);
         com.more_recipes.even_more_recipes.ironworks.client.IronWorksCClient.init(modEventBus);
@@ -133,6 +161,10 @@ public class CreateEvenMoreRecipesClient {
         com.more_recipes.even_more_recipes.industry2.client.Industry2BClient.init(modEventBus);
         com.more_recipes.even_more_recipes.industry2.client.Industry2CClient.init(modEventBus);
         com.more_recipes.even_more_recipes.titanium.client.TitaniumClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.fortified.client.FortifiedClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.steelvariants.client.SteelVariantsClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.industry4.client.CarbonSteelClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.cryosteel.client.CryosteelClient.init(modEventBus);
         com.more_recipes.even_more_recipes.redstone.bath.client.StabilizingBathClient.init(modEventBus);
         com.more_recipes.even_more_recipes.redstone.amalgamator.client.AmalgamatorClient.init(modEventBus);
         com.more_recipes.even_more_recipes.redstone.amalgamator.client.AmalgamatorTiersClient.init(modEventBus);
@@ -140,7 +172,11 @@ public class CreateEvenMoreRecipesClient {
         com.more_recipes.even_more_recipes.redstone.infuser.client.InfuserTiersClient.init(modEventBus);
         // Millworks update: partials, renderers, visuals and screens of its blocks
         com.more_recipes.even_more_recipes.millworks.client.MillworksClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.measuring.client.MeasuringClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.fluidindustry.client.BronzePlumbingClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.fluidindustry.client.BronzeFoundryClient.init(modEventBus);
         com.more_recipes.even_more_recipes.transport.client.TransportClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.casing_expansion.client.CasingExpansionClient.init(modEventBus);
         // Hardware update: partials, renderers and visuals of its machines
         HardwareClient.init(modEventBus);
         com.more_recipes.even_more_recipes.utility_alloys.client.UtilityAlloysClient.init(modEventBus);
@@ -160,6 +196,7 @@ public class CreateEvenMoreRecipesClient {
         com.more_recipes.even_more_recipes.quartz.verdant.client.VerdantClient.init(modEventBus);
         // Quartz Q1: Crystal Growth Chamber renderers and visuals
         com.more_recipes.even_more_recipes.quartz.growth.client.GrowthChamberClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.gemworks.client.GemworksClient.init(modEventBus);
         // Q12 Onyx: Null Field Generator shaft
         com.more_recipes.even_more_recipes.quartz.onyx.client.OnyxClient.init(modEventBus);
         com.more_recipes.even_more_recipes.quartz.citrine.tower.client.SolarTowerClient.init(modEventBus); // Q7b Solar Tower
@@ -168,29 +205,40 @@ public class CreateEvenMoreRecipesClient {
 
     // Fallback shaft rendering, used when Flywheel instancing is turned off.
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerBlockEntityRenderer(CreateEvenMoreRecipes.FAN_EXTENSION_BE.get(), BackShaftRenderer::new);
+        for (var type : com.more_recipes.even_more_recipes.extension.Extensions.allTypes())
+            event.registerBlockEntityRenderer(type, BackShaftRenderer::new);
         event.registerBlockEntityRenderer(com.more_recipes.even_more_recipes.tacz.armory.Armory.WEAPON_RACK_BE.get(),
             com.more_recipes.even_more_recipes.tacz.armory.client.WeaponRackRenderer::new);
-        event.registerBlockEntityRenderer(Thermal.THERMAL_FAN_EXTENSION_BE.get(), BackShaftRenderer::new);
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.PACKAGER_DRIVE_BE.get(), PackagerDriveRenderer::new);
+        registerRoofRenderer(event);
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.MECHANICAL_GUNSMITH_BE.get(), BottomShaftRenderer::new);
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_MECHANICAL_GUNSMITH_BE.get(), BottomShaftRenderer::new);
         // Hatch, tray and the package inside (PackagerRendererMixin picks the packager's tray, not the re-packager's).
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_PACKAGER_BE.get(), PackagerRenderer::new);
         // Tanks, engines, glass pipes, pumps, smart pipes and valves of every fluid tier.
+        com.more_recipes.even_more_recipes.logext.client.LogExtClient.registerRenderers(event);
         TieredFluidsClient.registerRenderers(event);
         com.more_recipes.even_more_recipes.smart_pump.client.SmartPumpsClient.registerRenderers(event);
         // Parallel machines' moving parts when Flywheel is off.
         ParallelClient.registerRenderers(event);
         AdvancedLogisticsClient.registerRenderers(event);
         NetworkClient.registerRenderers(event);
+        com.more_recipes.even_more_recipes.logistics2.client.Logistics2Client.registerRenderers(event);
+        com.more_recipes.even_more_recipes.indlog.client.IndLogClient.registerRenderers(event); // Industrial Logistics
         KineticClient.registerRenderers(event);
+        com.more_recipes.even_more_recipes.multiblocks.client.GrandMultiblocksClient.registerRenderers(event);
         com.more_recipes.even_more_recipes.quartz.storm.client.QuartzStormClient.registerRenderers(event);
         com.more_recipes.even_more_recipes.tacz.arsenal.TaczArsenalClient.registerRenderers(event);
+        event.registerEntityRenderer(com.more_recipes.even_more_recipes.gear.GearKit.THROWN.get(),
+            net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         event.registerEntityRenderer(com.more_recipes.even_more_recipes.tacz.rockets.Rockets.BOMBLET.get(),
             net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         com.more_recipes.even_more_recipes.traps.client.TrapsClient.registerRenderers(event);
         CentrifugeClient.registerRenderers(event);
+        com.more_recipes.even_more_recipes.ruins.client.RuinsClient.registerRenderers(event);
+        com.more_recipes.even_more_recipes.arsenal.client.ArsenalClient.registerRenderers(event);
+        com.more_recipes.even_more_recipes.mobkit.client.MobKitClient.registerRenderers(event);
+        com.more_recipes.even_more_recipes.ownedkit.client.OwnedClient.registerRenderers(event);
         FlotationClient.registerRenderers(event);
         AutoclaveClient.registerRenderers(event);
         // Blaze head, rods and flame when Flywheel is off (BlazeBurnerRendererMixin picks the purple Ultra parts).
@@ -218,14 +266,18 @@ public class CreateEvenMoreRecipesClient {
     // because Create's renderer stops drawing whenever Flywheel is active.
     private static void registerVisuals(FMLClientSetupEvent event) {
         com.more_recipes.even_more_recipes.transport.client.TransportClient.registerVisuals();
-        SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.FAN_EXTENSION_BE.get())
-                .factory(BackShaftRenderer.visual())
-                .skipVanillaRender(be -> true)
-                .apply();
-        SimpleBlockEntityVisualizer.builder(Thermal.THERMAL_FAN_EXTENSION_BE.get())
-                .factory(BackShaftRenderer.visual())
-                .skipVanillaRender(be -> true)
-                .apply();
+        event.enqueueWork(com.more_recipes.even_more_recipes.transport.client.TransportClient::registerRenderLayers);
+        event.enqueueWork(() -> com.more_recipes.even_more_recipes.weaponkit.WeaponKit.tabItems().forEach(item -> {
+            if (item instanceof net.minecraft.world.item.ShieldItem) // vanilla only raises its own shield's model
+                net.minecraft.client.renderer.item.ItemProperties.register(item,
+                    net.minecraft.resources.ResourceLocation.withDefaultNamespace("blocking"), (stack, level, entity, seed) ->
+                        entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1 : 0);
+        }));
+        for (var type : com.more_recipes.even_more_recipes.extension.Extensions.allTypes())
+            SimpleBlockEntityVisualizer.builder(type)
+                    .factory(BackShaftRenderer.visual())
+                    .skipVanillaRender(be -> true)
+                    .apply();
         SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.MECHANICAL_GUNSMITH_BE.get())
                 .factory(BottomShaftRenderer.visual())
                 .skipVanillaRender(be -> true)
@@ -250,7 +302,10 @@ public class CreateEvenMoreRecipesClient {
         ParallelClient.registerVisuals();
         AdvancedLogisticsClient.registerVisuals(event);
         NetworkClient.registerVisuals();
+        com.more_recipes.even_more_recipes.logistics2.client.Logistics2Client.registerVisuals();
+        com.more_recipes.even_more_recipes.indlog.client.IndLogClient.registerVisuals(); // Industrial Logistics
         KineticClient.registerVisuals(event);
+        com.more_recipes.even_more_recipes.multiblocks.client.GrandMultiblocksClient.registerVisuals();
         com.more_recipes.even_more_recipes.quartz.storm.client.QuartzStormClient.registerVisuals();
         CentrifugeClient.registerVisuals();
         AutoclaveClient.registerVisuals();
@@ -312,5 +367,13 @@ public class CreateEvenMoreRecipesClient {
     static void onClientSetup(FMLClientSetupEvent event) {
         // Some client setup code
         CreateEvenMoreRecipes.LOGGER.info("HELLO FROM CLIENT SETUP");        CreateEvenMoreRecipes.LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
+    }
+
+    @SuppressWarnings("unchecked") // the tank table registers its own type, looked up by id
+    private static void registerRoofRenderer(EntityRenderersEvent.RegisterRenderers event) {
+        var type = (net.minecraft.world.level.block.entity.BlockEntityType<com.more_recipes.even_more_recipes.util.tower.FluidTowerBlockEntity>)
+            net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.get(net.minecraft.resources.ResourceLocation
+                .fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "floating_roof_tank"));
+        event.registerBlockEntityRenderer(type, com.more_recipes.even_more_recipes.fluids.scale.client.FloatingRoofRenderer::new);
     }
 }

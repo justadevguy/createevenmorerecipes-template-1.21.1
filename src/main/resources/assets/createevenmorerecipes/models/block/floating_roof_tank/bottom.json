@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "createevenmorerecipes:block/towers/floating_roof_tank_top",
+    "side": "createevenmorerecipes:block/towers/floating_roof_tank_side_bottom"
+  }
+}

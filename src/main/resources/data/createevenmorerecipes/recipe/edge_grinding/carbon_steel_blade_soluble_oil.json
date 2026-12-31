@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:edge_grinding",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/carbon_steel"
+    },
+    {
+      "item": "minecraft:flint"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:soluble_oil",
+      "amount": 25
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:carbon_steel_blade",
+      "count": 2
+    }
+  ]
+}

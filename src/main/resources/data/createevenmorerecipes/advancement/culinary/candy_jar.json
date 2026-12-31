@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:candy_jar"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.candy_jar.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.candy_jar.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "candy_jar": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:candy_jar"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "candy_jar"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/sundae_counter"
+}

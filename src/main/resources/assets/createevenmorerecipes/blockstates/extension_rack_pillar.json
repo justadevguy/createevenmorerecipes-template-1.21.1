@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "createevenmorerecipes:block/logext/extension_rack_pillar"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/logext/extension_rack_pillar",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "createevenmorerecipes:block/logext/extension_rack_pillar",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

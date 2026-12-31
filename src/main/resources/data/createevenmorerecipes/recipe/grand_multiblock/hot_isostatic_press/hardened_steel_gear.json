@@ -1,0 +1,38 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "hot_isostatic_press",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:hardened_steel_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:hardened_steel_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:hardened_steel_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:hardened_steel_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:hardened_steel_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:hardened_steel_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:hardened_steel_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:hardened_steel_sheet"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:hardened_steel_gear",
+      "count": 4
+    }
+  ],
+  "processing_time": 200,
+  "heat_requirement": "heated"
+}

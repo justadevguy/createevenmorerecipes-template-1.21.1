@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:tallow_candle"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.dipped.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.dipped.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tallow_candle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:tallow_candle"
+          }
+        ]
+      }
+    },
+    "paraffin_candle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:paraffin_candle"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tallow_candle",
+      "paraffin_candle"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/candle_dipper"
+}

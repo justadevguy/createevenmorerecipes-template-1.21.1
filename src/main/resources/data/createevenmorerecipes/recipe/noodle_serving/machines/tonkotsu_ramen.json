@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:noodle_serving",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "createevenmorerecipes:ramen_noodles"
+    },
+    {
+      "item": "minecraft:cooked_porkchop"
+    },
+    {
+      "tag": "c:eggs"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:bone_stock",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:tonkotsu_ramen"
+    }
+  ]
+}

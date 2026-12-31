@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "lit=false,stage=0": {
+      "model": "createevenmorerecipes:block/taper_0"
+    },
+    "lit=true,stage=0": {
+      "model": "createevenmorerecipes:block/taper_0_lit"
+    },
+    "lit=false,stage=1": {
+      "model": "createevenmorerecipes:block/taper_1"
+    },
+    "lit=true,stage=1": {
+      "model": "createevenmorerecipes:block/taper_1_lit"
+    },
+    "lit=false,stage=2": {
+      "model": "createevenmorerecipes:block/taper_2"
+    },
+    "lit=true,stage=2": {
+      "model": "createevenmorerecipes:block/taper_2_lit"
+    },
+    "lit=false,stage=3": {
+      "model": "createevenmorerecipes:block/taper_3"
+    },
+    "lit=true,stage=3": {
+      "model": "createevenmorerecipes:block/taper_3_lit"
+    },
+    "lit=false,stage=4": {
+      "model": "createevenmorerecipes:block/taper_4"
+    },
+    "lit=true,stage=4": {
+      "model": "createevenmorerecipes:block/taper_4"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:dish_plating",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dinner_plate"
+    },
+    {
+      "item": "createevenmorerecipes:french_fries"
+    },
+    {
+      "item": "createevenmorerecipes:cheese"
+    },
+    {
+      "item": "createevenmorerecipes:chili_pepper"
+    },
+    {
+      "item": "createevenmorerecipes:beef_patty"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:chili_cheese_fries"
+    }
+  ]
+}

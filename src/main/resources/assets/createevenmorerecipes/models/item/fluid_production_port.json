@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/packager/item",
+  "textures": {
+    "0": "createevenmorerecipes:block/fluid_production_port/frame",
+    "1": "createevenmorerecipes:block/fluid_production_port/details",
+    "particle": "createevenmorerecipes:block/fluid_production_port/particle",
+    "2": "createevenmorerecipes:block/fluid_production_port/horizontal_unpowered",
+    "3": "create:block/packager_iris_closed"
+  }
+}

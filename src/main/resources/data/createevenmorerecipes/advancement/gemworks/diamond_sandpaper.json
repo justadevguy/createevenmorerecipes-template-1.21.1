@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:diamond_sandpaper"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.gemworks.diamond_sandpaper.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.gemworks.diamond_sandpaper.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:gemworks/industrial_grit",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:diamond_sandpaper"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

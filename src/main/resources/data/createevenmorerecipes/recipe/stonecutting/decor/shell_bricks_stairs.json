@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:shell_bricks"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:shell_bricks_stairs"
+  }
+}

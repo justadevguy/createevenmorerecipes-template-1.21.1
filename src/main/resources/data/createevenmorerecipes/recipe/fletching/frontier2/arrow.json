@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:fletching",
+  "ingredients": [
+    {
+      "item": "minecraft:flint"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:feather"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:arrow",
+      "count": 6
+    }
+  ],
+  "processing_time": 60
+}

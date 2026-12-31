@@ -10,6 +10,12 @@ public final class HydraulicsPartials {
 
     public static final PartialModel PRESS_HEAD = partial("hydrostatic_press/head");
     public static final PartialModel COMPRESSED_PRESS_HEAD = partial("compressed_hydrostatic_press/head");
+    public static final PartialModel SUPER_PRESS_HEAD = partial("supercompressed_hydrostatic_press/head");
+
+    /** The head of a press with this speed multiplier (3 plain, 6 Compressed, 9 Supercompressed). */
+    public static PartialModel pressHead(int multiplier) {
+        return multiplier > 6 ? SUPER_PRESS_HEAD : multiplier > 3 ? COMPRESSED_PRESS_HEAD : PRESS_HEAD;
+    }
 
     private HydraulicsPartials() {}
 

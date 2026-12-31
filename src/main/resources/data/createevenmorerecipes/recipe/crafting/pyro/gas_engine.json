@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PTP",
+    "KCM",
+    "PSP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "K": {
+      "item": "minecraft:piston"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    },
+    "M": {
+      "item": "createevenmorerecipes:combustion_mechanism"
+    },
+    "S": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:gas_engine"
+  }
+}

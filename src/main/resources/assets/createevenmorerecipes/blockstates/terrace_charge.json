@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "createevenmorerecipes:block/terrace_charge"
+    },
+    "lit=true": {
+      "model": "createevenmorerecipes:block/terrace_charge"
+    }
+  }
+}

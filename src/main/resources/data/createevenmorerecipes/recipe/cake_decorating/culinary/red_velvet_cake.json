@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:cake_decorating",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:red_velvet_sponge"
+    },
+    {
+      "item": "createevenmorerecipes:red_velvet_sponge"
+    },
+    {
+      "item": "createevenmorerecipes:fondant_flower"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:cream_cheese_frosting",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:red_velvet_cake"
+    }
+  ]
+}

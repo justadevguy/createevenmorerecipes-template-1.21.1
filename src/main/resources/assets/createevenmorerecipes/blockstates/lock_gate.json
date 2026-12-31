@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "open=false,powered=false,waterlogged=false": {
+      "model": "createevenmorerecipes:block/lock_gate/block"
+    },
+    "open=false,powered=false,waterlogged=true": {
+      "model": "createevenmorerecipes:block/lock_gate/block"
+    },
+    "open=false,powered=true,waterlogged=false": {
+      "model": "createevenmorerecipes:block/lock_gate/block"
+    },
+    "open=false,powered=true,waterlogged=true": {
+      "model": "createevenmorerecipes:block/lock_gate/block"
+    },
+    "open=true,powered=false,waterlogged=false": {
+      "model": "createevenmorerecipes:block/lock_gate/open"
+    },
+    "open=true,powered=false,waterlogged=true": {
+      "model": "createevenmorerecipes:block/lock_gate/open"
+    },
+    "open=true,powered=true,waterlogged=false": {
+      "model": "createevenmorerecipes:block/lock_gate/open"
+    },
+    "open=true,powered=true,waterlogged=true": {
+      "model": "createevenmorerecipes:block/lock_gate/open"
+    }
+  }
+}

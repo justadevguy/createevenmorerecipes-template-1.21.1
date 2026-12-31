@@ -54,10 +54,10 @@ def kiln(name, ingredients, results, time=100):
 
 
 def main():
-    # Everything but `redstone/` (tools/redstone/gen_redstone_recipes.py writes that subdirectory).
+    # Everything but what other generators write here (redstone, alloys, oilworks, trades).
     if KILN.exists():
         for entry in KILN.iterdir():
-            if entry.name in ("redstone", "alloys", "oilworks", "wrought_iron_ingot.json"):
+            if entry.name in ("redstone", "alloys", "oilworks", "trades", "wrought_iron_ingot.json"):
                 continue
             if entry.is_dir():
                 shutil.rmtree(entry)

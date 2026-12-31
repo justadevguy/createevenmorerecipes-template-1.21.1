@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TG",
+    "GT"
+  ],
+  "key": {
+    "T": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    "G": {
+      "item": "createevenmorerecipes:insulated_glass"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:deep_freeze_casing",
+    "count": 4
+  }
+}

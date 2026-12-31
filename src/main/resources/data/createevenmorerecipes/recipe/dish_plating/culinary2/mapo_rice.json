@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:dish_plating",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dinner_plate"
+    },
+    {
+      "item": "createevenmorerecipes:cooked_rice"
+    },
+    {
+      "item": "createevenmorerecipes:mapo_tofu"
+    },
+    {
+      "item": "createevenmorerecipes:spinach"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:mapo_rice"
+    }
+  ]
+}

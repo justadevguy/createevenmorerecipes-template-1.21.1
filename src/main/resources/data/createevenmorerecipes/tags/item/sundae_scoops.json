@@ -1,0 +1,15 @@
+{
+  "values": [
+    "createevenmorerecipes:vanilla_ice_cream",
+    "createevenmorerecipes:chocolate_ice_cream",
+    "createevenmorerecipes:berry_ice_cream",
+    "createevenmorerecipes:caramel_ice_cream",
+    "createevenmorerecipes:honey_ice_cream",
+    "createevenmorerecipes:vanilla_gelato",
+    "createevenmorerecipes:chocolate_gelato",
+    "createevenmorerecipes:stracciatella_gelato",
+    "createevenmorerecipes:berry_gelato",
+    "createevenmorerecipes:matcha_gelato",
+    "createevenmorerecipes:caramel_gelato"
+  ]
+}

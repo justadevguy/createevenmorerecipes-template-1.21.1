@@ -1,8 +1,10 @@
 package com.more_recipes.even_more_recipes.workshop.machine;
 
+import com.more_recipes.even_more_recipes.workshop.sifter.SifterBlockEntity;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.util.DisplayModes;
 import com.simibubi.create.api.behaviour.display.DisplaySource;
 import com.simibubi.create.content.redstone.displayLink.DisplayLinkContext;
 import com.simibubi.create.content.redstone.displayLink.target.DisplayTargetStats;
@@ -42,6 +44,10 @@ public class WorkshopMachineDisplaySource extends DisplaySource {
             lines.add(status(machine));
         if (mode != 1) {
             lines.add(inputs(machine));
+            if (machine instanceof SifterBlockEntity sifter) {
+                lines.add(mesh(sifter));
+                lines.add(Component.translatable(KEY + "yield", sifter.siftedPerMinute(), sifter.nuggetsPerMinute()));
+            }
             if (machine.inputTank != null && !machine.inputTank.isEmpty())
                 lines.add(tank("input_tank", machine.inputTank));
             for (FluidTank output : machine.outputTanks)
@@ -55,9 +61,10 @@ public class WorkshopMachineDisplaySource extends DisplaySource {
         return switch (machine.state()) {
             case RUNNING -> Component.translatable(KEY + "running", machine.progressPercent());
             case STALLED -> Component.translatable(KEY + "stalled");
-            case TOO_SLOW -> Component.translatable(KEY + "too_slow", (int) machine.requiredRpm());
+            case TOO_SLOW -> Component.translatable(KEY + "too_slow", (int) machine.effectiveRequiredRpm());
             case NO_POWER -> Component.translatable(KEY + "no_power");
-            case NEEDS_HEAT -> Component.translatable(KEY + (machine instanceof com.more_recipes.even_more_recipes.fluids.cold.ColdDemander ? "needs_cold" : "needs_heat"));
+            case NEEDS_HEAT -> Component.translatable(KEY + (machine instanceof com.more_recipes.even_more_recipes.fluids.cold.ColdDemander
+                || machine instanceof com.more_recipes.even_more_recipes.workshop.machine.kit.KitMachineBlockEntity kit && kit.needsCold() ? "needs_cold" : "needs_heat"));
             case PAUSED -> Component.translatable(KEY + "paused");
             case IDLE -> Component.translatable(KEY + "idle");
         };
@@ -81,6 +88,15 @@ public class WorkshopMachineDisplaySource extends DisplaySource {
         return kinds > 1 ? line.append(Component.translatable(KEY + "more", kinds - 1)) : line;
     }
 
+    /** The Sifter's mesh and how much of it is left, flagged when nearly worn out. */
+    private static MutableComponent mesh(SifterBlockEntity sifter) {
+        ItemStack mesh = sifter.inputInv.getStackInSlot(SifterBlockEntity.MESH_SLOT);
+        if (mesh.isEmpty())
+            return Component.translatable(KEY + "no_mesh");
+        int left = (mesh.getMaxDamage() - mesh.getDamageValue()) * 100 / Math.max(1, mesh.getMaxDamage());
+        return Component.translatable(KEY + (left <= 10 ? "mesh_worn" : "mesh"), left);
+    }
+
     private static MutableComponent tank(String label, FluidTank tank) {
         FluidStack fluid = tank.getFluid();
         return Component.translatable(KEY + label).append(" ").append(fluid.getHoverName())
@@ -95,11 +111,6 @@ public class WorkshopMachineDisplaySource extends DisplaySource {
     @Override
     @OnlyIn(Dist.CLIENT)
     public void initConfigurationWidgets(DisplayLinkContext context, ModularGuiLineBuilder builder, boolean isFirstLine) {
-        if (isFirstLine)
-            return;
-        builder.addSelectionScrollInput(0, 120, (si, label) -> si
-            .forOptions(List.of(Component.translatable(KEY + "mode.all"), Component.translatable(KEY + "mode.status"),
-                Component.translatable(KEY + "mode.contents")))
-            .titled(Component.translatable(KEY + "mode")), "Mode");
+        DisplayModes.addModeInput(builder, isFirstLine, KEY, "all", "status", "contents");
     }
 }

@@ -1,0 +1,38 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "food_factory",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:risen_dough"
+    },
+    {
+      "item": "createevenmorerecipes:risen_dough"
+    },
+    {
+      "item": "createevenmorerecipes:risen_dough"
+    },
+    {
+      "item": "createevenmorerecipes:risen_dough"
+    },
+    {
+      "item": "createevenmorerecipes:garlic_powder"
+    },
+    {
+      "item": "createevenmorerecipes:garlic_powder"
+    },
+    {
+      "item": "createevenmorerecipes:garlic_powder"
+    },
+    {
+      "item": "createevenmorerecipes:garlic_powder"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:garlic_bread",
+      "count": 8
+    }
+  ],
+  "processing_time": 160,
+  "heat_requirement": "heated"
+}

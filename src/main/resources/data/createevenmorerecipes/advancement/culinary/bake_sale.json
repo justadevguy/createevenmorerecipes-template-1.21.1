@@ -1,0 +1,126 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:vanilla_cake"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.bake_sale.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.bake_sale.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "vanilla_cake": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:vanilla_cake"
+          }
+        ]
+      }
+    },
+    "chocolate_cake": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chocolate_cake"
+          }
+        ]
+      }
+    },
+    "carrot_cake": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:carrot_cake"
+          }
+        ]
+      }
+    },
+    "red_velvet_cake": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:red_velvet_cake"
+          }
+        ]
+      }
+    },
+    "honey_cake": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:honey_cake"
+          }
+        ]
+      }
+    },
+    "cheesecake": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cheesecake"
+          }
+        ]
+      }
+    },
+    "strawberry_cake": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:strawberry_cake"
+          }
+        ]
+      }
+    },
+    "black_forest_cake": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:black_forest_cake"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "vanilla_cake"
+    ],
+    [
+      "chocolate_cake"
+    ],
+    [
+      "carrot_cake"
+    ],
+    [
+      "red_velvet_cake"
+    ],
+    [
+      "honey_cake"
+    ],
+    [
+      "cheesecake"
+    ],
+    [
+      "strawberry_cake"
+    ],
+    [
+      "black_forest_cake"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/cake_knife"
+}

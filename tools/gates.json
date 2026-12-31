@@ -9,6 +9,39 @@
       "createevenmorerecipes:fluxing"
     ]
   },
+  "cryosteel": {
+    "_comment": "Cryosteel gate: a Cryosteel Blend is consumed only by Cryo Forge grand_multiblock recipes (machine cryo_forge).",
+    "items": [
+      "cryosteel_blend"
+    ],
+    "consumed_only_by": [],
+    "consumed_only_by_machine": {
+      "createevenmorerecipes:grand_multiblock": "cryo_forge"
+    }
+  },
+  "cold": {
+    "_comment": "Deep Freeze cold gate. ladder: each mechanism is a sequenced assembly on its base (Thermal -> Chilled -> Frozen -> Ice); top is the Cryo Mechanism (Cryosteel chat 1), built on a Thermal Mechanism and unchanged. Nothing makes a mechanism but that one sequenced assembly (no crafting, no Mechanism Fabricator). gated_item_patterns: regex -> the lowest rung a recipe for that item must hold (or a cold-gated input); each Deep Freeze chat appends its items.",
+    "ladder": [
+      {"id": "chilled_mechanism", "base": "thermal_mechanism"},
+      {"id": "frozen_mechanism", "base": "chilled_mechanism"},
+      {"id": "ice_mechanism", "base": "frozen_mechanism"}
+    ],
+    "top": {"id": "cryo_mechanism", "base": "thermal_mechanism"},
+    "gated_item_patterns": {
+      "^(cold_manifold|frost_sensor|ice_chest)$": "chilled_mechanism",
+      "^compressed_cold_plate$": "frozen_mechanism",
+  "^(compressed_)?flash_freezer$": "chilled_mechanism",
+  "^(compressed_)?cryo_crystallizer$": "frozen_mechanism",
+  "^(compressed_)?vacuum_deposition_chamber$": "ice_mechanism",
+  "^superconducting_magnet$": "ice_mechanism",
+  "^(cryo_grenade|cryo_rocket)$": "chilled_mechanism",
+  "^(cryosteel_saber|frost_(helmet|chestplate|leggings|boots))$": "frozen_mechanism",
+  "^(cryo_launcher|superconducting_bearing_kit|cryo_cutting_blade)$": "ice_mechanism",
+  "^(compressed_)?boil_off_turbine$": "ice_mechanism",
+  "^magnetic_collector$": "ice_mechanism",
+  "^(superconductor_foundry|deep_freeze_hall)_controller$": "ice_mechanism"
+    }
+  },
   "frontier": {
     "path_contains": [
       "/frontier/"
@@ -35,14 +68,17 @@
   },
   "thermal": {
     "mechanism": "thermal_mechanism",
-    "gated_item_patterns": [
-      "^centrifuge$",
-      "^fan_extension$",
+    "gated_item_patterns": ["^compressed_ropeway_drive_station$", "^compressed_launch_cannon$", "^titanium_grappling_hook$", "^(trolley_bearing(_ii|_iii)?|trolley_rack_ii|trolley_rack_iii|self_drive_motor|sealed_bearing)$", "^(compressed_)?(river_intake|strainer)$", "^(flow_regulator|hand_transfer_pump|safety_shower|drip_feeder)$", 
+      "^alloy_annealer$", "^(magnetic_separator|magnetic_belt_puller|electromagnet_crane|induction_billet_heater|electrical_steel_motor_coil)$", "^(pasteuriser|hygienic_mixer|cip_washer|pickling_bath)$", "^stainless_steel_(fluid_tank|fluid_valve|mechanical_pump|smart_fluid_pipe|smart_mechanical_pump)$", "^centrifuge$", "^(carbide_furnace|acetylene_generator)$",
+      "^(fan|press|mixer|millstone|deployer|cutter|crusher|arm|pump|bellows|crafter|machine|compressed)_extension$",
       "^pressurized_nozzle$",
-      "^compressed_(\\w+_)?steam_engine$",
+      "^compressed_(\\w+_)?steam_engine$", "^compressed_windmill_bearing$",
       "^(bronze|steel)_(fluid_tank|fluid_valve|mechanical_pump|smart_fluid_pipe|steam_engine)$",
       "^compressed_(bronze|steel)_(fluid_tank|fluid_valve|mechanical_pump|steam_engine)$",
       "^steel_canister$",
+  "^(bronze|steel|titanium)_courier_bag$",
+      "^(bronze|steel|titanium)_long_tongue_frogport$",
+      "^freight_cart$",
       "^extreme_blaze_burner$",
       "^extruder$",
       "^(compressed_|parallel_|routed_)?coil_winder$",
@@ -65,12 +101,20 @@
       "^foam_sprayer$",
       "^(nitrator|propellant_mixer)$",
       "^(compressed_)?soul_still$",
-      "^(mending_bath|charge_loader)$", "^(compressed_|parallel_|routed_)?pharmacy_reactor$",
+      "^(mending_bath|charge_loader)$",
+      "^(compressed_|parallel_|routed_)?pharmacy_reactor$",
       "^spray_painter$",
       "^(compressed_)?cryo_dewar$",
       "^xenon_floodlight$",
       "^(steel_)?hydraulic_(power_unit|motor|accumulator)$",
-      "^(compressed_)?hydrostatic_press$"
+      "^(compressed_)?hydrostatic_press$",
+      "^thread_roller$",
+      "^wire_former$",
+      "^(gear_shaper|ring_roller|bearing_assembler|plating_barrel|riveting_station|worm_drive|screw_jack)$",
+      "^compressed_(washer_punch|cold_header|thread_roller|wire_former|gear_shaper|ring_roller|bearing_assembler)$",
+      "^(titanium_|carbon_steel_)?sprocket_chain_drive$",
+      "^(compressed_)?(precision_assembler|vacuum_sealer|photonics_bench)$",
+      "^compressed_component_assembler$"
     ],
     "_comment": "Targets only. An input counts as gated when it is the mechanism, matches these patterns, or is itself made only by gated recipes (computed)."
   },
@@ -107,5 +151,51 @@
     "_crystal$",
     "(^|_)slurry$",
     "_grit$"
-  ]
+  ],
+  "fire": {
+    "_comment": "Fire gate (Pyro): every recipe for a Fire-gated item contains the Fire Mechanism or an already gated input (the Combustion Mechanism holds a Fire Mechanism, so Combustion items inherit it). Patterns are the planned ids of plan pyro-plan; extend them per chat. Warnings only, like gate-thermal.",
+    "mechanism": "fire_mechanism",
+    "gated_item_patterns": [
+      "^(star|rocket)_roller$",
+      "^mortar_(tube|rack)$",
+      "^firing_board$",
+      "^(plunger|remote)_detonator$",
+      "^dynamite_roller$",
+      "^(compressed_)?(stirling|two_stroke)_engine$",
+      "^pellet_burner$",
+      "^heat_(conduit|vent|detector)$",
+      "^blowtorch$",
+      "^soul_brazier$",
+      "^firebreak$",
+      "^fire_extinguisher$",
+      "^flare_gun$",
+      "^(iron|bronze|steel|blazesteel)_flame_jet_trap$",
+      "^smoke_screen_generator$",
+      "^incendiary_mine$",
+      "^ember_bed$", "^(cutting|welding)_torch$", "^carbide_(helmet_)?lamp$", "^(compressed_)?launch_cannon$", "^glider_booster$"
+    ]
+  },
+  "combustion": {
+    "_comment": "Combustion gate (Pyro): every recipe for a Combustion-gated item contains the Combustion Mechanism or an already gated input. It holds a Thermal Mechanism, so these items are Thermal gated as well (add them to gated_item_patterns of 'thermal' only when they have no Combustion Mechanism in a recipe).",
+    "mechanism": "combustion_mechanism",
+    "gated_item_patterns": [
+      "^compressed_(fuel_briquette_press|star_roller|rocket_roller|dynamite_roller|stirling_engine|two_stroke_engine|pellet_burner|gas_burner|oil_burner)$",
+      "^(compressed_)?(gas|rotary)_engine$",
+      "^(compressed_)?cogeneration_unit$",
+      "^throttle_valve$",
+      "^(gas|oil)_burner$",
+      "^aviator_(helmet|chestplate|leggings|boots)$",
+      "^(sky_lance|boarding_axe|air_raid_post)$",
+      "^storage_heater$",
+      "^fire_control_panel$",
+      "^napalm_pit$",
+      "^turbocharger$",
+      "^nitrous_injector$",
+      "^exhaust_recuperator$",
+      "^catalytic_converter$", "^(titanium_)?jetpack$",
+      "^(field_cannon|field_mortar|walker_companion|scout_drone)$",
+      "^(colossus_beacon|assault_charge|flame_war_sentry|arc_war_sentry|arc_coil|arc_(sword|dagger|hammer)|exosuit_(helmet|chestplate|leggings|boots))$",
+      "^(seismic_listener|tunnel_helmet|breaching_charge|placed_breaching_charge|gas_canister|cave_flare|pneumatic_pickaxe|tunnel_sentry)$"
+    ]
+  }
 }

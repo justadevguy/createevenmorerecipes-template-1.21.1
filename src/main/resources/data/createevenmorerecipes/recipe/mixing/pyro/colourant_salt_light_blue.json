@@ -1,0 +1,38 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:colourant_salt"
+    },
+    {
+      "item": "createevenmorerecipes:colourant_salt"
+    },
+    {
+      "item": "createevenmorerecipes:colourant_salt"
+    },
+    {
+      "item": "createevenmorerecipes:colourant_salt"
+    },
+    {
+      "item": "minecraft:light_blue_dye"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:colourant_salt",
+      "count": 4,
+      "components": {
+        "minecraft:dyed_color": {
+          "rgb": 3847130,
+          "show_in_tooltip": false
+        }
+      }
+    }
+  ],
+  "processing_time": 100
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:drill_pipe"
+    },
+    {
+      "item": "createevenmorerecipes:seismic_charge"
+    },
+    {
+      "item": "createevenmorerecipes:seismic_charge"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/hardened_steel"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:perforating_gun"
+  }
+}

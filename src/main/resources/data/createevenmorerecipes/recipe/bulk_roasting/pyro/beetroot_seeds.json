@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:bulk_roasting",
+  "ingredients": [
+    {
+      "item": "minecraft:beetroot_seeds"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:roasted_seeds"
+    }
+  ]
+}

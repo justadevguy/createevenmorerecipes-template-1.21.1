@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:white_curtain"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.curtains.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.curtains.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "white_curtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:white_curtain"
+          }
+        ]
+      }
+    },
+    "white_rug": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:white_rug"
+          }
+        ]
+      }
+    },
+    "bunting": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bunting"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "white_curtain",
+      "white_rug",
+      "bunting"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/cloth"
+}

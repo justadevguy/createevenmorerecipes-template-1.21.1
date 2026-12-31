@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "R R",
+    " K ",
+    "RPR"
+  ],
+  "key": {
+    "R": {
+      "item": "createevenmorerecipes:cryo_treated_bearing_race"
+    },
+    "K": {
+      "item": "createevenmorerecipes:carbon_steel_bearing_kit"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/cryosteel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:cryosteel_bearing_kit"
+  }
+}

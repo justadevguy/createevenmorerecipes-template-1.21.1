@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "sensed=none": {
+      "model": "createevenmorerecipes:block/frost_sensor/none"
+    },
+    "sensed=chilled": {
+      "model": "createevenmorerecipes:block/frost_sensor/chilled"
+    },
+    "sensed=frozen": {
+      "model": "createevenmorerecipes:block/frost_sensor/frozen"
+    },
+    "sensed=cryogenic": {
+      "model": "createevenmorerecipes:block/frost_sensor/cryogenic"
+    },
+    "sensed=absolute": {
+      "model": "createevenmorerecipes:block/frost_sensor/absolute"
+    }
+  }
+}

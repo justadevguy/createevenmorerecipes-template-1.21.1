@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:superconducting_gearset"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.cryosteel.upgrades.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.cryosteel.upgrades.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:cryosteel_bearing_kit",
+              "createevenmorerecipes:cryosteel_gearset",
+              "createevenmorerecipes:superconducting_gearset",
+              "createevenmorerecipes:cryo_spring_loader"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:cryosteel/superconducting"
+}

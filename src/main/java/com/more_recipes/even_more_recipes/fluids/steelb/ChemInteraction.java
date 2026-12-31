@@ -1,9 +1,10 @@
 package com.more_recipes.even_more_recipes.fluids.steelb;
 
+import com.more_recipes.even_more_recipes.util.ItemStackLists;
+
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.items.ItemStackHandler;
 
 /** What a click does on a chemistry machine: a catalyst goes into its slot; an empty hand takes the output buffer (sneaking: the catalyst). */
 public final class ChemInteraction {
@@ -22,23 +23,10 @@ public final class ChemInteraction {
                 stack.shrink(1);
             return ItemInteractionResult.SUCCESS;
         }
-        if (!player.isShiftKeyDown() && takeAll(core.outputInv, player))
+        if (!player.isShiftKeyDown() && ItemStackLists.takeAll(core.outputInv, player))
             return ItemInteractionResult.SUCCESS;
-        if (takeAll(core.catalystInv, player))
+        if (ItemStackLists.takeAll(core.catalystInv, player))
             return ItemInteractionResult.SUCCESS;
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-    }
-
-    private static boolean takeAll(ItemStackHandler inv, Player player) {
-        boolean any = false;
-        for (int slot = 0; slot < inv.getSlots(); slot++) {
-            ItemStack inSlot = inv.getStackInSlot(slot);
-            if (inSlot.isEmpty())
-                continue;
-            any = true;
-            player.getInventory().placeItemBackInInventory(inSlot.copy());
-            inv.setStackInSlot(slot, ItemStack.EMPTY);
-        }
-        return any;
     }
 }

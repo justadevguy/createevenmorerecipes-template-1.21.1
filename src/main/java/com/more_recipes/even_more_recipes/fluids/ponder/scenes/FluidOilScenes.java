@@ -43,6 +43,14 @@ public final class FluidOilScenes {
         helper.forComponents(id("seismic_surveyor"), id("seismic_charge"), id("wellhead"), id("pumpjack"),
                 id("steel_pumpjack"), id("mud_pump"))
             .addStoryBoard("fluids/oil_deposits", FluidOilScenes::oilDeposits, FLUIDS);
+        helper.forComponents(id("rotary_table"), id("derrick_mast"), id("shale_shaker"), id("wellhead"))
+            .addStoryBoard("fluids/drilling_rig", FluidOilScenes::drillingRig, FLUIDS);
+        helper.forComponents(id("blowout_preventer"), id("production_choke"), id("well_logger"), id("well_casing"),
+                id("perforating_gun"), id("capping_stack"), id("rotary_table"))
+            .addStoryBoard("fluids/well_control", FluidOilScenes::wellControl, FLUIDS);
+        helper.forComponents(id("three_phase_separator"), id("compressed_three_phase_separator"), id("produced_water_treater"),
+                id("compressed_produced_water_treater"), id("injection_well"), id("gas_lift_valve"))
+            .addStoryBoard("fluids/well_recovery", FluidOilScenes::wellRecovery, FLUIDS);
     }
 
     public static void oilDeposits(SceneBuilder builder, SceneBuildingUtil util) {
@@ -155,6 +163,165 @@ public final class FluidOilScenes {
             .pointAt(util.vector().topOf(wellPos))
             .text("A deposit is finite, 50 to 500 buckets. When it runs dry a well only trickles, a tenth of the rate, but never stops. Only one Wellhead works each chunk: a second one reports that another well drains it.");
         scene.idle(160);
+        scene.markAsFinished();
+    }
+
+    public static void wellControl(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("fluids/well_control", "Controlling a Deep Well");
+        scene.configureBasePlate(0, 0, 9);
+        scene.scaleSceneView(.7f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos tablePos = util.grid().at(3, 2, 3);
+        BlockPos preventerPos = util.grid().at(2, 1, 3);
+        BlockPos loggerPos = util.grid().at(3, 1, 2);
+        BlockPos chokePos = util.grid().at(6, 2, 3);
+        Selection rig = util.select().fromTo(3, 1, 3, 3, 5, 3);
+
+        scene.idle(5);
+        scene.world().showSection(rig, Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(preventerPos), Direction.EAST);
+        scene.idle(10);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().topOf(preventerPos))
+            .text("Set a Blowout Preventer beside the Wellhead before the bit reaches deep oil. Without one the well gushes until you use a Capping Stack on it.");
+        scene.idle(140);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(tablePos))
+            .text("Then give the Rotary Table Well Casing and Cement Slurry to line the hole, and use a Perforating Gun on the Wellhead to open the reservoir.");
+        scene.idle(140);
+        scene.world().showSection(util.select().position(loggerPos), Direction.SOUTH);
+        scene.idle(10);
+        scene.overlay().showText(110)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(loggerPos))
+            .text("A Well Logger beside the Wellhead shows depth, casing, pressure and what is left.");
+        scene.idle(120);
+        scene.world().showSection(util.select().fromTo(6, 1, 3, 8, 3, 3), Direction.WEST);
+        scene.idle(10);
+        scene.overlay().showText(150)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.OUTPUT)
+            .pointAt(util.vector().topOf(chokePos))
+            .text("A Production Choke instead of a Pumpjack lets the deep oil flow up without power while the pressure lasts. After that, fit a Pumpjack for the rest.");
+        scene.idle(160);
+        scene.markAsFinished();
+    }
+
+    public static void wellRecovery(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("fluids/well_recovery", "Separating the Stream and Reviving a Well");
+        scene.configureBasePlate(0, 0, 9);
+        scene.scaleSceneView(.7f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos valvePos = util.grid().at(2, 1, 3);
+        BlockPos separatorPos = util.grid().at(5, 1, 3);
+        BlockPos treaterPos = util.grid().at(7, 1, 3);
+        BlockPos injectionPos = util.grid().at(3, 1, 6);
+
+        scene.idle(5);
+        scene.world().showSection(util.select().fromTo(3, 1, 3, 3, 3, 3), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(4, 1, 3, 5, 2, 3), Direction.WEST);
+        scene.idle(10);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(separatorPos))
+            .text("A drilled well brings up Live Crude. A Three-Phase Separator splits it into Crude Oil, Petroleum Gas and Produced Water.");
+        scene.idle(140);
+        scene.world().showSection(util.select().fromTo(6, 1, 3, 7, 2, 3), Direction.WEST);
+        scene.idle(10);
+        scene.overlay().showText(120)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(treaterPos))
+            .text("The Produced Water Treater makes Injection Water with fresh water, or Brine over heat.");
+        scene.idle(130);
+        scene.world().showSection(util.select().fromTo(3, 1, 6, 3, 2, 6), Direction.NORTH);
+        scene.idle(10);
+        scene.overlay().showText(160)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.OUTPUT)
+            .pointAt(util.vector().topOf(injectionPos))
+            .text("Once a deposit is drained, an Injection Well puts up to 30%% of it back, once, with Injection Water, Carbon Dioxide or Steam on heavy oil.");
+        scene.idle(170);
+        scene.world().showSection(util.select().position(valvePos), Direction.EAST);
+        scene.idle(10);
+        scene.overlay().showText(120)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(valvePos))
+            .text("A Gas Lift Valve beside the Wellhead burns Petroleum Gas to pump 1.35 times faster.");
+        scene.idle(130);
+        scene.markAsFinished();
+    }
+
+    public static void drillingRig(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("fluids/drilling_rig", "Drilling a Deeper Well");
+        scene.configureBasePlate(0, 0, 9);
+        scene.scaleSceneView(.7f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos wellPos = util.grid().at(3, 1, 3);
+        BlockPos tablePos = util.grid().at(3, 2, 3);
+        BlockPos shakerPos = util.grid().at(6, 1, 3);
+        Selection base = util.select().position(wellPos).add(util.select().fromTo(1, 1, 3, 2, 1, 3));
+        Selection tableRig = util.select().fromTo(1, 2, 3, 3, 2, 3);
+        Selection masts = util.select().fromTo(3, 3, 3, 3, 5, 3);
+        Selection shaker = util.select().fromTo(6, 1, 3, 6, 2, 3);
+
+        scene.idle(5);
+        scene.world().showSection(base, Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(tableRig, Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(120)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(tablePos))
+            .text("A Rotary Table sits on a Wellhead, where the Pumpjack would go. It drills down towards the oil under this chunk.");
+        scene.idle(130);
+        scene.world().showSection(masts, Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(120)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(util.grid().at(3, 4, 3)))
+            .text("It needs three Derrick Masts stacked above it, at least 32 RPM, a Drill Bit, Drill Pipe and Drilling Mud.");
+        scene.idle(130);
+        scene.world().setKineticSpeed(tableRig, 64);
+        scene.effects().rotationSpeedIndicator(util.grid().at(2, 2, 3));
+        scene.idle(10);
+        scene.overlay().showText(150)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.OUTPUT)
+            .pointAt(util.vector().topOf(tablePos))
+            .text("At 64 RPM it drills a metre a second. Each metre wears the bit and turns 25 mB of mud into Spent Mud; each pipe lasts 5 metres. When the well is finished, put a Pumpjack back: it pumps faster, gets more oil, and can reach a deep reservoir.");
+        scene.idle(160);
+        scene.world().showSection(shaker, Direction.WEST);
+        scene.idle(10);
+        scene.world().setKineticSpeed(shaker, 32);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().topOf(shakerPos))
+            .text("A Shale Shaker screens Spent Mud back into Drilling Mud and leaves Drill Cuttings, which wash into gravel and sand.");
+        scene.idle(140);
         scene.markAsFinished();
     }
 }

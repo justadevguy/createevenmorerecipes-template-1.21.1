@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "M",
+    "P",
+    "C"
+  ],
+  "key": {
+    "M": {
+      "item": "createevenmorerecipes:andesite_mechanism"
+    },
+    "P": {
+      "item": "create:mechanical_press"
+    },
+    "C": {
+      "item": "create:andesite_casing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:noodle_press"
+  }
+}

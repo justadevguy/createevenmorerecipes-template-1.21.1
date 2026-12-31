@@ -38,6 +38,7 @@ public class ArmoryCategory extends CreateRecipeCategory<ArmoryRecipe> {
             .addTypedRecipes(Armory.recipeType(kind))
             .catalyst(Armory.machine(kind).block()::get)
             .catalyst(Armory.compressedMachine(kind).block()::get)
+            .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3b.armory(kind).block()::get)
             .itemIcon(Armory.machine(kind).block().get())
             .emptyBackground(200, 78)
             .build(WorkshopJEI.id(kind.recipeName), info -> new ArmoryCategory(info, kind));

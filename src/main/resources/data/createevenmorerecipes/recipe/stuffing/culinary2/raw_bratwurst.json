@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:stuffing",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ground_pork"
+    },
+    {
+      "item": "createevenmorerecipes:ground_beef"
+    },
+    {
+      "item": "createevenmorerecipes:sausage_casing"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:raw_bratwurst",
+      "count": 3
+    }
+  ]
+}

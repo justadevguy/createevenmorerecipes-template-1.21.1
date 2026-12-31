@@ -4,6 +4,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.tiered_fluids.FluidTier;
 import com.more_recipes.even_more_recipes.tiered_fluids.TieredFluidBlock;
+import com.more_recipes.even_more_recipes.util.Rotations;
 import com.simibubi.create.content.fluids.FluidPropagator;
 import com.simibubi.create.content.fluids.pipes.FluidPipeBlock;
 import com.simibubi.create.content.fluids.pipes.IAxisPipe;
@@ -21,6 +22,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -59,6 +61,11 @@ public class FlowMeterBlock extends Block implements IBE<FlowMeterBlockEntity>, 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(AXIS, READING);
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, Rotation rotation) {
+        return Rotations.axis(state, AXIS, rotation);
     }
 
     @Nullable

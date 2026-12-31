@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.workshop.honey;
 
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlock;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
@@ -18,6 +19,6 @@ public class HoneyExtractorBlock extends WorkshopMachineBlock<HoneyExtractorBloc
 
     @Override
     public BlockEntityType<? extends HoneyExtractorBlockEntity> getBlockEntityType() {
-        return HoneyExtractors.EXTRACTOR.type().get();
+        return WorkshopMachines.typeOf(this, HoneyExtractors.EXTRACTOR.type().get());
     }
 }

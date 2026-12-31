@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PIP",
+    "IZI",
+    "PIP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "I": {
+      "tag": "createevenmorerecipes:gated/ingots/steel"
+    },
+    "Z": {
+      "item": "minecraft:piston"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:composite_press_body",
+    "count": 2
+  }
+}

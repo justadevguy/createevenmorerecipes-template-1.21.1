@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:cvd_growing",
+  "heat_requirement": "superheated",
+  "processing_time": 1200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:diamond_seed_plate"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:cvd_feed_gas",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:lab_rough_diamond"
+    },
+    {
+      "id": "createevenmorerecipes:flawless_lab_rough_diamond",
+      "chance": 0.06
+    }
+  ]
+}

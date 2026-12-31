@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/door_top_left",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "top": "createevenmorerecipes:block/deepfreeze_decor/cryo_hatch_door_top",
+    "bottom": "createevenmorerecipes:block/deepfreeze_decor/cryo_hatch_door_bottom"
+  }
+}

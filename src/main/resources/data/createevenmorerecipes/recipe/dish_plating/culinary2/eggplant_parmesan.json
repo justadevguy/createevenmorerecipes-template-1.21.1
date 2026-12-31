@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:dish_plating",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dinner_plate"
+    },
+    {
+      "item": "createevenmorerecipes:eggplant"
+    },
+    {
+      "item": "createevenmorerecipes:tomato_sauce"
+    },
+    {
+      "item": "createevenmorerecipes:cheese"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:eggplant_parmesan"
+    }
+  ]
+}

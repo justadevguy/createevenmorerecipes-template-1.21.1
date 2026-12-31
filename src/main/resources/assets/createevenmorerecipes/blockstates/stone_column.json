@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "createevenmorerecipes:block/stone_column"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/stone_column_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "createevenmorerecipes:block/stone_column_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:gun_barrel_drill"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry4.gun_barrel_drill.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry4.gun_barrel_drill.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:gun_barrel_drill",
+              "createevenmorerecipes:compressed_gun_barrel_drill"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:industry4/blade"
+}

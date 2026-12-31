@@ -25,7 +25,7 @@ The **Fan Extension** is also early. Its types are Sweetening, Growing, Sanding 
 The Frontier update fills the gap between the Workshop machines and the Thermal gate with Create's own early tiers. Advancement root: `frontier/root`. Details in `guide/systems/frontier.md`. Nothing here needs Bronze or a Thermal Mechanism; only the four Compressed versions (Jaw Crusher, Pottery Kiln, Pot Still, Glassworks) are Bronze-graded and Thermal-gated.
 
 - **Andesite** (gate: the **Andesite Mechanism**, crafted by hand from Andesite Alloy, Iron Gears, Iron Nails and a Cogwheel, or by sequenced assembly): Jaw Crusher (1 crushed ore per raw ore, no bonus), Debarker (Bark: Tannin, Bark Mulch for Bulk Growing, fuel), Tanning Vat (leather from Rotten Flesh, saddles), Pottery Kiln (bulk firing, glazes, charcoal + Creosote; Bellows-boosted), Horse Gin (animal power, harness bonuses), Andesite Alloy decor.
-- **Copper**: Copper Kettle (a one-block steam generator, 4096 SU), Pot Still (Mash -> Ethanol, Distilled Water), Bulk Weathering (fan through an oxidized copper grate), Irrigation Sprinkler (Liquid Fertilizer), Storm Collector (lightning charge, un-oxidising, Fulgurite), Copper Tools (oxidise unless waxed).
+- **Copper**: Copper Kettle (a one-block steam generator, 2048 SU), Pot Still (Mash -> Ethanol, Distilled Water), Bulk Weathering (fan through an oxidized copper grate), Irrigation Sprinkler (Liquid Fertilizer), Storm Collector (lightning charge, un-oxidising, Fulgurite), Copper Tools (oxidise unless waxed).
 - **Zinc**: the Galvanizing Vat dips iron in a Molten Zinc bath -> Galvanized Iron: casing, roofing / gutters / ducts / bars / chain / lamp, and the **Galvanized fluid tier** (1.5x). The fluid chain is now Iron -> Galvanized -> Bronze for tanks, valves, pumps, smart pipes and steam engines (pipes still go Iron -> Bronze).
 - **Brass** (Create's Precision Mechanism): Brass Crafting Bench (kinetic autocrafter), Glassworks (bulk glass work on a heater), Brass Lathe (wood turning), Galvanized Item Vacuum (third vacuum tier with a filter).
 - Catwalks in Andesite, Copper, Brass and Galvanized run through every stage.
@@ -42,6 +42,10 @@ The **Thermal Mechanism** is made by sequenced assembly from a Precision Mechani
 - The **Chemical Mechanism** (Fluid Expansion F5a, built on a Thermal Mechanism with a Rubber Gasket, Steel Bolt, Glass Pane and Cast Iron Flange; no Plastic or PVC) gates the Steel chemistry machines: the **Chemical Reactor** (acids, soda ash, dry hydrogen, sulfur, formaldehyde, phenol, synthetic lubricant, smokeless powder) and the **Electrolyzer** (Purified Brine and Distilled Water into chlorine, hydrogen, lye and oxygen).
 
 Many later recipes need it: the Centrifuge, every Compressed Steam Engine, the Extreme Blaze Burner and the Steel Canister each contain one. The rule is in `guide/systems/thermal.md`.
+
+## Pyro gates (Fire and Combustion)
+
+The **Fire Mechanism** (Precision Mechanism + Flint + Pine Pitch, no Bronze or Thermal) is the Frontier-safe mid gate for fire machines: rollers, mortars, detonators, mid engines, heat conduits, candle and fire-safety tools. The **Combustion Mechanism** (a Fire Mechanism + a Thermal Mechanism + Steel Sheets + Diesel) is the late gate for gas engines, gas burners, heat storage, upgrades and Compressed twins; it sits after Stage 2 because it holds a Thermal Mechanism. Details in `guide/systems/pyro.md`.
 
 ## Stage 2.5: Foundry (Cast Iron)
 
@@ -105,6 +109,11 @@ Steel is made in a superheated mixer (or, the hard way, in the Bessemer Converte
 - **Transportation and Storage** (built): chutes, funnels, tunnels, belts, vaults and depots in Bronze, Cast Iron, Steel, Titanium and Blazesteel, each gated by its metal's plates (Bronze tier from stage 2, Blazesteel from stage 6), plus routers, Vault Interface / Sorter, Locked Vault and the Stack Counter Sensor. See `guide/systems/transport.md`.
 - **Sable** (optional): sub-level physics support. See `guide/systems/sable.md`.
 
+## Stage 9: Cryosteel and Absolute cold (past Blazesteel)
+
+- **Cryosteel** (grade 9) is the cold mirror of Blazesteel: a Cryo Core (Rime Dust, Supercooled Frost Quartz, Liquid Helium, on a Blazesteel Sheet) and 4 Blazesteel Ingots make a Cryosteel Blend, which only the **Cryo Forge** (a Grand Multiblock at **Absolute cold**, a Cold Plate with Liquid Helium) turns into 4 Cryosteel. The **Cryo Mechanism** gates every Cryosteel machine. Nothing turns Cryosteel back into Blazesteel. See `guide/systems/cryosteel.md`.
+- Everything in the earlier ladders gets a Cryosteel tier: fluid tank set and Compressed set, Grand/Hatch tier, Frame tier, Overhead Rail, Transport, Trap tier, a Bits & Bobs metal, plus the Cryo Works machines (Treater, Winder, Freeze Dryer, Shatter Mill), four Machine Upgrades, the Cryosteel decor and Frost Glass.
+
 ## Infrastructure (across stages 2 to 6)
 
 The Infrastructure update adds working blocks to the metal tiers you already have, not a new tier. Advancement root `infrastructure/root`. Details in `guide/systems/infrastructure.md`.
@@ -138,9 +147,23 @@ Renewable redstone from red rock (Crimsite, Netherrack, Red Sand, Granite, Red S
 - **Kinetic (Stage 4 to 8):** the **Charge Infuser** (128 RPM), Storm Collector supercharging, the **Stabilizing Bath** (Refined Quicksilver + Coolant), crushing and milling. L9 1.8, L10 2.1, L11 2.5. The Charged Lattice also grows Flawless Rose Quartz without Ultra heat, and Refined Quicksilver fills iron plates into Electron Tubes.
 - **Tiers (Stage 3 and up):** Compressed, Parallel and Routed versions of the five machines.
 
+## Frontier + Workshop expansion (across stages 1 to 8)
+
+Advancement root `frontier2/root` (any Flax or Hemp seed); full notes in `guide/systems/frontier-workshop.md`. Everything in the base tier is pre-Bronze (Andesite Mechanism, no Bronze, Cast Iron, Steel or Thermal Mechanism); the Calloy twins use the Calloy Mechanism and the Compressed twins are Bronze-graded and Thermal-gated like every Compressed machine.
+
+- **Early fluids** (stage 1): Linseed Oil, Tannin Liquor, Hide Glue, Molten Beeswax, Molten Tallow, Lamp Oil, Pine Pitch and Retting Liquor, each with a source and a sink in existing machines.
+- **Textiles** (stage 1 to 1.5): Flax and Hemp, the Retting Tank, the Spinning Wheel, cloths at the Loom, the Rope Walk, curtains, rugs, Hammock and Bunting.
+- **Leatherworks and gear** (stage 1.5): Cobbler's Bench, Hardened Leather armor, Waterskin, Satchel, Quiver, Fletcher's Bench with Copper, Galvanized and Calloy arrows; Galvanized Iron and Brass tools and armor (Zinc and Brass branches of Frontier).
+- **Woodworks and masonry** (stage 1.5): Wood Chipper, Planer (Veneer, Plywood), Cooper's Bench and Wooden Barrel, Stone Dresser, Thatch and Timber-Frame decor.
+- **Mining** (stage 1.5): Mine Timber, Safety Lamp, Miner's Headlamp, Ore Sounder, Black Powder and Quarry Charges. None of them yields or multiplies metal.
+- **Tier twins** (stage 1.5 to 8): Calloy twins of the Seed Oil Press, Mechanical Loom, Honey Extractor and Composter Drum; Compressed and Supercompressed twins of 12 Workshop and Frontier machines (Loom to Stone Dresser).
+- **Ponder and advancements**: tag `frontier2` (scenes `frontier2/...`), 74 advancements in `frontier2/` including collection goals (all eight fluid buckets, full armor sets, every curtain and rug colour).
+
 ## Caveats
 
 - The Redstone Synthesis update was checked on the game-test server only (recipes, machines and their tiers, datapack load), not by eye: models, textures, renderers, Ponder scenes and JEI layout are unchecked.
+
+- The Cryosteel update (all five chats) was checked on the game-test server only (recipes, gates, machines, datapack load), not by eye: textures, models, renderers, the Cold Plate's Absolute look and its Ponder scenes are unchecked.
 
 - The Quartz update was checked on the game-test server only (recipes, loot, advancements, budding growth, datapack load), not by eye: models, textures, renderers, Ponder scenes and JEI layout are unchecked.
 

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "createevenmorerecipes:block/coal_washery_controller_front",
+    "side": "createevenmorerecipes:block/coal_washery_controller",
+    "top": "createevenmorerecipes:block/coal_washery_controller"
+  }
+}

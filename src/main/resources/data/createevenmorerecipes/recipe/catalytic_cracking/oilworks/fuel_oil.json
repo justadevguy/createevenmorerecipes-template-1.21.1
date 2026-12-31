@@ -31,6 +31,10 @@
     {
       "id": "createevenmorerecipes:petroleum_coke",
       "count": 1
+    },
+    {
+      "id": "createevenmorerecipes:spent_catalyst",
+      "chance": 0.1
     }
   ],
   "processing_time": 240

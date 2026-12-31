@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "c:roller_bearings/iron"
+    },
+    {
+      "tag": "c:roller_bearings/iron"
+    },
+    {
+      "tag": "c:roller_bearings/iron"
+    },
+    {
+      "tag": "c:roller_bearings/iron"
+    },
+    {
+      "tag": "c:roller_bearings/iron"
+    },
+    {
+      "tag": "c:roller_bearings/iron"
+    },
+    {
+      "tag": "c:roller_bearings/iron"
+    },
+    {
+      "tag": "c:roller_bearings/iron"
+    },
+    {
+      "tag": "c:roller_bearings/iron"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:iron_roller_bearing_keg",
+    "count": 1
+  }
+}

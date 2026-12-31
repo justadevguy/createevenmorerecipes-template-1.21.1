@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "c:shims/iron"
+    },
+    {
+      "tag": "c:shims/iron"
+    },
+    {
+      "tag": "c:shims/iron"
+    },
+    {
+      "tag": "c:shims/iron"
+    },
+    {
+      "tag": "c:shims/iron"
+    },
+    {
+      "tag": "c:shims/iron"
+    },
+    {
+      "tag": "c:shims/iron"
+    },
+    {
+      "tag": "c:shims/iron"
+    },
+    {
+      "tag": "c:shims/iron"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:iron_shim_keg",
+    "count": 1
+  }
+}

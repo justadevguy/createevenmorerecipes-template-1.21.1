@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/packager/block_vertical_powered",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "0": "createevenmorerecipes:block/supercompressed_container_packager/supercompressed_armoured_crate_packager_frame",
+    "1": "createevenmorerecipes:block/supercompressed_container_packager/supercompressed_armoured_crate_packager_details",
+    "particle": "createevenmorerecipes:block/supercompressed_container_packager/supercompressed_armoured_crate_packager_particle",
+    "5": "createevenmorerecipes:block/supercompressed_container_packager/supercompressed_armoured_crate_packager_vertical_powered"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:sailmaking",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:sailcloth"
+    },
+    {
+      "item": "createevenmorerecipes:sailcloth"
+    },
+    {
+      "item": "createevenmorerecipes:rope"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:white_sail",
+      "count": 4
+    }
+  ],
+  "processing_time": 100
+}

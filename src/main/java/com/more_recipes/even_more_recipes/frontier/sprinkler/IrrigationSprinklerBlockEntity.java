@@ -1,9 +1,13 @@
 package com.more_recipes.even_more_recipes.frontier.sprinkler;
 
+import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
 import com.more_recipes.even_more_recipes.frontier.FrontierFluids;
+import com.more_recipes.even_more_recipes.frontier.FrontierTier;
 import com.more_recipes.even_more_recipes.growing.GrowingBlocks;
 import com.more_recipes.even_more_recipes.quartz.verdant.VerdantNozzle;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
@@ -131,21 +135,41 @@ public class IrrigationSprinklerBlockEntity extends KineticBlockEntity {
         return block instanceof BonemealableBlock && !(block instanceof SpreadingSnowyDirtBlock);
     }
 
-    private final FluidTank tank = new FluidTank(CAPACITY, stack -> modeOf(stack) != null) {
-        @Override
-        protected void onContentsChanged() {
-            setChanged();
-            syncPending = true;
-        }
-    };
-    private final IFluidHandler fillOnly = new FillOnly();
-    private int cooldown = INTERVAL;
+    private final FrontierTier tier;
+    private final CompressionTier compressionTier;
+    private final FluidTank tank;
+    private final IFluidHandler fillOnly;
+    private int cooldown;
     private boolean syncPending;
     /** Quartz update (Q10): a fitted Verdant Nozzle raises the radius cap to {@link VerdantNozzle#MAX_RADIUS} and adds random ticks. */
     private boolean verdantNozzle;
 
-    public IrrigationSprinklerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+    public IrrigationSprinklerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, FrontierTier tier) {
         super(type, pos, state);
+        this.tier = tier;
+        this.compressionTier = WorkshopMachines.tierOf(tier.isCompressed(), state);
+        this.cooldown = interval();
+        int cap = switch (tier) {
+            case BASE -> CAPACITY;
+            case CALLOY -> CAPACITY * 2;
+            case COMPRESSED -> CAPACITY * 8 * (compressionTier == CompressionTier.SUPER ? CompressionTier.SUPER_TANK_FACTOR : 1);
+        };
+        this.tank = new FluidTank(cap, stack -> modeOf(stack) != null) {
+            @Override
+            protected void onContentsChanged() {
+                setChanged();
+                syncPending = true;
+            }
+        };
+        fillOnly = OneTankFluidHandler.fillOnly(tank, CAPACITY, stack -> modeOf(stack) != null);
+    }
+
+    private int interval() {
+        return switch (tier) {
+            case BASE -> INTERVAL;
+            case CALLOY -> 27;
+            case COMPRESSED -> compressionTier == CompressionTier.SUPER ? (int) Math.round(20 / CompressionTier.SUPER_SPEED_FACTOR) : 20;
+        };
     }
 
     public boolean hasVerdantNozzle() {
@@ -164,7 +188,12 @@ public class IrrigationSprinklerBlockEntity extends KineticBlockEntity {
 
     /** The radius for the current speed, with the Verdant Nozzle's higher cap when fitted. */
     public int radius() {
-        return radiusFor(getSpeed(), verdantNozzle ? VerdantNozzle.MAX_RADIUS : MAX_RADIUS);
+        int bonus = switch (tier) {
+            case BASE -> 0;
+            case CALLOY -> 2;
+            case COMPRESSED -> 4;
+        };
+        return radiusFor(getSpeed(), (verdantNozzle ? VerdantNozzle.MAX_RADIUS : MAX_RADIUS) + bonus);
     }
 
     /** Random ticks per pass in a mode, with the Verdant Nozzle's extra ones when fitted. */
@@ -210,7 +239,7 @@ public class IrrigationSprinklerBlockEntity extends KineticBlockEntity {
         }
         if (--cooldown > 0)
             return;
-        cooldown = INTERVAL;
+        cooldown = interval();
         int radius = radius();
         Mode mode = mode();
         if (radius == 0 || mode == null || !(level instanceof ServerLevel server))
@@ -339,6 +368,7 @@ public class IrrigationSprinklerBlockEntity extends KineticBlockEntity {
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
+        compressionTier.addGoggleLine(tooltip);
         int radius = radius();
         Mode mode = mode();
         if (radius > 0)
@@ -364,44 +394,5 @@ public class IrrigationSprinklerBlockEntity extends KineticBlockEntity {
 
     private static Component line(Component text, ChatFormatting colour) {
         return Component.literal("    ").append(text).withStyle(colour);
-    }
-
-    /** The tank as seen from outside: fill only. */
-    private class FillOnly implements IFluidHandler {
-
-        @Override
-        public int getTanks() {
-            return 1;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int index) {
-            return tank.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int index) {
-            return CAPACITY;
-        }
-
-        @Override
-        public boolean isFluidValid(int index, FluidStack stack) {
-            return modeOf(stack) != null;
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return tank.fill(resource, action);
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
     }
 }

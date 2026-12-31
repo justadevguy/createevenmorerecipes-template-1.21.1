@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CB",
+    "BC"
+  ],
+  "key": {
+    "C": {
+      "tag": "createevenmorerecipes:gated/plates/carbon_steel"
+    },
+    "B": {
+      "item": "minecraft:blackstone"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:cementation_hall_casing",
+    "count": 4
+  }
+}

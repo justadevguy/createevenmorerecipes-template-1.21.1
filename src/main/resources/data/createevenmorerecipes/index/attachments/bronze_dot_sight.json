@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.bronze_dot_sight.name",
+  "display": "createevenmorerecipes:bronze_dot_sight_display",
+  "data": "createevenmorerecipes:bronze_dot_sight_data",
+  "tooltip": "createevenmorerecipes.attachment.bronze_dot_sight.desc",
+  "type": "scope",
+  "sort": 237
+}

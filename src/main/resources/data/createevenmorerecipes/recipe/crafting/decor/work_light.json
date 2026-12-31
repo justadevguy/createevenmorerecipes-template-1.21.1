@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B",
+    "G"
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:galvanized_bracket"
+    },
+    "G": {
+      "item": "minecraft:glowstone"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:work_light"
+  }
+}

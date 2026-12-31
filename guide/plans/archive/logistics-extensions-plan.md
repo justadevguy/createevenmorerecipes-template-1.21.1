@@ -1,0 +1,67 @@
+---
+name: logistics-extensions-plan
+description: "Logistics Extensions plan, 2026-12-20: 30 passive bolt-on extension blocks for vaults, Stock Links and Factory Gauges in 6 sequential chats (5 x 6 features + polish/audit); package logext/; ALL 6 chats DONE 2026-12-20 (chat 6 v1.0.159: 5 Ponder scenes); plan finished"
+metadata:
+  node_type: memory
+  type: project
+  chat_topic: LogisticsExtensions
+  originSessionId: 9ca08552-ea71-48d0-b487-c3d35e947f92
+  modified: 2026-12-20T20:55:55.236Z
+---
+
+Planned 2026-12-20 (`/plan-update Extension blocks for vaults, stock links, and factory gauges`). Package `logext/` (holder `LogExt`, client `logext/client/`), generator `tools/logext/gen_logext.py` (textures, models, blockstates, loot, recipes, lang via `lang_add`, advancement tab `advancement/logext/`), guide `guide/systems/logistics-extensions.md` (add to `guide/README.md` in chat 1), Ponder structures `tools/ponder/logext.py`. Modelled on the machine `extension/` framework (`ExtensionKind` host test + `acceptsFace`, `ExtensionBlock`, `ExtensionBlockEntity`, cached host lookup refreshed on neighbour change and a staggered lazy tick, no area scans) but with NO shaft, stress or RPM stages.
+
+## User decisions (2026-12-20)
+- "Extension" = **passive bolt-ons**: blocks that snap flush onto a vault / Stock Link / Factory Gauge block and change what it does. No kinetic input.
+- **Gate: Logistics Mechanism** for the base blocks (like the Advanced gauge and Compressed Packager), no Thermal Mechanism. Higher tiers add `createevenmorerecipes:gated/plates/<metal>` (Steel, Titanium), which inherits those gates; the Compressed Hub adds a Thermal Mechanism + gated Steel plates.
+- Asked to go from 23 to **30 features: 6 per chat for 5 chats, then a polish + audit chat** (plan approved as presented, "save it").
+- Stretch (droppable): 11 Vault Overflow, 26 Dual-Network.
+- Hosts include our own blocks: tier vaults (Bronze..Cryosteel), Priority Link, Reserve Link, Compressed Packager, Advanced / Parallel / Compressed Parallel gauges (widen host tests, as in the logistics shared pattern).
+
+## Features and chats (sequential, each merged into main via /finish before the next)
+1. **Chat 1, Foundation + Vault core (Sonnet high; Opus high if the vault inventory hook is hard):** (1) Framework `logext/` (host kinds VAULT / LINK / GAUGE, base block + BE, face rules, goggles, Display Source, JEI info, advancement tab, generator); (2) Vault Stack I / II / III (slot stack limit x2 / x4 / x8, best offer wins, no stacking; existing overfull stacks stay, only inserts refused); (3) Vault Filter (ghost filter for what the vault accepts); (4) Vault Lock (refuses extraction while powered, works on any vault); (5) Vault Magnet I / II / III (item entities within radius 3 / 5 / 8, scan every 10 ticks, max 8 entities, via `SableCompat`); (6) Vault Ledger (top 8 items as a `ValueListDisplaySource`, comparator output, cached).
+2. **Chat 2, Vault extras + tooling (Sonnet high):** (7) Vault Label (main item + count drawn on a face); (8) Vault Void (destroys a chosen filtered item when the vault is full; gated, warning tooltip); (9) Vault Tidy (sorts contents on a redstone pulse); (10) Vault Ejector (pushes items out as drops or into a facing inventory, rate limited); (11) Vault Overflow (forwards inserts to a neighbour when full; STRETCH); (12) Extension Copier (handheld item that copies one extension's settings onto others).
+3. **Chat 3, Stock Link A (Sonnet high):** (13) Link Filter (answers only for filtered items); (14) Link Reserve (keeps N of each item unrequestable); (15) Link Gate (answers only while redstone allows); (16) Link Quota (per-minute cap); (17) Link Ledger (meters items sent, Display Source); (18) Link Address (answers only requests whose address matches an `AddressFilter`, like Logistics Nodes). All work on Priority / Reserve Links and the Compressed Packager. Extend the existing `LogisticallyLinkedBehaviourMixin` / `LogisticsManagerMixin`.
+4. **Chat 4, Factory Gauge (Opus high: works inside `FactoryPanelBehaviour` and the `TieredPanel` / `FactoryPanelBehaviourMixin`):** (19) Gauge Gate (pauses requests under redstone); (20) Gauge Eco (checks less often while satisfied: the performance extension); (21) Gauge Dial (analog signal sets the target); (22) Gauge Output (redstone for satisfied / short / requesting); (23) Gauge Ledger (requests sent and promised, Display Source); (24) Gauge Priority (higher priority gauges request first on a network). Fallback if 24 is hard: replace with a Gauge Backlog readout.
+5. **Chat 5, Cross-host + Compressed (Sonnet high; haiku agent for decor JSON):** (25) Link Alarm (redstone when a filtered item's stock is below a threshold); (26) Dual-Network (one packager answers on a second network; STRETCH, risky: needs a loop guard or cut); (27) Gauge Guard (stops requesting when too many promises are outstanding or the target inventory is full); (28) Compressed Hub (one block serving up to 5 hosts of any kind; comes last because it needs every host kind); (29) Extension Readout Gauge (universal comparator for any host's effect); (30) Extension Rack decor set (about 8 blocks in logistics colours).
+6. **Chat 6, Polish + audit (Sonnet medium; sonnet agent for Ponder):** no new features: ~5 Ponder scenes (vault, link, gauge, hub, copier), JEI info pages, advancements audit, lang + hand-copied numbers re-check, balance and performance audit (no per-tick scans, cached host lookups), guide + `gen_guide_toc.py`, `check_all`, `check_boot` + `--sable`, list of what was never seen in a client.
+
+## Chat 1 DONE 2026-12-20, merged as v1.0.129
+Built: `logext/` framework (LogExtKind/Block/BlockEntity/DisplaySource/LogExt), `logext/vault/` (VaultExt per controller via mixin interface `VaultExtHolder`, `LogExtVaultInv` inside Create's `VersionedInventoryWrapper`, `VaultInvIO`), 9 blocks, `gen_logext.py`, `LogExtInfo` JEI, guide `logistics-extensions.md`. Facts the guide may not hold:
+- Hooks in `ItemVaultBlockEntityMixin`: wrap `NEW VersionedInventoryWrapper` (builds LogExtVaultInv), wrap `ItemStackHandler.serializeNBT/deserializeNBT` in write/read. Covers Create, tier and Locked vaults.
+- `ItemStack.CODEC` count is 1..99: stacks over 99 saved as count 99 + `BigCount` int (VaultInvIO).
+- Create's vault comparator saturates at 64 per slot with a Stack extension (calcRedstoneFromInventory caps each slot at 1.0).
+- `LogExtKind` has LINK/GAUGE host tests but unused so far; host-side goggles ("Extension: ...") NOT built.
+- Temp game test passed (stack 256, save/load, filter, lock, magnet, ledger); visuals, filter ghost-slot position, goggles, Display Link readouts, advancement toasts never seen in a client. Sable run done before the last main merge only.
+
+## Chat 2 DONE 2026-12-20, merged as v1.0.138
+Built: Vault Label (renderer `logext/client/VaultLabelRenderer`), Void, Tidy, Ejector, Overflow (all 5 blocks) + Extension Copier item (ClipboardCloneable via custom data); `VaultTally` shared scan, `VaultFilteredExtBlockEntity` base for ghost-slot extensions, overflow hooks in `VaultExt`/`LogExtVaultInv`, `LogExtBlockEntity.frontInventory()`. Tidy/Ejector use the lock block's POWERED as redstone input. Gotcha: `ItemHandlerHelper.insertItemStacked` never calls `insertItem` on slots of other items, so Overflow/Void don't trigger via that helper on a vault full of other items (hoppers do). Temp game test passed (deleted). Never seen in a client: Label renderer, textures, Copier messages. No mixin change, Sable run not repeated.
+
+## Chat 3 DONE 2026-12-20, merged as v1.0.146 (planned 1.0.139; main raced ahead with parallel chats)
+Built: logext/link/ (LinkExt per link via PackagerLinkBlockEntityMixin + LinkExtHolder; injects fetchSummaryFromPackager RETURN and processRequest HEAD), 6 blocks (Link Filter, Reserve, Gate, Quota, Ledger, Address). Quota/Ledger count when planned, not when sent. Gate/Quota show up to 1 s late in Stock Keepers (Create's 20-tick summary cache). Address needs Package Filter or Logistics Filter in the ghost slot. Temp game test (deleted) passed on real packager + link + barrels; check_all 33 ok, check_boot + --sable ok. Never seen in a client: plates, scroll boxes, goggles, Display Link rows.
+
+## Chat 4 DONE 2026-12-20, merged as v1.0.149
+Built: logext/gauge/ (GaugeExt via FactoryPanelBlockEntityLogExtMixin + GaugeExtHolder; FactoryPanelBehaviourLogExtMixin wraps tickStorageMonitor in tick, redstonePowered / getSummaryOfNetwork / getCountOf in tickRequests, getStockOf in tryRestock, RequestPromiseQueue.add in both), 6 blocks (Gauge Gate, Eco, Dial, Output, Ledger, Priority). Framework: LogExtSignalBlock, onNeighborChanged hook, shared LedgerRows + LedgerDisplaySource (Link Ledger moved onto it, same NBT). Priority = held-back stock claims (GaugePriorities static), not request ordering. Also fixed Link Filter / Link Gate recipes clashing with Vault Filter / Lock. Smoke tests never load FactoryPanelBehaviour, so only the temp game test (deleted; passed incl. --sable) proved the mixin applies. Never seen in a client: textures, scroll/option boxes, goggles, Display Link rows; Priority never run between two real producing gauges.
+
+## Chat 5 DONE 2026-12-20, merged as v1.0.156 (planned 1.0.152; main raced ahead)
+Built: Link Alarm (SIGNAL, scroll box 16..1024 step 16 + filter slot), Gauge Guard (per-panel `closes(panel)`: PROMISES >= limit or restocker target full), Readout Gauge (kind ANY, comparator), Compressed Hub (cube, up to 5 hosts of any kind, powered shuts them via a stand-in `Part`; Thermal Mechanism recipe), 8 Extension Rack decor blocks + stonecutting. Refactor: host lists now hold part interfaces (`VaultExtPart`, `LinkExtPart`, `GaugeExtPart`) so non-plate blocks can register; `GaugeExt.closed(panel)` replaced block-wide `closed()`; `LogExtKind.ANY`.
+Deviations: (26) Dual-Network CUT (Create only forwards `LogisticallyLinkedBehaviour` for a `PackagerLinkBlockEntity`; no frequency UI; loop risk). Fix found by game test: `LogExtSignalBlock.getSignal` returns 0 towards the host (a Stock Link at power 15 returns no packager, a powered gauge pauses; old Gauge Output had the same latent feedback).
+Verified by temp game test (deleted): Hub 3 kinds lock/close/pause + comparator + removal, Alarm 15/quiet, Link readout, Guard hold/release, Vault readout. Not seen in a client: textures/models, Alarm two value boxes, goggles, Display Link rows, advancement toasts, Guard full-target check on multi-panel gauges. No mixin touched, no Sable run.
+
+## Chat 6 DONE 2026-12-20, merged as v1.0.159 (planned 1.0.157; main raced ahead)
+Built: 5 Ponder scenes (`logext/ponder/`, tag `logext`, structures `tools/ponder/logext.py`), guide audit. Lock/Gate/Hub states set via `LogExtLockBlock.POWERED`. Not seen: scenes in a client, bare Factory Gauge (no panel data). check_all 35 ok, check_boot ok, build ok.
+
+## Extras to fold in per chat
+Display Source on every extension that has a reading, JEI info page, 2-3 advancements, lang via `lang_add.py`, comparator where it makes sense, goggles on the host showing "Extension: ...", guide section, `check_all.py` per chat; Ponder only in chat 6. Numbers above are starting points: settle them in chat 1/3/4 and keep lang, JEI and guide in sync.
+
+## VERIFY before building
+- Chat 1: how Create exposes the vault item capability and whether our tier vault mixins (`ItemVaultBlockEntityMixin`, `ItemVaultItemMixin`, `ItemVaultBlockMixin`, tier BE types) can host the filter, lock and stack-limit hooks (`ItemVaultBlockEntity.getInventoryOfBlock` / `applyInventoryToBlock`); NeoForge `ItemStackHandler` saving counts above 64; extension faces on a multi-block must resolve to the vault controller; `reg_find.py` every id.
+- Chat 3: where an extension attaches to a Stock Link (thin plate, `FaceAttachedHorizontalDirectionalBlock`: beside it on the same face or against the packager); `LogisticallyLinkedBehaviour.getSummary` / `processRequest` and `LogisticsManager.findPackagersForRequest` paths for reserve and quota; how the existing Priority/Reserve rank mixins combine.
+- Chat 4: whether a Create gauge already outputs redstone; whether a target can be written and synced from outside; per-network ordering for Priority; effect scope (all panels of the block, or a slot); whether `check_supercompressed.py` requires a Supercompressed twin of the Hub (chat 5).
+- Chat 5: Dual-Network feasibility (a second `LogisticallyLinkedBehaviour` on one packager, double-counted stock).
+
+## Rules that bite
+Logistics Mechanism gate (no Thermal on base blocks), gated metal tags for Steel / Titanium plates, no infinite metal (Void destroys items, never makes any; nothing here returns metal), Sable (`SableCompat` for the magnet and any entity/position check; run `-Pwith_sable=true` for any mixin change), hand-copied numbers into lang / JEI / guide, never hand-edit generated files (`which_gen.py`), pickaxe tag via `tag_add.py`. Mixin test classes need their own `@GameTest batch` (see logistics guide "Testing").
+
+## Why
+User loves extra content (CLAUDE.md): 30 features over 5 build chats + 1 polish chat. Vault first (framework proven on the simplest host), then links, then gauges (hardest host, Opus), Compressed Hub last. Parallel plans (Culinary, Small Items, Frontier + Workshop) share only lang, tags and `mod_version`: run chats sequentially, each merged before the next. Related: [[finished-updates]], [[small-items-plan]].

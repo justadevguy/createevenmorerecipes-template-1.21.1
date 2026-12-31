@@ -9,9 +9,9 @@ Errors:
   mix-target     @Mixin target class not found in the resolved dependency jars (or Sable optional jar if cached)
   mix-member     @Shadow / @Invoker / @Accessor / method="..." name or JVM descriptor missing on target or ancestors
   mix-at-target  @At(target = "L...;name(desc)ret" or "L...;field:type") owner, member, or descriptor not found
+  mix-jar        a dependency jar (or javap) needed for verification was not found, so mixins went unchecked (run ./gradlew compileJava)
 Warnings:
   mix-remap      a @Mixin targeting a non-Minecraft mod class without `remap = false` (risks runtime refmap failures)
-  mix-jar        a dependency jar needed for verification was not found in the Gradle cache (skipped)
 
 Usage (repo root, standard library only):
     python3 tools/check_mixins.py [--only s] [--changed] [--no-warn]
@@ -351,7 +351,7 @@ def run(ctx):
     jars = find_jars()
     for needed in ("create", "ponder", "flywheel", "tacz", "neoforge"):
         if needed not in jars:
-            ctx.warn("mix-jar", "%s jar not found in Gradle cache; mixins targeting it will not be deep-checked" % needed)
+            ctx.error("mix-jar", "%s jar not found in Gradle cache; mixins targeting it will not be deep-checked" % needed)
 
     class_index = {}  # internal name "a/b/C.class" -> jar label
     for label, jpath in jars.items():
@@ -404,7 +404,7 @@ def run(ctx):
 
     if not javap or not jars:
         if not javap:
-            ctx.warn("mix-jar", "javap not found; member/descriptor checks skipped")
+            ctx.error("mix-jar", "javap not found; member/descriptor checks skipped")
         return
 
     classpath = os.pathsep.join(jars.values())

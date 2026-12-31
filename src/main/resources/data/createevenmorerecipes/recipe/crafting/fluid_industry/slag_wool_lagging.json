@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WCW"
+  ],
+  "key": {
+    "W": {
+      "item": "createevenmorerecipes:slag_wool"
+    },
+    "C": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:slag_wool_lagging"
+  }
+}

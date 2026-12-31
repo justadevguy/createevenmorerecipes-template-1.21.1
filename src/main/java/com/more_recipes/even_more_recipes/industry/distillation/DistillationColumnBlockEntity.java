@@ -7,8 +7,10 @@ import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.fluids.cold.ColdDemander;
 import com.more_recipes.even_more_recipes.fluids.cold.ColdLevel;
+import com.more_recipes.even_more_recipes.gasworks.pressure.PressureLevel;
 import com.more_recipes.even_more_recipes.ore_processing.ProcessingOutputs;
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveHeat;
+import com.more_recipes.even_more_recipes.util.OutputOnlyItemHandler;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import com.simibubi.create.content.processing.recipe.ProcessingOutput;
@@ -94,7 +96,7 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
         }
     };
     private final IFluidHandler fluidHandler = new InputTank();
-    private final IItemHandler itemHandler = new ExtractOnly();
+    private final IItemHandler itemHandler = new OutputOnlyItemHandler(outputInv);
 
     private float progress;
     private boolean stalled;
@@ -108,6 +110,8 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
     private AutoclaveHeat heat = AutoclaveHeat.NONE;
     /** The best Cold Plate on the 4 horizontal sides and below, cached with the heat scan. */
     private ColdLevel cold = ColdLevel.NONE;
+    /** The best Pressure Booster on the 4 horizontal sides, cached with the heat scan. */
+    private PressureLevel pressure = PressureLevel.NONE;
     /** True while a level of the tower provides vacuum (Oil Works Vacuum Segment), from the last tower scan. */
     private boolean vacuum;
     /** The active recipe's id (synced, so goggles can name it on the client). */
@@ -198,6 +202,16 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
     }
 
     /** True if the tower holds an active Vacuum Segment, as last scanned. */
+    public PressureLevel pressure() {
+        return pressure;
+    }
+
+    /** True if the active recipe waits for more pressure. */
+    public boolean needsPressure() {
+        DistillingRecipe active = activeRecipe();
+        return active != null && !pressure.satisfies(active.pressure());
+    }
+
     public boolean hasVacuum() {
         return vacuum;
     }
@@ -281,6 +295,12 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
             Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST, Direction.DOWN);
         if (foundCold != cold) {
             cold = foundCold;
+            recheck = true;
+            markDirty();
+        }
+        PressureLevel foundPressure = PressureLevel.around(level, worldPosition);
+        if (foundPressure != pressure) {
+            pressure = foundPressure;
             recheck = true;
             markDirty();
         }
@@ -394,7 +414,7 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
             setFlags(false, false, false);
             return;
         }
-        if (!current.conditionsSatisfied(effectiveHeat(), cold, vacuum)) {
+        if (!current.conditionsSatisfied(effectiveHeat(), cold, vacuum, pressure)) {
             setFlags(false, false, true);
             return;
         }
@@ -418,7 +438,7 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
     /** Progress per tick: base speed x reflux x (1 + level bonus). */
     private float speed(DistillingRecipe current) {
         int spare = Math.min(Math.max(levels - current.topLevel(), 0) + extraReflux, MAX_REFLUX_LEVELS);
-        float penalty = reboil && !current.conditionsSatisfied(heat, cold, vacuum) ? REBOIL_PENALTY : 1;
+        float penalty = reboil && !current.conditionsSatisfied(heat, cold, vacuum, pressure) ? REBOIL_PENALTY : 1;
         return baseSpeed() * (1 + REFLUX_PER_LEVEL * spare) * (1 + levelBonus) * penalty;
     }
 
@@ -476,8 +496,9 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
             DistillingRecipe candidate = holder.value();
             if (!candidate.matches(fluid))
                 continue;
-            boolean satisfied = candidate.conditionsSatisfied(effectiveHeat(), cold, vacuum);
-            if (found == null || (satisfied && (!foundSatisfied || candidate.rank() > found.value().rank()))) {
+            boolean satisfied = candidate.conditionsSatisfied(effectiveHeat(), cold, vacuum, pressure);
+            if (found == null || (satisfied && (!foundSatisfied || candidate.rank() > found.value().rank()))
+                || (!satisfied && !foundSatisfied && candidate.pressure().ordinal() < found.value().pressure().ordinal())) {
                 found = holder;
                 foundSatisfied = satisfied;
             }
@@ -610,6 +631,7 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
         compound.putBoolean("HeatUltra", heat.ultra());
         compound.putInt("ColdLevel", cold.ordinal());
         compound.putBoolean("Vacuum", vacuum);
+        compound.putInt("Pressure", pressure.ordinal());
         if (recipeId != null)
             compound.putString("Recipe", recipeId.toString());
         compound.put("Input", input.writeToNBT(registries, new CompoundTag()));
@@ -631,6 +653,7 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
             compound.getBoolean("HeatUltra"));
         cold = ColdLevel.byOrdinal(compound.getInt("ColdLevel"));
         vacuum = compound.getBoolean("Vacuum");
+        pressure = PressureLevel.byOrdinal(compound.getInt("Pressure"));
         ResourceLocation id = compound.contains("Recipe") ? ResourceLocation.tryParse(compound.getString("Recipe")) : null;
         if (clientPacket) {
             recipeId = id;
@@ -682,6 +705,8 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
                 ? Component.translatable("createevenmorerecipes.distillation.needs_cold",
                     Component.translatable("createevenmorerecipes.cold." + active.cold().key())).withStyle(ChatFormatting.RED)
                 : needsVacuum() ? Component.translatable("createevenmorerecipes.distillation.needs_vacuum").withStyle(ChatFormatting.RED)
+                : needsPressure() && active != null ? Component.translatable("createevenmorerecipes.distillation.needs_pressure",
+                    Component.translatable("createevenmorerecipes.pressure." + active.pressure().key())).withStyle(ChatFormatting.RED)
                 : Component.translatable("createevenmorerecipes.distillation.needs_heat",
                 active == null ? "" : active.ultra()
                     ? Component.translatable("createevenmorerecipes.autoclave.heat.ultra")
@@ -713,6 +738,9 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
         else
             tooltip.add(line(Component.translatable("createevenmorerecipes.distillation.heat",
                 Component.translatable("createevenmorerecipes.autoclave.heat." + heat.key())).withStyle(ChatFormatting.GRAY)));
+        if (pressure != PressureLevel.NONE)
+            tooltip.add(line(Component.translatable("createevenmorerecipes.chem.pressure",
+                Component.translatable("createevenmorerecipes.pressure." + pressure.key())).withStyle(ChatFormatting.AQUA)));
         if (vacuum || (active != null && active.vacuum()))
             tooltip.add(line(Component.translatable(vacuum ? "createevenmorerecipes.distillation.vacuum_on"
                 : "createevenmorerecipes.distillation.vacuum_off").withStyle(vacuum ? ChatFormatting.AQUA : ChatFormatting.GOLD)));
@@ -813,38 +841,6 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
         }
     }
 
-    /** The item results: extract only. */
-    private class ExtractOnly implements IItemHandler {
-        @Override
-        public int getSlots() {
-            return outputInv.getSlots();
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return outputInv.getStackInSlot(slot);
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return stack;
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return outputInv.extractItem(slot, amount, simulate);
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return outputInv.getSlotLimit(slot);
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return false;
-        }
-    }
 
     /**
      * Fills the input tank the way a pipe would (only a fluid some recipe takes, or more of what it holds). For the

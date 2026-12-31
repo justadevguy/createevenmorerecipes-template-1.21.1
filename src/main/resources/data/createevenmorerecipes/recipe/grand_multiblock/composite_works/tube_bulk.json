@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "composite_works",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:wet_composite_tube"
+    },
+    {
+      "item": "createevenmorerecipes:wet_composite_tube"
+    },
+    {
+      "item": "createevenmorerecipes:wet_composite_tube"
+    },
+    {
+      "item": "createevenmorerecipes:wet_composite_tube"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:composite_tube",
+      "count": 4
+    }
+  ],
+  "processing_time": 120,
+  "heat_requirement": "heated"
+}

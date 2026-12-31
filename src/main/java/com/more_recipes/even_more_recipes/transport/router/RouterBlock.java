@@ -58,6 +58,13 @@ public class RouterBlock extends Block implements IBE<RouterBlockEntity>, IWrenc
         IBE.onRemove(state, level, pos, newState);
     }
 
+    /** The server's "an item left through this face" event (id = the face), forwarded to the block entity to swing the flap. */
+    @Override
+    protected boolean triggerEvent(BlockState state, Level level, BlockPos pos, int id, int param) {
+        var be = level.getBlockEntity(pos);
+        return be != null && be.triggerEvent(id, param);
+    }
+
     @Override
     protected boolean hasAnalogOutputSignal(BlockState state) {
         return kind == RouterKind.BUFFER;

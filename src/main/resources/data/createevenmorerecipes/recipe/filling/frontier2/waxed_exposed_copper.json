@@ -1,0 +1,18 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "minecraft:exposed_copper"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_beeswax",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:waxed_exposed_copper"
+    }
+  ]
+}

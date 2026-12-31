@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:caramel"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.sticky_fingers.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.sticky_fingers.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "caramel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:caramel"
+          }
+        ]
+      }
+    },
+    "toffee": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:toffee"
+          }
+        ]
+      }
+    },
+    "caramel_apple": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:caramel_apple"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "caramel",
+      "toffee",
+      "caramel_apple"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/confectionery_kettle"
+}

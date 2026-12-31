@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:hydrotreating",
+  "heat_requirement": "superheated",
+  "catalyst": {
+    "item": "createevenmorerecipes:zeolite_catalyst"
+  },
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:deasphalted_oil",
+      "amount": 1000
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:crude_hydrogen",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:synthetic_crude",
+      "amount": 950
+    },
+    {
+      "id": "createevenmorerecipes:hydrogen_sulfide",
+      "amount": 50
+    }
+  ]
+}

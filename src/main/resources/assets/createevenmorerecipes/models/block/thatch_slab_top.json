@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/frontier2/thatch",
+    "top": "createevenmorerecipes:block/frontier2/thatch",
+    "side": "createevenmorerecipes:block/frontier2/thatch"
+  }
+}

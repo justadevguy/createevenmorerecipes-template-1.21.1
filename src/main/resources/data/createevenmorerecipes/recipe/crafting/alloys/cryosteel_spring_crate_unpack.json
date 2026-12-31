@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cryosteel_spring_crate"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:cryosteel_spring",
+    "count": 9
+  }
+}

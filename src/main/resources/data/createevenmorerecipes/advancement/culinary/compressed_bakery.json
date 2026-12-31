@@ -1,0 +1,96 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compressed_decorating_station"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.compressed_bakery.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.compressed_bakery.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "compressed_decorating_station": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_decorating_station"
+          }
+        ]
+      }
+    },
+    "compressed_pastry_sheeter": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_pastry_sheeter"
+          }
+        ]
+      }
+    },
+    "compressed_glazing_rack": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_glazing_rack"
+          }
+        ]
+      }
+    },
+    "compressed_sourdough_crock": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_sourdough_crock"
+          }
+        ]
+      }
+    },
+    "compressed_cooling_rack": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_cooling_rack"
+          }
+        ]
+      }
+    },
+    "compressed_chocolate_fountain": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_chocolate_fountain"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "compressed_decorating_station",
+      "compressed_pastry_sheeter",
+      "compressed_glazing_rack",
+      "compressed_sourdough_crock",
+      "compressed_cooling_rack",
+      "compressed_chocolate_fountain"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/decorating_station"
+}

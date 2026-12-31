@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:boatbuilding",
+  "ingredients": [
+    {
+      "tag": "c:plates/iron"
+    },
+    {
+      "tag": "c:plates/iron"
+    },
+    {
+      "tag": "c:plates/iron"
+    },
+    {
+      "item": "createevenmorerecipes:tarred_rope"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ship_anchor"
+    }
+  ],
+  "processing_time": 140
+}

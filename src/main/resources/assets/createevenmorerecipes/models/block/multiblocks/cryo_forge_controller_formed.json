@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "createevenmorerecipes:block/multiblocks/cryo_forge_casing",
+    "front": "createevenmorerecipes:block/multiblocks/cryo_forge_controller_formed",
+    "side": "createevenmorerecipes:block/multiblocks/cryo_forge_casing"
+  }
+}

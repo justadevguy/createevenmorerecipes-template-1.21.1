@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CC",
+    "CC"
+  ],
+  "key": {
+    "C": {
+      "item": "createevenmorerecipes:epsom_salt"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:epsom_salt_block"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/compressed_uv_steriliser/block"
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/compressed_uv_steriliser/block",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/compressed_uv_steriliser/block",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/compressed_uv_steriliser/block",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "createevenmorerecipes:block/compressed_uv_steriliser/block",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "createevenmorerecipes:block/compressed_uv_steriliser/block",
+      "x": 90
+    }
+  }
+}

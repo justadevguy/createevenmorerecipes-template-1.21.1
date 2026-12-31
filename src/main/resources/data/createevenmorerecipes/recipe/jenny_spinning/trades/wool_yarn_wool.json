@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:jenny_spinning",
+  "ingredients": [
+    {
+      "tag": "minecraft:wool"
+    },
+    {
+      "tag": "minecraft:wool"
+    },
+    {
+      "tag": "minecraft:wool"
+    },
+    {
+      "tag": "minecraft:wool"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:wool_yarn",
+      "count": 8
+    }
+  ],
+  "processing_time": 100
+}

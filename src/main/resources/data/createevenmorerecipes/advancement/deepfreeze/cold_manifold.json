@@ -1,0 +1,32 @@
+{
+  "parent": "createevenmorerecipes:deepfreeze/chilled_mechanism",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cold_manifold"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.cold_manifold.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.cold_manifold.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:cold_manifold"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    " R ",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/weathering_steel"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/weathering_steel"
+    }
+  },
+  "result": {
+    "count": 8,
+    "id": "createevenmorerecipes:weathering_steel_girder"
+  }
+}

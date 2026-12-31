@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " CC",
+    " RC",
+    "M  "
+  ],
+  "key": {
+    "C": {
+      "item": "createevenmorerecipes:court_shard"
+    },
+    "R": {
+      "item": "minecraft:stick"
+    },
+    "M": {
+      "item": "createevenmorerecipes:fire_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:ward_staff"
+  }
+}

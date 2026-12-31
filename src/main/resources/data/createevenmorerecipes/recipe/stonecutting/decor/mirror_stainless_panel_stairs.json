@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:mirror_stainless_panel"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:mirror_stainless_panel_stairs"
+  }
+}

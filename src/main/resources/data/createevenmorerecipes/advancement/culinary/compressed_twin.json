@@ -1,0 +1,101 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compressed_brick_oven"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.compressed_twin.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.compressed_twin.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "compressed_brick_oven": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_brick_oven"
+          }
+        ]
+      }
+    },
+    "compressed_deep_fryer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_deep_fryer"
+          }
+        ]
+      }
+    },
+    "compressed_noodle_press": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_noodle_press"
+          }
+        ]
+      }
+    },
+    "compressed_confectionery_kettle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_confectionery_kettle"
+          }
+        ]
+      }
+    },
+    "compressed_ice_cream_churn": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_ice_cream_churn"
+          }
+        ]
+      }
+    },
+    "compressed_tea_press": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_tea_press"
+          }
+        ]
+      }
+    },
+    "compressed_coffee_roaster": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_coffee_roaster"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "compressed_brick_oven",
+      "compressed_deep_fryer",
+      "compressed_noodle_press",
+      "compressed_confectionery_kettle",
+      "compressed_ice_cream_churn",
+      "compressed_tea_press",
+      "compressed_coffee_roaster"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/brick_oven"
+}

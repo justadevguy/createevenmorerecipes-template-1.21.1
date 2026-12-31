@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CSC"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "S": {
+      "tag": "c:slime_balls"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:frogport_whistle"
+  }
+}

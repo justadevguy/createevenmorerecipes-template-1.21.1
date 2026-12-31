@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:scribes_desk"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.scribes_desk.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.scribes_desk.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "scribes_desk": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:scribes_desk"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "scribes_desk"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

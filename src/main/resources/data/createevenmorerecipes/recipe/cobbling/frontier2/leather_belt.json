@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:cobbling",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:leather_strap"
+    },
+    {
+      "item": "createevenmorerecipes:leather_strap"
+    },
+    {
+      "tag": "c:nuggets/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:leather_belt"
+    }
+  ],
+  "processing_time": 80
+}

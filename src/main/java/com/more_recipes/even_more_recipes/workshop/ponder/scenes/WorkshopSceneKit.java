@@ -13,6 +13,9 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.Property;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Helpers shared by the Workshop scenes. Keep scene text out of here: {@code tools/gen_ponder_lang.py} numbers each
@@ -104,5 +107,14 @@ final class WorkshopSceneKit {
     static void drainTank(CreateSceneBuilder scene, BlockPos pos) {
         scene.world().modifyBlockEntity(pos, FluidTankBlockEntity.class,
             be -> be.getTankInventory().setFluid(FluidStack.EMPTY));
+    }
+
+    /** Sets one property of a block by its name, as in a blockstate file. */
+    static void set(CreateSceneBuilder scene, BlockPos pos, String property, String value) {
+        scene.world().modifyBlock(pos, state -> with(state, state.getBlock().getStateDefinition().getProperty(property), value), false);
+    }
+
+    private static <T extends Comparable<T>> BlockState with(BlockState state, @Nullable Property<T> property, String value) {
+        return property == null ? state : property.getValue(value).map(v -> state.setValue(property, v)).orElse(state);
     }
 }

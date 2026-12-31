@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "createevenmorerecipes:cob"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:cob_slab"
+  }
+}

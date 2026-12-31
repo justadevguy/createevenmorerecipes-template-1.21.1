@@ -1,0 +1,33 @@
+{
+  "type": "createevenmorerecipes:precision_assembly",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:bare_pcb"
+    },
+    {
+      "item": "createevenmorerecipes:resistor"
+    },
+    {
+      "item": "createevenmorerecipes:resistor"
+    },
+    {
+      "item": "createevenmorerecipes:capacitor"
+    },
+    {
+      "item": "createevenmorerecipes:capacitor"
+    },
+    {
+      "item": "createevenmorerecipes:transistor"
+    },
+    {
+      "item": "createevenmorerecipes:transistor"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:circuit_board",
+      "count": 1
+    }
+  ]
+}

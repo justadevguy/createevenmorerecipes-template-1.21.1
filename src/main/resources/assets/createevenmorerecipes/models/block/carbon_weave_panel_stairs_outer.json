@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/decor/carbon_weave_panel",
+    "side": "createevenmorerecipes:block/decor/carbon_weave_panel",
+    "top": "createevenmorerecipes:block/decor/carbon_weave_panel"
+  }
+}

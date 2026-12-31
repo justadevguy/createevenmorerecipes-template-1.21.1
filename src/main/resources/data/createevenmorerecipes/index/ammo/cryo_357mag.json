@@ -1,0 +1,7 @@
+{
+  "name": "createevenmorerecipes.ammo.cryo_357mag.name",
+  "display": "createevenmorerecipes:cryo_357mag_display",
+  "stack_size": 48,
+  "tooltip": "createevenmorerecipes.ammo.round.cryo.desc",
+  "sort": 364
+}

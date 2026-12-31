@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:baking",
+  "heat_requirement": "heated",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cookie_dough"
+    },
+    {
+      "item": "minecraft:cocoa_beans"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:biscotti",
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:locksmithing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:padlock"
+    },
+    {
+      "item": "minecraft:iron_bars"
+    },
+    {
+      "item": "minecraft:iron_bars"
+    },
+    {
+      "item": "minecraft:iron_bars"
+    },
+    {
+      "item": "minecraft:iron_bars"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:locked_gate"
+    }
+  ],
+  "processing_time": 120
+}

@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:ice_cream_churning",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:caramel"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:milk",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:caramel_ice_cream",
+      "count": 2
+    }
+  ]
+}

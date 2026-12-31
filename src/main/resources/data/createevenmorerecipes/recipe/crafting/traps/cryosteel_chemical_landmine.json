@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cryosteel_landmine"
+    },
+    {
+      "item": "create:fluid_tank"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/cryosteel"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:cryosteel_chemical_landmine",
+    "count": 1
+  }
+}

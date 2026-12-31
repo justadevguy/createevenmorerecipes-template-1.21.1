@@ -19,6 +19,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraft.world.level.Level;
 
 /**
  * The Steam Turbine and the Compressed Steam Turbine: a steam consumer whose shaft comes out of the face away from the
@@ -71,6 +72,12 @@ public class SteamTurbineBlock extends SteamConsumerBlock implements IRotate, IB
     }
 
     /** A wrench click on the casing reverses the turbine; the rest of Create's wrench rotation does not apply. */
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        // not a KineticBlock: without this the block entity is never told it was broken, and the rotor is lost
+        IBE.onRemove(state, level, pos, newState);
+    }
+
     @Override
     public InteractionResult onWrenched(BlockState state, UseOnContext context) {
         var level = context.getLevel();

@@ -17,6 +17,16 @@
     "#c:nuggets/titanium_carbide",
     "#c:nuggets/ductile_iron",
     "#c:nuggets/gunmetal",
-    "#c:nuggets/stainless_steel"
+    "#c:nuggets/stainless_steel",
+    "#c:nuggets/calloy",
+    "#c:nuggets/carbon_steel",
+    "#c:nuggets/fortified_steel",
+    "#c:nuggets/cryosteel",
+    "#c:nuggets/electrical_steel",
+    "#c:nuggets/weathering_steel",
+    "#c:nuggets/armour_steel",
+    "#c:nuggets/white_iron",
+    "#c:nuggets/silal",
+    "#c:nuggets/dreadite"
   ]
 }

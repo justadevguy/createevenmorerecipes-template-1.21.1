@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WSW",
+    "SMS",
+    "WSW"
+  ],
+  "key": {
+    "W": {
+      "item": "createevenmorerecipes:vacuum_vessel_casing"
+    },
+    "S": {
+      "item": "createevenmorerecipes:titanium_sheet_block"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:pressure_autoclave_vat_controller",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:screening",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:river_silt"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:clay_ball",
+      "chance": 0.25
+    },
+    {
+      "id": "minecraft:sand",
+      "chance": 0.25
+    }
+  ]
+}

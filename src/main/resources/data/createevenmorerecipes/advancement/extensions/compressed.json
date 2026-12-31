@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compressed_extension"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.extensions.compressed.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.extensions.compressed.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:extensions/hooked_up",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:compressed_extension",
+              "createevenmorerecipes:thermal_compressed_extension"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ]
+}

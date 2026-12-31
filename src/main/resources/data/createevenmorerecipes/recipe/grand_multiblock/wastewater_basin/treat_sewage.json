@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "wastewater_basin",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sewage",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:wood_ash",
+      "chance": 0.5
+    },
+    {
+      "id": "minecraft:water",
+      "amount": 750
+    },
+    {
+      "id": "createevenmorerecipes:biogas",
+      "amount": 250
+    }
+  ],
+  "processing_time": 160,
+  "heat_requirement": "none"
+}

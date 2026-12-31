@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SMS",
+    "PTP",
+    "SZS"
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:chemical_mechanism"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "T": {
+      "item": "createevenmorerecipes:steel_fluid_tank"
+    },
+    "Z": {
+      "item": "createevenmorerecipes:zeolite_catalyst"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:hydrocracker"
+  }
+}

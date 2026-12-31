@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:dish_plating",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dinner_plate"
+    },
+    {
+      "item": "createevenmorerecipes:tofu"
+    },
+    {
+      "item": "createevenmorerecipes:miso"
+    },
+    {
+      "item": "createevenmorerecipes:toasted_sesame"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:miso_glazed_tofu"
+    }
+  ]
+}

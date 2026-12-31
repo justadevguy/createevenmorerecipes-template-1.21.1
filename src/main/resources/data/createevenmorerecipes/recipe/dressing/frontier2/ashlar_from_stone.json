@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:dressing",
+  "ingredients": [
+    {
+      "item": "minecraft:stone"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ashlar"
+    }
+  ],
+  "processing_time": 60
+}

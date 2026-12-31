@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:mother_of_pearl"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:mother_of_pearl_stairs"
+  }
+}

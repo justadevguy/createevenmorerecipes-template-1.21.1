@@ -1,0 +1,358 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "casing": "create:block/andesite_casing",
+    "wood": "minecraft:block/acacia_planks",
+    "log": "minecraft:block/stripped_acacia_log",
+    "iron": "minecraft:block/iron_block",
+    "lamp": "minecraft:block/glowstone",
+    "particle": "minecraft:block/acacia_planks"
+  },
+  "elements": [
+    {
+      "name": "plinth",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        3,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "bench",
+      "from": [
+        1,
+        3,
+        1
+      ],
+      "to": [
+        15,
+        9,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            7,
+            15,
+            13
+          ],
+          "texture": "#wood"
+        },
+        "east": {
+          "uv": [
+            1,
+            7,
+            15,
+            13
+          ],
+          "texture": "#wood"
+        },
+        "south": {
+          "uv": [
+            1,
+            7,
+            15,
+            13
+          ],
+          "texture": "#wood"
+        },
+        "west": {
+          "uv": [
+            1,
+            7,
+            15,
+            13
+          ],
+          "texture": "#wood"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#wood"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "burner",
+      "from": [
+        10,
+        9,
+        10
+      ],
+      "to": [
+        14,
+        10,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            6,
+            6,
+            7
+          ],
+          "texture": "#iron"
+        },
+        "east": {
+          "uv": [
+            2,
+            6,
+            6,
+            7
+          ],
+          "texture": "#iron"
+        },
+        "south": {
+          "uv": [
+            10,
+            6,
+            14,
+            7
+          ],
+          "texture": "#iron"
+        },
+        "west": {
+          "uv": [
+            10,
+            6,
+            14,
+            7
+          ],
+          "texture": "#iron"
+        },
+        "up": {
+          "uv": [
+            10,
+            10,
+            14,
+            14
+          ],
+          "texture": "#iron"
+        },
+        "down": {
+          "uv": [
+            10,
+            2,
+            14,
+            6
+          ],
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "lamp",
+      "from": [
+        10.5,
+        10,
+        10.5
+      ],
+      "to": [
+        13.5,
+        14,
+        13.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            2,
+            5.5,
+            6
+          ],
+          "texture": "#lamp"
+        },
+        "east": {
+          "uv": [
+            2.5,
+            2,
+            5.5,
+            6
+          ],
+          "texture": "#lamp"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            2,
+            13.5,
+            6
+          ],
+          "texture": "#lamp"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            2,
+            13.5,
+            6
+          ],
+          "texture": "#lamp"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            10.5,
+            13.5,
+            13.5
+          ],
+          "texture": "#lamp"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            2.5,
+            13.5,
+            5.5
+          ],
+          "texture": "#lamp"
+        }
+      }
+    },
+    {
+      "name": "tongs_rest",
+      "from": [
+        2,
+        9,
+        2
+      ],
+      "to": [
+        6,
+        11,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            5,
+            14,
+            7
+          ],
+          "texture": "#iron"
+        },
+        "east": {
+          "uv": [
+            10,
+            5,
+            14,
+            7
+          ],
+          "texture": "#iron"
+        },
+        "south": {
+          "uv": [
+            2,
+            5,
+            6,
+            7
+          ],
+          "texture": "#iron"
+        },
+        "west": {
+          "uv": [
+            2,
+            5,
+            6,
+            7
+          ],
+          "texture": "#iron"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            6,
+            6
+          ],
+          "texture": "#iron"
+        },
+        "down": {
+          "uv": [
+            2,
+            10,
+            6,
+            14
+          ],
+          "texture": "#iron"
+        }
+      }
+    }
+  ]
+}

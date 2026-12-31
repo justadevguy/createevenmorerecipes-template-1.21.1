@@ -1,0 +1,68 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compost_bin"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.farm_decor.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.farm_decor.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "compost_bin": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compost_bin"
+          }
+        ]
+      }
+    },
+    "produce_crate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:produce_crate"
+          }
+        ]
+      }
+    },
+    "garden_trough": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:garden_trough"
+          }
+        ]
+      }
+    },
+    "herb_planter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:herb_planter"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "compost_bin",
+      "produce_crate",
+      "garden_trough",
+      "herb_planter"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/root"
+}

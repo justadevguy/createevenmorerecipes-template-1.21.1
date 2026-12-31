@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:thatch"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:thatch_slab",
+    "count": 6
+  }
+}

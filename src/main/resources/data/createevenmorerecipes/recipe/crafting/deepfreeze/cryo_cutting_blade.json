@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BSB",
+    "TM "
+  ],
+  "key": {
+    "B": {
+      "tag": "createevenmorerecipes:gated/bolts/cryosteel"
+    },
+    "S": {
+      "item": "createevenmorerecipes:cryo_treated_saw_blade"
+    },
+    "T": {
+      "item": "createevenmorerecipes:carbide_cutting_tip"
+    },
+    "M": {
+      "item": "createevenmorerecipes:ice_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:cryo_cutting_blade"
+  }
+}

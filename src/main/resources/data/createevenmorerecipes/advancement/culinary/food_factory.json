@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:food_factory_controller"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.food_factory.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.food_factory.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "food_factory_controller": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:food_factory_controller"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "food_factory_controller"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/compressed_twin"
+}

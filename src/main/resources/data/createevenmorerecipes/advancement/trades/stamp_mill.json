@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:stamp_mill"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.stamp_mill.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.stamp_mill.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "stamp_mill": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:stamp_mill"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "stamp_mill"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

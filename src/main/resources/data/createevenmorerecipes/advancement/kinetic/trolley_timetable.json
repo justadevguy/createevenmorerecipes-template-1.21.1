@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:timetable_depot"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_timetable.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_timetable.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/rail_tiers",
+  "criteria": {
+    "timetable_depot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:timetable_depot"
+          }
+        ]
+      }
+    },
+    "rail_call_button": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:rail_call_button"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "timetable_depot",
+      "rail_call_button"
+    ]
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SPS",
+    "TLT",
+    "SCS"
+  ],
+  "key": {
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    "C": {
+      "item": "createevenmorerecipes:titanium_casing"
+    },
+    "L": {
+      "item": "createevenmorerecipes:steel_factory_ledger"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:titanium_factory_ledger"
+  }
+}

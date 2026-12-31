@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RRR",
+    "SCS",
+    "SSS"
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:red_carpet"
+    },
+    "S": {
+      "item": "minecraft:sugar_cane"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:picnic_basket"
+  }
+}

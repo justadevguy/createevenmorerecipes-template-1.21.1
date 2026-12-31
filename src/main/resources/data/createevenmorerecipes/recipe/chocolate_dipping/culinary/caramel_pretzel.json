@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:chocolate_dipping",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:pretzel"
+    },
+    {
+      "item": "createevenmorerecipes:pretzel"
+    },
+    {
+      "item": "createevenmorerecipes:pretzel"
+    },
+    {
+      "item": "createevenmorerecipes:pretzel"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:caramel_sauce",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:caramel_pretzel",
+      "count": 4
+    }
+  ]
+}

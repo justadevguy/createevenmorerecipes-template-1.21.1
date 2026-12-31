@@ -1,0 +1,7 @@
+{
+  "name": "createevenmorerecipes.ammo.hexbreaker_22wmr.name",
+  "display": "createevenmorerecipes:hexbreaker_22wmr_display",
+  "stack_size": 64,
+  "tooltip": "createevenmorerecipes.ammo.round.hexbreaker.desc",
+  "sort": 527
+}

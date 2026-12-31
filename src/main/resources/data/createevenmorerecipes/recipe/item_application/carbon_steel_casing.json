@@ -1,0 +1,16 @@
+{
+  "type": "create:item_application",
+  "ingredients": [
+    {
+      "item": "create:andesite_casing"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/carbon_steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:carbon_steel_casing"
+    }
+  ]
+}

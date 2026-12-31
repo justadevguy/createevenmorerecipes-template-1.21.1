@@ -1,0 +1,68 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:range_hood"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.kitchen_decor_ii.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.kitchen_decor_ii.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "range_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:range_hood"
+          }
+        ]
+      }
+    },
+    "stove": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:stove"
+          }
+        ]
+      }
+    },
+    "prep_counter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:prep_counter"
+          }
+        ]
+      }
+    },
+    "hanging_pot_rack": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hanging_pot_rack"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "range_hood",
+      "stove",
+      "prep_counter",
+      "hanging_pot_rack"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/refrigerator"
+}

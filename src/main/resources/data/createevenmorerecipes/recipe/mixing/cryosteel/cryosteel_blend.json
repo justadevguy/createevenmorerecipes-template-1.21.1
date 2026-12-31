@@ -1,0 +1,42 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/blazesteel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/blazesteel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/blazesteel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/blazesteel"
+    },
+    {
+      "item": "createevenmorerecipes:rime_dust"
+    },
+    {
+      "item": "createevenmorerecipes:rime_dust"
+    },
+    {
+      "item": "createevenmorerecipes:frost_quartz"
+    },
+    {
+      "item": "createevenmorerecipes:frost_quartz"
+    },
+    {
+      "item": "createevenmorerecipes:cryo_core"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:liquid_nitrogen",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cryosteel_blend"
+    }
+  ]
+}

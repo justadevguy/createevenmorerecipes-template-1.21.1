@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/pickling_crock/block"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/pickling_crock/block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/pickling_crock/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/pickling_crock/block",
+      "y": 270
+    }
+  }
+}

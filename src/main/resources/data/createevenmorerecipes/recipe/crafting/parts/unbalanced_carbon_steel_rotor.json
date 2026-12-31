@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "RTR",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/carbon_steel"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/carbon_steel"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:unbalanced_carbon_steel_rotor"
+  }
+}

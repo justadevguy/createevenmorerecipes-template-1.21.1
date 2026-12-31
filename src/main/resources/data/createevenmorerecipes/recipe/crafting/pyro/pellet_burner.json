@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PFP",
+    "AMA",
+    "BBB"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    },
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "M": {
+      "item": "createevenmorerecipes:fire_mechanism"
+    },
+    "B": {
+      "item": "minecraft:bricks"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:pellet_burner"
+  }
+}

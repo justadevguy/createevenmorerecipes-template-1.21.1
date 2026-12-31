@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:roll_punching",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:parchment"
+    },
+    {
+      "item": "createevenmorerecipes:parchment"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:blank_music_roll",
+      "count": 2
+    }
+  ],
+  "processing_time": 60
+}

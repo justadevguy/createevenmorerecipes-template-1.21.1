@@ -26,6 +26,7 @@ public final class AgroClient {
 
     private static List<BlockEntityType<? extends KettleBlockEntity>> shaftTypes() {
         List<BlockEntityType<? extends KettleBlockEntity>> types = new ArrayList<>(Digesting.shaftTypes());
+        types.add(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines5c.SEWAGE_DIGESTER.type().get());
         types.addAll(Osmosis.shaftTypes());
         types.addAll(Hydrolysis.shaftTypes());
         return types;

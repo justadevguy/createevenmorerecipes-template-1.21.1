@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "createevenmorerecipes:block/multiblocks/trommel_drum_casing",
+    "front": "createevenmorerecipes:block/multiblocks/beneficiation_trommel_controller_off",
+    "side": "createevenmorerecipes:block/multiblocks/trommel_drum_casing"
+  }
+}

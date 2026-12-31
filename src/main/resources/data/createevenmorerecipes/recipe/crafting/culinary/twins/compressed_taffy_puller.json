@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SMS",
+    " X ",
+    "S S"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:bronze_sheet_block"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "X": {
+      "item": "createevenmorerecipes:taffy_puller"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_taffy_puller"
+  }
+}

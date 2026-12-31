@@ -1,0 +1,29 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:chili_powder"
+    },
+    {
+      "item": "createevenmorerecipes:chili_powder"
+    },
+    {
+      "item": "createevenmorerecipes:garlic_powder"
+    },
+    {
+      "item": "createevenmorerecipes:black_pepper"
+    },
+    {
+      "item": "createevenmorerecipes:cinnamon_stick"
+    },
+    {
+      "item": "minecraft:dandelion"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:curry_powder",
+      "count": 4
+    }
+  ]
+}

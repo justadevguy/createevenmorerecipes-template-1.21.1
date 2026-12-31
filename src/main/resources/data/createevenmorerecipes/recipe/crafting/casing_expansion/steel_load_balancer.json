@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " P ",
+    "CMC",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:structural_mechanism"
+    },
+    "C": {
+      "item": "createevenmorerecipes:steel_casing"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:steel_load_balancer",
+    "count": 1
+  }
+}

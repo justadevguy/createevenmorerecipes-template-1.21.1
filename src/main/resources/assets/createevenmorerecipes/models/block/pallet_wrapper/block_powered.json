@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/packager/block_powered",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "0": "createevenmorerecipes:block/pallet_wrapper/frame",
+    "1": "createevenmorerecipes:block/pallet_wrapper/details",
+    "particle": "createevenmorerecipes:block/pallet_wrapper/particle",
+    "2": "createevenmorerecipes:block/pallet_wrapper/horizontal_powered"
+  }
+}

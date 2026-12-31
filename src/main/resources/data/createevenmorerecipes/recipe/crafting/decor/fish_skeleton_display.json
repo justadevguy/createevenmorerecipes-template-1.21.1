@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "F F",
+    " B ",
+    "SSS"
+  ],
+  "key": {
+    "F": {
+      "item": "createevenmorerecipes:trilobite_fossil"
+    },
+    "B": {
+      "item": "minecraft:bone_block"
+    },
+    "S": {
+      "item": "minecraft:smooth_stone_slab"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:fish_skeleton_display"
+  }
+}

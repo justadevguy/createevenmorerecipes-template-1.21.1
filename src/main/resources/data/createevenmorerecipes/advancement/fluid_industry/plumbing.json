@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:flow_regulator"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluid_industry.plumbing.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluid_industry.plumbing.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fluid_industry/root",
+  "criteria": {
+    "flow_regulator": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:flow_regulator"
+          }
+        ]
+      }
+    },
+    "drip_feeder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:drip_feeder"
+          }
+        ]
+      }
+    },
+    "hand_transfer_pump": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hand_transfer_pump"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "flow_regulator",
+      "drip_feeder",
+      "hand_transfer_pump"
+    ]
+  ]
+}

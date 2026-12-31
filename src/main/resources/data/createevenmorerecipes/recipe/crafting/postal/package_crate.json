@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:barrel"
+    },
+    {
+      "item": "create:cardboard"
+    },
+    {
+      "item": "create:cardboard"
+    },
+    {
+      "item": "create:cardboard"
+    },
+    {
+      "item": "create:cardboard"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:package_crate"
+  }
+}

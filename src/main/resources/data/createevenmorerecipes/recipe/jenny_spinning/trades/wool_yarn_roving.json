@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:jenny_spinning",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:wool_roving"
+    },
+    {
+      "item": "createevenmorerecipes:wool_roving"
+    },
+    {
+      "item": "createevenmorerecipes:wool_roving"
+    },
+    {
+      "item": "createevenmorerecipes:wool_roving"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:wool_yarn",
+      "count": 6
+    }
+  ],
+  "processing_time": 80
+}

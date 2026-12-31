@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/trunk_station/block"
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/trunk_station/block",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/trunk_station/block",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/trunk_station/block",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "createevenmorerecipes:block/trunk_station/block",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "createevenmorerecipes:block/trunk_station/block",
+      "x": 90
+    }
+  }
+}

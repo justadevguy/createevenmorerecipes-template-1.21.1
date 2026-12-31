@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PGP",
+    "DNO",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "D": {
+      "item": "create:display_link"
+    },
+    "N": {
+      "item": "createevenmorerecipes:network_mechanism"
+    },
+    "O": {
+      "item": "createevenmorerecipes:order_slip"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:picking_display"
+  }
+}

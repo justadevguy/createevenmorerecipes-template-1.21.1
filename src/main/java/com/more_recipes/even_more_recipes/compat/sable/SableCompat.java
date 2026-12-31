@@ -35,6 +35,25 @@ public final class SableCompat {
     }
 
     /**
+     * The other way round from {@link #toFrameOf}: a point in the frame of the block at {@code anchor} (inside a
+     * sub-level's plot when the block is on one) as a global world point. Unchanged without Sable or off a sub-level.
+     */
+    public static Vec3 toGlobal(Level level, BlockPos anchor, Vec3 local) {
+        SubLevelAccess subLevel = SableCompanion.INSTANCE.getContaining(level, anchor);
+        return subLevel == null ? local : subLevel.logicalPose().transformPosition(local);
+    }
+
+    /** Whether two blocks share a frame: both in the world, or both on the same sub-level (always true without Sable). */
+    public static boolean sameFrame(Level level, BlockPos a, BlockPos b) {
+        return SableCompanion.INSTANCE.getContaining(level, a) == SableCompanion.INSTANCE.getContaining(level, b);
+    }
+
+    /** Whether the block at {@code pos} is on a Sable sub-level (always false without Sable). */
+    public static boolean onSubLevel(Level level, BlockPos pos) {
+        return SableCompanion.INSTANCE.getContaining(level, pos) != null;
+    }
+
+    /**
      * The angle in degrees (0 to 180) between {@code up}, a direction in the block's own frame, and world up, including the
      * rotation of the sub-level the block is on. Returns -1 when the block is not on a sub-level (Sable absent too), so the
      * caller falls back to the plain direction.
@@ -46,6 +65,30 @@ public final class SableCompat {
         org.joml.Vector3d v = subLevel.logicalPose().orientation().transform(new org.joml.Vector3d(up.getStepX(), up.getStepY(), up.getStepZ()));
         double length = v.length();
         return length < 1.0E-9 ? 0 : Math.toDegrees(Math.acos(Math.max(-1, Math.min(1, v.y / length))));
+    }
+
+    /**
+     * The compass bearing in degrees (0 = north, 90 = east, clockwise, 0 to 360) of the block frame's north (-Z) once the
+     * sub-level the block is on has been rotated; -1 when the block is not on a sub-level (Sable absent too), so the caller
+     * falls back to the player's own heading. Not tested on a live sub-level.
+     */
+    public static double headingDegrees(Level level, BlockPos pos) {
+        SubLevelAccess subLevel = SableCompanion.INSTANCE.getContaining(level, pos);
+        if (subLevel == null)
+            return -1;
+        org.joml.Vector3d v = subLevel.logicalPose().orientation().transform(new org.joml.Vector3d(0, 0, -1));
+        double bearing = Math.toDegrees(Math.atan2(v.x, -v.z));
+        return (bearing % 360 + 360) % 360;
+    }
+
+    /**
+     * The speed (length of the global velocity Sable reports, metres per second) of the sub-level the block at {@code pos} is on, at
+     * that block; -1 when the block is not on a sub-level. Not tested on a live sub-level.
+     */
+    public static double speedAt(Level level, BlockPos pos) {
+        if (!onSubLevel(level, pos))
+            return -1;
+        return SableCompanion.INSTANCE.getVelocity(level, (net.minecraft.core.Position) Vec3.atCenterOf(pos)).length();
     }
 
     private SableCompat() {}

@@ -48,7 +48,7 @@ public abstract class SmartBlockEntityBuffMixin implements Buffed {
     @Inject(method = "read", at = @At("TAIL"))
     private void createevenmorerecipes$readBuffs(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket,
                                                  CallbackInfo ci) {
-        if (tag.contains(BuffState.NBT_KEY))
+        if (tag.contains(BuffState.NBT_KEY) || tag.contains(BuffState.EXT_KEY))
             createevenmorerecipes$buffs().read(tag);
         else if (createevenmorerecipes$buffState != null)
             createevenmorerecipes$buffState.read(tag);

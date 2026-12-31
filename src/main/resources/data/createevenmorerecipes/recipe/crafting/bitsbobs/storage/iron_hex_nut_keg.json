@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "c:hex_nuts/iron"
+    },
+    {
+      "tag": "c:hex_nuts/iron"
+    },
+    {
+      "tag": "c:hex_nuts/iron"
+    },
+    {
+      "tag": "c:hex_nuts/iron"
+    },
+    {
+      "tag": "c:hex_nuts/iron"
+    },
+    {
+      "tag": "c:hex_nuts/iron"
+    },
+    {
+      "tag": "c:hex_nuts/iron"
+    },
+    {
+      "tag": "c:hex_nuts/iron"
+    },
+    {
+      "tag": "c:hex_nuts/iron"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:iron_hex_nut_keg",
+    "count": 1
+  }
+}

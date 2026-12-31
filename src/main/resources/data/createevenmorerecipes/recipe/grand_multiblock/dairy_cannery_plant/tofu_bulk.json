@@ -1,0 +1,31 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "dairy_cannery_plant",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:lemon"
+    },
+    {
+      "item": "createevenmorerecipes:lemon"
+    },
+    {
+      "item": "createevenmorerecipes:lemon"
+    },
+    {
+      "item": "createevenmorerecipes:lemon"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:soy_milk",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:tofu",
+      "count": 8
+    }
+  ],
+  "processing_time": 300,
+  "heat_requirement": "none"
+}

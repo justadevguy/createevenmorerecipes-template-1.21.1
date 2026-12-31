@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WSW",
+    "SMS",
+    "WSW"
+  ],
+  "key": {
+    "W": {
+      "item": "createevenmorerecipes:heliostat_tower_casing"
+    },
+    "S": {
+      "item": "createevenmorerecipes:blazesteel_sheet_block"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:solar_salt_tower_controller",
+    "count": 1
+  }
+}

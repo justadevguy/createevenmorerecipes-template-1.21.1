@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:rock_breaking",
+  "processing_time": 150,
+  "ingredients": [
+    {
+      "item": "minecraft:blackstone"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:blackstone_gravel"
+    },
+    {
+      "id": "minecraft:flint",
+      "chance": 0.1
+    }
+  ]
+}

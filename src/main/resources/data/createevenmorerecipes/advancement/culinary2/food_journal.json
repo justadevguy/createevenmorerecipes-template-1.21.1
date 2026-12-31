@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:food_journal"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.food_journal.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.food_journal.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "food_journal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:food_journal"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "food_journal"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/root"
+}

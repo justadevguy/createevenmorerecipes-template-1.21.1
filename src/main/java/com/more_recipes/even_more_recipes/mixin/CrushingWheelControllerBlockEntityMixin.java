@@ -14,7 +14,7 @@ import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 
-/** Compressed Crushing Wheels roll each crushed item's bonus outputs with better chances. */
+/** Compressed and Supercompressed Crushing Wheels roll each crushed item's bonus outputs with better chances. */
 @Mixin(CrushingWheelControllerBlockEntity.class)
 public abstract class CrushingWheelControllerBlockEntityMixin {
 
@@ -24,8 +24,8 @@ public abstract class CrushingWheelControllerBlockEntityMixin {
         remap = false)
     private List<ItemStack> createevenmorerecipes$boostedRoll(StandardProcessingRecipe<?> recipe, RandomSource random,
                                                               Operation<List<ItemStack>> original) {
-        if ((Object) this instanceof CompressedCrushingWheelControllerBlockEntity)
-            return recipe.rollResults(CompressedCrushingWheelControllerBlockEntity.boostChances(recipe.getRollableResults()), random);
+        if ((Object) this instanceof CompressedCrushingWheelControllerBlockEntity controller)
+            return recipe.rollResults(controller.boostChances(recipe.getRollableResults()), random);
         return original.call(recipe, random);
     }
 }

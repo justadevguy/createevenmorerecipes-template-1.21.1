@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:component_assembly",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "minecraft:iron_nugget"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:redstone"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ferrite_magnet",
+      "count": 4
+    }
+  ]
+}

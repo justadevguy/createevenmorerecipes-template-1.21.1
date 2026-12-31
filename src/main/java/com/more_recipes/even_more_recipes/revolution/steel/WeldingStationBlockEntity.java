@@ -2,11 +2,14 @@ package com.more_recipes.even_more_recipes.revolution.steel;
 
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.util.SyncedItemHandler;
 import com.more_recipes.even_more_recipes.industry.IndustryFluids;
 import com.more_recipes.even_more_recipes.revolution.RevolutionFluids;
 import com.more_recipes.even_more_recipes.revolution.RevolutionItems;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.foundation.fluid.SmartFluidTank;
+
+import com.more_recipes.even_more_recipes.revolution.ManualMachine;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -33,7 +36,7 @@ import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
 /**
  * Industrial Welding Station BE: uses Fuel Gas / Producer Gas + a Machining Blueprint to weld casings and bulk pipes.
  */
-public class WeldingStationBlockEntity extends KineticBlockEntity {
+public class WeldingStationBlockEntity extends KineticBlockEntity implements ManualMachine {
 
     public static final double STRESS_IMPACT = 10.0;
 
@@ -54,20 +57,8 @@ public class WeldingStationBlockEntity extends KineticBlockEntity {
             sendData();
         }
     };
-    private final ItemStackHandler input = new ItemStackHandler(2) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-            sendData();
-        }
-    };
-    private final ItemStackHandler output = new ItemStackHandler(2) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-            sendData();
-        }
-    };
+    private final ItemStackHandler input = new SyncedItemHandler(2, this);
+    private final ItemStackHandler output = new SyncedItemHandler(2, this);
     private final IItemHandler combined = new CombinedInvWrapper(blueprint, input, output) {
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {

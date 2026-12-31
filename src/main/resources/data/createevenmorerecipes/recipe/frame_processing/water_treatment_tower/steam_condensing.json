@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "water_treatment_tower",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:geothermal_steam",
+      "amount": 2000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:condensate",
+      "amount": 1000
+    }
+  ]
+}

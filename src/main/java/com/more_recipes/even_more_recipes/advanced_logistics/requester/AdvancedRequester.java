@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.advanced_logistics.requester;
 
+import com.more_recipes.even_more_recipes.logistics2.orders.OrderSlips;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -40,9 +41,10 @@ public final class AdvancedRequester {
         return Math.max(0, Math.min(strength, ORDERS) - 1);
     }
 
-    /** Create's "is this a Redstone Requester item" check, also accepting ours. */
+    /** Create's "is this a Redstone Requester item" check, also accepting ours (and the Order Slip, which is encoded the same way). */
     public static boolean isRequesterItem(Object entry, ItemStack stack, boolean original) {
-        return original || entry == AllBlocks.REDSTONE_REQUESTER && stack.is(AdvancedLogistics.ADVANCED_REDSTONE_REQUESTER_ITEM.get());
+        return original || entry == AllBlocks.REDSTONE_REQUESTER
+            && (stack.is(AdvancedLogistics.ADVANCED_REDSTONE_REQUESTER_ITEM.get()) || OrderSlips.isSlip(stack));
     }
 
     /**

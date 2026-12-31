@@ -1,0 +1,12 @@
+{
+  "level": 2,
+  "vouchers": 8,
+  "reputation": 10,
+  "standing": true,
+  "items": [
+    {
+      "item": "createevenmorerecipes:warding_herb",
+      "count": 32
+    }
+  ]
+}

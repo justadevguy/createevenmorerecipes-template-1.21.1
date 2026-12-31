@@ -7,6 +7,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.ore_processing.ProcessingOutputs;
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveHeat;
+import com.more_recipes.even_more_recipes.util.OutputOnlyItemHandler;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
@@ -71,7 +72,7 @@ public class EvaporationPanBlockEntity extends SmartBlockEntity implements IHave
         }
     };
     private final IFluidHandler fluidHandler = new PanFluids();
-    private final IItemHandler itemHandler = new PanItems();
+    private final IItemHandler itemHandler = new OutputOnlyItemHandler(outputInv);
 
     private float progress;
     private int recipeTime;
@@ -367,40 +368,6 @@ public class EvaporationPanBlockEntity extends SmartBlockEntity implements IHave
         @Override
         public FluidStack drain(int maxDrain, FluidAction action) {
             return outputFluid.drain(maxDrain, action);
-        }
-    }
-
-    /** The output slots, extract only. */
-    private class PanItems implements IItemHandler {
-
-        @Override
-        public int getSlots() {
-            return outputInv.getSlots();
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return outputInv.getStackInSlot(slot);
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return stack;
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return outputInv.extractItem(slot, amount, simulate);
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return outputInv.getSlotLimit(slot);
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return false;
         }
     }
 }

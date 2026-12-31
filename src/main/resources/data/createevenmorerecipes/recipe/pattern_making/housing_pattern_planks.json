@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:pattern_making",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "tag": "minecraft:planks"
+    },
+    {
+      "tag": "minecraft:planks"
+    },
+    {
+      "item": "create:andesite_alloy"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:housing_pattern",
+      "count": 2
+    }
+  ]
+}

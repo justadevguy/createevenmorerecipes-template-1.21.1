@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:mortar_mixer"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.mortar_mixer.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.mortar_mixer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "mortar_mixer": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:mortar_mixer"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "mortar_mixer"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

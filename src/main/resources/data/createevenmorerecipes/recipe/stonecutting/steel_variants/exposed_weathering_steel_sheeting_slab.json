@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:exposed_weathering_steel_sheeting"
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:exposed_weathering_steel_sheeting_slab"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/roller_bearings/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/roller_bearings/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/roller_bearings/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/roller_bearings/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/roller_bearings/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/roller_bearings/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/roller_bearings/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/roller_bearings/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/roller_bearings/steel"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:steel_roller_bearing_keg",
+    "count": 1
+  }
+}

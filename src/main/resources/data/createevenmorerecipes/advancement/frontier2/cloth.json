@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:linen_cloth"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.cloth.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.cloth.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "linen_cloth": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:linen_cloth"
+          }
+        ]
+      }
+    },
+    "hemp_cloth": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hemp_cloth"
+          }
+        ]
+      }
+    },
+    "wool_cloth": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:wool_cloth"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "linen_cloth",
+      "hemp_cloth",
+      "wool_cloth"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/thread"
+}

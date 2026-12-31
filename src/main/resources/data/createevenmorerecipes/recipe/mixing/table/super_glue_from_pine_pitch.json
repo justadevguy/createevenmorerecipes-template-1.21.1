@@ -1,0 +1,22 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "tag": "c:plates/iron"
+    },
+    {
+      "tag": "c:nuggets/iron"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:pine_pitch",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "create:super_glue"
+    }
+  ]
+}

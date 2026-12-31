@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "c:circlips/iron"
+    },
+    {
+      "tag": "c:circlips/iron"
+    },
+    {
+      "tag": "c:circlips/iron"
+    },
+    {
+      "tag": "c:circlips/iron"
+    },
+    {
+      "tag": "c:circlips/iron"
+    },
+    {
+      "tag": "c:circlips/iron"
+    },
+    {
+      "tag": "c:circlips/iron"
+    },
+    {
+      "tag": "c:circlips/iron"
+    },
+    {
+      "tag": "c:circlips/iron"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:iron_circlip_keg",
+    "count": 1
+  }
+}

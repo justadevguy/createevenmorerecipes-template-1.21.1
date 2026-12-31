@@ -1,0 +1,494 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "wood": "minecraft:block/stripped_oak_log",
+    "iron": "minecraft:block/iron_block",
+    "casing": "create:block/andesite_casing",
+    "particle": "minecraft:block/stripped_oak_log"
+  },
+  "elements": [
+    {
+      "name": "tube",
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        16,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ],
+          "texture": "#wood"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ],
+          "texture": "#wood"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ],
+          "texture": "#wood"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ],
+          "texture": "#wood"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#wood"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "band_bottom",
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        2,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            14,
+            13,
+            16
+          ],
+          "texture": "#iron"
+        },
+        "east": {
+          "uv": [
+            3,
+            14,
+            13,
+            16
+          ],
+          "texture": "#iron"
+        },
+        "south": {
+          "uv": [
+            3,
+            14,
+            13,
+            16
+          ],
+          "texture": "#iron"
+        },
+        "west": {
+          "uv": [
+            3,
+            14,
+            13,
+            16
+          ],
+          "texture": "#iron"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#iron"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "band_top",
+      "from": [
+        3,
+        14,
+        3
+      ],
+      "to": [
+        13,
+        16,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            0,
+            13,
+            2
+          ],
+          "texture": "#iron"
+        },
+        "east": {
+          "uv": [
+            3,
+            0,
+            13,
+            2
+          ],
+          "texture": "#iron"
+        },
+        "south": {
+          "uv": [
+            3,
+            0,
+            13,
+            2
+          ],
+          "texture": "#iron"
+        },
+        "west": {
+          "uv": [
+            3,
+            0,
+            13,
+            2
+          ],
+          "texture": "#iron"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#iron"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "band_mid_a",
+      "from": [
+        3,
+        5,
+        3
+      ],
+      "to": [
+        13,
+        6.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            9.5,
+            13,
+            11
+          ],
+          "texture": "#iron"
+        },
+        "east": {
+          "uv": [
+            3,
+            9.5,
+            13,
+            11
+          ],
+          "texture": "#iron"
+        },
+        "south": {
+          "uv": [
+            3,
+            9.5,
+            13,
+            11
+          ],
+          "texture": "#iron"
+        },
+        "west": {
+          "uv": [
+            3,
+            9.5,
+            13,
+            11
+          ],
+          "texture": "#iron"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#iron"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "band_mid_b",
+      "from": [
+        3,
+        9.5,
+        3
+      ],
+      "to": [
+        13,
+        11,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            5,
+            13,
+            6.5
+          ],
+          "texture": "#iron"
+        },
+        "east": {
+          "uv": [
+            3,
+            5,
+            13,
+            6.5
+          ],
+          "texture": "#iron"
+        },
+        "south": {
+          "uv": [
+            3,
+            5,
+            13,
+            6.5
+          ],
+          "texture": "#iron"
+        },
+        "west": {
+          "uv": [
+            3,
+            5,
+            13,
+            6.5
+          ],
+          "texture": "#iron"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#iron"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "collar_n",
+      "from": [
+        5,
+        6,
+        1
+      ],
+      "to": [
+        11,
+        10,
+        4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            6,
+            11,
+            10
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            12,
+            6,
+            15,
+            10
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            5,
+            6,
+            11,
+            10
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            1,
+            6,
+            4,
+            10
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            5,
+            1,
+            11,
+            4
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            5,
+            12,
+            11,
+            15
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "collar_s",
+      "from": [
+        5,
+        6,
+        12
+      ],
+      "to": [
+        11,
+        10,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            6,
+            11,
+            10
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            1,
+            6,
+            4,
+            10
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            5,
+            6,
+            11,
+            10
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            12,
+            6,
+            15,
+            10
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            5,
+            12,
+            11,
+            15
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            5,
+            1,
+            11,
+            4
+          ],
+          "texture": "#casing"
+        }
+      }
+    }
+  ]
+}

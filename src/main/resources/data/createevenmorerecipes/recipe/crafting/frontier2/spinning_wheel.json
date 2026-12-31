@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "STS",
+    "MCM",
+    " G "
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "T": {
+      "item": "minecraft:string"
+    },
+    "M": {
+      "item": "createevenmorerecipes:andesite_mechanism"
+    },
+    "C": {
+      "item": "create:andesite_casing"
+    },
+    "G": {
+      "item": "createevenmorerecipes:iron_gear"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:spinning_wheel"
+  }
+}

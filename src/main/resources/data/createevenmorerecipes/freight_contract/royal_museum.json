@@ -1,0 +1,15 @@
+{
+  "level": 4,
+  "vouchers": 40,
+  "reputation": 14,
+  "items": [
+    {
+      "item": "createevenmorerecipes:rune_tablet",
+      "count": 1
+    },
+    {
+      "item": "createevenmorerecipes:raptor_bone",
+      "count": 2
+    }
+  ]
+}

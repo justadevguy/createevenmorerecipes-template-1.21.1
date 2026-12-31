@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/mantel",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/mantel",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/mantel",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/mantel",
+      "y": 270
+    }
+  }
+}

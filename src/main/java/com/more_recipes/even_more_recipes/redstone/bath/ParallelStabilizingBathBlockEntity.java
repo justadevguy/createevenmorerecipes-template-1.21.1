@@ -12,7 +12,7 @@ import com.more_recipes.even_more_recipes.parallel.routing.LaneRoute;
 import com.more_recipes.even_more_recipes.parallel.routing.LaneRoutes;
 import com.more_recipes.even_more_recipes.parallel.routing.PackageProcessing;
 import com.more_recipes.even_more_recipes.parallel.routing.RouteMark;
-import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachine;
+import com.more_recipes.even_more_recipes.parallel.routing.MasterRoutedMachine;
 import com.more_recipes.even_more_recipes.redstone.recipe.StabilizingRecipe;
 import com.simibubi.create.content.logistics.box.PackageItem;
 
@@ -42,7 +42,7 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * slot with its progress recorded ({@link PackageProcessing#stroke}), and when everything is done moves the repacked
  * package, addressed by the route, to the output slot. A cycle waits while fluids or room are missing.
  */
-public class ParallelStabilizingBathBlockEntity extends StabilizingBathBlockEntity implements RoutedMachine {
+public class ParallelStabilizingBathBlockEntity extends StabilizingBathBlockEntity implements MasterRoutedMachine<ParallelStabilizingBathBlockEntity> {
 
     /** A row's tanks are shared by three tubs, so they are three times a Steel bath's. */
     public static final Params ROW = new Params(6000, 1, 1f);
@@ -71,7 +71,8 @@ public class ParallelStabilizingBathBlockEntity extends StabilizingBathBlockEnti
         return getBlockState().getBlock() instanceof StabilizingBathLaneBlock;
     }
 
-    private @Nullable ParallelStabilizingBathBlockEntity master() {
+    @Override
+    public @Nullable ParallelStabilizingBathBlockEntity master() {
         if (!isLane())
             return this;
         return level != null && level.getBlockEntity(StabilizingBathLaneBlock.masterPos(getBlockState(), worldPosition))
@@ -295,7 +296,8 @@ public class ParallelStabilizingBathBlockEntity extends StabilizingBathBlockEnti
     // ---- Routes ---------------------------------------------------------------------------------------------------
 
     /** Created lazily: Create calls into this before subclass fields are initialised. */
-    private LaneRoutes routes() {
+    @Override
+    public LaneRoutes routes() {
         if (routes == null)
             routes = new LaneRoutes(LaneBasins.LANES);
         return routes;
@@ -309,21 +311,6 @@ public class ParallelStabilizingBathBlockEntity extends StabilizingBathBlockEnti
     @Override
     public int routeCount() {
         return LaneBasins.LANES;
-    }
-
-    @Override
-    public LaneRoute route(int index) {
-        ParallelStabilizingBathBlockEntity master = master();
-        return master == null ? LaneRoute.EMPTY : master.routes().get(index);
-    }
-
-    @Override
-    public void setRoute(int index, LaneRoute route) {
-        ParallelStabilizingBathBlockEntity master = master();
-        if (master == null)
-            return;
-        master.routes().set(index, route);
-        master.notifyUpdate();
     }
 
     @Override

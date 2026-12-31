@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:kitting",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "tag": "c:helical_gears/iron"
+    },
+    {
+      "tag": "c:helical_gears/iron"
+    },
+    {
+      "tag": "c:sprockets/iron"
+    },
+    {
+      "tag": "c:sprockets/iron"
+    },
+    {
+      "tag": "c:racks/iron"
+    },
+    {
+      "tag": "c:racks/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:drive_pack",
+      "count": 1
+    }
+  ]
+}

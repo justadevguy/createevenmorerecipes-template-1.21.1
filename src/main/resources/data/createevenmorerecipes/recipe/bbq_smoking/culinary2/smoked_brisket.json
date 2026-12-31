@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:bbq_smoking",
+  "heat_requirement": "heated",
+  "processing_time": 400,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:beef_brisket"
+    },
+    {
+      "item": "createevenmorerecipes:bbq_rub"
+    },
+    {
+      "item": "minecraft:charcoal"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:smoked_brisket"
+    }
+  ]
+}

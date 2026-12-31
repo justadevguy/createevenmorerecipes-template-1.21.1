@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SNS",
+    "SXS",
+    " T "
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "N": {
+      "item": "createevenmorerecipes:ceramic_nozzle"
+    },
+    "X": {
+      "item": "createevenmorerecipes:steel_oil_can"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:booster_cell"
+  }
+}

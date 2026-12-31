@@ -1,0 +1,34 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "hydroponics_hall",
+  "processing_time": 400,
+  "ingredients": [
+    {
+      "item": "minecraft:wheat_seeds"
+    },
+    {
+      "item": "minecraft:wheat_seeds"
+    },
+    {
+      "item": "minecraft:wheat_seeds"
+    },
+    {
+      "item": "minecraft:wheat_seeds"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:liquid_fertilizer",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:wheat",
+      "count": 8
+    },
+    {
+      "id": "minecraft:wheat_seeds",
+      "count": 2
+    }
+  ]
+}

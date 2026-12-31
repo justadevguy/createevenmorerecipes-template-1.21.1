@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MPM",
+    "PCP",
+    " P "
+  ],
+  "key": {
+    "M": {
+      "item": "createevenmorerecipes:aero_mechanism"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    "C": {
+      "item": "createevenmorerecipes:titanium_casing"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:titanium_chain_booster",
+    "count": 1
+  }
+}

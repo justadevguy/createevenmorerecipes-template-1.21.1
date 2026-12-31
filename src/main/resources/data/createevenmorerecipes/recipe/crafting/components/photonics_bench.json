@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TXT",
+    "LCM",
+    "TOT"
+  ],
+  "key": {
+    "T": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    "X": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "L": {
+      "item": "createevenmorerecipes:logic_chip"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    },
+    "M": {
+      "item": "createevenmorerecipes:microchip"
+    },
+    "O": {
+      "item": "createevenmorerecipes:optic_lens"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:photonics_bench",
+    "count": 1
+  }
+}

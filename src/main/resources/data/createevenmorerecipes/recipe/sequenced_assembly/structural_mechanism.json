@@ -1,0 +1,64 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "createevenmorerecipes:kinetic_mechanism"
+  },
+  "loops": 2,
+  "results": [
+    {
+      "id": "createevenmorerecipes:structural_mechanism"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_structural_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_structural_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_structural_mechanism"
+        },
+        {
+          "tag": "createevenmorerecipes:gated/plates/steel"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_structural_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_structural_mechanism"
+        },
+        {
+          "type": "fluid_stack",
+          "amount": 250,
+          "fluid": "minecraft:water"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_structural_mechanism"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "createevenmorerecipes:incomplete_structural_mechanism"
+  }
+}

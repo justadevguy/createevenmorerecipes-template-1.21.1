@@ -1,0 +1,89 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "tag": "createevenmorerecipes:gated/plates/blazesteel"
+  },
+  "loops": 3,
+  "results": [
+    {
+      "chance": 100.0,
+      "id": "createevenmorerecipes:cryo_core"
+    },
+    {
+      "chance": 6.0,
+      "id": "createevenmorerecipes:rime_dust"
+    },
+    {
+      "chance": 4.0,
+      "id": "createevenmorerecipes:blazesteel_sheet"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_cryo_core"
+        },
+        {
+          "item": "createevenmorerecipes:supercooled_frost_quartz"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_cryo_core"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_cryo_core"
+        },
+        {
+          "item": "createevenmorerecipes:rime_dust"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_cryo_core"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_cryo_core"
+        },
+        {
+          "type": "neoforge:single",
+          "fluid": "createevenmorerecipes:liquid_helium",
+          "amount": 250
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_cryo_core"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_cryo_core"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_cryo_core"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "createevenmorerecipes:incomplete_cryo_core"
+  }
+}

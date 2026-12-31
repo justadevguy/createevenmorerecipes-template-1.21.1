@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:conveyor_casting",
+  "processing_time": 40,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ingot_mold"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_cast_iron",
+      "amount": 90
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cast_iron_ingot"
+    },
+    {
+      "id": "createevenmorerecipes:ingot_mold"
+    }
+  ]
+}

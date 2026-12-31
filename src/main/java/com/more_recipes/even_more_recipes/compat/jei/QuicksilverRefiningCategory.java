@@ -39,6 +39,7 @@ public class QuicksilverRefiningCategory extends CreateRecipeCategory<Quicksilve
             .addTypedRecipes(RedstoneSynthesis.QUICKSILVER_REFINING)
             .catalyst(MercuryStills.STILL.block()::get)
             .catalyst(StillTiers.COMPRESSED.block()::get)
+            .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines5c.MERCURY_STILL.block()::get)
             .catalyst(StillTiers.PARALLEL.block()::get)
             .catalyst(StillTiers.ROUTED.block()::get)
             .catalyst(AllBlocks.BLAZE_BURNER::get)

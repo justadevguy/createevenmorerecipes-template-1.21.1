@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:vacuum_sealing",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/wires/nichrome"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/wires/nichrome"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/wires/nichrome"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:heating_element",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:gauntlet_lever"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.gauntlet_champion.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.gauntlet_champion.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "won": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "won"
+    ]
+  ],
+  "parent": "createevenmorerecipes:war_ruins/root"
+}

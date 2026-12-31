@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PAP",
+    "HTH",
+    "PAP"
+  ],
+  "key": {
+    "P": {
+      "item": "createevenmorerecipes:armour_plate"
+    },
+    "A": {
+      "tag": "createevenmorerecipes:gated/plates/armour_steel"
+    },
+    "H": {
+      "item": "createevenmorerecipes:blast_hinge"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:bulkhead_door"
+  }
+}

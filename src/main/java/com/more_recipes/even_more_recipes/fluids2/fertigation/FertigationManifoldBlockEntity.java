@@ -6,6 +6,7 @@ import java.util.List;
 
 import com.more_recipes.even_more_recipes.fluids2.Fluids2;
 import com.more_recipes.even_more_recipes.nature.farm.IrrigationPumpBlockEntity;
+import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -49,7 +50,7 @@ public class FertigationManifoldBlockEntity extends SmartBlockEntity implements 
             setChanged();
         }
     };
-    private final IFluidHandler fillOnly = new FillOnly();
+    private final IFluidHandler fillOnly = OneTankFluidHandler.fillOnly(tank, CAPACITY, stack -> isFeed(stack));
     private boolean dirty;
     private int cooldown;
     private int lastReach;
@@ -196,42 +197,5 @@ public class FertigationManifoldBlockEntity extends SmartBlockEntity implements 
                 lastReach, lastTargets, MAX_CROPS)).withStyle(ChatFormatting.GRAY));
         containedFluidTooltip(tooltip, isPlayerSneaking, fillOnly);
         return true;
-    }
-
-    private final class FillOnly implements IFluidHandler {
-        @Override
-        public int getTanks() {
-            return 1;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int t) {
-            return tank.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int t) {
-            return CAPACITY;
-        }
-
-        @Override
-        public boolean isFluidValid(int t, FluidStack stack) {
-            return isFeed(stack);
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return tank.fill(resource, action);
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
     }
 }

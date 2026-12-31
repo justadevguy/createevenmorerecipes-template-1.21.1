@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:press_cake"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids4.biorefinery.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids4.biorefinery.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "press_cake": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:press_cake"
+          }
+        ]
+      }
+    },
+    "crude_biodiesel_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:crude_biodiesel_bucket"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "press_cake",
+      "crude_biodiesel_bucket"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids4/root"
+}

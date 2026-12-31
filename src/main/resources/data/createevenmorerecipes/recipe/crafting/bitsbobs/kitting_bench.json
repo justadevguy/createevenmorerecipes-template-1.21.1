@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SPS",
+    "BCB",
+    "NNN"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:screws/brass"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "B": {
+      "tag": "c:plates/brass"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    },
+    "N": {
+      "tag": "c:hex_nuts/brass"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:kitting_bench"
+  }
+}

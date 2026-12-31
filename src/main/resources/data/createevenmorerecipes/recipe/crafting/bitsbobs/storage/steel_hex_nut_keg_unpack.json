@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:steel_hex_nut_keg"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:steel_hex_nut",
+    "count": 9
+  }
+}

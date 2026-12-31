@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "power=0": {
+      "model": "createevenmorerecipes:block/firing_board"
+    },
+    "power=1": {
+      "model": "createevenmorerecipes:block/firing_board_lit"
+    },
+    "power=2": {
+      "model": "createevenmorerecipes:block/firing_board_lit"
+    },
+    "power=3": {
+      "model": "createevenmorerecipes:block/firing_board_lit"
+    },
+    "power=4": {
+      "model": "createevenmorerecipes:block/firing_board_lit"
+    },
+    "power=5": {
+      "model": "createevenmorerecipes:block/firing_board_lit"
+    },
+    "power=6": {
+      "model": "createevenmorerecipes:block/firing_board_lit"
+    },
+    "power=7": {
+      "model": "createevenmorerecipes:block/firing_board_lit"
+    },
+    "power=8": {
+      "model": "createevenmorerecipes:block/firing_board_lit"
+    },
+    "power=9": {
+      "model": "createevenmorerecipes:block/firing_board_lit"
+    },
+    "power=10": {
+      "model": "createevenmorerecipes:block/firing_board_lit"
+    },
+    "power=11": {
+      "model": "createevenmorerecipes:block/firing_board_lit"
+    },
+    "power=12": {
+      "model": "createevenmorerecipes:block/firing_board_lit"
+    },
+    "power=13": {
+      "model": "createevenmorerecipes:block/firing_board_lit"
+    },
+    "power=14": {
+      "model": "createevenmorerecipes:block/firing_board_lit"
+    },
+    "power=15": {
+      "model": "createevenmorerecipes:block/firing_board_lit"
+    }
+  }
+}

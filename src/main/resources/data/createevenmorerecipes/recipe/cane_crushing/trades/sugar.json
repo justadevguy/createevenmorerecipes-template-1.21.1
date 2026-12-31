@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:cane_crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:sugar_cane"
+    },
+    {
+      "item": "minecraft:sugar_cane"
+    },
+    {
+      "item": "minecraft:sugar_cane"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:sugar",
+      "count": 4
+    },
+    {
+      "id": "createevenmorerecipes:bagasse"
+    }
+  ],
+  "processing_time": 80
+}

@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "tier=cast_iron": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_catalyst_basket_cast_iron"
+    },
+    "tier=steel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_catalyst_basket_steel"
+    },
+    "tier=titanium": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_catalyst_basket_titanium"
+    },
+    "tier=carbon_steel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_catalyst_basket_carbon_steel"
+    },
+    "tier=blazesteel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_catalyst_basket_blazesteel"
+    },
+    "tier=cryosteel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_catalyst_basket_cryosteel"
+    }
+  }
+}

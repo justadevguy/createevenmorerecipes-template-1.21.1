@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/culinary/decor/bakery_counter"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/culinary/decor/bakery_counter",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/culinary/decor/bakery_counter",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/culinary/decor/bakery_counter",
+      "y": 270
+    }
+  }
+}

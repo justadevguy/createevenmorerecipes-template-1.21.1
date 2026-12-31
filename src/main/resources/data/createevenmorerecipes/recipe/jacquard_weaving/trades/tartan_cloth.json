@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:jacquard_weaving",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:wool_cloth"
+    },
+    {
+      "item": "createevenmorerecipes:wool_cloth"
+    },
+    {
+      "item": "createevenmorerecipes:wool_cloth"
+    },
+    {
+      "item": "createevenmorerecipes:wool_cloth"
+    },
+    {
+      "item": "createevenmorerecipes:music_roll_jig"
+    },
+    {
+      "item": "minecraft:red_dye"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:tartan_cloth",
+      "count": 4
+    }
+  ],
+  "processing_time": 120
+}

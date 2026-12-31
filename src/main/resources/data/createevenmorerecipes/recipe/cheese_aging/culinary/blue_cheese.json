@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:cheese_aging",
+  "processing_time": 600,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cheese"
+    },
+    {
+      "item": "minecraft:brown_mushroom"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:blue_cheese"
+    }
+  ]
+}

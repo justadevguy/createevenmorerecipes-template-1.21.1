@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:parts_washing",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:mossy_stone_bricks"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:stone_bricks"
+    }
+  ]
+}

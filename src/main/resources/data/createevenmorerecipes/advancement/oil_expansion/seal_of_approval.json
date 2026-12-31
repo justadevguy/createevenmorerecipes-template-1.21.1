@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:oakum"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.oil_expansion.seal_of_approval.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.oil_expansion.seal_of_approval.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:oil_expansion/tar_very_much",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:oakum"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

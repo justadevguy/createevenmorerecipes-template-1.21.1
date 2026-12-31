@@ -1,0 +1,26 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rose_water"
+    },
+    {
+      "item": "createevenmorerecipes:cardamom"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sugar_syrup",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "amount": 500,
+      "id": "createevenmorerecipes:gulab_syrup"
+    },
+    {
+      "id": "minecraft:glass_bottle"
+    }
+  ]
+}

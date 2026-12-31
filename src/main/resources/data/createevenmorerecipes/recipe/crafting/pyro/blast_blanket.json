@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HHH",
+    "PPP",
+    "HHH"
+  ],
+  "key": {
+    "H": {
+      "item": "createevenmorerecipes:hardened_leather"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:blast_blanket",
+    "count": 2
+  }
+}

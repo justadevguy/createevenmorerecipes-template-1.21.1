@@ -1,0 +1,18 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:veneer"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:hide_glue",
+      "amount": 25
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:glued_veneer"
+    }
+  ]
+}

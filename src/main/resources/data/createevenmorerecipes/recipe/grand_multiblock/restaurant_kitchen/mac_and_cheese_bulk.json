@@ -1,0 +1,43 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "restaurant_kitchen",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:raw_pasta"
+    },
+    {
+      "item": "createevenmorerecipes:raw_pasta"
+    },
+    {
+      "item": "createevenmorerecipes:cheese"
+    },
+    {
+      "item": "createevenmorerecipes:cheese"
+    },
+    {
+      "item": "createevenmorerecipes:butter"
+    },
+    {
+      "item": "createevenmorerecipes:butter"
+    },
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:milk",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:mac_and_cheese",
+      "count": 2
+    }
+  ],
+  "processing_time": 200,
+  "heat_requirement": "heated"
+}

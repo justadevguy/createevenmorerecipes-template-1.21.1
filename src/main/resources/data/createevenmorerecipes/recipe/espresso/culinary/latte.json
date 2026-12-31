@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:espresso",
+  "heat_requirement": "heated",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dark_roast_beans"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:milk",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:latte",
+      "amount": 250
+    }
+  ]
+}

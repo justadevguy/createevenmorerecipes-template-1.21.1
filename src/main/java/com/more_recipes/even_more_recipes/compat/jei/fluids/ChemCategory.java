@@ -6,6 +6,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.fluids.steelb.ChemRecipe;
+import com.more_recipes.even_more_recipes.gasworks.pressure.PressureLevel;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
@@ -50,7 +51,17 @@ public class ChemCategory extends CreateRecipeCategory<ChemRecipe> {
             .addTypedRecipes(kind.type)
             .catalyst(() -> machine);
         if (kind == ChemRecipe.Kind.POLYMERIZING)
-            builder = builder.catalyst(com.more_recipes.even_more_recipes.fluids.polymerizer.Polymerizers.COMPRESSED_POLYMERIZER::get);
+            builder = builder.catalyst(com.more_recipes.even_more_recipes.fluids.polymerizer.Polymerizers.COMPRESSED_POLYMERIZER::get)
+                .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.POLYMERIZER.block()::get);
+        else if (kind == ChemRecipe.Kind.HYDROTREATING)
+            builder = builder.catalyst(com.more_recipes.even_more_recipes.fluids.hydrotreater.Hydrotreaters.COMPRESSED.block()::get)
+                .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.HYDROTREATER.block()::get);
+        else if (kind == ChemRecipe.Kind.STEAM_CRACKING)
+            builder = builder.catalyst(com.more_recipes.even_more_recipes.fluids.cracker.SteamCrackers.COMPRESSED.block()::get)
+                .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.STEAM_CRACKER.block()::get);
+        else if (kind == ChemRecipe.Kind.PRILLING)
+            builder = builder.catalyst(com.more_recipes.even_more_recipes.fluids.prilling.PrillingTowers.COMPRESSED.block()::get)
+                .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.PRILLING_TOWER.block()::get);
         return builder
             .itemIcon(machine)
             .emptyBackground(178, 103)
@@ -95,6 +106,9 @@ public class ChemCategory extends CreateRecipeCategory<ChemRecipe> {
             4, 70, 0xFF808080, false);
         if (kind == ChemRecipe.Kind.PRILLING)
             graphics.drawString(font, Component.translatable("createevenmorerecipes.recipe.prilling.height"), 40, 70, 0xFF808080, false);
+        if (recipe.pressure() != PressureLevel.NONE)
+            graphics.drawString(font, Component.translatable("createevenmorerecipes.recipe.pressure",
+                Component.translatable("createevenmorerecipes.pressure." + recipe.pressure().key())), 26, 60, 0xFF2A7FB0, false);
         if (!kind.heat)
             return;
         HeatCondition heat = recipe.heat();

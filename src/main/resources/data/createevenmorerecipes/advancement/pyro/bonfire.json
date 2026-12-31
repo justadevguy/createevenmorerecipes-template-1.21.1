@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:bonfire"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.bonfire.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.bonfire.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "bonfire": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:bonfire"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bonfire"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/fire_pit"
+}

@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.workshop.vacuum;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.quartz.ender.EnderLens;
 import com.simibubi.create.foundation.block.IBE;
 import com.simibubi.create.content.kinetics.base.KineticBlock;
@@ -73,7 +74,7 @@ public class ItemVacuumBlock extends KineticBlock implements IBE<ItemVacuumBlock
 
     @Override
     public BlockEntityType<? extends ItemVacuumBlockEntity> getBlockEntityType() {
-        return ItemVacuums.machine(tier).type().get();
+        return WorkshopMachines.typeOf(this, ItemVacuums.machine(tier).type().get());
     }
 
     @Override

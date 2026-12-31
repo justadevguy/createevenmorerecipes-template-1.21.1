@@ -1,0 +1,48 @@
+{
+  "type": "createevenmorerecipes:kitting",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "tag": "c:o_rings"
+    },
+    {
+      "tag": "c:o_rings"
+    },
+    {
+      "tag": "c:o_rings"
+    },
+    {
+      "tag": "c:o_rings"
+    },
+    {
+      "tag": "c:grommets"
+    },
+    {
+      "tag": "c:grommets"
+    },
+    {
+      "tag": "c:grommets"
+    },
+    {
+      "tag": "c:grommets"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/piston_rings/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/piston_rings/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/collars/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/collars/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:heavy_seal_pack",
+      "count": 1
+    }
+  ]
+}

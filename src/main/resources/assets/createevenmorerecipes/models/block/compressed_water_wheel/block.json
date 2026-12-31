@@ -1,5 +1,6 @@
 {
   "parent": "create:block/water_wheel/block",
+  "render_type": "minecraft:cutout_mipped",
   "textures": {
     "0": "createevenmorerecipes:block/compressed_kinetics/gearbox",
     "1": "createevenmorerecipes:block/compressed_kinetics/funnel/andesite_funnel_frame",

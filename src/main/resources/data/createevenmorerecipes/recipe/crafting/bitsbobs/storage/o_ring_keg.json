@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "c:o_rings"
+    },
+    {
+      "tag": "c:o_rings"
+    },
+    {
+      "tag": "c:o_rings"
+    },
+    {
+      "tag": "c:o_rings"
+    },
+    {
+      "tag": "c:o_rings"
+    },
+    {
+      "tag": "c:o_rings"
+    },
+    {
+      "tag": "c:o_rings"
+    },
+    {
+      "tag": "c:o_rings"
+    },
+    {
+      "tag": "c:o_rings"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:o_ring_keg",
+    "count": 1
+  }
+}

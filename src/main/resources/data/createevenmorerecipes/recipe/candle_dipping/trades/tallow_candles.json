@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:candle_dipping",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rendered_tallow"
+    },
+    {
+      "item": "createevenmorerecipes:rendered_tallow"
+    },
+    {
+      "item": "minecraft:string"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:tallow_candle",
+      "count": 5
+    }
+  ],
+  "processing_time": 80
+}

@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:flaw_detection",
+  "processing_time": 40,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:steel_tube"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:base_oil",
+      "amount": 5
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:certified_steel_tube"
+    }
+  ]
+}

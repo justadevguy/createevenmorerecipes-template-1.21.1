@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:noodle_serving",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "createevenmorerecipes:udon_noodles"
+    },
+    {
+      "item": "createevenmorerecipes:beef_strips"
+    },
+    {
+      "item": "createevenmorerecipes:soy_sauce"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:bone_stock",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:beef_udon"
+    }
+  ]
+}

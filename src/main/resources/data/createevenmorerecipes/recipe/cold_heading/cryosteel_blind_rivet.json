@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:cold_heading",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/cryosteel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cryosteel_blind_rivet",
+      "count": 21
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:spa_bath"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids3.spa_bath.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids3.spa_bath.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "spa_bath": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:spa_bath"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "spa_bath"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids3/hot_spring"
+}

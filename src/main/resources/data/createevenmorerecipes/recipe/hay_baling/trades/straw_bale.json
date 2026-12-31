@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:hay_baling",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:straw"
+    },
+    {
+      "item": "createevenmorerecipes:straw"
+    },
+    {
+      "item": "createevenmorerecipes:straw"
+    },
+    {
+      "item": "createevenmorerecipes:straw"
+    },
+    {
+      "item": "createevenmorerecipes:straw"
+    },
+    {
+      "item": "createevenmorerecipes:straw"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:straw_bale"
+    }
+  ],
+  "processing_time": 80
+}

@@ -1,0 +1,46 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "pitch_kiln",
+  "ingredients": [
+    {
+      "tag": "minecraft:logs"
+    },
+    {
+      "tag": "minecraft:logs"
+    },
+    {
+      "tag": "minecraft:logs"
+    },
+    {
+      "tag": "minecraft:logs"
+    },
+    {
+      "tag": "minecraft:logs"
+    },
+    {
+      "tag": "minecraft:logs"
+    },
+    {
+      "tag": "minecraft:logs"
+    },
+    {
+      "tag": "minecraft:logs"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:charcoal",
+      "count": 4
+    },
+    {
+      "id": "createevenmorerecipes:wood_ash",
+      "chance": 0.5
+    },
+    {
+      "id": "createevenmorerecipes:tar",
+      "amount": 250
+    }
+  ],
+  "processing_time": 220,
+  "heat_requirement": "heated"
+}

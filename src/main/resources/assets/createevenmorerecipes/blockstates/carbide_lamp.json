@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "fuel=0": {
+      "model": "createevenmorerecipes:block/carbide_lamp/carbide_lamp"
+    },
+    "fuel=1": {
+      "model": "createevenmorerecipes:block/carbide_lamp/carbide_lamp_lit"
+    },
+    "fuel=2": {
+      "model": "createevenmorerecipes:block/carbide_lamp/carbide_lamp_lit"
+    },
+    "fuel=3": {
+      "model": "createevenmorerecipes:block/carbide_lamp/carbide_lamp_lit"
+    },
+    "fuel=4": {
+      "model": "createevenmorerecipes:block/carbide_lamp/carbide_lamp_lit"
+    }
+  }
+}

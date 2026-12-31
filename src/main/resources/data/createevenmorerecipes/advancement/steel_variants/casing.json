@@ -1,0 +1,90 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:armour_steel_casing"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.casing.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.casing.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "stainless_steel_casing": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:stainless_steel_casing"
+          }
+        ]
+      }
+    },
+    "electrical_steel_casing": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:electrical_steel_casing"
+          }
+        ]
+      }
+    },
+    "weathering_steel_casing": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:weathering_steel_casing"
+          }
+        ]
+      }
+    },
+    "armour_steel_casing": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:armour_steel_casing"
+          }
+        ]
+      }
+    },
+    "white_iron_casing": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:white_iron_casing"
+          }
+        ]
+      }
+    },
+    "silal_casing": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:silal_casing"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "stainless_steel_casing",
+      "electrical_steel_casing",
+      "weathering_steel_casing",
+      "armour_steel_casing",
+      "white_iron_casing",
+      "silal_casing"
+    ]
+  ],
+  "parent": "createevenmorerecipes:steel_variants/alloy_annealer"
+}

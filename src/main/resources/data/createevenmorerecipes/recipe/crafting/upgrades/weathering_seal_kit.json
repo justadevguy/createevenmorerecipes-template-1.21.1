@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "XTX",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/weathering_steel"
+    },
+    "X": {
+      "item": "createevenmorerecipes:weathering_cladding_sheet"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:weathering_seal_kit"
+  }
+}

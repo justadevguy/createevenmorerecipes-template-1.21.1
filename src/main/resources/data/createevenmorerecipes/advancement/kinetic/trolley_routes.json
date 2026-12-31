@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:route_card"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_routes.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_routes.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/rail_tiers",
+  "criteria": {
+    "route_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:route_card"
+          }
+        ]
+      }
+    },
+    "waypoint_post": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:waypoint_post"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "route_card",
+      "waypoint_post"
+    ]
+  ]
+}

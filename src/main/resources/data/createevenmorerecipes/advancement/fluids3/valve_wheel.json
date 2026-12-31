@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:valve_wheel"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids3.valve_wheel.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids3.valve_wheel.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "valve_wheel": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:valve_wheel"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "valve_wheel"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids3/root"
+}

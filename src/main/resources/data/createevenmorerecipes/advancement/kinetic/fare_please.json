@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:ticket_punch"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.fare_please.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.fare_please.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/wayfinding",
+  "criteria": {
+    "ticket_punch": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ticket_punch"
+          }
+        ]
+      }
+    },
+    "turnstile": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:turnstile"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ticket_punch",
+      "turnstile"
+    ]
+  ]
+}

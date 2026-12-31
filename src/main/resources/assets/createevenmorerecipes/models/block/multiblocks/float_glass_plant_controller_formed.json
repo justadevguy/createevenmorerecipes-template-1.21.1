@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "createevenmorerecipes:block/multiblocks/float_glass_casing",
+    "front": "createevenmorerecipes:block/multiblocks/float_glass_plant_controller_formed",
+    "side": "createevenmorerecipes:block/multiblocks/float_glass_casing"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "createevenmorerecipes:multiblocks/blazesteel",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cryosteel_hatch_upgrade"
+    },
+    "title": {
+      "translate": "advancement.createevenmorerecipes.multiblocks.cryosteel_kit"
+    },
+    "description": {
+      "translate": "advancement.createevenmorerecipes.multiblocks.cryosteel_kit.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_kit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:cryosteel_hatch_upgrade"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

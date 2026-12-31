@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MPM",
+    "PCP",
+    " P "
+  ],
+  "key": {
+    "M": {
+      "item": "createevenmorerecipes:structural_mechanism"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "C": {
+      "item": "createevenmorerecipes:steel_casing"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:steel_chain_booster",
+    "count": 1
+  }
+}

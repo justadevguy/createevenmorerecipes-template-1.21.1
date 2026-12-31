@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "STS",
+    "SXS"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:fortified_steel_sheet_block"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "X": {
+      "item": "createevenmorerecipes:compressed_glass_tank_furnace"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:supercompressed_glass_tank_furnace"
+  }
+}

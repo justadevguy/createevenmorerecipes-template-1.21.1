@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:scribing",
+  "ingredients": [
+    {
+      "item": "minecraft:feather"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:quill"
+    }
+  ],
+  "processing_time": 40
+}

@@ -1,0 +1,84 @@
+{
+ "current_turbine": {
+  "hash": "b25f4caedd9e",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/generators/current_turbine_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/generators/current_turbine_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/generators/current_turbine_front.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/generators/current_turbine_front_lit.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/current_turbine/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/current_turbine/lit.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/current_turbine.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/current_turbine.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/current_turbine.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/generators/compressed_current_turbine_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/generators/compressed_current_turbine_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/generators/compressed_current_turbine_front.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/generators/compressed_current_turbine_front_lit.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_current_turbine/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_current_turbine/lit.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_current_turbine.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_current_turbine.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_current_turbine.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/generators/current_turbine.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/generators/compressed_current_turbine.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:current_turbine"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_current_turbine"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.current_turbine",
+   "createevenmorerecipes.info.item.current_turbine",
+   "block.createevenmorerecipes.compressed_current_turbine",
+   "createevenmorerecipes.info.item.compressed_current_turbine"
+  ]
+ },
+ "tesla_turbine": {
+  "hash": "967a74def0c5",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/generators/tesla_turbine_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/generators/tesla_turbine_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/generators/tesla_turbine_front.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/generators/tesla_turbine_front_lit.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/tesla_turbine/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/tesla_turbine/lit.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/tesla_turbine.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/tesla_turbine.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tesla_turbine.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/generators/compressed_tesla_turbine_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/generators/compressed_tesla_turbine_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/generators/compressed_tesla_turbine_front.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/generators/compressed_tesla_turbine_front_lit.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_tesla_turbine/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_tesla_turbine/lit.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_tesla_turbine.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_tesla_turbine.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_tesla_turbine.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/generators/tesla_turbine.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/generators/compressed_tesla_turbine.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:tesla_turbine"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_tesla_turbine"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.tesla_turbine",
+   "createevenmorerecipes.info.item.tesla_turbine",
+   "block.createevenmorerecipes.compressed_tesla_turbine",
+   "createevenmorerecipes.info.item.compressed_tesla_turbine"
+  ]
+ }
+}

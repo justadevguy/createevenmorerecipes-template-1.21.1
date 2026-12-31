@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:curry_powder"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.curry_powder.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.curry_powder.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "curry_powder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:curry_powder"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "curry_powder"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/spice_rack"
+}

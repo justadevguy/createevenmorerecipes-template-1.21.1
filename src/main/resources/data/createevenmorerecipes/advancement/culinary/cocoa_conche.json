@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cocoa_conche"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.cocoa_conche.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.cocoa_conche.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "cocoa_conche": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cocoa_conche"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cocoa_conche"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/chocolate_bar"
+}

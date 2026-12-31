@@ -1,0 +1,28 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:river_silt"
+    },
+    {
+      "item": "createevenmorerecipes:river_silt"
+    },
+    {
+      "item": "createevenmorerecipes:river_silt"
+    },
+    {
+      "item": "createevenmorerecipes:river_silt"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:liquid_fertilizer",
+      "amount": 500
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compressed_hydro_turbine"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids3.compressed_twin.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids3.compressed_twin.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "compressed_hydro_turbine": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_hydro_turbine"
+          }
+        ]
+      }
+    },
+    "compressed_binary_cycle_turbine": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_binary_cycle_turbine"
+          }
+        ]
+      }
+    },
+    "compressed_redox_discharger": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_redox_discharger"
+          }
+        ]
+      }
+    },
+    "compressed_redox_charger": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_redox_charger"
+          }
+        ]
+      }
+    },
+    "compressed_heat_pump": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_heat_pump"
+          }
+        ]
+      }
+    },
+    "compressed_atmospheric_water_generator": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_atmospheric_water_generator"
+          }
+        ]
+      }
+    },
+    "compressed_ozone_generator": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_ozone_generator"
+          }
+        ]
+      }
+    },
+    "compressed_aquifer_well": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_aquifer_well"
+          }
+        ]
+      }
+    },
+    "compressed_geothermal_well": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_geothermal_well"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "compressed_hydro_turbine",
+      "compressed_binary_cycle_turbine",
+      "compressed_redox_discharger",
+      "compressed_redox_charger",
+      "compressed_heat_pump",
+      "compressed_atmospheric_water_generator",
+      "compressed_ozone_generator",
+      "compressed_aquifer_well",
+      "compressed_geothermal_well"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids3/root"
+}

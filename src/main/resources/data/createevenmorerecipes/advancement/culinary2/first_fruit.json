@@ -1,0 +1,68 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:lemon"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.first_fruit.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.first_fruit.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "lemon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:lemon"
+          }
+        ]
+      }
+    },
+    "orange": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:orange"
+          }
+        ]
+      }
+    },
+    "olives": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:olives"
+          }
+        ]
+      }
+    },
+    "peach": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:peach"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "lemon",
+      "orange",
+      "olives",
+      "peach"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/fruit_tree"
+}

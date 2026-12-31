@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:reacting",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:fluorite"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sulfuric_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:hydrofluoric_acid",
+      "amount": 500
+    },
+    {
+      "id": "createevenmorerecipes:gypsum"
+    }
+  ]
+}

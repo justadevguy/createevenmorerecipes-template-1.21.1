@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:gingerbread_house"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.gingerbread_house.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.gingerbread_house.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "gingerbread_house": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:gingerbread_house"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "gingerbread_house"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/first_cake"
+}

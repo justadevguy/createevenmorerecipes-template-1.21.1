@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "createevenmorerecipes:block/oil_expansion/plastics_greenhouse_sheeting",
+    "particle": "createevenmorerecipes:block/oil_expansion/plastics_greenhouse_sheeting"
+  },
+  "render_type": "minecraft:translucent"
+}

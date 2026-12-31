@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:ice_cream_churning",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:grape_jelly"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:popsicle",
+      "count": 2
+    }
+  ]
+}

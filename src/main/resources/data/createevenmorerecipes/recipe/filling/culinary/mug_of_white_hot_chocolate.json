@@ -1,0 +1,18 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:mug"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:white_hot_chocolate",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:mug_of_white_hot_chocolate"
+    }
+  ]
+}

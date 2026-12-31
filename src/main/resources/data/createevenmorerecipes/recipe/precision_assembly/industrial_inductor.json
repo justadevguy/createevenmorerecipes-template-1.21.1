@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:precision_assembly",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:inductor_coil"
+    },
+    {
+      "item": "createevenmorerecipes:inductor_coil"
+    },
+    {
+      "item": "createevenmorerecipes:inductor_coil"
+    },
+    {
+      "item": "createevenmorerecipes:ferrite_magnet"
+    },
+    {
+      "item": "createevenmorerecipes:ferrite_magnet"
+    },
+    {
+      "item": "createevenmorerecipes:gold_wire"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:industrial_inductor",
+      "count": 2
+    }
+  ]
+}

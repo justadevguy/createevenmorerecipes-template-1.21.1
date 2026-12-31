@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:roasting",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:coffee_beans"
+    },
+    {
+      "item": "createevenmorerecipes:coffee_beans"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:light_roast_beans",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:dish_plating",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dinner_plate"
+    },
+    {
+      "item": "minecraft:cooked_salmon"
+    },
+    {
+      "item": "createevenmorerecipes:orange_marmalade"
+    },
+    {
+      "item": "createevenmorerecipes:spinach"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:orange_glazed_salmon"
+    }
+  ]
+}

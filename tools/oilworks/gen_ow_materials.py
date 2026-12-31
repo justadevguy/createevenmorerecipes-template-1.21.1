@@ -25,6 +25,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "workshop"))
 from decor_common import *  # noqa: E402,F401,F403
 from workshop_common import minecraft_texture  # noqa: E402
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 RECIPES = DATA / "recipe"
 TEX = ASSETS / "textures"
 BLK = "block/oilworks/"

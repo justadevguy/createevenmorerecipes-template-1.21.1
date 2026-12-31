@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:weiring",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:bran"
+    },
+    {
+      "item": "createevenmorerecipes:bran"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:salmon"
+    }
+  ],
+  "processing_time": 400
+}

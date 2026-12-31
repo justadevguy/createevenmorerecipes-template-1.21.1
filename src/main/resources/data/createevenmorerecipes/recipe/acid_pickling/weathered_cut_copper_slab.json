@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:acid_pickling",
+  "ingredients": [
+    {
+      "item": "minecraft:weathered_cut_copper_slab"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sulfuric_acid",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:cut_copper_slab"
+    }
+  ],
+  "processing_time": 80
+}

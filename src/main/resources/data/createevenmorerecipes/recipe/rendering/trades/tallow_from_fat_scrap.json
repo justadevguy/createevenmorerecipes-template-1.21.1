@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:rendering",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:fat_scrap"
+    },
+    {
+      "item": "createevenmorerecipes:fat_scrap"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:tallow"
+    }
+  ],
+  "heat_requirement": "heated",
+  "processing_time": 100
+}

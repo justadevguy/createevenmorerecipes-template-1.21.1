@@ -1,0 +1,42 @@
+{
+  "type": "createevenmorerecipes:plating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ferrules/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ferrules/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ferrules/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ferrules/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ferrules/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ferrules/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ferrules/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ferrules/carbon_steel"
+    },
+    {
+      "tag": "c:nuggets/zinc"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:carbon_steel_ferrule",
+      "count": 8,
+      "components": {
+        "createevenmorerecipes:plated": true
+      }
+    }
+  ]
+}

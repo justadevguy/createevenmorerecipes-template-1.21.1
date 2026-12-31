@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:electrical_steel_ingot"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.electrical_steel.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.electrical_steel.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "electrical_steel_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:electrical_steel_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "electrical_steel_ingot"
+    ]
+  ],
+  "parent": "createevenmorerecipes:steel_variants/root"
+}

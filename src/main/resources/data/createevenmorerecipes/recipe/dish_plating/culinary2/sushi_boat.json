@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:dish_plating",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dinner_plate"
+    },
+    {
+      "item": "createevenmorerecipes:sushi_combo"
+    },
+    {
+      "item": "createevenmorerecipes:california_roll"
+    },
+    {
+      "item": "createevenmorerecipes:nigiri"
+    },
+    {
+      "item": "createevenmorerecipes:temaki"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:sushi_boat"
+    }
+  ]
+}

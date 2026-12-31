@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:ammo_box_upgrade",
+  "category": "misc",
+  "pattern": [
+    "PMP",
+    "PBP",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/cryosteel"
+    },
+    "B": {
+      "item": "createevenmorerecipes:blazesteel_ammo_box"
+    },
+    "M": {
+      "item": "createevenmorerecipes:cryo_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:cryosteel_ammo_box"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:fire_extinguisher"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.fire_extinguisher.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.fire_extinguisher.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fire_extinguisher": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fire_extinguisher"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fire_extinguisher"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/fire_mechanism"
+}

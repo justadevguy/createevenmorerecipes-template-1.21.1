@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:linen_thread"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.thread.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.thread.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "linen_thread": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:linen_thread"
+          }
+        ]
+      }
+    },
+    "hemp_twine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hemp_twine"
+          }
+        ]
+      }
+    },
+    "wool_yarn": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:wool_yarn"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "linen_thread",
+      "hemp_twine",
+      "wool_yarn"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/spinning_wheel"
+}

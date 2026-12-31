@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MS ",
+    "SXS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:titanium_sheet_block"
+    },
+    "X": {
+      "item": "createevenmorerecipes:compressed_spout"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:supercompressed_spout"
+  }
+}

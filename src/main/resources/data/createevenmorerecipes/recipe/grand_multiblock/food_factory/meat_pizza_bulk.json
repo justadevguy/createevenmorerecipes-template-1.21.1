@@ -1,0 +1,41 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "food_factory",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:pizza_base"
+    },
+    {
+      "item": "createevenmorerecipes:pizza_base"
+    },
+    {
+      "item": "createevenmorerecipes:pizza_base"
+    },
+    {
+      "item": "createevenmorerecipes:cheese"
+    },
+    {
+      "item": "createevenmorerecipes:cheese"
+    },
+    {
+      "item": "createevenmorerecipes:cheese"
+    },
+    {
+      "item": "minecraft:cooked_porkchop"
+    },
+    {
+      "item": "minecraft:cooked_porkchop"
+    },
+    {
+      "item": "minecraft:cooked_porkchop"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:meat_pizza",
+      "count": 3
+    }
+  ],
+  "processing_time": 200,
+  "heat_requirement": "heated"
+}

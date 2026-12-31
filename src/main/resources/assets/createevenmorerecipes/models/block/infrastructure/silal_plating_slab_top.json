@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/infrastructure/silal_plating",
+    "top": "createevenmorerecipes:block/infrastructure/silal_plating",
+    "side": "createevenmorerecipes:block/infrastructure/silal_plating",
+    "particle": "createevenmorerecipes:block/infrastructure/silal_plating"
+  }
+}

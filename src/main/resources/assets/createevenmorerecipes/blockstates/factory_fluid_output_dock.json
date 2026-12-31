@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/factory_fluid_output_dock/block"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/factory_fluid_output_dock/block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/factory_fluid_output_dock/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/factory_fluid_output_dock/block",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "createevenmorerecipes:block/factory_fluid_output_dock/block",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "createevenmorerecipes:block/factory_fluid_output_dock/block",
+      "x": 90
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "steam_turbine_hall",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:superheated_steam",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:water",
+      "amount": 900
+    }
+  ],
+  "processing_time": 60,
+  "heat_requirement": "none"
+}

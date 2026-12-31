@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:mesh_weaving",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:coarse_mesh"
+    },
+    {
+      "item": "minecraft:flint"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:coarse_mesh"
+    }
+  ]
+}

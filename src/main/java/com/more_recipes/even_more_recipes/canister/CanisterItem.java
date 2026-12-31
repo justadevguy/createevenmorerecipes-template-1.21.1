@@ -169,7 +169,16 @@ public class CanisterItem extends Item {
         level.playSound(null, pos, sound(fluid, fill), SoundSource.BLOCKS, 1f, 1f);
     }
 
-    // Display: fill bar and contents tooltip.
+    // Display: name with the fluid, fill bar and contents tooltip.
+
+    /** "Steel Canister (Lava)" when filled, so Stock Tickers list (and their search finds) canisters by fluid. */
+    @Override
+    public Component getName(ItemStack stack) {
+        FluidStack fluid = contents(stack);
+        if (fluid.isEmpty())
+            return super.getName(stack);
+        return Component.translatable("createevenmorerecipes.canister.filled_name", super.getName(stack), fluid.getHoverName());
+    }
 
     @Override
     public boolean isBarVisible(ItemStack stack) {

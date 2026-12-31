@@ -1,0 +1,175 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "out": "false"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/networks/water_main/port_in"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "out": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/networks/water_main/port_out"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "out": "false"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/networks/water_main/port_in",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "out": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/networks/water_main/port_out",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "out": "false"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/networks/water_main/port_in",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "out": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/networks/water_main/port_out",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "out": "false"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/networks/water_main/port_in",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "out": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/networks/water_main/port_out",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "out": "false"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/networks/water_main/port_in",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "out": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/networks/water_main/port_out",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "out": "false"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/networks/water_main/port_in",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "out": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/networks/water_main/port_out",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/networks/water_main/arm"
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/networks/water_main/arm",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/networks/water_main/arm",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/networks/water_main/arm",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/networks/water_main/arm",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "down": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/networks/water_main/arm",
+        "x": 90
+      }
+    }
+  ]
+}

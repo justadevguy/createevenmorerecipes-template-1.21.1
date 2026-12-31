@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " W ",
+    "WPW",
+    " W "
+  ],
+  "key": {
+    "W": {
+      "item": "createevenmorerecipes:cryosteel_barbed_wire"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/cryosteel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:cryosteel_concertina_wire",
+    "count": 2
+  }
+}

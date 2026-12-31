@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:precision_assembly",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:piezo_element"
+    },
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "createevenmorerecipes:gold_wire"
+    },
+    {
+      "item": "createevenmorerecipes:gold_wire"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:crystal_resonator",
+      "count": 2
+    }
+  ]
+}

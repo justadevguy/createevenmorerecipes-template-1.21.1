@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:mechanical_press"
+    },
+    {
+      "item": "create:brass_casing"
+    },
+    {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:press_extension",
+    "count": 1
+  }
+}

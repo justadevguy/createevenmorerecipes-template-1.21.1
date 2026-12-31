@@ -1,0 +1,148 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "plate": "minecraft:block/copper_block",
+    "dial": "minecraft:block/target_top",
+    "particle": "minecraft:block/copper_block"
+  },
+  "elements": [
+    {
+      "name": "plate",
+      "from": [
+        3,
+        3,
+        14
+      ],
+      "to": [
+        13,
+        13,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#plate"
+        },
+        "east": {
+          "uv": [
+            0,
+            3,
+            2,
+            13
+          ],
+          "texture": "#plate"
+        },
+        "south": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#plate"
+        },
+        "west": {
+          "uv": [
+            14,
+            3,
+            16,
+            13
+          ],
+          "texture": "#plate"
+        },
+        "up": {
+          "uv": [
+            3,
+            14,
+            13,
+            16
+          ],
+          "texture": "#plate"
+        },
+        "down": {
+          "uv": [
+            3,
+            0,
+            13,
+            2
+          ],
+          "texture": "#plate"
+        }
+      }
+    },
+    {
+      "name": "dial",
+      "from": [
+        4,
+        4,
+        13
+      ],
+      "to": [
+        12,
+        12,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#dial"
+        },
+        "east": {
+          "uv": [
+            2,
+            4,
+            3,
+            12
+          ],
+          "texture": "#plate"
+        },
+        "south": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#plate"
+        },
+        "west": {
+          "uv": [
+            13,
+            4,
+            14,
+            12
+          ],
+          "texture": "#plate"
+        },
+        "up": {
+          "uv": [
+            4,
+            13,
+            12,
+            14
+          ],
+          "texture": "#plate"
+        },
+        "down": {
+          "uv": [
+            4,
+            2,
+            12,
+            3
+          ],
+          "texture": "#plate"
+        }
+      }
+    }
+  ]
+}

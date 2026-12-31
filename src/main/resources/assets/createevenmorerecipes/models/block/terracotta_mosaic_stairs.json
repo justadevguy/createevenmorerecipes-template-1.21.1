@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/trades/terracotta_mosaic",
+    "top": "createevenmorerecipes:block/trades/terracotta_mosaic",
+    "side": "createevenmorerecipes:block/trades/terracotta_mosaic"
+  }
+}

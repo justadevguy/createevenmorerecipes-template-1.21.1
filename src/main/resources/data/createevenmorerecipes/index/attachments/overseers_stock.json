@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.overseers_stock.name",
+  "display": "createevenmorerecipes:overseers_stock_display",
+  "data": "createevenmorerecipes:overseers_stock_data",
+  "tooltip": "createevenmorerecipes.attachment.overseers_stock.desc",
+  "type": "stock",
+  "sort": 255
+}

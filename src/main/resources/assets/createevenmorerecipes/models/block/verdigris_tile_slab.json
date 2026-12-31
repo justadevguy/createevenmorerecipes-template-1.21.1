@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/decor/verdigris_tile_slab",
+    "side": "createevenmorerecipes:block/decor/verdigris_tile_slab",
+    "top": "createevenmorerecipes:block/decor/verdigris_tile_slab"
+  }
+}

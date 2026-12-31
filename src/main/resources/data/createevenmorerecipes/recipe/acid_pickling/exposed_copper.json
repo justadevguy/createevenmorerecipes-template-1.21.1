@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:acid_pickling",
+  "ingredients": [
+    {
+      "item": "minecraft:exposed_copper"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sulfuric_acid",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:copper_block"
+    }
+  ],
+  "processing_time": 80
+}

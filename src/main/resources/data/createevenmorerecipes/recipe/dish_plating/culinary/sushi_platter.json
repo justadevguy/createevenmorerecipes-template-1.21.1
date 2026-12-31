@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:dish_plating",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dinner_plate"
+    },
+    {
+      "item": "createevenmorerecipes:cooked_rice"
+    },
+    {
+      "item": "minecraft:salmon"
+    },
+    {
+      "item": "createevenmorerecipes:cucumber"
+    },
+    {
+      "item": "minecraft:kelp"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:sushi_platter"
+    }
+  ]
+}

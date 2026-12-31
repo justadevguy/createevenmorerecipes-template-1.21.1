@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XMX",
+    "SCS",
+    "P P"
+  ],
+  "key": {
+    "M": {
+      "item": "createevenmorerecipes:andesite_mechanism"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "C": {
+      "item": "create:andesite_casing"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "X": {
+      "item": "minecraft:book"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:scribes_desk"
+  }
+}

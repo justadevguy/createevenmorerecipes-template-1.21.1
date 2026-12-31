@@ -21,6 +21,18 @@
     "createevenmorerecipes:nitrogen_tetroxide",
     "createevenmorerecipes:flowing_nitrogen_tetroxide",
     "createevenmorerecipes:acid_wash",
-    "createevenmorerecipes:flowing_acid_wash"
+    "createevenmorerecipes:flowing_acid_wash",
+    "createevenmorerecipes:hydrofluoric_acid",
+    "createevenmorerecipes:flowing_hydrofluoric_acid",
+    "createevenmorerecipes:fluorine",
+    "createevenmorerecipes:flowing_fluorine",
+    "createevenmorerecipes:fluorosulfuric_acid",
+    "createevenmorerecipes:flowing_fluorosulfuric_acid",
+    "createevenmorerecipes:spent_superacid",
+    "createevenmorerecipes:flowing_spent_superacid",
+    "createevenmorerecipes:trichlorosilane",
+    "createevenmorerecipes:flowing_trichlorosilane",
+    "createevenmorerecipes:buffered_oxide_etch",
+    "createevenmorerecipes:flowing_buffered_oxide_etch"
   ]
 }

@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cup_sealer"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.cup_sealer.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.cup_sealer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "cup_sealer": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cup_sealer"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cup_sealer"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/bubble_tea"
+}

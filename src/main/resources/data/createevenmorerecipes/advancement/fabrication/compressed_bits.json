@@ -1,0 +1,101 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compressed_gear_shaper"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fabrication.compressed_bits.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fabrication.compressed_bits.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fabrication/root",
+  "criteria": {
+    "compressed_washer_punch": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_washer_punch"
+          }
+        ]
+      }
+    },
+    "compressed_cold_header": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_cold_header"
+          }
+        ]
+      }
+    },
+    "compressed_thread_roller": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_thread_roller"
+          }
+        ]
+      }
+    },
+    "compressed_wire_former": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_wire_former"
+          }
+        ]
+      }
+    },
+    "compressed_gear_shaper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_gear_shaper"
+          }
+        ]
+      }
+    },
+    "compressed_ring_roller": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_ring_roller"
+          }
+        ]
+      }
+    },
+    "compressed_bearing_assembler": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_bearing_assembler"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "compressed_washer_punch",
+      "compressed_cold_header",
+      "compressed_thread_roller",
+      "compressed_wire_former",
+      "compressed_gear_shaper",
+      "compressed_ring_roller",
+      "compressed_bearing_assembler"
+    ]
+  ]
+}

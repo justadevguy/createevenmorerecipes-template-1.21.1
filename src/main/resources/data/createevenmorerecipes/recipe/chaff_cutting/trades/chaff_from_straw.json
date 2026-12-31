@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:chaff_cutting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:straw"
+    },
+    {
+      "item": "createevenmorerecipes:straw"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:chaff",
+      "count": 3
+    }
+  ],
+  "processing_time": 40
+}

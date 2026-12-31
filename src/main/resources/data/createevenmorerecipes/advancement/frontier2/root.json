@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:flax_seeds"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.root.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "minecraft:textures/block/jungle_planks.png"
+  },
+  "criteria": {
+    "flax_seeds": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:flax_seeds"
+          }
+        ]
+      }
+    },
+    "hemp_seeds": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hemp_seeds"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "flax_seeds",
+      "hemp_seeds"
+    ]
+  ]
+}

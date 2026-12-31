@@ -16,6 +16,7 @@ import com.more_recipes.even_more_recipes.parallel.routing.LaneRoutes;
 import com.more_recipes.even_more_recipes.parallel.routing.PackageProcessing;
 import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachine;
 import com.more_recipes.even_more_recipes.redstone.recipe.RetortingRecipe;
+import com.more_recipes.even_more_recipes.util.OutputOnlyItemHandler;
 import com.more_recipes.even_more_recipes.workshop.bellows.BellowsTarget;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.logistics.box.PackageItem;
@@ -92,7 +93,7 @@ public class CinnabarRetortBlockEntity extends SmartBlockEntity
     public final FluidTank tank;
     private final IFluidHandler fluidHandler = new DrainOnly();
     private final IItemHandler topHandler = new InHandler();
-    private final IItemHandler bottomHandler = new OutHandler();
+    private final IItemHandler bottomHandler;
 
     private final float speed;
     private final int batch;
@@ -157,6 +158,7 @@ public class CinnabarRetortBlockEntity extends SmartBlockEntity
                 markDirty();
             }
         };
+        bottomHandler = new OutputOnlyItemHandler(outputInv);
         tank = new FluidTank(tankCapacity) {
             @Override
             protected void onContentsChanged() {
@@ -932,40 +934,6 @@ public class CinnabarRetortBlockEntity extends SmartBlockEntity
             if (slot >= inputInv.getSlots())
                 return fuelInv.isItemValid(0, stack);
             return level != null && (RetortRecipes.isIngredient(level, stack) || takesPackage(stack));
-        }
-    }
-
-    /** Below: the two output slots, extract only. */
-    private class OutHandler implements IItemHandler {
-
-        @Override
-        public int getSlots() {
-            return outputInv.getSlots();
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return outputInv.getStackInSlot(slot);
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return stack;
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return outputInv.extractItem(slot, amount, simulate);
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return outputInv.getSlotLimit(slot);
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return false;
         }
     }
 }

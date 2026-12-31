@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/decor/scorched_brick",
+    "side": "createevenmorerecipes:block/decor/scorched_brick",
+    "top": "createevenmorerecipes:block/decor/scorched_brick"
+  }
+}

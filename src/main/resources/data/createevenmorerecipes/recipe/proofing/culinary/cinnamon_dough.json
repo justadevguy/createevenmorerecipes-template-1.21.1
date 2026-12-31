@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:proofing",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "create:dough"
+    },
+    {
+      "item": "createevenmorerecipes:cinnamon_stick"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cinnamon_dough"
+    }
+  ]
+}

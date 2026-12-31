@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/snow_gun/block"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/snow_gun/block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/snow_gun/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/snow_gun/block",
+      "y": 270
+    }
+  }
+}

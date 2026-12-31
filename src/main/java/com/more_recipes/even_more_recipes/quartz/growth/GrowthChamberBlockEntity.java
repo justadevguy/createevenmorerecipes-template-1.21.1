@@ -45,8 +45,10 @@ public class GrowthChamberBlockEntity extends WorkshopMachineBlockEntity<Crystal
     public static final int COMPRESSED_TANK_CAPACITY = 8000;
     public static final int SEED_SLOT = 0;
     public static final float MIN_RPM = 16;
-    public static final MachineLayout LAYOUT = MachineLayout.items(1, 4).withInputTank(TANK_CAPACITY).withMinRpm(MIN_RPM);
-    public static final MachineLayout COMPRESSED_LAYOUT = MachineLayout.items(1, 8).withInputTank(COMPRESSED_TANK_CAPACITY)
+    /** The seed and, for some recipes, one more item (a lattice). */
+    public static final int INPUT_SLOTS = 2;
+    public static final MachineLayout LAYOUT = MachineLayout.items(INPUT_SLOTS, 4).withInputTank(TANK_CAPACITY).withMinRpm(MIN_RPM);
+    public static final MachineLayout COMPRESSED_LAYOUT = MachineLayout.items(INPUT_SLOTS, 8).withInputTank(COMPRESSED_TANK_CAPACITY)
         .withMaxRuns(MachineLayout.COMPRESSED_RUNS).withMinRpm(MIN_RPM);
 
     // Fields assigned after super(): Create's constructor runs addBehaviours first.

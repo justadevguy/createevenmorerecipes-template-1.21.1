@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:rebar_rolling",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/wrought_iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:wrought_iron_rod",
+      "count": 3
+    }
+  ]
+}

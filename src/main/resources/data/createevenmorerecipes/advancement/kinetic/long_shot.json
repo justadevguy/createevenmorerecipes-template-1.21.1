@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compressed_launch_cannon"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.long_shot.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.long_shot.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/launchers",
+  "criteria": {
+    "compressed_launch_cannon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_launch_cannon"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "compressed_launch_cannon"
+    ]
+  ]
+}

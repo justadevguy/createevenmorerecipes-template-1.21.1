@@ -3,6 +3,8 @@ package com.more_recipes.even_more_recipes.workshop.machine;
 import com.simibubi.create.content.kinetics.base.KineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 
+import com.more_recipes.even_more_recipes.util.ItemStackLists;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
@@ -18,7 +20,6 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
  * Base block of a Workshop machine (see {@link WorkshopMachineBlockEntity}): turned by a shaft from below, like
@@ -36,7 +37,7 @@ public abstract class WorkshopMachineBlock<BE extends WorkshopMachineBlockEntity
     }
 
     public boolean isCompressed() {
-        return compressed;
+        return compressed || WorkshopMachines.twinTier(this).isCompressed();
     }
 
     @Override
@@ -57,27 +58,14 @@ public abstract class WorkshopMachineBlock<BE extends WorkshopMachineBlockEntity
         if (level.isClientSide)
             return ItemInteractionResult.SUCCESS;
         withBlockEntityDo(level, pos, machine -> {
-            if (!takeAll(machine.outputInv, player))
-                takeAll(machine.inputInv, player);
+            if (!ItemStackLists.takeAll(machine.outputInv, player))
+                ItemStackLists.takeAll(machine.inputInv, player);
             machine.notifyUpdate();
         });
         return ItemInteractionResult.SUCCESS;
     }
 
     /** Moves an inventory into the player's; true if it held anything. */
-    private static boolean takeAll(ItemStackHandler inv, Player player) {
-        boolean any = false;
-        for (int slot = 0; slot < inv.getSlots(); slot++) {
-            ItemStack inSlot = inv.getStackInSlot(slot);
-            if (inSlot.isEmpty())
-                continue;
-            any = true;
-            player.getInventory().placeItemBackInInventory(inSlot.copy());
-            inv.setStackInSlot(slot, ItemStack.EMPTY);
-        }
-        return any;
-    }
-
     @Override
     public void updateEntityAfterFallOn(BlockGetter level, Entity entity) {
         super.updateEntityAfterFallOn(level, entity);

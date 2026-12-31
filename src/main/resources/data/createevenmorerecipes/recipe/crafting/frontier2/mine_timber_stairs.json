@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S  ",
+    "SS ",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:mine_timber_planking"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:mine_timber_stairs",
+    "count": 4
+  }
+}

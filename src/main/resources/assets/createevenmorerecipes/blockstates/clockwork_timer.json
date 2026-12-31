@@ -1,0 +1,32 @@
+{
+  "variants": {
+    "facing=north,powered=false": {
+      "model": "createevenmorerecipes:block/clockwork_timer_off"
+    },
+    "facing=north,powered=true": {
+      "model": "createevenmorerecipes:block/clockwork_timer_on"
+    },
+    "facing=south,powered=false": {
+      "model": "createevenmorerecipes:block/clockwork_timer_off"
+    },
+    "facing=south,powered=true": {
+      "model": "createevenmorerecipes:block/clockwork_timer_on"
+    },
+    "facing=east,powered=false": {
+      "model": "createevenmorerecipes:block/clockwork_timer_off",
+      "y": 90
+    },
+    "facing=east,powered=true": {
+      "model": "createevenmorerecipes:block/clockwork_timer_on",
+      "y": 90
+    },
+    "facing=west,powered=false": {
+      "model": "createevenmorerecipes:block/clockwork_timer_off",
+      "y": 90
+    },
+    "facing=west,powered=true": {
+      "model": "createevenmorerecipes:block/clockwork_timer_on",
+      "y": 90
+    }
+  }
+}

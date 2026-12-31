@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:carding",
+  "ingredients": [
+    {
+      "tag": "minecraft:wool"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:wool_roving",
+      "count": 4
+    }
+  ],
+  "processing_time": 60
+}

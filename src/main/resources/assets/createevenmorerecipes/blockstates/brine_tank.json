@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "part=single": {
+      "model": "createevenmorerecipes:block/brine_tank/single"
+    },
+    "part=bottom": {
+      "model": "createevenmorerecipes:block/brine_tank/bottom"
+    },
+    "part=middle": {
+      "model": "createevenmorerecipes:block/brine_tank/middle"
+    },
+    "part=top": {
+      "model": "createevenmorerecipes:block/brine_tank/top"
+    }
+  }
+}

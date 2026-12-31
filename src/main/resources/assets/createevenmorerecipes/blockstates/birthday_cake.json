@@ -1,0 +1,159 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "bites": "0"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/culinary/cake/birthday_cake_0"
+      }
+    },
+    {
+      "when": {
+        "bites": "1"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/culinary/cake/birthday_cake_1"
+      }
+    },
+    {
+      "when": {
+        "bites": "2"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/culinary/cake/birthday_cake_2"
+      }
+    },
+    {
+      "when": {
+        "bites": "3"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/culinary/cake/birthday_cake_3"
+      }
+    },
+    {
+      "when": {
+        "bites": "4"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/culinary/cake/birthday_cake_4"
+      }
+    },
+    {
+      "when": {
+        "bites": "5"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/culinary/cake/birthday_cake_5"
+      }
+    },
+    {
+      "when": {
+        "bites": "6"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/culinary/cake/birthday_cake_6"
+      }
+    },
+    {
+      "when": {
+        "bites": "0|1|2",
+        "digit": "0"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/culinary/cake/birthday_candle_0"
+      }
+    },
+    {
+      "when": {
+        "bites": "0|1|2",
+        "digit": "1"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/culinary/cake/birthday_candle_1"
+      }
+    },
+    {
+      "when": {
+        "bites": "0|1|2",
+        "digit": "2"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/culinary/cake/birthday_candle_2"
+      }
+    },
+    {
+      "when": {
+        "bites": "0|1|2",
+        "digit": "3"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/culinary/cake/birthday_candle_3"
+      }
+    },
+    {
+      "when": {
+        "bites": "0|1|2",
+        "digit": "4"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/culinary/cake/birthday_candle_4"
+      }
+    },
+    {
+      "when": {
+        "bites": "0|1|2",
+        "digit": "5"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/culinary/cake/birthday_candle_5"
+      }
+    },
+    {
+      "when": {
+        "bites": "0|1|2",
+        "digit": "6"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/culinary/cake/birthday_candle_6"
+      }
+    },
+    {
+      "when": {
+        "bites": "0|1|2",
+        "digit": "7"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/culinary/cake/birthday_candle_7"
+      }
+    },
+    {
+      "when": {
+        "bites": "0|1|2",
+        "digit": "8"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/culinary/cake/birthday_candle_8"
+      }
+    },
+    {
+      "when": {
+        "bites": "0|1|2",
+        "digit": "9"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/culinary/cake/birthday_candle_9"
+      }
+    },
+    {
+      "when": {
+        "bites": "0|1|2",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/culinary/cake/birthday_flame"
+      }
+    }
+  ]
+}

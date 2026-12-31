@@ -1,0 +1,25 @@
+{
+  "values": [
+    "createevenmorerecipes:boiler_drum",
+    "createevenmorerecipes:boiler_shell",
+    "createevenmorerecipes:brass_scrap_bale",
+    "createevenmorerecipes:cast_iron_scrap_bale",
+    "createevenmorerecipes:copper_scrap_bale",
+    "createevenmorerecipes:firewood",
+    "createevenmorerecipes:galvanized_bracket",
+    "createevenmorerecipes:galvanized_curved_plate",
+    "createevenmorerecipes:galvanized_strip",
+    "createevenmorerecipes:gold_scrap_bale",
+    "createevenmorerecipes:iron_scrap_bale",
+    "createevenmorerecipes:phosphated_steel_plate",
+    "createevenmorerecipes:stainless_curved_plate",
+    "createevenmorerecipes:stainless_strip",
+    "createevenmorerecipes:stainless_trim",
+    "createevenmorerecipes:steel_channel",
+    "createevenmorerecipes:steel_curved_plate",
+    "createevenmorerecipes:steel_dished_end",
+    "createevenmorerecipes:steel_rivets",
+    "createevenmorerecipes:steel_strip",
+    "createevenmorerecipes:titanium_scrap_bale"
+  ]
+}

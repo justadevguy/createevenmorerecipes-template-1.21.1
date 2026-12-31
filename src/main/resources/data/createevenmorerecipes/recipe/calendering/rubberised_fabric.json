@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:calendering",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rubber_compound"
+    },
+    {
+      "item": "createevenmorerecipes:rubber_compound"
+    },
+    {
+      "item": "createevenmorerecipes:synthetic_fabric"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rubberised_fabric",
+      "count": 2
+    }
+  ]
+}

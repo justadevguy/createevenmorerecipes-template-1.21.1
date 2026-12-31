@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:sifting/dirt"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:coarse_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:stick",
+      "chance": 0.32
+    }
+  ],
+  "processing_time": 28
+}

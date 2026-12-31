@@ -1,0 +1,50 @@
+{
+  "parent": "createevenmorerecipes:cryosteel/cryo_treated",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cryo_treated_rifling_die"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.cryo_treated_tools.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.cryo_treated_tools.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_cryo_treated_rifling_die": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:cryo_treated_rifling_die"
+            ]
+          }
+        ]
+      }
+    },
+    "has_cryo_treated_end_mill": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:cryo_treated_end_mill"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_cryo_treated_rifling_die",
+      "has_cryo_treated_end_mill"
+    ]
+  ]
+}

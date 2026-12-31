@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:veridium_gravel"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:cryosteel_mesh"
+  },
+  "results": [
+    {
+      "id": "create:copper_nugget",
+      "count": 4
+    },
+    {
+      "id": "createevenmorerecipes:gravel_tailings",
+      "chance": 0.2
+    }
+  ],
+  "processing_time": 18
+}

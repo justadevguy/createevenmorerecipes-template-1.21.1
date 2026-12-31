@@ -1,0 +1,101 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:beef_taco"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.taco_night.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.taco_night.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "beef_taco": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:beef_taco"
+          }
+        ]
+      }
+    },
+    "fish_taco": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fish_taco"
+          }
+        ]
+      }
+    },
+    "chicken_burrito": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chicken_burrito"
+          }
+        ]
+      }
+    },
+    "veggie_burrito": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:veggie_burrito"
+          }
+        ]
+      }
+    },
+    "nachos": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:nachos"
+          }
+        ]
+      }
+    },
+    "enchiladas": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:enchiladas"
+          }
+        ]
+      }
+    },
+    "chicken_tostada": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chicken_tostada"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "beef_taco",
+      "fish_taco",
+      "chicken_burrito",
+      "veggie_burrito",
+      "nachos",
+      "enchiladas",
+      "chicken_tostada"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/tortilla_press"
+}

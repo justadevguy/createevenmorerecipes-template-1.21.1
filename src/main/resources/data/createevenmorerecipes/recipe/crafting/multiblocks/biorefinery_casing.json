@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SM",
+    "MS"
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "M": {
+      "item": "minecraft:mossy_stone_bricks"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:biorefinery_casing",
+    "count": 4
+  }
+}

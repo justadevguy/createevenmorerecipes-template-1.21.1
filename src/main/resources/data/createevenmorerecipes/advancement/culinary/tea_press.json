@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:tea_press"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.tea_press.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.tea_press.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tea_press": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:tea_press"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tea_press"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/tea_bush"
+}

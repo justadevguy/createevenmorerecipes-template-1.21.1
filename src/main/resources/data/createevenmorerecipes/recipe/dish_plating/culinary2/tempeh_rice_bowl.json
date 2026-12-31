@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:dish_plating",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dinner_plate"
+    },
+    {
+      "item": "createevenmorerecipes:tempeh"
+    },
+    {
+      "item": "createevenmorerecipes:cooked_rice"
+    },
+    {
+      "item": "createevenmorerecipes:soy_sauce"
+    },
+    {
+      "item": "createevenmorerecipes:cabbage"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:tempeh_rice_bowl"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:reacting",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:natural_gas",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:chlorine",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:chloroform",
+      "amount": 250
+    },
+    {
+      "id": "createevenmorerecipes:hydrochloric_acid",
+      "amount": 500
+    }
+  ]
+}

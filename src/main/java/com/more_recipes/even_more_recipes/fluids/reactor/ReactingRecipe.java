@@ -39,6 +39,11 @@ public class ReactingRecipe extends ProcessingRecipe<SingleRecipeInput, Reacting
         return params.ultra;
     }
 
+    /** True if only the Titanium Chemical Reactor (Fluid Expansion III) runs this recipe. */
+    public boolean titanium() {
+        return params.titanium;
+    }
+
     /** The catalyst ingredient, or null if the recipe needs none. */
     public @Nullable Ingredient catalyst() {
         return params.catalyst;

@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:white_iron_jaw_crusher"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.jaw_crusher.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.jaw_crusher.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:steel_variants/white_iron",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:white_iron_jaw_crusher"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#c:blind_rivets/iron",
+    "#c:blind_rivets/brass",
+    "#c:blind_rivets/bronze",
+    "#c:blind_rivets/cast_iron",
+    "#c:blind_rivets/steel",
+    "#c:blind_rivets/stainless_steel",
+    "#c:blind_rivets/titanium",
+    "#c:blind_rivets/carbon_steel",
+    "#c:blind_rivets/cryosteel"
+  ]
+}

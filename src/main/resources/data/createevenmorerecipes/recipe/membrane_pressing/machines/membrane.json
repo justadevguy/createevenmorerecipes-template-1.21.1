@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:membrane_pressing",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:plastic_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:plastic_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:plastic_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:plastic_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:nylon_bushing"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:membrane",
+      "count": 2
+    }
+  ]
+}

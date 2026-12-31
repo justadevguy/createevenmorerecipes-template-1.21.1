@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/components/photonics_bench/block"
+    }
+  }
+}

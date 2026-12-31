@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "createevenmorerecipes:block/delivery_bell"
+    },
+    "powered=true": {
+      "model": "createevenmorerecipes:block/delivery_bell_powered"
+    }
+  }
+}

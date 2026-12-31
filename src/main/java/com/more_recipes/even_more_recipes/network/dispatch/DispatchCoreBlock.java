@@ -64,7 +64,7 @@ public class DispatchCoreBlock extends HorizontalDirectionalBlock implements IBE
         if (player instanceof ServerPlayer serverPlayer && level.getBlockEntity(pos) instanceof DispatchCoreBlockEntity core) {
             serverPlayer.openMenu(new SimpleMenuProvider(
                     (id, inventory, p) -> new DispatchCoreMenu(id, inventory, pos, core.goals()),
-                    Component.translatable("block.createevenmorerecipes.dispatch_core")),
+                    Component.translatable(getDescriptionId())),
                 buf -> DispatchCoreMenu.writeData(buf, pos, core.goals()));
         }
         return InteractionResult.CONSUME;

@@ -1,0 +1,24 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:brass_scrap_bale"
+    },
+    {
+      "item": "createevenmorerecipes:brass_scrap_bale"
+    },
+    {
+      "item": "createevenmorerecipes:brass_scrap_bale"
+    },
+    {
+      "item": "createevenmorerecipes:brass_scrap_bale"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:brass_ingot",
+      "count": 3
+    }
+  ]
+}

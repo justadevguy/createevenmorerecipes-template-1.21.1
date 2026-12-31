@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "c:nylon_washers"
+    },
+    {
+      "tag": "c:nylon_washers"
+    },
+    {
+      "tag": "c:nylon_washers"
+    },
+    {
+      "tag": "c:nylon_washers"
+    },
+    {
+      "tag": "c:nylon_washers"
+    },
+    {
+      "tag": "c:nylon_washers"
+    },
+    {
+      "tag": "c:nylon_washers"
+    },
+    {
+      "tag": "c:nylon_washers"
+    },
+    {
+      "tag": "c:nylon_washers"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:nylon_washer_keg",
+    "count": 1
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "textures": {
+    "spit_rod": "createevenmorerecipes:block/culinary/spit_rod",
+    "roast_meat": "createevenmorerecipes:block/culinary/roast_meat",
+    "particle": "createevenmorerecipes:block/culinary/spit_rod"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        7.5,
+        7.5
+      ],
+      "to": [
+        14,
+        8.5,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            7.5,
+            14,
+            8.5
+          ],
+          "texture": "#spit_rod"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            7.5,
+            8.5,
+            8.5
+          ],
+          "texture": "#spit_rod"
+        },
+        "south": {
+          "uv": [
+            2,
+            7.5,
+            14,
+            8.5
+          ],
+          "texture": "#spit_rod"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            7.5,
+            8.5,
+            8.5
+          ],
+          "texture": "#spit_rod"
+        },
+        "up": {
+          "uv": [
+            2,
+            7.5,
+            14,
+            8.5
+          ],
+          "texture": "#spit_rod"
+        },
+        "down": {
+          "uv": [
+            2,
+            7.5,
+            14,
+            8.5
+          ],
+          "texture": "#spit_rod"
+        }
+      }
+    },
+    {
+      "from": [
+        2.5,
+        5.5,
+        5.5
+      ],
+      "to": [
+        5.5,
+        10.5,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            13.5,
+            10.5
+          ],
+          "texture": "#roast_meat"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ],
+          "texture": "#roast_meat"
+        },
+        "south": {
+          "uv": [
+            2.5,
+            5.5,
+            5.5,
+            10.5
+          ],
+          "texture": "#roast_meat"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ],
+          "texture": "#roast_meat"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            5.5,
+            5.5,
+            10.5
+          ],
+          "texture": "#roast_meat"
+        },
+        "down": {
+          "uv": [
+            2.5,
+            5.5,
+            5.5,
+            10.5
+          ],
+          "texture": "#roast_meat"
+        }
+      }
+    },
+    {
+      "from": [
+        10.5,
+        5.5,
+        5.5
+      ],
+      "to": [
+        13.5,
+        10.5,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            5.5,
+            5.5,
+            10.5
+          ],
+          "texture": "#roast_meat"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ],
+          "texture": "#roast_meat"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            13.5,
+            10.5
+          ],
+          "texture": "#roast_meat"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ],
+          "texture": "#roast_meat"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            13.5,
+            10.5
+          ],
+          "texture": "#roast_meat"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            13.5,
+            10.5
+          ],
+          "texture": "#roast_meat"
+        }
+      }
+    }
+  ]
+}

@@ -31,6 +31,14 @@ public record Lubricant(String id, int index, float speed, float hammerSpeed,
     public static final Lubricant SYNTHETIC_LUBRICANT = new Lubricant("synthetic_lubricant", 2, 2.0f, 2.5f,
         () -> LubricationFluids.SYNTHETIC_LUBRICANT.source().get(), 60, null, 0);
 
+    /** Booster Fluids: the top lubricant (Reactor, titanium: Synthetic Lubricant + Tetrafluoroethylene), x2.5, Trip Hammer x3.25. */
+    public static final Lubricant PERFLUORO_OIL = new Lubricant("perfluoro_oil", 7, 2.5f, 3.25f,
+        () -> com.more_recipes.even_more_recipes.booster.BoosterFluids.PERFLUORO_OIL.source().get(), 90, null, 0);
+
+    /** Oil Expansion: dewaxed Lube Cut. */
+    public static final Lubricant MOTOR_OIL = new Lubricant("motor_oil", 8, 1.75f, 2.25f,
+        () -> com.more_recipes.even_more_recipes.fluids.ExpansionFluids.MOTOR_OIL.source().get(), 50, null, 0);
+
     public static final Lubricant GREASE = new Lubricant("grease", 3, 1.15f, 1.3f,
         null, 0, Lubrication.GREASE, 12000);
     public static final Lubricant GEAR_GREASE = new Lubricant("gear_grease", 4, 1.35f, 1.7f,
@@ -42,9 +50,10 @@ public record Lubricant(String id, int index, float speed, float hammerSpeed,
 
     /** Every grade, indexed by {@link #index()}. */
     public static final List<Lubricant> ALL = List.of(PLANT_OIL, GEAR_OIL, SYNTHETIC_LUBRICANT,
-        GREASE, GEAR_GREASE, SYNTHETIC_GREASE, BLAZING_GREASE);
+        GREASE, GEAR_GREASE, SYNTHETIC_GREASE, BLAZING_GREASE, PERFLUORO_OIL, MOTOR_OIL);
     /** The fluid grades, weakest first. */
-    public static final List<Lubricant> FLUIDS = List.of(PLANT_OIL, GEAR_OIL, SYNTHETIC_LUBRICANT);
+    public static final List<Lubricant> FLUIDS = List.of(PLANT_OIL, GEAR_OIL, MOTOR_OIL,
+        SYNTHETIC_LUBRICANT, PERFLUORO_OIL);
     /** The grease grades, weakest first. */
     public static final List<Lubricant> GREASES = List.of(GREASE, GEAR_GREASE, SYNTHETIC_GREASE, BLAZING_GREASE);
 

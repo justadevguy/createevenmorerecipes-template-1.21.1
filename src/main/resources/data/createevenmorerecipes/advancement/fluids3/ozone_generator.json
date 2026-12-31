@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:ozone_generator"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids3.ozone_generator.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids3.ozone_generator.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "ozone_generator": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:ozone_generator"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ozone_generator"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids3/root"
+}

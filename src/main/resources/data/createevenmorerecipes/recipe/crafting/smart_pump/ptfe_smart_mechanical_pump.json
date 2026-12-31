@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ptfe_mechanical_pump"
+    },
+    {
+      "item": "createevenmorerecipes:ptfe_smart_fluid_pipe"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:ptfe_smart_mechanical_pump"
+  }
+}

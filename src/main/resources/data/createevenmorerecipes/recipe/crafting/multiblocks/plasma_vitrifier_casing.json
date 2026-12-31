@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TO",
+    "OT"
+  ],
+  "key": {
+    "T": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:plasma_vitrifier_casing",
+    "count": 4
+  }
+}

@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.parallel;
 
 import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachines;
+import com.more_recipes.even_more_recipes.util.Rotations;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
 
@@ -15,6 +16,8 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -41,6 +44,16 @@ public class ParallelPartBlock extends Block implements IBE<ParallelPartBlockEnt
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder.add(AXIS, POSITIVE));
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, Rotation rotation) {
+        return Rotations.lane(state, AXIS, POSITIVE, rotation);
+    }
+
+    @Override
+    public BlockState mirror(BlockState state, Mirror mirror) {
+        return Rotations.lane(state, state.getValue(AXIS), POSITIVE, mirror);
     }
 
     public static BlockPos masterPos(BlockState state, BlockPos pos) {

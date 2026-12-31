@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TT",
+    "CC"
+  ],
+  "key": {
+    "T": {
+      "item": "createevenmorerecipes:gravel_tailings"
+    },
+    "C": {
+      "item": "minecraft:clay_ball"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:tailings_path"
+  }
+}

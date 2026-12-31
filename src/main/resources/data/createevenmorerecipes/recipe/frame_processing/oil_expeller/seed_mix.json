@@ -1,0 +1,41 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "oil_expeller",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "tag": "c:seeds"
+    },
+    {
+      "tag": "c:seeds"
+    },
+    {
+      "tag": "c:seeds"
+    },
+    {
+      "tag": "c:seeds"
+    },
+    {
+      "tag": "c:seeds"
+    },
+    {
+      "tag": "c:seeds"
+    },
+    {
+      "tag": "c:seeds"
+    },
+    {
+      "tag": "c:seeds"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:plant_oil",
+      "amount": 360
+    },
+    {
+      "id": "createevenmorerecipes:press_cake",
+      "count": 2
+    }
+  ]
+}

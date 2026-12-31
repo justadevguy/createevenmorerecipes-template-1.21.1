@@ -1,0 +1,219 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "#body",
+    "beam": "createevenmorerecipes:block/trolley/rail_beam",
+    "flange": "createevenmorerecipes:block/trolley/rail_flange",
+    "core": "createevenmorerecipes:block/trolley/rail_core",
+    "body": "createevenmorerecipes:block/trolley/wheel_body",
+    "tyre": "createevenmorerecipes:block/trolley/wheel_tyre",
+    "shaft": "createevenmorerecipes:block/millworks/air_compressor_shaft"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        2,
+        2
+      ],
+      "to": [
+        13,
+        14,
+        14
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            4,
+            2,
+            13,
+            14
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#body"
+        },
+        "north": {
+          "uv": [
+            3,
+            2,
+            12,
+            14
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            4,
+            2,
+            13,
+            14
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            4,
+            2,
+            13,
+            14
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "from": [
+        13,
+        3,
+        3
+      ],
+      "to": [
+        16,
+        13,
+        13
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#tyre"
+        },
+        "south": {
+          "uv": [
+            13,
+            3,
+            16,
+            13
+          ],
+          "texture": "#tyre"
+        },
+        "west": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#tyre"
+        },
+        "north": {
+          "uv": [
+            0,
+            3,
+            3,
+            13
+          ],
+          "texture": "#tyre"
+        },
+        "up": {
+          "uv": [
+            13,
+            3,
+            16,
+            13
+          ],
+          "texture": "#tyre"
+        },
+        "down": {
+          "uv": [
+            13,
+            3,
+            16,
+            13
+          ],
+          "texture": "#tyre"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        6,
+        6
+      ],
+      "to": [
+        4,
+        10,
+        10
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#shaft"
+        },
+        "south": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#shaft"
+        },
+        "west": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#shaft"
+        },
+        "north": {
+          "uv": [
+            12,
+            6,
+            16,
+            10
+          ],
+          "texture": "#shaft"
+        },
+        "up": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#shaft"
+        },
+        "down": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#shaft"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "solvay_soda_tower",
+  "processing_time": 400,
+  "heat_requirement": "heated",
+  "min_weight": 3,
+  "special": 1,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:ammonia",
+      "amount": 2000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:soda_ash",
+      "count": 16
+    },
+    {
+      "id": "createevenmorerecipes:ammonia",
+      "amount": 1700
+    }
+  ]
+}

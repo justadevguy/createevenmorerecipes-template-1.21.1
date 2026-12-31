@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/storage_blocks/silal"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:silal_ingot",
+    "count": 9
+  }
+}

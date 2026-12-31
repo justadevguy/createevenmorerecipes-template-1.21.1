@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cvd_reactor"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.gemworks.cvd_reactor.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.gemworks.cvd_reactor.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:gemworks/industrial_grit",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:cvd_reactor"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

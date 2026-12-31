@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/postal_lamp_post"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/postal_lamp_post",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/postal_lamp_post",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/postal_lamp_post",
+      "y": 270
+    }
+  }
+}

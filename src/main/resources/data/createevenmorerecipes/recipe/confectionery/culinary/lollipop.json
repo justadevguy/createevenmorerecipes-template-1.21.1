@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:confectionery",
+  "heat_requirement": "heated",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:lollipop",
+      "count": 2
+    }
+  ]
+}

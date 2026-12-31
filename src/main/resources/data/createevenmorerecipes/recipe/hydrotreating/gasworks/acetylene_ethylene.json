@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:hydrotreating",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:acetylene",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:dry_hydrogen",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ethylene",
+      "amount": 500
+    }
+  ],
+  "processing_time": 100
+}

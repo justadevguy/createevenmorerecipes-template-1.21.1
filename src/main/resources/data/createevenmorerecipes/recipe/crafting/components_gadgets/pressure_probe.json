@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:circuit_board"
+    },
+    {
+      "item": "createevenmorerecipes:pressure_sensor"
+    },
+    {
+      "item": "createevenmorerecipes:nozzle_tip"
+    },
+    {
+      "item": "createevenmorerecipes:led"
+    },
+    {
+      "tag": "c:plates/brass"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:pressure_probe",
+    "count": 1
+  }
+}

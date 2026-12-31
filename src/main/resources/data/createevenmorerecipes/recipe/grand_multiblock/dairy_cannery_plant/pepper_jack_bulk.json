@@ -1,0 +1,38 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "dairy_cannery_plant",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cheese"
+    },
+    {
+      "item": "createevenmorerecipes:cheese"
+    },
+    {
+      "item": "createevenmorerecipes:cheese"
+    },
+    {
+      "item": "createevenmorerecipes:cheese"
+    },
+    {
+      "item": "createevenmorerecipes:chili_powder"
+    },
+    {
+      "item": "createevenmorerecipes:chili_powder"
+    },
+    {
+      "item": "createevenmorerecipes:chili_powder"
+    },
+    {
+      "item": "createevenmorerecipes:chili_powder"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pepper_jack",
+      "count": 4
+    }
+  ],
+  "processing_time": 600,
+  "heat_requirement": "none"
+}

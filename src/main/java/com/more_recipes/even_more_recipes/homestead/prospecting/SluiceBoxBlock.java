@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.homestead.prospecting;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlock;
 
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -20,7 +21,7 @@ public class SluiceBoxBlock extends WorkshopMachineBlock<SluiceBoxBlockEntity> {
 
     @Override
     public BlockEntityType<? extends SluiceBoxBlockEntity> getBlockEntityType() {
-        return isCompressed() ? HomesteadProspecting.COMPRESSED_SLUICE_BOX.type().get()
-                              : HomesteadProspecting.SLUICE_BOX.type().get();
+        return WorkshopMachines.typeOf(this, isCompressed() ? HomesteadProspecting.COMPRESSED_SLUICE_BOX.type().get()
+                              : HomesteadProspecting.SLUICE_BOX.type().get());
     }
 }

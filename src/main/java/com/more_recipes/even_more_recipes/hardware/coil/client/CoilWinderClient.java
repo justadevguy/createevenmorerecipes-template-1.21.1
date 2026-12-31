@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.hardware.coil.client;
 
+import com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines;
 import com.more_recipes.even_more_recipes.hardware.coil.CoilWinders;
 import com.more_recipes.even_more_recipes.workshop.client.SpinningPartRenderer;
 
@@ -13,6 +14,7 @@ public final class CoilWinderClient {
 
     public static final PartialModel SPOOL = SpinningPartRenderer.partial("coil_winder/spool");
     public static final PartialModel COMPRESSED_SPOOL = SpinningPartRenderer.partial("compressed_coil_winder/spool");
+    public static final PartialModel SUPER_SPOOL = SpinningPartRenderer.partial("supercompressed_coil_winder/spool");
     public static final PartialModel PARALLEL_SPOOL = SpinningPartRenderer.partial("parallel_coil_winder/spool");
     public static final PartialModel ROUTED_SPOOL = SpinningPartRenderer.partial("routed_coil_winder/spool");
 
@@ -26,6 +28,7 @@ public final class CoilWinderClient {
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         SpinningPartRenderer.register(event, CoilWinders.COIL_WINDER.type().get(), SPOOL);
         SpinningPartRenderer.register(event, CoilWinders.COMPRESSED_COIL_WINDER.type().get(), COMPRESSED_SPOOL);
+        SpinningPartRenderer.register(event, SupercompressedMachines.COIL_WINDER.type().get(), SUPER_SPOOL);
         SpinningPartRenderer.register(event, CoilWinders.PARALLEL_COIL_WINDER.type().get(), PARALLEL_SPOOL);
         SpinningPartRenderer.register(event, CoilWinders.PARALLEL_LANE.type().get(), PARALLEL_SPOOL);
         SpinningPartRenderer.register(event, CoilWinders.ROUTED_COIL_WINDER.type().get(), ROUTED_SPOOL);
@@ -35,6 +38,7 @@ public final class CoilWinderClient {
     private static void registerVisuals(FMLClientSetupEvent event) {
         SpinningPartRenderer.visual(CoilWinders.COIL_WINDER.type().get(), SPOOL);
         SpinningPartRenderer.visual(CoilWinders.COMPRESSED_COIL_WINDER.type().get(), COMPRESSED_SPOOL);
+        SpinningPartRenderer.visual(SupercompressedMachines.COIL_WINDER.type().get(), SUPER_SPOOL);
         SpinningPartRenderer.visual(CoilWinders.PARALLEL_COIL_WINDER.type().get(), PARALLEL_SPOOL);
         SpinningPartRenderer.visual(CoilWinders.PARALLEL_LANE.type().get(), PARALLEL_SPOOL);
         SpinningPartRenderer.visual(CoilWinders.ROUTED_COIL_WINDER.type().get(), ROUTED_SPOOL);

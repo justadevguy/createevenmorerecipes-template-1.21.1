@@ -1,0 +1,24 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    "SPSP",
+    "PSPS",
+    "SPSP",
+    "PSPS"
+  ],
+  "key": {
+    "S": {
+      "item": "create:shaft"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "result": {
+    "count": 10,
+    "id": "create:cogwheel"
+  },
+  "accept_mirrored": false,
+  "show_notification": false
+}

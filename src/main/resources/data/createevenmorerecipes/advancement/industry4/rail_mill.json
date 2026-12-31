@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:rail_mill"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry4.rail_mill.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry4.rail_mill.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:rail_mill",
+              "createevenmorerecipes:compressed_rail_mill"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:industry4/carbon_steel"
+}

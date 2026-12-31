@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GMG",
+    "SXS",
+    "BSB"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:carbon_steel_sheet_block"
+    },
+    "X": {
+      "item": "createevenmorerecipes:case_hardening_bath"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/carbon_steel"
+    },
+    "B": {
+      "item": "createevenmorerecipes:case_hardened_bearing_race"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_case_hardening_bath"
+  }
+}

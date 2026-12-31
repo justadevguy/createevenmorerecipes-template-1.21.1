@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:plywood_sheet"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.plywood.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.plywood.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "plywood_sheet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:plywood_sheet"
+          }
+        ]
+      }
+    },
+    "plywood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:plywood"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "plywood_sheet",
+      "plywood"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/planer"
+}

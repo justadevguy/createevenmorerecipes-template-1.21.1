@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:component_assembly",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "create:brass_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:iron_spring"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:escapement",
+      "count": 2
+    }
+  ]
+}

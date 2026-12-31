@@ -1,0 +1,212 @@
+{
+ "low_tank_alarm": {
+  "hash": "5d33c321dbb1",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/low_tank_alarm_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/low_tank_alarm_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/low_tank_alarm_lamp.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/low_tank_alarm_lamp_lit.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/low_tank_alarm/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/low_tank_alarm/lit.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/low_tank_alarm.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/low_tank_alarm.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/low_tank_alarm.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/sensors/low_tank_alarm.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:low_tank_alarm"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.low_tank_alarm",
+   "block.createevenmorerecipes.low_tank_alarm.tooltip.summary",
+   "block.createevenmorerecipes.low_tank_alarm.tooltip.condition1",
+   "block.createevenmorerecipes.low_tank_alarm.tooltip.behaviour1",
+   "block.createevenmorerecipes.low_tank_alarm.tooltip.condition2",
+   "block.createevenmorerecipes.low_tank_alarm.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.low_tank_alarm"
+  ]
+ },
+ "full_tank_alarm": {
+  "hash": "4b694924c1ae",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/full_tank_alarm_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/full_tank_alarm_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/full_tank_alarm_lamp.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/full_tank_alarm_lamp_lit.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/full_tank_alarm/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/full_tank_alarm/lit.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/full_tank_alarm.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/full_tank_alarm.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/full_tank_alarm.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/sensors/full_tank_alarm.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:full_tank_alarm"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.full_tank_alarm",
+   "block.createevenmorerecipes.full_tank_alarm.tooltip.summary",
+   "block.createevenmorerecipes.full_tank_alarm.tooltip.condition1",
+   "block.createevenmorerecipes.full_tank_alarm.tooltip.behaviour1",
+   "block.createevenmorerecipes.full_tank_alarm.tooltip.condition2",
+   "block.createevenmorerecipes.full_tank_alarm.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.full_tank_alarm"
+  ]
+ },
+ "yield_monitor": {
+  "hash": "744ba0aa40d2",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/yield_monitor_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/yield_monitor_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/yield_monitor_lamp.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/yield_monitor_lamp_lit.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/yield_monitor/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/yield_monitor/lit.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/yield_monitor.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/yield_monitor.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/yield_monitor.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/sensors/yield_monitor.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:yield_monitor"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.yield_monitor",
+   "block.createevenmorerecipes.yield_monitor.tooltip.summary",
+   "block.createevenmorerecipes.yield_monitor.tooltip.condition1",
+   "block.createevenmorerecipes.yield_monitor.tooltip.behaviour1",
+   "block.createevenmorerecipes.yield_monitor.tooltip.condition2",
+   "block.createevenmorerecipes.yield_monitor.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.yield_monitor"
+  ]
+ },
+ "vibration_monitor": {
+  "hash": "b7382664bb3c",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/vibration_monitor_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/vibration_monitor_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/vibration_monitor_lamp.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/vibration_monitor_lamp_lit.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/vibration_monitor/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/vibration_monitor/lit.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/vibration_monitor.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/vibration_monitor.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/vibration_monitor.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/sensors/vibration_monitor.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:vibration_monitor"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.vibration_monitor",
+   "block.createevenmorerecipes.vibration_monitor.tooltip.summary",
+   "block.createevenmorerecipes.vibration_monitor.tooltip.condition1",
+   "block.createevenmorerecipes.vibration_monitor.tooltip.behaviour1",
+   "block.createevenmorerecipes.vibration_monitor.tooltip.condition2",
+   "block.createevenmorerecipes.vibration_monitor.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.vibration_monitor"
+  ]
+ },
+ "omen_sensor": {
+  "hash": "15da1d7aafaa",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/omen_sensor_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/omen_sensor_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/omen_sensor_lamp.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/omen_sensor_lamp_lit.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/omen_sensor/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/omen_sensor/lit.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/omen_sensor.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/omen_sensor.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/omen_sensor.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/sensors/omen_sensor.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:omen_sensor"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.omen_sensor",
+   "block.createevenmorerecipes.omen_sensor.tooltip.summary",
+   "block.createevenmorerecipes.omen_sensor.tooltip.condition1",
+   "block.createevenmorerecipes.omen_sensor.tooltip.behaviour1",
+   "block.createevenmorerecipes.omen_sensor.tooltip.condition2",
+   "block.createevenmorerecipes.omen_sensor.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.omen_sensor"
+  ]
+ },
+ "raid_siren": {
+  "hash": "51ea7e477cd2",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/raid_siren_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/raid_siren_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/raid_siren_lamp.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/raid_siren_lamp_lit.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/raid_siren/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/raid_siren/lit.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/raid_siren.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/raid_siren.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/raid_siren.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/sensors/raid_siren.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:raid_siren"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.raid_siren",
+   "block.createevenmorerecipes.raid_siren.tooltip.summary",
+   "block.createevenmorerecipes.raid_siren.tooltip.condition1",
+   "block.createevenmorerecipes.raid_siren.tooltip.behaviour1",
+   "block.createevenmorerecipes.raid_siren.tooltip.condition2",
+   "block.createevenmorerecipes.raid_siren.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.raid_siren"
+  ]
+ },
+ "air_raid_siren": {
+  "hash": "5ee6b37f8c03",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/air_raid_siren_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/air_raid_siren_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/air_raid_siren_lamp.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/air_raid_siren_lamp_lit.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/air_raid_siren/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/air_raid_siren/lit.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/air_raid_siren.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/air_raid_siren.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/air_raid_siren.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/sensors/air_raid_siren.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:air_raid_siren"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.air_raid_siren",
+   "block.createevenmorerecipes.air_raid_siren.tooltip.summary",
+   "block.createevenmorerecipes.air_raid_siren.tooltip.condition1",
+   "block.createevenmorerecipes.air_raid_siren.tooltip.behaviour1",
+   "block.createevenmorerecipes.air_raid_siren.tooltip.condition2",
+   "block.createevenmorerecipes.air_raid_siren.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.air_raid_siren"
+  ]
+ }
+}

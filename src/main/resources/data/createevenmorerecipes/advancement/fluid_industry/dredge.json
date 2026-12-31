@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:bucket_dredge"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluid_industry.dredge.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluid_industry.dredge.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fluid_industry/root",
+  "criteria": {
+    "bucket_dredge": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bucket_dredge"
+          }
+        ]
+      }
+    },
+    "compressed_bucket_dredge": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_bucket_dredge"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bucket_dredge",
+      "compressed_bucket_dredge"
+    ]
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:rope_walking",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:hemp_twine"
+    },
+    {
+      "item": "createevenmorerecipes:hemp_twine"
+    },
+    {
+      "item": "createevenmorerecipes:hemp_twine"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rope",
+      "count": 4
+    }
+  ],
+  "processing_time": 80
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/trolley/station_sign_north"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/trolley/station_sign_east"
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/trolley/station_sign_south"
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/trolley/station_sign_west"
+    }
+  }
+}

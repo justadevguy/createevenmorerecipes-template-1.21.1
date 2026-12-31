@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/plasma_arc_furnace/block"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "createevenmorerecipes.ammo.shock_500mag.name",
+  "display": "createevenmorerecipes:shock_500mag_display",
+  "stack_size": 42,
+  "tooltip": "createevenmorerecipes.ammo.round.shock.desc",
+  "sort": 406
+}

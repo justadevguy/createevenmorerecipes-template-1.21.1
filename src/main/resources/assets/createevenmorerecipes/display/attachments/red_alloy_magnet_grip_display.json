@@ -1,0 +1,9 @@
+{
+  "slot": "createevenmorerecipes:attachment/slot/red_alloy_magnet_grip",
+  "model": "tacz:attachment/grip_vertical_military_geo",
+  "texture": "createevenmorerecipes:attachment/uv/red_alloy_magnet_grip",
+  "sounds": {
+    "install": "tacz:attachments/attachment_general_b",
+    "uninstall": "tacz:attachments/attachment_general_uninstall"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:tea_pressing",
+  "heat_requirement": "heated",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cocoa_powder"
+    },
+    {
+      "item": "createevenmorerecipes:cinnamon_stick"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:milk",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:spiced_hot_chocolate",
+      "amount": 250
+    }
+  ]
+}

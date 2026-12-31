@@ -1,0 +1,7 @@
+{
+  "parent": "createevenmorerecipes:block/copper_kettle",
+  "textures": {
+    "casing": "createevenmorerecipes:block/titanium_sheet_block",
+    "particle": "createevenmorerecipes:block/titanium_sheet_block"
+  }
+}

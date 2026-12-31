@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WSW",
+    "SMS",
+    "WSW"
+  ],
+  "key": {
+    "W": {
+      "item": "createevenmorerecipes:fractionation_shell"
+    },
+    "S": {
+      "item": "createevenmorerecipes:steel_sheet_block"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:fractionation_column_controller",
+    "count": 1
+  }
+}

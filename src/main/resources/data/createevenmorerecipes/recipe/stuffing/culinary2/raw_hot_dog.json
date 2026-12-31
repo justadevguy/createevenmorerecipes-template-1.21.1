@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:stuffing",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ground_beef"
+    },
+    {
+      "item": "createevenmorerecipes:sausage_casing"
+    },
+    {
+      "item": "createevenmorerecipes:paprika"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:raw_hot_dog",
+      "count": 3
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "MTM",
+    " M "
+  ],
+  "key": {
+    "M": {
+      "item": "createevenmorerecipes:cryosteel_landmine"
+    },
+    "T": {
+      "item": "minecraft:tnt"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:compressed_cryosteel_cluster_mine",
+    "count": 1
+  }
+}

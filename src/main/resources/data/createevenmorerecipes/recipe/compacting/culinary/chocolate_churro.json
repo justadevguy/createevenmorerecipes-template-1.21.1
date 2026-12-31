@@ -1,0 +1,17 @@
+{
+  "type": "create:compacting",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:churro"
+    },
+    {
+      "item": "createevenmorerecipes:dark_chocolate_bar"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:chocolate_churro"
+    }
+  ]
+}

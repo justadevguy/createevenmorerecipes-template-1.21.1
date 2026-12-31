@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "createevenmorerecipes:block/towers/gas_holder_top",
+    "side": "createevenmorerecipes:block/towers/gas_holder_side_single"
+  }
+}

@@ -1,0 +1,268 @@
+{
+ "vibration_motor": {
+  "hash": "6a537aad4129",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/vibration_motor.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/vibration_motor.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/upgrades/vibration_motor.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.vibration_motor",
+   "item.createevenmorerecipes.vibration_motor.tooltip.summary",
+   "item.createevenmorerecipes.vibration_motor.tooltip.condition1",
+   "item.createevenmorerecipes.vibration_motor.tooltip.behaviour1",
+   "item.createevenmorerecipes.vibration_motor.tooltip.condition2",
+   "item.createevenmorerecipes.vibration_motor.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.vibration_motor"
+  ]
+ },
+ "stainless_kit": {
+  "hash": "3dd479490345",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/stainless_kit.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/stainless_kit.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/upgrades/stainless_kit.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.stainless_kit",
+   "item.createevenmorerecipes.stainless_kit.tooltip.summary",
+   "item.createevenmorerecipes.stainless_kit.tooltip.condition1",
+   "item.createevenmorerecipes.stainless_kit.tooltip.behaviour1",
+   "item.createevenmorerecipes.stainless_kit.tooltip.condition2",
+   "item.createevenmorerecipes.stainless_kit.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.stainless_kit"
+  ]
+ },
+ "electrical_lens_kit": {
+  "hash": "c6b9265fda1f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/electrical_lens_kit.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/electrical_lens_kit.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/upgrades/electrical_lens_kit.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.electrical_lens_kit",
+   "item.createevenmorerecipes.electrical_lens_kit.tooltip.summary",
+   "item.createevenmorerecipes.electrical_lens_kit.tooltip.condition1",
+   "item.createevenmorerecipes.electrical_lens_kit.tooltip.behaviour1",
+   "item.createevenmorerecipes.electrical_lens_kit.tooltip.condition2",
+   "item.createevenmorerecipes.electrical_lens_kit.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.electrical_lens_kit"
+  ]
+ },
+ "weathering_seal_kit": {
+  "hash": "5d7fde5e8b00",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/weathering_seal_kit.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/weathering_seal_kit.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/upgrades/weathering_seal_kit.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.weathering_seal_kit",
+   "item.createevenmorerecipes.weathering_seal_kit.tooltip.summary",
+   "item.createevenmorerecipes.weathering_seal_kit.tooltip.condition1",
+   "item.createevenmorerecipes.weathering_seal_kit.tooltip.behaviour1",
+   "item.createevenmorerecipes.weathering_seal_kit.tooltip.condition2",
+   "item.createevenmorerecipes.weathering_seal_kit.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.weathering_seal_kit"
+  ]
+ },
+ "armour_flywheel_kit": {
+  "hash": "09fbce48b145",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/armour_flywheel_kit.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/armour_flywheel_kit.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/upgrades/armour_flywheel_kit.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.armour_flywheel_kit",
+   "item.createevenmorerecipes.armour_flywheel_kit.tooltip.summary",
+   "item.createevenmorerecipes.armour_flywheel_kit.tooltip.condition1",
+   "item.createevenmorerecipes.armour_flywheel_kit.tooltip.behaviour1",
+   "item.createevenmorerecipes.armour_flywheel_kit.tooltip.condition2",
+   "item.createevenmorerecipes.armour_flywheel_kit.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.armour_flywheel_kit"
+  ]
+ },
+ "white_iron_gear_kit": {
+  "hash": "a0bb20050c50",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/white_iron_gear_kit.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/white_iron_gear_kit.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/upgrades/white_iron_gear_kit.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.white_iron_gear_kit",
+   "item.createevenmorerecipes.white_iron_gear_kit.tooltip.summary",
+   "item.createevenmorerecipes.white_iron_gear_kit.tooltip.condition1",
+   "item.createevenmorerecipes.white_iron_gear_kit.tooltip.behaviour1",
+   "item.createevenmorerecipes.white_iron_gear_kit.tooltip.condition2",
+   "item.createevenmorerecipes.white_iron_gear_kit.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.white_iron_gear_kit"
+  ]
+ },
+ "silal_bearing_kit": {
+  "hash": "5ce19ed22055",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/silal_bearing_kit.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/silal_bearing_kit.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/upgrades/silal_bearing_kit.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.silal_bearing_kit",
+   "item.createevenmorerecipes.silal_bearing_kit.tooltip.summary",
+   "item.createevenmorerecipes.silal_bearing_kit.tooltip.condition1",
+   "item.createevenmorerecipes.silal_bearing_kit.tooltip.behaviour1",
+   "item.createevenmorerecipes.silal_bearing_kit.tooltip.condition2",
+   "item.createevenmorerecipes.silal_bearing_kit.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.silal_bearing_kit"
+  ]
+ },
+ "precision_bearing_kit": {
+  "hash": "13f827972c76",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/precision_bearing_kit.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/precision_bearing_kit.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/upgrades/precision_bearing_kit.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.precision_bearing_kit",
+   "item.createevenmorerecipes.precision_bearing_kit.tooltip.summary",
+   "item.createevenmorerecipes.precision_bearing_kit.tooltip.condition1",
+   "item.createevenmorerecipes.precision_bearing_kit.tooltip.behaviour1",
+   "item.createevenmorerecipes.precision_bearing_kit.tooltip.condition2",
+   "item.createevenmorerecipes.precision_bearing_kit.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.precision_bearing_kit"
+  ]
+ },
+ "balanced_flywheel_kit": {
+  "hash": "b9753dcc98c2",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/balanced_flywheel_kit.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/balanced_flywheel_kit.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/upgrades/balanced_flywheel_kit.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.balanced_flywheel_kit",
+   "item.createevenmorerecipes.balanced_flywheel_kit.tooltip.summary",
+   "item.createevenmorerecipes.balanced_flywheel_kit.tooltip.condition1",
+   "item.createevenmorerecipes.balanced_flywheel_kit.tooltip.behaviour1",
+   "item.createevenmorerecipes.balanced_flywheel_kit.tooltip.condition2",
+   "item.createevenmorerecipes.balanced_flywheel_kit.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.balanced_flywheel_kit"
+  ]
+ },
+ "balanced_spindle_kit": {
+  "hash": "22c82a0a2301",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/balanced_spindle_kit.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/balanced_spindle_kit.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/upgrades/balanced_spindle_kit.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.balanced_spindle_kit",
+   "item.createevenmorerecipes.balanced_spindle_kit.tooltip.summary",
+   "item.createevenmorerecipes.balanced_spindle_kit.tooltip.condition1",
+   "item.createevenmorerecipes.balanced_spindle_kit.tooltip.behaviour1",
+   "item.createevenmorerecipes.balanced_spindle_kit.tooltip.condition2",
+   "item.createevenmorerecipes.balanced_spindle_kit.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.balanced_spindle_kit"
+  ]
+ },
+ "calibrated_gearset": {
+  "hash": "88c905caa9c5",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/calibrated_gearset.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/calibrated_gearset.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/upgrades/calibrated_gearset.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.calibrated_gearset",
+   "item.createevenmorerecipes.calibrated_gearset.tooltip.summary",
+   "item.createevenmorerecipes.calibrated_gearset.tooltip.condition1",
+   "item.createevenmorerecipes.calibrated_gearset.tooltip.behaviour1",
+   "item.createevenmorerecipes.calibrated_gearset.tooltip.condition2",
+   "item.createevenmorerecipes.calibrated_gearset.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.calibrated_gearset"
+  ]
+ },
+ "dread_gearset": {
+  "hash": "d2469c358189",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/dread_gearset.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_gearset.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.dread_gearset",
+   "item.createevenmorerecipes.dread_gearset.tooltip.summary",
+   "item.createevenmorerecipes.dread_gearset.tooltip.condition1",
+   "item.createevenmorerecipes.dread_gearset.tooltip.behaviour1",
+   "item.createevenmorerecipes.dread_gearset.tooltip.condition2",
+   "item.createevenmorerecipes.dread_gearset.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.dread_gearset"
+  ]
+ },
+ "dread_lens": {
+  "hash": "8aeb95a781ab",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/dread_lens.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_lens.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.dread_lens",
+   "item.createevenmorerecipes.dread_lens.tooltip.summary",
+   "item.createevenmorerecipes.dread_lens.tooltip.condition1",
+   "item.createevenmorerecipes.dread_lens.tooltip.behaviour1",
+   "item.createevenmorerecipes.dread_lens.tooltip.condition2",
+   "item.createevenmorerecipes.dread_lens.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.dread_lens"
+  ]
+ },
+ "dread_flywheel": {
+  "hash": "9ab605f13cd8",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/dread_flywheel.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_flywheel.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.dread_flywheel",
+   "item.createevenmorerecipes.dread_flywheel.tooltip.summary",
+   "item.createevenmorerecipes.dread_flywheel.tooltip.condition1",
+   "item.createevenmorerecipes.dread_flywheel.tooltip.behaviour1",
+   "item.createevenmorerecipes.dread_flywheel.tooltip.condition2",
+   "item.createevenmorerecipes.dread_flywheel.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.dread_flywheel"
+  ]
+ },
+ "dread_bearing": {
+  "hash": "5eb19e5bcd2e",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/dread_bearing.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_bearing.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.dread_bearing",
+   "item.createevenmorerecipes.dread_bearing.tooltip.summary",
+   "item.createevenmorerecipes.dread_bearing.tooltip.condition1",
+   "item.createevenmorerecipes.dread_bearing.tooltip.behaviour1",
+   "item.createevenmorerecipes.dread_bearing.tooltip.condition2",
+   "item.createevenmorerecipes.dread_bearing.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.dread_bearing"
+  ]
+ }
+}

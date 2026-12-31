@@ -1,0 +1,90 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:trolley"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.overhead_line.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.overhead_line.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/pneumatic_post",
+  "criteria": {
+    "overhead_rail": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:overhead_rail"
+          }
+        ]
+      }
+    },
+    "trolley": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:trolley"
+          }
+        ]
+      }
+    },
+    "trolley_depot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:trolley_depot"
+          }
+        ]
+      }
+    },
+    "loading_station": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:loading_station"
+          }
+        ]
+      }
+    },
+    "rail_switch": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:rail_switch"
+          }
+        ]
+      }
+    },
+    "drive_wheel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:drive_wheel"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "overhead_rail",
+      "trolley",
+      "trolley_depot",
+      "loading_station",
+      "rail_switch",
+      "drive_wheel"
+    ]
+  ]
+}

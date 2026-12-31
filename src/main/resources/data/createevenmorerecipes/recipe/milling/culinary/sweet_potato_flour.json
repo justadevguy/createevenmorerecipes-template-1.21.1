@@ -1,0 +1,15 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:sweet_potato"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "createevenmorerecipes:sweet_potato_flour",
+      "count": 1
+    }
+  ]
+}

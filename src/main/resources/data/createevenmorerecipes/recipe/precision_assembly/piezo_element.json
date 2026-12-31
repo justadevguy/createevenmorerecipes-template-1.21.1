@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:precision_assembly",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "createevenmorerecipes:gold_wire"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:piezo_element",
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "level": 3,
+  "vouchers": 24,
+  "reputation": 40,
+  "items": [
+    {
+      "item": "createevenmorerecipes:cast_iron_ingot",
+      "count": 16
+    },
+    {
+      "item": "minecraft:coal",
+      "count": 64
+    }
+  ]
+}

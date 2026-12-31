@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:trolley_detector"
+    },
+    {
+      "item": "create:precision_mechanism"
+    },
+    {
+      "item": "create:andesite_casing"
+    },
+    {
+      "item": "minecraft:redstone_torch"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:dispatch_controller"
+  }
+}

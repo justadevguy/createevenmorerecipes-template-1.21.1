@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:shaking",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:vanilla_ice_cream"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:milk",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:vanilla_milkshake",
+      "amount": 250
+    }
+  ]
+}

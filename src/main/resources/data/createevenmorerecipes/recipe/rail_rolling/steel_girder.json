@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:rail_rolling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:steel_girder"
+    }
+  ]
+}

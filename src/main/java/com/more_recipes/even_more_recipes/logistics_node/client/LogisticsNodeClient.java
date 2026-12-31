@@ -88,6 +88,8 @@ public final class LogisticsNodeClient {
         MultiBufferSource.BufferSource buffer = mc.renderBuffers().bufferSource();
         ItemStack plain = new ItemStack(LogisticsNodes.ITEM.get());
         ItemStack smart = new ItemStack(LogisticsNodes.SMART_ITEM.get());
+        ItemStack switchNode = new ItemStack(LogisticsNodes.SWITCH_ITEM.get());
+        ItemStack balancer = new ItemStack(LogisticsNodes.BALANCER_ITEM.get());
         boolean drew = false;
 
         for (BlockPos pos : ChainConveyorInteractionHandler.loadedChains.get(level).asMap().keySet()) {
@@ -98,7 +100,8 @@ public final class LogisticsNodeClient {
                 continue;
             for (Map.Entry<BlockPos, AddressFilter> node : nodes.entrySet()) {
                 BlockPos connection = node.getKey();
-                ItemStack stack = node.getValue().smart() ? smart : plain;
+                AddressFilter shown = node.getValue();
+                ItemStack stack = shown.isSwitch() ? switchNode : shown.isBalancer() ? balancer : shown.smart() ? smart : plain;
                 // Both ends hold the node: draw it from the end whose offset points "up" the ordering,
                 // unless the other end isn't there to draw it.
                 ChainConveyorBlockEntity other = LogisticsNodes.other(be, connection);

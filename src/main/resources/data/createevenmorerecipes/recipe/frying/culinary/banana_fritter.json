@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:frying",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:bananas"
+    },
+    {
+      "item": "create:wheat_flour"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:plant_oil",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:banana_fritter",
+      "count": 2
+    }
+  ]
+}

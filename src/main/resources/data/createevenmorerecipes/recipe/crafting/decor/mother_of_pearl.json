@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:conch_shell"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:mother_of_pearl"
+  }
+}

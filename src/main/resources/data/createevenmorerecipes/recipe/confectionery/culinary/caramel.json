@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:confectionery",
+  "heat_requirement": "heated",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "createevenmorerecipes:butter"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:caramel",
+      "count": 2
+    }
+  ]
+}

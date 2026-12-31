@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/deepfreeze_decor/glacial_bricks",
+    "top": "createevenmorerecipes:block/deepfreeze_decor/glacial_bricks",
+    "side": "createevenmorerecipes:block/deepfreeze_decor/glacial_bricks"
+  }
+}

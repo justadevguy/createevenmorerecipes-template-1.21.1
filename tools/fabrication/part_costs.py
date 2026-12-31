@@ -311,6 +311,9 @@ for mat, base in (("andesite", AA), ("copper", C), ("brass", BI)):
 craft("create:track", 1, {"minecraft:sleeper_slab": 1, IN: 2}, kind="sequenced_assembly",
       note="sleeper + 2 iron (or zinc) nuggets, 1 loop")
 craft("create:belt_connector", 1, {KELP: 6})
+craft("create:propeller", 1, {AA: 1, ISH: 4})
+craft("create:whisk", 1, {AA: 2, ISH: 5})
+craft("create:brass_hand", 1, {AA: 1, BSH: 4})
 # ---- Create: fluid hardware ---------------------------------------------------------------------------------------
 craft(PIPE, 4, {CSH: 2, C: 1})
 craft("create:fluid_tank", 1, {CSH: 2, "minecraft:barrel": 1})
@@ -676,6 +679,25 @@ def cheapest(item):
     return item_cost(item)
 
 
+#: Machine-only parts with no hand route (Bits & Bobs small parts): item id -> reference cost of ONE piece (a V, nuggets),
+#: what it would cost to make by hand. It is the `baseline` of such a part when it has no crafting and no hammering recipe.
+#: Filled from tools/smallparts/forms.py (the one table of forms, metals and baselines).
+REFERENCE = {}
+
+
+def _load_reference():
+    import sys
+    sys.path.insert(0, str(ROOT / "tools" / "smallparts"))
+    import forms
+    for metal in forms.METALS:
+        for form in forms.FORMS:
+            REFERENCE["%s:%s" % (MODID, forms.part_id(metal, form))] = V(
+                {k: F(x * form["baseline"]).limit_denominator(100000) for k, x in metal["cost"].items()})
+
+
+_load_reference()
+
+
 #: Route kinds that are real (so `cheapest` counts them, for the loop checks) but are not the reference the ladder is
 #: measured against: Create's saw (6 shafts per alloy, not crafting's 4) and this mod's Mechanical Crafting bulk recipes
 #: (they swap a mechanism for the electron tubes).
@@ -698,6 +720,8 @@ def baseline_routes(item):
         for ing, cnt in ings.items():
             total = total + raw_cost(ing) * cnt
         out.append((total / n, (kind, n, [("item", ing, F(cnt)) for ing, cnt in ings.items()])))
+    if not out and item in REFERENCE:  # machine-only part (Bits & Bobs): no hand route exists, the reference cost stands in
+        out.append((REFERENCE[item], ("reference", F(1), [])))
     if not out:  # no crafting recipe: the Trip Hammer is the baseline
         for d, source, count, inputs, metal_results, hw in _load_json_routes().get(item, []):
             if d != "hammering" or hw:

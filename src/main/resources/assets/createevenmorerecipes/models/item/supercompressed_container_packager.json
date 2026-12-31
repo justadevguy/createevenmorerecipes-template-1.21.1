@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/packager/item",
+  "textures": {
+    "0": "createevenmorerecipes:block/supercompressed_container_packager/frame",
+    "1": "createevenmorerecipes:block/supercompressed_container_packager/details",
+    "particle": "createevenmorerecipes:block/supercompressed_container_packager/particle",
+    "2": "createevenmorerecipes:block/supercompressed_container_packager/horizontal_unpowered",
+    "3": "create:block/packager_iris_closed"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:pickling",
+  "processing_time": 400,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:lemon"
+    },
+    {
+      "item": "createevenmorerecipes:lemon"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:preserved_lemon",
+      "count": 2
+    }
+  ]
+}

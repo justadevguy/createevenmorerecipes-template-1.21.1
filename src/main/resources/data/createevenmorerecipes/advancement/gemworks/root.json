@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:lab_rough_diamond"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.gemworks.root.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.gemworks.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/diamond_block.png"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#createevenmorerecipes:gemworks_items"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

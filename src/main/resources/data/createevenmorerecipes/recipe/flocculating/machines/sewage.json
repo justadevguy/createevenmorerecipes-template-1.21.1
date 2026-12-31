@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:flocculating",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sewage",
+      "amount": 1000
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:flocculant",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:greywater",
+      "amount": 700
+    },
+    {
+      "id": "minecraft:bone_meal",
+      "chance": 0.5
+    }
+  ]
+}

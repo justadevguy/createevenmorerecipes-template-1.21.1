@@ -1,0 +1,35 @@
+{
+  "type": "createevenmorerecipes:banbury_mixing",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:crumb_rubber"
+    },
+    {
+      "item": "createevenmorerecipes:crumb_rubber"
+    },
+    {
+      "item": "createevenmorerecipes:crumb_rubber"
+    },
+    {
+      "item": "createevenmorerecipes:crumb_rubber"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_black"
+    },
+    {
+      "tag": "createevenmorerecipes:sulfur"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:base_oil",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rubber_compound",
+      "count": 4
+    }
+  ]
+}

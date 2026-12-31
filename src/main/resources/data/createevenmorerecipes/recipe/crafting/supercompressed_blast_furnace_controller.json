@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "BXB",
+    "GTS"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:blazesteel_sheet_block"
+    },
+    "B": {
+      "item": "createevenmorerecipes:compressed_firebricks"
+    },
+    "X": {
+      "item": "createevenmorerecipes:compressed_blast_furnace_controller"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/steel"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:supercompressed_blast_furnace_controller"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:tandoor",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:risen_dough"
+    },
+    {
+      "item": "createevenmorerecipes:butter"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:naan",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "parent": "createevenmorerecipes:multiblocks/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:argon_annealing_hall_controller"
+    },
+    "title": {
+      "translate": "advancement.createevenmorerecipes.multiblocks.carbon_steel"
+    },
+    "description": {
+      "translate": "advancement.createevenmorerecipes.multiblocks.carbon_steel.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_any": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:cementation_hall_controller",
+              "createevenmorerecipes:argon_annealing_hall_controller",
+              "createevenmorerecipes:hot_isostatic_press_controller",
+              "createevenmorerecipes:composite_works_controller"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

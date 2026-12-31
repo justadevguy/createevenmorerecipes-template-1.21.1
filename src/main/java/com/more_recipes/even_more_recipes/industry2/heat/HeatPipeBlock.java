@@ -59,6 +59,7 @@ public class HeatPipeBlock extends Block {
     private static HeatLevel heatAt(Level level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
         return state.getBlock() instanceof HeatExchangerBlock || state.getBlock() instanceof HeatPipeBlock
+            || state.getBlock() instanceof com.more_recipes.even_more_recipes.fluids3.power.HeatPumpBlock
             ? state.getValue(BlazeBurnerBlock.HEAT_LEVEL) : HeatLevel.NONE;
     }
 

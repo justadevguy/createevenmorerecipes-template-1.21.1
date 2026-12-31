@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:freeze_drying",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "minecraft:slime_ball"
+    },
+    {
+      "item": "minecraft:slime_ball"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cryo_insulation_panel"
+    }
+  ]
+}

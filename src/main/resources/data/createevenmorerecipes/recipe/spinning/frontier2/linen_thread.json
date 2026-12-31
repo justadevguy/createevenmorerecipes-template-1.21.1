@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:spinning",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:retted_flax"
+    },
+    {
+      "item": "createevenmorerecipes:retted_flax"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:linen_thread",
+      "count": 3
+    }
+  ],
+  "processing_time": 80
+}

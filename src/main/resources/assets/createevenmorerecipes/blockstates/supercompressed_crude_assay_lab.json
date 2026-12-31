@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/supercompressed_crude_assay_lab/block"
+    }
+  }
+}

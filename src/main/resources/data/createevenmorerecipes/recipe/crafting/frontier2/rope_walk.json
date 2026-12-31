@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RMR",
+    "SCS",
+    "P P"
+  ],
+  "key": {
+    "R": {
+      "item": "createevenmorerecipes:rope"
+    },
+    "M": {
+      "item": "createevenmorerecipes:andesite_mechanism"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "C": {
+      "item": "create:andesite_casing"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:rope_walk"
+  }
+}

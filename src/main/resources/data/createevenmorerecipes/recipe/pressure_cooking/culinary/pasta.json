@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:pressure_cooking",
+  "heat_requirement": "heated",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:raw_pasta"
+    },
+    {
+      "item": "createevenmorerecipes:raw_pasta"
+    },
+    {
+      "item": "createevenmorerecipes:raw_pasta"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pasta",
+      "count": 3
+    }
+  ]
+}

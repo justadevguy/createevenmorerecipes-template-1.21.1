@@ -1,0 +1,42 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:blackstone_gravel"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:cryosteel_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:flint",
+      "count": 3,
+      "chance": 0.69
+    },
+    {
+      "id": "minecraft:gold_nugget",
+      "count": 2,
+      "chance": 0.256
+    },
+    {
+      "id": "minecraft:iron_nugget",
+      "chance": 0.096
+    },
+    {
+      "id": "createevenmorerecipes:gravel_tailings",
+      "chance": 0.2
+    }
+  ],
+  "tag_results": [
+    {
+      "tag": "c:nuggets/silver",
+      "chance": 0.096
+    },
+    {
+      "tag": "c:nuggets/lead",
+      "chance": 0.064
+    }
+  ],
+  "processing_time": 15
+}

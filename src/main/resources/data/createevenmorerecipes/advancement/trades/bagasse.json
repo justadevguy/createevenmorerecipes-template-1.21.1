@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:bagasse"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.bagasse.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.bagasse.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "bagasse": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bagasse"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bagasse"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/cane_crusher"
+}

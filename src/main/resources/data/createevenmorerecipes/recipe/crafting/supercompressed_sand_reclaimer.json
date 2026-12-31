@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GMG",
+    "SXS",
+    "SBS"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:fortified_steel_sheet_block"
+    },
+    "X": {
+      "item": "createevenmorerecipes:compressed_sand_reclaimer"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/cast_iron"
+    },
+    "B": {
+      "item": "createevenmorerecipes:machined_cast_iron_housing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:supercompressed_sand_reclaimer"
+  }
+}

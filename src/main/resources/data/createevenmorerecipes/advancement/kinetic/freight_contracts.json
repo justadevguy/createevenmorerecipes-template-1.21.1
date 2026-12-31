@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:freight_office"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.freight_contracts.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.freight_contracts.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/control_centre",
+  "criteria": {
+    "freight_office": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:freight_office"
+          }
+        ]
+      }
+    },
+    "delivery_dock": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:delivery_dock"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "freight_office",
+      "delivery_dock"
+    ]
+  ]
+}

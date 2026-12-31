@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:griddling",
+  "heat_requirement": "heated",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:flatbread"
+    },
+    {
+      "item": "createevenmorerecipes:cheese"
+    },
+    {
+      "item": "createevenmorerecipes:chili_pepper"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:quesadilla"
+    }
+  ]
+}

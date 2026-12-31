@@ -1,0 +1,36 @@
+{
+  "type": "createevenmorerecipes:kitting",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/roller_bearings/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/roller_bearings/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/roller_bearings/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/thrust_bearings/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/thrust_bearings/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/thrust_bearings/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/collars/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/collars/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:heavy_bearing_pack",
+      "count": 1
+    }
+  ]
+}

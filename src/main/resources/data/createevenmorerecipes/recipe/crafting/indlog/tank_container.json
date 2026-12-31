@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PCP",
+    "PNP",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/blazesteel"
+    },
+    "C": {
+      "item": "createevenmorerecipes:blazesteel_canister"
+    },
+    "N": {
+      "item": "createevenmorerecipes:network_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:tank_container"
+  }
+}

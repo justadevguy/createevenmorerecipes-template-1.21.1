@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:waffle_iron"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.waffle_iron.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.waffle_iron.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "waffle_iron": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:waffle_iron"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "waffle_iron"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/candy_jar"
+}

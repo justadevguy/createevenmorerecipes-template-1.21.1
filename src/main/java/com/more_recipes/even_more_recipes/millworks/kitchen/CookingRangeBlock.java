@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.millworks.kitchen;
 
+import com.more_recipes.even_more_recipes.util.HorizontalFacingBlock;
 import com.simibubi.create.foundation.block.IBE;
 
 import net.minecraft.core.BlockPos;
@@ -9,17 +10,13 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Mirror;
-import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 
@@ -28,9 +25,8 @@ import net.minecraft.world.phys.BlockHitResult;
  * {@code lit} (light 13 while it is cooking). Right-click with a smokable item, fuel or a skillet fits it; an
  * empty-hand click takes the outputs (and the experience), or opens the menu if there are none; sneaking opens the menu.
  */
-public class CookingRangeBlock extends Block implements IBE<CookingRangeBlockEntity> {
+public class CookingRangeBlock extends HorizontalFacingBlock implements IBE<CookingRangeBlockEntity> {
 
-    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
     public CookingRangeBlock(Properties properties) {
@@ -40,22 +36,8 @@ public class CookingRangeBlock extends Block implements IBE<CookingRangeBlockEnt
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, LIT);
-    }
-
-    @Override
-    public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
-    }
-
-    @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
-        return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
-    }
-
-    @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
-        return state.rotate(mirror.getRotation(state.getValue(FACING)));
+        super.createBlockStateDefinition(builder);
+        builder.add(LIT);
     }
 
     @Override

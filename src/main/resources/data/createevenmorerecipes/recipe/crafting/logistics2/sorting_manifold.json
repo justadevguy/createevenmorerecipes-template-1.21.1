@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " T ",
+    "FCF",
+    " T "
+  ],
+  "key": {
+    "T": {
+      "item": "create:brass_tunnel"
+    },
+    "F": {
+      "item": "create:brass_funnel"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:sorting_manifold"
+  }
+}

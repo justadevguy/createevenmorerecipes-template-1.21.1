@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MS ",
+    "BBB",
+    "RS "
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:carbon_steel_sheet_block"
+    },
+    "B": {
+      "tag": "c:barrels/wooden"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/bolts/carbon_steel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_carbon_steel_fluid_tank"
+  }
+}

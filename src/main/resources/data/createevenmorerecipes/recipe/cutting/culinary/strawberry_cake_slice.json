@@ -1,0 +1,15 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:strawberry_cake"
+    }
+  ],
+  "processing_time": 60,
+  "results": [
+    {
+      "id": "createevenmorerecipes:strawberry_cake_slice",
+      "count": 7
+    }
+  ]
+}

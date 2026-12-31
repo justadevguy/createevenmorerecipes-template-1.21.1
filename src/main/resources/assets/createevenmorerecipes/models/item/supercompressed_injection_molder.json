@@ -1,0 +1,6 @@
+{
+  "parent": "createevenmorerecipes:block/fluids2/x2/supercompressed_injection_molder",
+  "textures": {
+    "rim": "createevenmorerecipes:block/blazesteel_sheet_block"
+  }
+}

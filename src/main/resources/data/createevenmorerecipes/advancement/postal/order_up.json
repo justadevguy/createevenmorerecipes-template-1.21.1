@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:order_lectern"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.postal.order_up.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.postal.order_up.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:postal/open_for_business",
+  "criteria": {
+    "order_lectern": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:order_lectern"
+          }
+        ]
+      }
+    },
+    "stock_catalog": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:stock_catalog"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "order_lectern",
+      "stock_catalog"
+    ]
+  ]
+}

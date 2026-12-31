@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NLN",
+    "SHS"
+  ],
+  "key": {
+    "N": {
+      "tag": "c:nuggets/iron"
+    },
+    "L": {
+      "item": "createevenmorerecipes:oil_lantern"
+    },
+    "S": {
+      "item": "createevenmorerecipes:leather_strap"
+    },
+    "H": {
+      "item": "createevenmorerecipes:hardened_leather_helmet"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:miners_headlamp"
+  }
+}

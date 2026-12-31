@@ -1,0 +1,38 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "cementation_hall",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:degassed_steel_billet"
+    },
+    {
+      "item": "createevenmorerecipes:degassed_steel_billet"
+    },
+    {
+      "item": "createevenmorerecipes:degassed_steel_billet"
+    },
+    {
+      "item": "createevenmorerecipes:degassed_steel_billet"
+    },
+    {
+      "item": "createevenmorerecipes:petroleum_coke"
+    },
+    {
+      "item": "createevenmorerecipes:petroleum_coke"
+    },
+    {
+      "item": "createevenmorerecipes:petroleum_coke"
+    },
+    {
+      "item": "createevenmorerecipes:petroleum_coke"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:blister_steel_bar",
+      "count": 4
+    }
+  ],
+  "processing_time": 400,
+  "heat_requirement": "superheated"
+}

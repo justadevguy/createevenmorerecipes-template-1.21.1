@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:isothermal_forging",
+  "heat_requirement": "superheated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/titanium"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_salt",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:titanium_forging"
+    }
+  ]
+}

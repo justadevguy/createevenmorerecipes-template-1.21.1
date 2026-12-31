@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:butchering",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:mutton"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ground_lamb",
+      "count": 2
+    }
+  ]
+}

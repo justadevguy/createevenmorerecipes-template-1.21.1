@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_wall_post",
+  "textures": {
+    "wall": "createevenmorerecipes:block/deepfreeze_decor/frosted_cobble"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:red_velvet_cake"
+    }
+  ],
+  "processing_time": 60,
+  "results": [
+    {
+      "id": "createevenmorerecipes:red_velvet_cake_slice",
+      "count": 7
+    }
+  ]
+}

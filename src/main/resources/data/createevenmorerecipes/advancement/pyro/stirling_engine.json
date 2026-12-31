@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:stirling_engine"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.stirling_engine.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.stirling_engine.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "stirling_engine": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:stirling_engine"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "stirling_engine"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/fire_mechanism"
+}

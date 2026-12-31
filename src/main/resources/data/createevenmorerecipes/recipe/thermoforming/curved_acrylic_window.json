@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:thermoforming",
+  "processing_time": 150,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:acrylic_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:acrylic_sheet"
+    },
+    {
+      "item": "minecraft:glass_pane"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:curved_acrylic_window",
+      "count": 2
+    }
+  ]
+}

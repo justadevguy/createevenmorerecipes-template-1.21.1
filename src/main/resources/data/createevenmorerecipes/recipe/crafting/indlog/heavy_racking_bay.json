@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TTT",
+    "BNB",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    "B": {
+      "item": "createevenmorerecipes:racking_bay"
+    },
+    "N": {
+      "item": "createevenmorerecipes:network_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:heavy_racking_bay"
+  }
+}

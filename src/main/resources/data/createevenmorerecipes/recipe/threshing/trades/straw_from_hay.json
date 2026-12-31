@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:threshing",
+  "ingredients": [
+    {
+      "item": "minecraft:hay_block"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:straw",
+      "count": 6
+    },
+    {
+      "id": "minecraft:wheat_seeds",
+      "count": 2
+    }
+  ],
+  "processing_time": 80
+}

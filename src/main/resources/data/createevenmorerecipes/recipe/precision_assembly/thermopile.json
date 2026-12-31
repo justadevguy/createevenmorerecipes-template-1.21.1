@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:precision_assembly",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/wires/constantan"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/wires/constantan"
+    },
+    {
+      "item": "createevenmorerecipes:copper_wire"
+    },
+    {
+      "item": "createevenmorerecipes:copper_wire"
+    },
+    {
+      "item": "createevenmorerecipes:glass_tube"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:thermopile",
+      "count": 2
+    }
+  ]
+}

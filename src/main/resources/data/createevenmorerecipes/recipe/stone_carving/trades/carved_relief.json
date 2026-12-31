@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:stone_carving",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ashlar"
+    },
+    {
+      "item": "minecraft:charcoal"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:carved_relief"
+    }
+  ],
+  "processing_time": 100
+}

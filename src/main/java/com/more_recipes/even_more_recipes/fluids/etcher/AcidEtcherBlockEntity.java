@@ -6,6 +6,8 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import com.more_recipes.even_more_recipes.fluids.ExpansionFluids;
 import com.simibubi.create.AllItems;
@@ -61,6 +63,7 @@ public class AcidEtcherBlockEntity extends SmartBlockEntity implements Compresse
     private static volatile @Nullable Cached cached;
 
     private final boolean compressed;
+    private final CompressionTier compressionTier;
     public final FluidTank tank;
     public final ItemStackHandler inputInv;
     public final ItemStackHandler outputInv;
@@ -78,8 +81,9 @@ public class AcidEtcherBlockEntity extends SmartBlockEntity implements Compresse
     public AcidEtcherBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
         super(type, pos, state);
         this.compressed = compressed;
+        this.compressionTier = WorkshopMachines.tierOf(compressed, state);
         setLazyTickRate(10);
-        tank = new FluidTank(CAPACITY * (compressed ? COMPRESSED_FACTOR : 1), this::acceptsFluid) {
+        tank = new FluidTank(CAPACITY * compressionTier.tanks(compressed ? COMPRESSED_FACTOR : 1), this::acceptsFluid) {
             @Override
             protected void onContentsChanged() {
                 recheck = true;
@@ -98,7 +102,7 @@ public class AcidEtcherBlockEntity extends SmartBlockEntity implements Compresse
                 markDirty();
             }
         };
-        outputInv = new ItemStackHandler(compressed ? 18 : 9) {
+        outputInv = new ItemStackHandler(compressionTier.slots(compressed ? 18 : 9)) {
             @Override
             protected void onContentsChanged(int slot) {
                 markDirty();
@@ -114,6 +118,11 @@ public class AcidEtcherBlockEntity extends SmartBlockEntity implements Compresse
     @Override
     public boolean isCompressed() {
         return compressed;
+    }
+
+    @Override
+    public CompressionTier compressionTier() {
+        return compressionTier;
     }
 
     public IFluidHandler fluidHandler() {
@@ -228,7 +237,7 @@ public class AcidEtcherBlockEntity extends SmartBlockEntity implements Compresse
     private void stepProgress(int duration, java.util.function.BooleanSupplier completer) {
         totalTime = duration;
         if (progress < duration) {
-            progress = Math.min(duration, progress + (compressed ? CompressedMachine.SPEED_MULTIPLIER : 1));
+            progress = Math.min(duration, progress + compressionTier.speedFactor());
             setState(State.ETCHING);
         }
         if (progress >= duration) {
@@ -301,7 +310,7 @@ public class AcidEtcherBlockEntity extends SmartBlockEntity implements Compresse
     }
 
     private boolean completeRecipe(AcidEtchingRecipe recipe) {
-        int maxRuns = compressed ? COMPRESSED_RUNS : 1;
+        int maxRuns = compressed ? compressionTier.batch(COMPRESSED_RUNS) : 1;
         int runs = 0;
         for (int r = 0; r < maxRuns; r++) {
             if (!matchesRecipe(recipe, activeTank().getFluid()))
@@ -437,6 +446,7 @@ public class AcidEtcherBlockEntity extends SmartBlockEntity implements Compresse
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
+        compressionTier.addGoggleLine(tooltip);
         String key = "createevenmorerecipes.fluids.etcher.status.";
         int pct = totalTime <= 0 ? 0 : Math.min(100, (int) (progress * 100 / totalTime));
         Component line = switch (state) {

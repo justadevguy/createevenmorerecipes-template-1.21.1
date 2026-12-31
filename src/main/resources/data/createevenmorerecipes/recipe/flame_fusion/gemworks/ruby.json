@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:flame_fusion",
+  "ultra": true,
+  "processing_time": 1500,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:alumina"
+    },
+    {
+      "item": "createevenmorerecipes:alumina"
+    },
+    {
+      "item": "createevenmorerecipes:alumina"
+    },
+    {
+      "item": "createevenmorerecipes:ruby_dopant"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:lab_rough_ruby"
+    },
+    {
+      "id": "createevenmorerecipes:flawless_lab_rough_ruby",
+      "chance": 0.08
+    }
+  ]
+}

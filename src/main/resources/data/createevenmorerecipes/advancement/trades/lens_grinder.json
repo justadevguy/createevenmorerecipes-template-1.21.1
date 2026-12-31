@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:lens_grinder"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.lens_grinder.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.lens_grinder.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "lens_grinder": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:lens_grinder"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "lens_grinder"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

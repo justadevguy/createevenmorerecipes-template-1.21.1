@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SMS",
+    " X ",
+    "S S"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:titanium_sheet_block"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "X": {
+      "item": "createevenmorerecipes:compressed_taffy_puller"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:supercompressed_taffy_puller"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "type": "createevenmorerecipes:precision_assembly",
+  "processing_time": 140,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:inductor_coil"
+    },
+    {
+      "item": "createevenmorerecipes:inductor_coil"
+    },
+    {
+      "item": "createevenmorerecipes:inductor_coil"
+    },
+    {
+      "item": "createevenmorerecipes:ferrite_magnet"
+    },
+    {
+      "item": "createevenmorerecipes:ferrite_magnet"
+    },
+    {
+      "item": "createevenmorerecipes:ratchet"
+    },
+    {
+      "item": "createevenmorerecipes:diode"
+    },
+    {
+      "item": "createevenmorerecipes:diode"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:stepper_motor",
+      "count": 2
+    }
+  ]
+}

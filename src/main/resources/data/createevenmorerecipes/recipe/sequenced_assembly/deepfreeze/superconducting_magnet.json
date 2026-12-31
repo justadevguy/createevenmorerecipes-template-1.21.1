@@ -1,0 +1,112 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "createevenmorerecipes:cryosteel_sheet_block"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "createevenmorerecipes:superconducting_magnet"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_superconducting_magnet"
+        },
+        {
+          "type": "neoforge:single",
+          "fluid": "createevenmorerecipes:liquid_helium",
+          "amount": 250
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_superconducting_magnet"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_superconducting_magnet"
+        },
+        {
+          "item": "createevenmorerecipes:superconducting_coil"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_superconducting_magnet"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_superconducting_magnet"
+        },
+        {
+          "item": "createevenmorerecipes:superconducting_coil"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_superconducting_magnet"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_superconducting_magnet"
+        },
+        {
+          "item": "createevenmorerecipes:ice_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_superconducting_magnet"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_superconducting_magnet"
+        },
+        {
+          "item": "createevenmorerecipes:cryo_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_superconducting_magnet"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_superconducting_magnet"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_superconducting_magnet"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "createevenmorerecipes:incomplete_superconducting_magnet"
+  }
+}

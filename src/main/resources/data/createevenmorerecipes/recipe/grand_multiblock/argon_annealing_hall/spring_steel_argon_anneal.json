@@ -1,0 +1,43 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "argon_annealing_hall",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/steel"
+    },
+    {
+      "item": "createevenmorerecipes:coke"
+    },
+    {
+      "item": "createevenmorerecipes:coke"
+    },
+    {
+      "item": "createevenmorerecipes:coke"
+    },
+    {
+      "item": "createevenmorerecipes:coke"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:argon",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:spring_steel_ingot",
+      "count": 4
+    }
+  ],
+  "processing_time": 160,
+  "heat_requirement": "heated"
+}

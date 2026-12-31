@@ -1,0 +1,48 @@
+{
+  "type": "createevenmorerecipes:riveting",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/blind_rivets/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/blind_rivets/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/blind_rivets/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/blind_rivets/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/blind_rivets/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/blind_rivets/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/blind_rivets/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/blind_rivets/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:riveted_tank_plate",
+      "count": 4
+    }
+  ]
+}

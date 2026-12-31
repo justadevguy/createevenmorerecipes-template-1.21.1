@@ -1,0 +1,43 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "restaurant_kitchen",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "createevenmorerecipes:ramen_noodles"
+    },
+    {
+      "item": "createevenmorerecipes:ramen_noodles"
+    },
+    {
+      "item": "minecraft:cooked_porkchop"
+    },
+    {
+      "item": "minecraft:cooked_porkchop"
+    },
+    {
+      "tag": "c:eggs"
+    },
+    {
+      "tag": "c:eggs"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:bone_stock",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:tonkotsu_ramen",
+      "count": 2
+    }
+  ],
+  "processing_time": 200,
+  "heat_requirement": "heated"
+}

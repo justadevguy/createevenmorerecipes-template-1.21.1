@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "transesterifier",
+  "processing_time": 300,
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:oil_methoxide_mix",
+      "amount": 1300
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:crude_biodiesel",
+      "amount": 1000
+    },
+    {
+      "id": "createevenmorerecipes:crude_glycerin",
+      "amount": 250
+    }
+  ]
+}

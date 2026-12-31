@@ -1,0 +1,211 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:soybeans"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.root.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "minecraft:textures/block/hay_block_side.png"
+  },
+  "criteria": {
+    "soybeans": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:soybeans"
+          }
+        ]
+      }
+    },
+    "ginger": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ginger"
+          }
+        ]
+      }
+    },
+    "sesame_seeds": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:sesame_seeds"
+          }
+        ]
+      }
+    },
+    "bell_pepper_seeds": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bell_pepper_seeds"
+          }
+        ]
+      }
+    },
+    "eggplant_seeds": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:eggplant_seeds"
+          }
+        ]
+      }
+    },
+    "cabbage_seeds": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cabbage_seeds"
+          }
+        ]
+      }
+    },
+    "spinach_seeds": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:spinach_seeds"
+          }
+        ]
+      }
+    },
+    "zucchini_seeds": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:zucchini_seeds"
+          }
+        ]
+      }
+    },
+    "sweet_potato": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:sweet_potato"
+          }
+        ]
+      }
+    },
+    "peanuts": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:peanuts"
+          }
+        ]
+      }
+    },
+    "strawberry_cuttings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:strawberry_cuttings"
+          }
+        ]
+      }
+    },
+    "blueberry_cuttings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:blueberry_cuttings"
+          }
+        ]
+      }
+    },
+    "raspberry_cuttings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:raspberry_cuttings"
+          }
+        ]
+      }
+    },
+    "basil_cuttings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:basil_cuttings"
+          }
+        ]
+      }
+    },
+    "mint_cuttings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mint_cuttings"
+          }
+        ]
+      }
+    },
+    "rosemary_cuttings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:rosemary_cuttings"
+          }
+        ]
+      }
+    },
+    "thyme_cuttings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:thyme_cuttings"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "soybeans",
+      "ginger",
+      "sesame_seeds",
+      "bell_pepper_seeds",
+      "eggplant_seeds",
+      "cabbage_seeds",
+      "spinach_seeds",
+      "zucchini_seeds",
+      "sweet_potato",
+      "peanuts",
+      "strawberry_cuttings",
+      "blueberry_cuttings",
+      "raspberry_cuttings",
+      "basil_cuttings",
+      "mint_cuttings",
+      "rosemary_cuttings",
+      "thyme_cuttings"
+    ]
+  ]
+}

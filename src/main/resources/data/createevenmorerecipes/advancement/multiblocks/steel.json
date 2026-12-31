@@ -1,0 +1,45 @@
+{
+  "parent": "createevenmorerecipes:multiblocks/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:fractionation_column_controller"
+    },
+    "title": {
+      "translate": "advancement.createevenmorerecipes.multiblocks.steel"
+    },
+    "description": {
+      "translate": "advancement.createevenmorerecipes.multiblocks.steel.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_any": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:vacuum_degassing_chamber_controller",
+              "createevenmorerecipes:fractionation_column_controller",
+              "createevenmorerecipes:electrolytic_tankhouse_controller",
+              "createevenmorerecipes:greenhouse_dome_controller",
+              "createevenmorerecipes:wastewater_basin_controller",
+              "createevenmorerecipes:desalination_plant_controller",
+              "createevenmorerecipes:polymerization_reactor_controller",
+              "createevenmorerecipes:biorefinery_complex_controller",
+              "createevenmorerecipes:float_glass_plant_controller",
+              "createevenmorerecipes:food_factory_controller",
+              "createevenmorerecipes:dairy_cannery_plant_controller",
+              "createevenmorerecipes:petroleum_complex_controller",
+              "createevenmorerecipes:grand_alloy_works_controller",
+              "createevenmorerecipes:boiler_shop_controller",
+              "createevenmorerecipes:municipal_waterworks_controller"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

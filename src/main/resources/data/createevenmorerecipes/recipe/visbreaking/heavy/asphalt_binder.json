@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:visbreaking",
+  "heat_requirement": "superheated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:asphalt_binder",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fuel_oil",
+      "amount": 600
+    },
+    {
+      "id": "createevenmorerecipes:diesel",
+      "amount": 150
+    },
+    {
+      "id": "createevenmorerecipes:petroleum_gas",
+      "amount": 80
+    }
+  ]
+}

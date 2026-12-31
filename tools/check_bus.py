@@ -14,9 +14,19 @@ Errors:
                   holder) that no code calls: the registers it attaches are never registered. This is the
                   "added the sub-holder, forgot the one-line hook" mistake (e.g. a stage missing from
                   `Homestead.register`)
+  bus-hook-uncalled  a `static` hook method (`init`, `commonSetup`, `registerCapabilities`, `tabItems`,
+                  `addCategories`, `registerRecipes`, `registerCatalysts`, `registerCategories`, `registerClient`,
+                  `clientInit`, `registerRenderers`, `registerParticles`) that nothing calls: the stage's JEI
+                  categories, setup, capabilities or tab items silently never happen. This is what a merge of two
+                  update branches drops (4a25b8858, 770750a30, ea7fd6b4b: one-line hooks lost from FluidExpansion*).
+                  A call counts through `Class.m(`, `Class::m`, an unqualified call in the same file, or a nested
+                  class of the same file (`Block.BE.registerCapabilities(`)
+
+An instance method (a shared kit such as FanProcessingKit) counts as called when a variable of its class calls it.
+Not seen: a hook called only by reflection, or only through a same-named method of an unrelated class.
 
 Deliberate exceptions: tools/check_allow.json (key `Class.field` for bus-unattached, `Class.method` for
-bus-uncalled).
+bus-uncalled and bus-hook-uncalled).
 """
 
 import re
@@ -30,6 +40,11 @@ PREFIXES = ("bus-",)
 
 # `[static final] DeferredRegister[.Sub][<...>] NAME =`   (generics may nest: DeferredRegister<EntityType<?>>)
 FIELD_RE = re.compile(r"\bDeferredRegister(?:\.\w+)?\s*(?:<[^=;]*>)?\s+(\w+)\s*=")
+HOOK_NAMES = ("init", "commonSetup", "registerCapabilities", "tabItems", "addCategories", "registerRecipes",
+              "registerCatalysts", "registerCategories", "registerClient", "clientInit", "registerRenderers",
+              "registerParticles")
+HOOK_RE = re.compile(r"\bstatic\s+(?:<[^>]*>\s+)?[\w<>\[\]?,.]+\s+(%s)\s*\([^)]*\)\s*(?:throws [\w., ]+)?\{" % "|".join(HOOK_NAMES))
+TYPE_RE = re.compile(r"\b(?:class|interface|enum|record)\s+(\w+)")
 HEAD_RE = re.compile(r"[\w<>\[\]?,.]+\s+(\w+)\s*$")  # `<return type> name` just before the "("
 BODY_RE = re.compile(r"\s*(?:throws [\w., ]+)?\{")  # a declaration's `) {` (a call has `);`)
 
@@ -91,6 +106,10 @@ def run(ctx):
             if name == cls:
                 continue  # a constructor (the @Mod entry point receives the bus from FML)
             called_outside = (cls, name) in calls
+            if not called_outside:
+                # an instance method (a shared "kit" object): called through a variable declared with this class's type
+                inst = {m.group(1) for m in re.finditer(r"\b%s(?:<[^;=]*>)?\s+(\w+)\s*=" % re.escape(cls), all_text)}
+                called_outside = any((v, name) in calls for v in inst)
             declared_here = len(re.findall(r"(?<![\w.])%s\s*\(" % re.escape(name), text))
             called_inside = declared_here > 1  # the declaration is the first hit
             # a method reference (`Class::name`) counts as a call
@@ -99,6 +118,25 @@ def run(ctx):
                 ctx.error("bus-uncalled",
                           "%s.%s(IEventBus) is never called, so the registers it attaches are never registered "
                           "(add the one-line hook in the parent holder or the mod constructor)" % (cls, name),
+                          file=path, key="%s.%s" % (cls, name))
+
+    # 3. every static hook method (init, commonSetup, tabItems, addCategories, ...) is called from somewhere
+    for path, text in files.items():
+        cls = class_name(path)
+        if "/mixin/" in str(path).replace("\\", "/"):
+            continue
+        bus = set(bus_methods(text))
+        holders = {cls} | set(TYPE_RE.findall(text))  # the file's own class and its nested classes
+        for m in HOOK_RE.finditer(text):
+            name = m.group(1)
+            if name in bus:
+                continue  # bus-uncalled owns these
+            called_outside = any((h, name) in calls or (h, name) in refs for h in holders)
+            called_inside = len(re.findall(r"(?<![\w.])%s\s*\(" % name, text)) > 1 or ("this", name) in refs
+            if not (called_outside or called_inside):
+                ctx.error("bus-hook-uncalled",
+                          "%s.%s(...) is never called: its registrations (JEI categories, setup, capabilities, tab items) "
+                          "never happen (add the one-line hook in the parent holder, or delete the method)" % (cls, name),
                           file=path, key="%s.%s" % (cls, name))
 
 

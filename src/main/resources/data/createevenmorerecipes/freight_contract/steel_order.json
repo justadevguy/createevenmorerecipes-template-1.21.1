@@ -1,0 +1,11 @@
+{
+  "level": 4,
+  "vouchers": 30,
+  "reputation": 60,
+  "items": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel",
+      "count": 32
+    }
+  ]
+}

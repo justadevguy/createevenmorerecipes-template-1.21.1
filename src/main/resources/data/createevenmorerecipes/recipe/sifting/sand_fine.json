@@ -1,0 +1,50 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:sifting/sand"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:fine_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:bone_meal",
+      "chance": 0.08
+    },
+    {
+      "id": "minecraft:dead_bush",
+      "chance": 0.06
+    },
+    {
+      "id": "minecraft:string",
+      "chance": 0.06
+    },
+    {
+      "id": "minecraft:stick",
+      "chance": 0.1
+    },
+    {
+      "id": "minecraft:short_grass",
+      "chance": 0.1
+    },
+    {
+      "id": "createevenmorerecipes:raptor_bone",
+      "chance": 0.002
+    },
+    {
+      "id": "createevenmorerecipes:old_coin",
+      "chance": 0.005
+    },
+    {
+      "id": "createevenmorerecipes:crusted_relic",
+      "chance": 0.013
+    },
+    {
+      "id": "createevenmorerecipes:map_corner",
+      "chance": 0.003
+    }
+  ],
+  "processing_time": 70
+}

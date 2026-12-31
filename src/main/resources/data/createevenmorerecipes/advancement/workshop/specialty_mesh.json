@@ -1,0 +1,68 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:magnetic_mesh"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.workshop.specialty_mesh.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.workshop.specialty_mesh.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:workshop/sifter",
+  "criteria": {
+    "coarse_mesh": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:coarse_mesh"
+          }
+        ]
+      }
+    },
+    "fine_mesh": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fine_mesh"
+          }
+        ]
+      }
+    },
+    "magnetic_mesh": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:magnetic_mesh"
+          }
+        ]
+      }
+    },
+    "silk_mesh": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:silk_mesh"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "coarse_mesh",
+      "fine_mesh",
+      "magnetic_mesh",
+      "silk_mesh"
+    ]
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:noble_gas_adsorber"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids4.noble_gas_adsorber.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids4.noble_gas_adsorber.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "noble_gas_adsorber": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:noble_gas_adsorber"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "noble_gas_adsorber"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids4/air_prepurifier"
+}

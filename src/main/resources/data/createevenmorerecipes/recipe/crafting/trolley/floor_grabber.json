@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:loading_station"
+    },
+    {
+      "item": "create:chute"
+    },
+    {
+      "item": "create:precision_mechanism"
+    },
+    {
+      "item": "create:iron_sheet"
+    },
+    {
+      "item": "create:iron_sheet"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:floor_grabber"
+  }
+}

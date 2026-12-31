@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:shaking",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cucumber"
+    },
+    {
+      "item": "createevenmorerecipes:cucumber"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cucumber_water",
+      "amount": 250
+    }
+  ]
+}

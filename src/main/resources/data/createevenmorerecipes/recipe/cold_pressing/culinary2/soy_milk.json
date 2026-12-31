@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:cold_pressing",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:soybeans"
+    },
+    {
+      "item": "createevenmorerecipes:soybeans"
+    },
+    {
+      "item": "createevenmorerecipes:soybeans"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:soy_milk",
+      "amount": 250
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "createevenmorerecipes:block/irrigation_sprinkler/head",
+  "textures": {
+    "particle": "createevenmorerecipes:block/titanium_sheet_block"
+  }
+}

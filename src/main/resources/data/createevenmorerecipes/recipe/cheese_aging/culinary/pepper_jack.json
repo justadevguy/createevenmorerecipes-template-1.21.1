@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:cheese_aging",
+  "processing_time": 600,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cheese"
+    },
+    {
+      "item": "createevenmorerecipes:chili_powder"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pepper_jack"
+    }
+  ]
+}

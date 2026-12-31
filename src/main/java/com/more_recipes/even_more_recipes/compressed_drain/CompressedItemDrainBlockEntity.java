@@ -5,6 +5,8 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.mixin.ItemDrainBlockEntityAccessor;
 import com.more_recipes.even_more_recipes.util.ItemStackLists;
 import com.simibubi.create.content.fluids.drain.ItemDrainBlockEntity;
@@ -20,6 +22,7 @@ import net.createmod.catnip.data.Iterate;
 import net.createmod.catnip.data.Pair;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -34,7 +37,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
  * item at a time; this one takes as many as its tank has room for (and as many empty containers as fit in one
  * stack), so the rest of a stack waits on the belt or in the funnel.
  */
-public class CompressedItemDrainBlockEntity extends ItemDrainBlockEntity {
+public class CompressedItemDrainBlockEntity extends ItemDrainBlockEntity implements CompressedMachine {
 
     public static final int CAPACITY = 16_000;
 
@@ -48,11 +51,12 @@ public class CompressedItemDrainBlockEntity extends ItemDrainBlockEntity {
             sideHandlers.put(side, new CompressedItemDrainItemHandler(this, side));
     }
 
-    public static void registerCapabilities(RegisterCapabilitiesEvent event, BlockEntityType<CompressedItemDrainBlockEntity> type) {
+    public static <T extends CompressedItemDrainBlockEntity> void registerCapabilities(RegisterCapabilitiesEvent event,
+                                                                                       BlockEntityType<T> type) {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type,
-            (be, side) -> side != null && side.getAxis().isHorizontal() ? be.sideHandlers.get(side) : null);
+            (be, side) -> side != null && side.getAxis().isHorizontal() ? ((CompressedItemDrainBlockEntity) be).sideHandlers.get(side) : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, type,
-            (be, side) -> side != Direction.UP ? be.drainTank.getCapability() : null);
+            (be, side) -> side != Direction.UP ? ((CompressedItemDrainBlockEntity) be).drainTank.getCapability() : null);
     }
 
     @Override
@@ -66,7 +70,29 @@ public class CompressedItemDrainBlockEntity extends ItemDrainBlockEntity {
             else if (behaviour instanceof SmartFluidTankBehaviour tank)
                 drainTank = tank;
         }
-        drainTank.getPrimaryHandler().setCapacity(CAPACITY);
+        drainTank.getPrimaryHandler().setCapacity(capacity());
+    }
+
+    /** Tank size in mB. Called from addBehaviours (inside the super constructor): it must not read any field. */
+    protected int capacity() {
+        return CAPACITY;
+    }
+
+    @Override
+    public boolean isCompressed() {
+        return true;
+    }
+
+    @Override
+    public CompressionTier compressionTier() {
+        return CompressionTier.COMPRESSED;
+    }
+
+    @Override
+    public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
+        super.addToGoggleTooltip(tooltip, isPlayerSneaking);
+        compressionTier().addGoggleLine(tooltip);
+        return true;
     }
 
     TransportedItemStack heldItem() {

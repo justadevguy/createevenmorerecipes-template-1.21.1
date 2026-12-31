@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:baking",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:laminated_dough"
+    },
+    {
+      "item": "createevenmorerecipes:chocolate_bar"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pain_au_chocolat",
+      "count": 2
+    }
+  ]
+}

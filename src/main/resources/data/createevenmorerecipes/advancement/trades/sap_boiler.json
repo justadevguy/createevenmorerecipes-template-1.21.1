@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:sap_boiler"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.sap_boiler.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.sap_boiler.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "sap_boiler": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:sap_boiler"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "sap_boiler"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:syrup_soaking",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rich_dough"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sugar_syrup",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:syrup_baba"
+    }
+  ]
+}

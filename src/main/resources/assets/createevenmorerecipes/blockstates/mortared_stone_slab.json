@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/mortared_stone_slab"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/mortared_stone"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/mortared_stone_slab_top"
+    }
+  }
+}

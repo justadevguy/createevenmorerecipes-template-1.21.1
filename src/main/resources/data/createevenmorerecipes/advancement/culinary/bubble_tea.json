@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:milk_tea"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.bubble_tea.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.bubble_tea.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "milk_tea": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:milk_tea"
+          }
+        ]
+      }
+    },
+    "sealed_milk_tea": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:sealed_milk_tea"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "milk_tea",
+      "sealed_milk_tea"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/pearl_diver"
+}

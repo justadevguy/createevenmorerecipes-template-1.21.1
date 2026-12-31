@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/carbon_steel"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:carbon_steel_nugget",
+    "count": 9
+  }
+}

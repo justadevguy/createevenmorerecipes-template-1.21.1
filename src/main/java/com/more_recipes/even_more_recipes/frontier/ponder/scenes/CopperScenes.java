@@ -118,7 +118,7 @@ public final class CopperScenes {
             .attachKeyFrame()
             .placeNearTarget()
             .pointAt(util.vector().blockSurface(kettlePos, Direction.NORTH))
-            .text("The Copper Kettle is a one-block steam generator, with no boiler. It turns the shaft out of its back at 16 RPM and gives 4,096 su of stress capacity (256 su per RPM).");
+            .text("The Copper Kettle is a one-block steam generator, with no boiler. It turns the shaft out of its back at 16 RPM and gives 2,048 su of stress capacity (128 su per RPM).");
         scene.idle(110);
 
         scene.world().showSection(waterRig, Direction.WEST);
@@ -173,7 +173,7 @@ public final class CopperScenes {
             .placeNearTarget()
             .colored(PonderPalette.OUTPUT)
             .pointAt(util.vector().blockSurface(kettlePos, Direction.EAST))
-            .text("Distilled Water from a Pot Still instead of plain water makes better steam: 1.25 times the stress capacity, 320 su per RPM, or 5,120 su.");
+            .text("Distilled Water from a Pot Still instead of plain water makes better steam: 1.25 times the stress capacity, 160 su per RPM, or 2,560 su.");
         scene.idle(120);
 
         scene.world().showSection(bellowsRig, Direction.EAST);
@@ -187,7 +187,7 @@ public final class CopperScenes {
             .placeNearTarget()
             .colored(PonderPalette.FAST)
             .pointAt(util.vector().blockSurface(util.grid().at(2, 1, 3), Direction.NORTH))
-            .text("A Bellows at full speed (256 RPM) blowing into the kettle raises its stress capacity and its fuel use together, up to 1.5 times: 6,144 su, or 7,680 su on Distilled Water. Its water use stays the same.");
+            .text("A Bellows at full speed (256 RPM) blowing into the kettle raises its stress capacity and its fuel use together, up to 1.5 times: 3,072 su, or 3,840 su on Distilled Water. Its water use stays the same.");
         scene.idle(140);
 
         setTank(scene, waterTankPos, FluidStack.EMPTY);

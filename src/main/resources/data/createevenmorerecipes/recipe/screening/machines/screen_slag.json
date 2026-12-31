@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:screening",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:slag_gravel"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:gravel",
+      "chance": 0.5
+    },
+    {
+      "id": "minecraft:flint",
+      "chance": 0.25
+    },
+    {
+      "id": "minecraft:sand",
+      "chance": 0.25
+    }
+  ]
+}

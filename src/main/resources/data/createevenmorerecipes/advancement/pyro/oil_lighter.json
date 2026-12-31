@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:oil_lighter"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.oil_lighter.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.oil_lighter.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "oil_lighter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:oil_lighter"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "oil_lighter"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/root"
+}

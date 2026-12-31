@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:mortar_mixing",
+  "ingredients": [
+    {
+      "item": "minecraft:stone_bricks"
+    },
+    {
+      "item": "minecraft:stone_bricks"
+    },
+    {
+      "item": "minecraft:stone_bricks"
+    },
+    {
+      "item": "minecraft:stone_bricks"
+    },
+    {
+      "item": "createevenmorerecipes:lime_mortar"
+    },
+    {
+      "item": "createevenmorerecipes:lime_mortar"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:mortared_stone",
+      "count": 4
+    }
+  ],
+  "processing_time": 100
+}

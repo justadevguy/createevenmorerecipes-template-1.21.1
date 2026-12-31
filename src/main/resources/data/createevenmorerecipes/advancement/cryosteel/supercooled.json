@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:supercooled_frost_quartz"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.cryosteel.supercooled.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.cryosteel.supercooled.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:supercooled_frost_quartz"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:cryosteel/root"
+}

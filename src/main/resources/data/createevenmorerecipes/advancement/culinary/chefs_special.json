@@ -1,0 +1,156 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:spaghetti_bolognese"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.chefs_special.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.chefs_special.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "spaghetti_bolognese": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:spaghetti_bolognese"
+          }
+        ]
+      }
+    },
+    "ramen_bowl": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ramen_bowl"
+          }
+        ]
+      }
+    },
+    "fish_and_chips": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fish_and_chips"
+          }
+        ]
+      }
+    },
+    "burger": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:burger"
+          }
+        ]
+      }
+    },
+    "fried_rice": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fried_rice"
+          }
+        ]
+      }
+    },
+    "sushi_platter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:sushi_platter"
+          }
+        ]
+      }
+    },
+    "chicken_salad": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chicken_salad"
+          }
+        ]
+      }
+    },
+    "garden_salad": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:garden_salad"
+          }
+        ]
+      }
+    },
+    "chicken_curry": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chicken_curry"
+          }
+        ]
+      }
+    },
+    "roast_dinner": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:roast_dinner"
+          }
+        ]
+      }
+    },
+    "full_breakfast": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:full_breakfast"
+          }
+        ]
+      }
+    },
+    "dumpling_platter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:dumpling_platter"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "spaghetti_bolognese",
+      "ramen_bowl",
+      "fish_and_chips",
+      "burger",
+      "fried_rice",
+      "sushi_platter",
+      "chicken_salad",
+      "garden_salad",
+      "chicken_curry",
+      "roast_dinner",
+      "full_breakfast",
+      "dumpling_platter"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/plating_station"
+}

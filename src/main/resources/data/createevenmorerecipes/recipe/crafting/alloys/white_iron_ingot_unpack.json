@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/white_iron"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:white_iron_nugget",
+    "count": 9
+  }
+}

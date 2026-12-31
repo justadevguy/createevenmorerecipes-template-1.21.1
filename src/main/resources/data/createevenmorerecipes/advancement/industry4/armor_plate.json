@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:impact_bonded_armor_plate"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry4.armor_plate.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry4.armor_plate.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:impact_bonded_armor_plate"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:industry4/nitrided"
+}

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:blast_blanket"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.blast_blanket.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.blast_blanket.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "blast_blanket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:blast_blanket"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "blast_blanket"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/terrace_charge"
+}

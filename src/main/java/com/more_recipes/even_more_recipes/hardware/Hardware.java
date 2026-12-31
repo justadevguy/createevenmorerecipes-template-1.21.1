@@ -115,6 +115,8 @@ public final class Hardware {
         items.add(BRASS_GEAR.toStack());
         items.addAll(CoilWinders.tabItems());
         items.addAll(MachineUpgrades.tabItems());
+        com.more_recipes.even_more_recipes.hardware.upgrade.GeneratedUpgrades.ITEMS.forEach(item -> items.add(item.toStack())); // tools/tables/upgrades_table.py
+        com.more_recipes.even_more_recipes.fitting.GeneratedFittings.ITEMS.forEach(item -> items.add(item.toStack())); // tools/tables/fittings_table.py
         items.addAll(com.more_recipes.even_more_recipes.quartz.tuning.TuningCrystals.tabItems());
         items.addAll(NailGuns.tabItems());
         items.addAll(HardwareStorage.tabItems());

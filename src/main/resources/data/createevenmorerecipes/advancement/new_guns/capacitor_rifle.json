@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:precision_lens"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.new_guns.capacitor_rifle.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.new_guns.capacitor_rifle.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:new_guns/root",
+  "criteria": {
+    "capacitor_rifle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:modern_kinetic_gun"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{GunId:\"createevenmorerecipes:capacitor_rifle\"}"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "capacitor_rifle"
+    ]
+  ]
+}

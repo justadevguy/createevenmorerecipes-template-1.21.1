@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "water_treatment_tower",
+  "processing_time": 300,
+  "min_weight": 2,
+  "special": 1,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:geothermal_brine",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:spent_brine",
+      "amount": 700
+    },
+    {
+      "id": "createevenmorerecipes:silica_sol",
+      "amount": 150
+    }
+  ]
+}

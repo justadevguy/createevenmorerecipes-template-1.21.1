@@ -10,6 +10,8 @@ import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.fluid.SmartFluidTank;
 
+import com.more_recipes.even_more_recipes.revolution.ManualMachine;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -31,7 +33,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 /**
  * Producer Gasifier BE: converts 1 Coal/Charcoal + 100 mB Water into 250 mB Producer Gas when Heated below.
  */
-public class ProducerGasifierBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
+public class ProducerGasifierBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, ManualMachine {
 
     public static final int TANK_CAPACITY = 4000;
 

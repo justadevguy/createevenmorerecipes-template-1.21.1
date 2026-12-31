@@ -1,0 +1,32 @@
+{
+  "parent": "createevenmorerecipes:deepfreeze/cryo_crystallizer",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:rime_lantern"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.crystal_light.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.crystal_light.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:rime_lantern"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

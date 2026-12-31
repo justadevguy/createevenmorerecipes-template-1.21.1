@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:kitting",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/bevel_gears/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bevel_gears/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/worm_gears/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/worm_gears/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/sprockets/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/sprockets/titanium"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:heavy_drive_pack",
+      "count": 1
+    }
+  ]
+}

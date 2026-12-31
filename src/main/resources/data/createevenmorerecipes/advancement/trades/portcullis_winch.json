@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:portcullis_winch"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.portcullis_winch.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.portcullis_winch.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "portcullis_winch": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:portcullis_winch"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "portcullis_winch"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

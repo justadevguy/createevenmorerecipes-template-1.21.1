@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:caramel_praline"
+    },
+    {
+      "item": "createevenmorerecipes:honey_praline"
+    },
+    {
+      "item": "createevenmorerecipes:berry_praline"
+    },
+    {
+      "item": "createevenmorerecipes:matcha_praline"
+    },
+    {
+      "item": "createevenmorerecipes:enrobed_marshmallow"
+    },
+    {
+      "item": "createevenmorerecipes:enrobed_shortbread"
+    },
+    {
+      "item": "createevenmorerecipes:enrobed_apple"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:red_dye"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:chocolate_assortment_box"
+  }
+}

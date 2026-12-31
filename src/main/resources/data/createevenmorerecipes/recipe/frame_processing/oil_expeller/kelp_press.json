@@ -1,0 +1,41 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "oil_expeller",
+  "processing_time": 240,
+  "ingredients": [
+    {
+      "item": "minecraft:kelp"
+    },
+    {
+      "item": "minecraft:kelp"
+    },
+    {
+      "item": "minecraft:kelp"
+    },
+    {
+      "item": "minecraft:kelp"
+    },
+    {
+      "item": "minecraft:kelp"
+    },
+    {
+      "item": "minecraft:kelp"
+    },
+    {
+      "item": "minecraft:kelp"
+    },
+    {
+      "item": "minecraft:kelp"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:plant_oil",
+      "amount": 180
+    },
+    {
+      "id": "createevenmorerecipes:press_cake",
+      "count": 2
+    }
+  ]
+}

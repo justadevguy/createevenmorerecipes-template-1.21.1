@@ -1,0 +1,101 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:beef_stir_fry"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.stir_fry_night.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.stir_fry_night.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "beef_stir_fry": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:beef_stir_fry"
+          }
+        ]
+      }
+    },
+    "chicken_stir_fry": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chicken_stir_fry"
+          }
+        ]
+      }
+    },
+    "veggie_stir_fry": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:veggie_stir_fry"
+          }
+        ]
+      }
+    },
+    "teriyaki_chicken": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:teriyaki_chicken"
+          }
+        ]
+      }
+    },
+    "kung_pao_chicken": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:kung_pao_chicken"
+          }
+        ]
+      }
+    },
+    "chow_mein": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chow_mein"
+          }
+        ]
+      }
+    },
+    "mapo_tofu": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mapo_tofu"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "beef_stir_fry",
+      "chicken_stir_fry",
+      "veggie_stir_fry",
+      "teriyaki_chicken",
+      "kung_pao_chicken",
+      "chow_mein",
+      "mapo_tofu"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/wok_station"
+}

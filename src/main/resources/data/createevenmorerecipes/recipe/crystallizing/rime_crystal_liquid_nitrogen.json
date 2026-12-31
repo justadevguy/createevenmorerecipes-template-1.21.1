@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:crystallizing",
+  "processing_time": 240,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rime_dust"
+    },
+    {
+      "item": "createevenmorerecipes:rime_dust"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:liquid_nitrogen",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rime_crystal"
+    }
+  ]
+}

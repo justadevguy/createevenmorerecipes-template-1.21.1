@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PB",
+    "BP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/electrical_steel"
+    },
+    "B": {
+      "item": "createevenmorerecipes:electrical_steel_bolts"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:electrical_steel_plating"
+  }
+}

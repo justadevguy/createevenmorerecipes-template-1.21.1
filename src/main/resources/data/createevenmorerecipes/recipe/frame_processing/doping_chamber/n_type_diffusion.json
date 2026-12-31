@@ -1,0 +1,43 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "doping_chamber",
+  "processing_time": 300,
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:etched_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:etched_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:etched_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:etched_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:etched_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:etched_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:etched_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:etched_wafer"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:phosphine",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:n_doped_wafer",
+      "count": 8
+    }
+  ]
+}

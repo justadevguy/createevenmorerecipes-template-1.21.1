@@ -1,0 +1,32 @@
+{
+  "type": "createevenmorerecipes:cobbling",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:hardened_leather"
+    },
+    {
+      "item": "createevenmorerecipes:hardened_leather"
+    },
+    {
+      "item": "createevenmorerecipes:hardened_leather"
+    },
+    {
+      "item": "createevenmorerecipes:hardened_leather"
+    },
+    {
+      "item": "createevenmorerecipes:hardened_leather"
+    },
+    {
+      "item": "createevenmorerecipes:leather_strap"
+    },
+    {
+      "item": "createevenmorerecipes:linen_cloth"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:hardened_leather_helmet"
+    }
+  ],
+  "processing_time": 200
+}

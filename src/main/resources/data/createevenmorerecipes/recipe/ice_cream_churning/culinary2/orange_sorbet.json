@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:ice_cream_churning",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:orange"
+    },
+    {
+      "item": "createevenmorerecipes:orange"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:orange_sorbet",
+      "count": 2
+    }
+  ]
+}

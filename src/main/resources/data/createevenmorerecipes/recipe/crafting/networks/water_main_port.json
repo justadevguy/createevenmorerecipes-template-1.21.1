@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "F",
+    "C"
+  ],
+  "key": {
+    "F": {
+      "item": "create:fluid_pipe"
+    },
+    "C": {
+      "item": "createevenmorerecipes:water_main"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:water_main_port"
+  }
+}

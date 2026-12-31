@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:cob_mixing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cob_lump"
+    },
+    {
+      "item": "createevenmorerecipes:cob_lump"
+    },
+    {
+      "item": "createevenmorerecipes:cob_lump"
+    },
+    {
+      "item": "createevenmorerecipes:cob_lump"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cob",
+      "count": 2
+    }
+  ],
+  "processing_time": 60
+}

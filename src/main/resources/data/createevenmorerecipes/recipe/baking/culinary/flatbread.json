@@ -1,0 +1,16 @@
+{
+  "type": "createevenmorerecipes:baking",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:pizza_base"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:flatbread",
+      "count": 2
+    }
+  ]
+}

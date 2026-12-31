@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PMP",
+    "GXG",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/white_iron"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/white_iron"
+    },
+    "X": {
+      "item": "createevenmorerecipes:jaw_crusher"
+    },
+    "C": {
+      "item": "createevenmorerecipes:white_iron_casing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:white_iron_jaw_crusher"
+  }
+}

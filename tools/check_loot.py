@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Checks block mineable tags, tool-tier tags, explosion survival, and loot-drop consistency.
+"""Checks tool tags, explosion survival, and loot-drop consistency.
 
 Does not duplicate `check_assets.py` (which already checks that every non-technical block has a loot
-table and that every dropped item has an item model).
+table and that every dropped item has an item model) or the smoke tests everyToolBlockHasAToolThatMinesIt and
+everyHardBlockHasAFasterTool (a block in no `minecraft:mineable/*` tag).
 
 Warnings:
-  loot-mineable       a non-fluid, droppable block (from blockstates) is in no `minecraft:mineable/*` tag
   loot-tag-ref        a `data/minecraft/tags/block/` tag lists an own block with no blockstate
   loot-explosion      a block loot table lacks `minecraft:survives_explosion` (or `explosion_decay`)
   loot-drop-mismatch  a single-entry block loot table drops an item different from its expected drop
@@ -18,14 +18,10 @@ import re
 import sys
 
 from _check_common import DATA, MOD, RES, cli, own, walk
-from check_assets import FLUID_BLOCKS, NO_LOOT
 
 NAME = "check_loot"
 PREFIXES = ("loot-",)
 
-SKIP_MINEABLE = set(FLUID_BLOCKS) | set(NO_LOOT)
-# Glass / candle / chime blocks deliberately breakable by hand without a preferred tool
-HAND_BREAK_SUFFIXES = ("_glass", "_glass_pane", "_candle", "_chimes")
 
 
 def _tag_members(ctx, path):
@@ -43,21 +39,7 @@ def _tag_members(ctx, path):
 def run(ctx):
     bs = ctx.blockstates()
 
-    # 1. minecraft:mineable/* coverage
-    mineable = set()
-    mineable_dir = RES / "data/minecraft/tags/block/mineable"
-    if mineable_dir.exists():
-        for p in sorted(mineable_dir.glob("*.json")):
-            mineable |= _tag_members(ctx, p)
-
-    for ident in sorted(bs - SKIP_MINEABLE):
-        if ident.endswith(HAND_BREAK_SUFFIXES):
-            continue
-        if ident not in mineable:
-            ctx.warn("loot-mineable", "block '%s' is not in any minecraft:mineable/* tag" % ident,
-                     file=RES / "assets" / MOD / "blockstates" / (ident + ".json"), key=ident)
-
-    # 2. Validate own entries in data/minecraft/tags/block/**/*.json (mineable & needs_*_tool)
+    # 1. Validate own entries in data/minecraft/tags/block/**/*.json (mineable & needs_*_tool)
     mc_block_tags = RES / "data/minecraft/tags/block"
     if mc_block_tags.exists():
         for p in sorted(mc_block_tags.rglob("*.json")):
@@ -66,7 +48,7 @@ def run(ctx):
                     ctx.warn("loot-tag-ref", "minecraft block tag %s lists '%s', which has no blockstate"
                              % (p.relative_to(mc_block_tags).as_posix(), ident), file=p, key=ident)
 
-    # 3. Loot table explosion survival and drop identity
+    # 2. Loot table explosion survival and drop identity
     loot_dir = DATA / "loot_table/blocks"
     if not loot_dir.exists():
         return
@@ -91,6 +73,9 @@ def run(ctx):
                 if dropped:
                     m_pipe = re.fullmatch(r"(.+)_(?:encased|glass)_fluid_pipe", bid)
                     expected = (m_pipe.group(1) + "_fluid_pipe") if m_pipe else bid
+                    m_part = re.fullmatch(r"(.+)_belt(_funnel)|(.+)_wall", bid)  # the placed form of another block's item
+                    if m_part and dropped == (m_part.group(1) + m_part.group(2) if m_part.group(1) else m_part.group(3)):
+                        continue
                     if dropped != expected and not bid.endswith(("_crop", "_ore", "_top", "_leaves", "_bush", "_plant")):
                         ctx.warn("loot-drop-mismatch", "block '%s' drops '%s' (expected '%s')" % (bid, dropped, expected),
                                  file=p, key=bid)

@@ -1,0 +1,28 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:basil"
+    },
+    {
+      "item": "createevenmorerecipes:basil"
+    },
+    {
+      "item": "createevenmorerecipes:peanuts"
+    },
+    {
+      "item": "createevenmorerecipes:garlic_powder"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:olive_oil",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pesto",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SFS",
+    " T "
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/brass"
+    },
+    "F": {
+      "item": "createevenmorerecipes:omen_focus"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:tempered_omen_focus"
+  }
+}

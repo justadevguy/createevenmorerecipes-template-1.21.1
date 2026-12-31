@@ -1,0 +1,7 @@
+{
+  "parent": "createevenmorerecipes:block/kelp_tank/item",
+  "textures": {
+    "casing": "createevenmorerecipes:block/supercompressed/titanium/compressed_kelp_tank_casing",
+    "particle": "createevenmorerecipes:block/supercompressed/titanium/compressed_kelp_tank_casing"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "createevenmorerecipes:gated/plates/electrical_steel"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:electrical_steel_catwalk"
+  }
+}

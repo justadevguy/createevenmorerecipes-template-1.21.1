@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S S",
+    "SPS",
+    "STS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/iron"
+    },
+    "P": {
+      "item": "createevenmorerecipes:coal_tar_pitch"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:tar_pit"
+  }
+}

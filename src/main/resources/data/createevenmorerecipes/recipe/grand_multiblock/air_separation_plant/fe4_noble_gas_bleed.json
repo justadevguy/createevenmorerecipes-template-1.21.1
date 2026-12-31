@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "air_separation_plant",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:liquid_air",
+      "amount": 4000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:neon_helium_mix",
+      "amount": 120
+    },
+    {
+      "id": "createevenmorerecipes:krypton_xenon_mix",
+      "amount": 80
+    }
+  ],
+  "processing_time": 400,
+  "heat_requirement": "none"
+}

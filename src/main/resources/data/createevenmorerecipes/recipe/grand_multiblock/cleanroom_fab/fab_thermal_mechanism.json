@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "cleanroom_fab",
+  "ingredients": [
+    {
+      "item": "create:precision_mechanism"
+    },
+    {
+      "item": "createevenmorerecipes:forged_bronze_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:forged_bronze_sheet"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/gears/bronze"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:lava",
+      "amount": 375
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:thermal_mechanism"
+    }
+  ],
+  "processing_time": 150,
+  "heat_requirement": "none"
+}

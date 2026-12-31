@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/supercompressed_co2_extractor/block"
+    }
+  }
+}

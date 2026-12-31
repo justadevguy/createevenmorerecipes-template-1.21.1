@@ -1,0 +1,26 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:pvc_resin"
+    },
+    {
+      "item": "createevenmorerecipes:pvc_resin"
+    },
+    {
+      "item": "createevenmorerecipes:sulfur"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ion_exchange_resin",
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "dairy_cannery_plant",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:empty_can"
+    },
+    {
+      "item": "createevenmorerecipes:empty_can"
+    },
+    {
+      "item": "createevenmorerecipes:empty_can"
+    },
+    {
+      "item": "createevenmorerecipes:chili_pepper"
+    },
+    {
+      "item": "createevenmorerecipes:chili_pepper"
+    },
+    {
+      "item": "createevenmorerecipes:chili_pepper"
+    },
+    {
+      "item": "minecraft:beef"
+    },
+    {
+      "item": "minecraft:beef"
+    },
+    {
+      "item": "minecraft:beef"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:canned_chili",
+      "count": 3
+    }
+  ],
+  "processing_time": 160,
+  "heat_requirement": "heated"
+}

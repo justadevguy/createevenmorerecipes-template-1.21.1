@@ -1,0 +1,15 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:black_forest_cake"
+    }
+  ],
+  "processing_time": 60,
+  "results": [
+    {
+      "id": "createevenmorerecipes:black_forest_cake_slice",
+      "count": 7
+    }
+  ]
+}

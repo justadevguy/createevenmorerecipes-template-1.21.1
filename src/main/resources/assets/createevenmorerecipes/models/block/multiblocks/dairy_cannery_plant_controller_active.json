@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "createevenmorerecipes:block/multiblocks/dairy_plant_casing",
+    "front": "createevenmorerecipes:block/multiblocks/dairy_cannery_plant_controller_active",
+    "side": "createevenmorerecipes:block/multiblocks/dairy_plant_casing"
+  }
+}

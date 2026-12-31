@@ -1,0 +1,23 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:polystyrene_pellets"
+    },
+    {
+      "item": "createevenmorerecipes:polystyrene_pellets"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:butane",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:foam_board",
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "createevenmorerecipes:block/fire_pit"
+    },
+    "lit=true": {
+      "model": "createevenmorerecipes:block/fire_pit_lit"
+    }
+  }
+}

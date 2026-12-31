@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CC",
+    "CI"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:smooth_stone"
+    },
+    "I": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:platform_floor"
+  }
+}

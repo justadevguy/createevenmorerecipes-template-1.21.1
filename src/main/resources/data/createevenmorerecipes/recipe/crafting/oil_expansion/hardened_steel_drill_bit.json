@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cast_iron_drill_bit"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/hardened_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/hardened_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/hardened_steel"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:hardened_steel_drill_bit"
+  }
+}

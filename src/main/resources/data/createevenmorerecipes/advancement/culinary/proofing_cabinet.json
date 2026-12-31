@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:proofing_cabinet"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.proofing_cabinet.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.proofing_cabinet.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "proofing_cabinet": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:proofing_cabinet"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "proofing_cabinet"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/first_harvest"
+}

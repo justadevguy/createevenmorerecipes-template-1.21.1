@@ -5,6 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.fluids.ExpansionFluids;
+import com.more_recipes.even_more_recipes.util.ControllerLookup;
 import com.more_recipes.even_more_recipes.fluids.ExpansionItems;
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander;
 import com.more_recipes.even_more_recipes.quartz.citrine.tower.SolarReceiverBlock;
@@ -331,15 +332,9 @@ public class ThermalStoreBlockEntity extends SmartBlockEntity implements IMultiB
         return controller == null || worldPosition.equals(controller);
     }
 
-    @SuppressWarnings("unchecked")
     @Override
     public ThermalStoreBlockEntity getControllerBE() {
-        if (isController())
-            return this;
-        if (level == null)
-            return null;
-        BlockEntity be = level.getBlockEntity(controller);
-        return be instanceof ThermalStoreBlockEntity s ? s : null;
+        return ControllerLookup.of(this, isController(), controller, ThermalStoreBlockEntity.class);
     }
 
     @Override

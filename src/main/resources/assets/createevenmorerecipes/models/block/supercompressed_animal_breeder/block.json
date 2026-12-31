@@ -1,0 +1,8 @@
+{
+  "parent": "createevenmorerecipes:block/animal_breeder/block",
+  "textures": {
+    "casing": "createevenmorerecipes:block/supercompressed/titanium/compressed_animal_breeder_casing",
+    "vessel": "createevenmorerecipes:block/supercompressed/titanium/compressed_animal_breeder_vessel",
+    "particle": "createevenmorerecipes:block/supercompressed/titanium/compressed_animal_breeder_vessel"
+  }
+}

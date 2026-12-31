@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.titanium_micro_dot.name",
+  "display": "createevenmorerecipes:titanium_micro_dot_display",
+  "data": "createevenmorerecipes:titanium_micro_dot_data",
+  "tooltip": "createevenmorerecipes.attachment.titanium_micro_dot.desc",
+  "type": "scope",
+  "sort": 240
+}

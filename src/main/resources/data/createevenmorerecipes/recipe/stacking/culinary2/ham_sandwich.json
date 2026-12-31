@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:stacking",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "minecraft:bread"
+    },
+    {
+      "item": "createevenmorerecipes:cured_ham"
+    },
+    {
+      "item": "createevenmorerecipes:cheese"
+    },
+    {
+      "item": "createevenmorerecipes:lettuce"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ham_sandwich",
+      "count": 2
+    }
+  ]
+}

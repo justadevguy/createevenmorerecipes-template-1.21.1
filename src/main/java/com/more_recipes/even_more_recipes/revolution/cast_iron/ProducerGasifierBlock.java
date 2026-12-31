@@ -3,6 +3,8 @@ package com.more_recipes.even_more_recipes.revolution.cast_iron;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
 
+import com.more_recipes.even_more_recipes.revolution.ManualMachine;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
@@ -34,14 +36,7 @@ public class ProducerGasifierBlock extends Block implements IBE<ProducerGasifier
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hit) {
-        if (stack.isEmpty()) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        }
-        if (level.isClientSide) {
-            return ItemInteractionResult.SUCCESS;
-        }
-        withBlockEntityDo(level, pos, be -> be.insertFromPlayer(player, hand, stack));
-        return ItemInteractionResult.SUCCESS;
+        return ManualMachine.insert(this, stack, level, pos, player, hand);
     }
 
     @Override

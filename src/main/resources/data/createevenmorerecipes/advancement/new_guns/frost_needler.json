@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cryosteel_ingot"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.new_guns.frost_needler.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.new_guns.frost_needler.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:new_guns/root",
+  "criteria": {
+    "frost_needler": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:modern_kinetic_gun"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{GunId:\"createevenmorerecipes:frost_needler\"}"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "frost_needler"
+    ]
+  ]
+}

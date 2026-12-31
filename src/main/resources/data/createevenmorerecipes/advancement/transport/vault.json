@@ -25,7 +25,9 @@
               "createevenmorerecipes:cast_iron_vault",
               "createevenmorerecipes:steel_vault",
               "createevenmorerecipes:titanium_vault",
-              "createevenmorerecipes:blazesteel_vault"
+              "createevenmorerecipes:blazesteel_vault",
+              "createevenmorerecipes:cryosteel_vault",
+              "createevenmorerecipes:stainless_steel_vault"
             ]
           }
         ]

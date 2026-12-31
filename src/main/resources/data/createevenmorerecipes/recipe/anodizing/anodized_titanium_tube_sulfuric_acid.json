@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:anodizing",
+  "processing_time": 240,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:titanium_tube"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sulfuric_acid",
+      "amount": 25
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:anodized_titanium_tube"
+    }
+  ]
+}

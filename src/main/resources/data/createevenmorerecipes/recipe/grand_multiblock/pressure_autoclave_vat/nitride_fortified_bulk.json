@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "pressure_autoclave_vat",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/steel"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:ammonia",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fortified_steel_ingot",
+      "count": 1
+    }
+  ],
+  "processing_time": 120,
+  "heat_requirement": "heated"
+}

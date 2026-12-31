@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PTP",
+    "CXC"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "C": {
+      "item": "create:cardboard"
+    },
+    "X": {
+      "item": "createevenmorerecipes:parcel_cart"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:freight_cart"
+  }
+}

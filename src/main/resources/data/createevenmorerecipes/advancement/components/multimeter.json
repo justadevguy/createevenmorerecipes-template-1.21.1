@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:multimeter"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.components.multimeter.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.components.multimeter.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "multimeter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:multimeter"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "multimeter"
+    ]
+  ],
+  "parent": "createevenmorerecipes:components/circuit_board"
+}

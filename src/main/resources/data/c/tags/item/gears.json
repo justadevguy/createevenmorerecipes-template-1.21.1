@@ -21,6 +21,16 @@
     "#c:gears/titanium_carbide",
     "#c:gears/ductile_iron",
     "#c:gears/gunmetal",
-    "#c:gears/stainless_steel"
+    "#c:gears/stainless_steel",
+    "#c:gears/calloy",
+    "#c:gears/carbon_steel",
+    "#c:gears/fortified_steel",
+    "#c:gears/cryosteel",
+    "#c:gears/electrical_steel",
+    "#c:gears/weathering_steel",
+    "#c:gears/armour_steel",
+    "#c:gears/white_iron",
+    "#c:gears/silal",
+    "#c:gears/dreadite"
   ]
 }

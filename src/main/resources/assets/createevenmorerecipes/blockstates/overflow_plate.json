@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/overflow_plate/block"
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/overflow_plate/block",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/overflow_plate/block",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/overflow_plate/block",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "createevenmorerecipes:block/overflow_plate/block",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "createevenmorerecipes:block/overflow_plate/block",
+      "x": 90
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:paper_lantern"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.lanterns.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.lanterns.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "paper_lantern": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:paper_lantern"
+          }
+        ]
+      }
+    },
+    "candle_lantern": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:candle_lantern"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "paper_lantern",
+      "candle_lantern"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/lampwrights_bench"
+}

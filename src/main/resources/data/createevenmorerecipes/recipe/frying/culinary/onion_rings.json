@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:frying",
+  "heat_requirement": "heated",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:onion"
+    },
+    {
+      "item": "create:wheat_flour"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:plant_oil",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:onion_rings",
+      "count": 2
+    }
+  ]
+}

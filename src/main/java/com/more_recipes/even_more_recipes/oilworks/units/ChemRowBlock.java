@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.oilworks.units;
 
+import com.more_recipes.even_more_recipes.util.Rotations;
 import java.util.function.Supplier;
 
 import com.more_recipes.even_more_recipes.fluids.steelb.ChemKineticBlock;
@@ -14,6 +15,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -46,6 +48,11 @@ public class ChemRowBlock extends ChemKineticBlock<ChemRowBlockEntity> {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder.add(ROW));
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, Rotation rotation) {
+        return Rotations.axis(state, ROW, rotation);
     }
 
     @Override

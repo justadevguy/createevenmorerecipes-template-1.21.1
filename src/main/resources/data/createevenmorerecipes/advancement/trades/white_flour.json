@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:white_flour"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.white_flour.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.white_flour.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "white_flour": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:white_flour"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "white_flour"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/flour_bolter"
+}

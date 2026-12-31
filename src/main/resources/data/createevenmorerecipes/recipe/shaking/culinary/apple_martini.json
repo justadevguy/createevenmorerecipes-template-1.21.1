@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:shaking",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "minecraft:apple"
+    },
+    {
+      "item": "minecraft:apple"
+    },
+    {
+      "item": "minecraft:ice"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:gin",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:apple_martini",
+      "amount": 250
+    }
+  ]
+}

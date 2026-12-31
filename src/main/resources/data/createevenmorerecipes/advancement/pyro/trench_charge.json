@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:trench_charge"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.trench_charge.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.trench_charge.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trench_charge": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:trench_charge"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "trench_charge"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/plunger_detonator"
+}

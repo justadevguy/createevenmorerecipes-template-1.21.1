@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:magnetic_separating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:inductor_coil"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:copper_wire",
+      "chance": 0.5
+    }
+  ]
+}

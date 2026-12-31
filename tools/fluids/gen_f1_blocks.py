@@ -8,7 +8,7 @@ Usage (from the repo root, needs Pillow):
 Owns (all under src/main/resources/ ):
   assets/createevenmorerecipes/textures/block/pipe_heater/{side,side_lit,end,tube}.png: Cast Iron graphite ramp (the
       ramp of tools/foundry/gen_fluid_tier_textures.py) with rivets; the side has a firebox window, glowing when lit
-  assets/createevenmorerecipes/textures/block/cold_plate/{none,chilled,frozen,cryogenic}.png: a steel plate with three
+  assets/createevenmorerecipes/textures/block/cold_plate/{none,chilled,frozen,cryogenic,absolute}.png: a steel plate with three
       vent slots whose colour and frost grow with the cold level
   assets/createevenmorerecipes/models/block/pipe_heater/{unlit,lit}.json, models/block/cold_plate/<level>.json,
       models/item/{pipe_heater,cold_plate}.json, blockstates/{pipe_heater,cold_plate}.json
@@ -132,8 +132,10 @@ VENT = {
     "chilled": (0x5C, 0xE0, 0xF0),
     "frozen": (0x98, 0xD8, 0xF0),
     "cryogenic": (0xE8, 0xFA, 0xFF),
+    # Liquid Helium (Cryosteel): violet-white vents, heavy frost
+    "absolute": (0xD8, 0xD0, 0xFF),
 }
-FROST = {"none": 0.0, "chilled": 0.0, "frozen": 0.06, "cryogenic": 0.14}
+FROST = {"none": 0.0, "chilled": 0.0, "frozen": 0.06, "cryogenic": 0.14, "absolute": 0.26}
 
 
 def cold_plate(level):

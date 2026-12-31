@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:thermal_oil_bucket"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluid_industry.thermal_oil.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluid_industry.thermal_oil.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fluid_industry/root",
+  "criteria": {
+    "thermal_oil_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:thermal_oil_bucket"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "thermal_oil_bucket"
+    ]
+  ]
+}

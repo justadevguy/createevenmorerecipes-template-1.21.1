@@ -1,0 +1,19 @@
+{
+  "slot": "createevenmorerecipes:attachment/slot/warlord_reflex_sight",
+  "model": "tacz:attachment/sight_exp3_geo",
+  "texture": "createevenmorerecipes:attachment/uv/warlord_reflex_sight",
+  "lod": {
+    "model": "tacz:attachment/lod/sight_exp3",
+    "texture": "tacz:attachment/lod/sight_exp3"
+  },
+  "zoom": [
+    1.5
+  ],
+  "scope": false,
+  "sight": true,
+  "fov": 35.0,
+  "sounds": {
+    "install": "tacz:attachments/scope_general_c",
+    "uninstall": "tacz:attachments/scope_general_c"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:digesting",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:retting_liquor",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:biogas",
+      "amount": 200
+    },
+    {
+      "id": "createevenmorerecipes:digestate",
+      "amount": 350
+    }
+  ],
+  "heat_requirement": "heated",
+  "processing_time": 1200
+}

@@ -11,7 +11,7 @@ import com.more_recipes.even_more_recipes.parallel.ParallelTier;
 import com.more_recipes.even_more_recipes.parallel.routing.LaneRoute;
 import com.more_recipes.even_more_recipes.parallel.routing.LaneRoutes;
 import com.more_recipes.even_more_recipes.parallel.routing.PackageProcessing;
-import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachine;
+import com.more_recipes.even_more_recipes.parallel.routing.MasterRoutedMachine;
 import com.simibubi.create.content.logistics.box.PackageItem;
 import com.more_recipes.even_more_recipes.redstone.recipe.AmalgamatingRecipe;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipeParams;
@@ -43,7 +43,7 @@ import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
  * output buffer. A package waits in the slot while the tank can't pay for a run. Like every machine it stalls,
  * keeping its progress, while the output buffer has no room.
  */
-public class ParallelAmalgamatorBlockEntity extends AmalgamatorBlockEntity implements RoutedMachine {
+public class ParallelAmalgamatorBlockEntity extends AmalgamatorBlockEntity implements MasterRoutedMachine<ParallelAmalgamatorBlockEntity> {
 
     /** Most runs one package job does. */
     public static final int MAX_JOB_RUNS = 64;
@@ -77,7 +77,8 @@ public class ParallelAmalgamatorBlockEntity extends AmalgamatorBlockEntity imple
     }
 
     /** The master's block entity (this one for the master), or null while it isn't there. */
-    private @Nullable ParallelAmalgamatorBlockEntity master() {
+    @Override
+    public @Nullable ParallelAmalgamatorBlockEntity master() {
         if (!isLane())
             return this;
         return level != null && level.getBlockEntity(masterPos()) instanceof ParallelAmalgamatorBlockEntity m ? m : null;
@@ -364,7 +365,8 @@ public class ParallelAmalgamatorBlockEntity extends AmalgamatorBlockEntity imple
     // ---- Routes ---------------------------------------------------------------------------------------------------
 
     /** Created lazily: Create calls into this before subclass fields are initialised. */
-    private LaneRoutes routes() {
+    @Override
+    public LaneRoutes routes() {
         if (routes == null)
             routes = new LaneRoutes(LaneBasins.LANES);
         return routes;
@@ -378,21 +380,6 @@ public class ParallelAmalgamatorBlockEntity extends AmalgamatorBlockEntity imple
     @Override
     public int routeCount() {
         return LaneBasins.LANES;
-    }
-
-    @Override
-    public LaneRoute route(int index) {
-        ParallelAmalgamatorBlockEntity master = master();
-        return master == null ? LaneRoute.EMPTY : master.routes().get(index);
-    }
-
-    @Override
-    public void setRoute(int index, LaneRoute route) {
-        ParallelAmalgamatorBlockEntity master = master();
-        if (master == null)
-            return;
-        master.routes().set(index, route);
-        master.notifyUpdate();
     }
 
     @Override

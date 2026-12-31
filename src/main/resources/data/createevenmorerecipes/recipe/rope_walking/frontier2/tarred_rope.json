@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:rope_walking",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rope"
+    },
+    {
+      "item": "createevenmorerecipes:rope"
+    },
+    {
+      "item": "createevenmorerecipes:rope"
+    },
+    {
+      "item": "createevenmorerecipes:rope"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:pine_pitch",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:tarred_rope",
+      "count": 4
+    }
+  ],
+  "processing_time": 160
+}

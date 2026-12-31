@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "show_notification": false,
+  "pattern": [
+    "SMS",
+    "SXS",
+    "SMS"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:blazesteel_sheet_block"
+    },
+    "X": {
+      "item": "createevenmorerecipes:compressed_water_tower"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:supercompressed_water_tower"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/plates/dreadite"
+      },
+      "count": 8
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/gears/dreadite"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/bushings/dreadite"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "item": "minecraft:diamond"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "tag": "minecraft:planks"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "type": "gun",
+    "group": "smg",
+    "id": "createevenmorerecipes:dread_repeater"
+  }
+}

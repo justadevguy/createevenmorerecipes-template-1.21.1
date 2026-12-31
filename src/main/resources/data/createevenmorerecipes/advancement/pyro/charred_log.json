@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:charred_log"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.charred_log.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.charred_log.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "charred_log": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:charred_log"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "charred_log"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/fire_pit"
+}

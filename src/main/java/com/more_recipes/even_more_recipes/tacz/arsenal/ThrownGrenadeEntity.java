@@ -65,6 +65,10 @@ public class ThrownGrenadeEntity extends ThrowableItemProjectile {
 
     @Override
     protected Item getDefaultItem() {
+        // ThrowableItemProjectile.defineSynchedData asks for this inside Entity's constructor, before the synched data exists
+        // (the kind is not known yet there); the thrower sets the real stack with setItem right after.
+        if (this.entityData == null)
+            return TaczArsenal.STEEL_FRAG_GRENADE.get();
         return TaczArsenal.grenadeItem(getKind());
     }
 
@@ -298,6 +302,8 @@ public class ThrownGrenadeEntity extends ThrowableItemProjectile {
                 }
                 server.sendParticles(ParticleTypes.SNOWFLAKE, pos.x, pos.y + 0.4, pos.z, 40, 1.5, 0.6, 1.5, 0.05);
             }
+            case CRYO -> com.more_recipes.even_more_recipes.deepfreeze.FreezeBurst.blast(server, pos,
+                com.more_recipes.even_more_recipes.deepfreeze.DeepFreeze.CRYO_GRENADE_RADIUS, 300, 160, 4.0f);
             case ACID -> {
                 cloud(server, pos, 3.5f, 300, ParticleTypes.ITEM_SLIME,
                     new MobEffectInstance(MobEffects.POISON, 80, 1), new MobEffectInstance(MobEffects.WEAKNESS, 80, 0));

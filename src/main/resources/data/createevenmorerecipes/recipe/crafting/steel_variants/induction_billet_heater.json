@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PSP",
+    "WCW",
+    "LML"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/electrical_steel"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "W": {
+      "item": "createevenmorerecipes:copper_wire"
+    },
+    "C": {
+      "item": "createevenmorerecipes:electrical_steel_casing"
+    },
+    "L": {
+      "item": "createevenmorerecipes:electrical_lamination"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:induction_billet_heater"
+  }
+}

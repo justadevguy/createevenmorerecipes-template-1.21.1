@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "municipal_waterworks",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:brackish_water",
+      "amount": 4000
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:flocculant",
+      "amount": 400
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:hard_water",
+      "amount": 3400
+    },
+    {
+      "id": "createevenmorerecipes:salt",
+      "chance": 0.2
+    }
+  ],
+  "processing_time": 160,
+  "heat_requirement": "none"
+}

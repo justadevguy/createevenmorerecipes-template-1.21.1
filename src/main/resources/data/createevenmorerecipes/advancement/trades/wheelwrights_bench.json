@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:wheelwrights_bench"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.wheelwrights_bench.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.wheelwrights_bench.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "wheelwrights_bench": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:wheelwrights_bench"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "wheelwrights_bench"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:coking",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:chip_briquette"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:charcoal"
+    },
+    {
+      "id": "createevenmorerecipes:creosote",
+      "amount": 150
+    }
+  ],
+  "processing_time": 300
+}

@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:core_baking",
+  "heat_requirement": "heated",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:casting_sand"
+    },
+    {
+      "item": "createevenmorerecipes:casting_sand"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:starch_slurry",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:sand_core",
+      "count": 2
+    }
+  ]
+}

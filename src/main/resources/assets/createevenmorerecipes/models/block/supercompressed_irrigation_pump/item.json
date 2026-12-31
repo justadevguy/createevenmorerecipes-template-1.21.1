@@ -1,0 +1,8 @@
+{
+  "parent": "createevenmorerecipes:block/irrigation_pump/item",
+  "textures": {
+    "casing": "createevenmorerecipes:block/supercompressed/titanium/compressed_irrigation_pump_casing",
+    "vessel": "createevenmorerecipes:block/supercompressed/titanium/compressed_irrigation_pump_vessel",
+    "particle": "createevenmorerecipes:block/supercompressed/titanium/compressed_irrigation_pump_vessel"
+  }
+}

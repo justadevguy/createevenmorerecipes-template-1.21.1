@@ -5,6 +5,9 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
+import com.more_recipes.even_more_recipes.util.InputOutputItemHandler;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander;
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveHeat;
 import com.more_recipes.even_more_recipes.ore_processing.ProcessingOutputs;
@@ -54,6 +57,7 @@ public class PyrolysisRetortBlockEntity extends SmartBlockEntity implements Comp
     public static final int COMPRESSED_RUNS = 16;
 
     private final boolean compressed;
+    private final CompressionTier compressionTier;
     public final ItemStackHandler inputInv;
     public final FluidTank liquidTank;
     public final FluidTank gasTank;
@@ -76,8 +80,9 @@ public class PyrolysisRetortBlockEntity extends SmartBlockEntity implements Comp
     public PyrolysisRetortBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
         super(type, pos, state);
         this.compressed = compressed;
+        this.compressionTier = WorkshopMachines.tierOf(compressed, state);
         setLazyTickRate(10);
-        int capacity = compressed ? COMPRESSED_TANK_CAPACITY : TANK_CAPACITY;
+        int capacity = compressionTier.tanks(compressed ? COMPRESSED_TANK_CAPACITY : TANK_CAPACITY);
         inputInv = new ItemStackHandler(compressed ? COMPRESSED_INPUT_SLOTS : INPUT_SLOTS) {
             @Override
             public boolean isItemValid(int slot, ItemStack stack) {
@@ -93,14 +98,14 @@ public class PyrolysisRetortBlockEntity extends SmartBlockEntity implements Comp
         };
         liquidTank = tank(capacity);
         gasTank = tank(capacity);
-        outputInv = new ItemStackHandler(compressed ? COMPRESSED_OUTPUT_SLOTS : OUTPUT_SLOTS) {
+        outputInv = new ItemStackHandler(compressionTier.slots(compressed ? COMPRESSED_OUTPUT_SLOTS : OUTPUT_SLOTS)) {
             @Override
             protected void onContentsChanged(int slot) {
                 dirty = true;
                 setChanged();
             }
         };
-        itemHandler = new RetortItems();
+        itemHandler = new InputOutputItemHandler(inputInv, outputInv, this::isRecipeItem);
     }
 
     private FluidTank tank(int capacity) {
@@ -119,6 +124,11 @@ public class PyrolysisRetortBlockEntity extends SmartBlockEntity implements Comp
     @Override
     public boolean isCompressed() {
         return compressed;
+    }
+
+    @Override
+    public CompressionTier compressionTier() {
+        return compressionTier;
     }
 
     public IFluidHandler fluidHandler() {
@@ -221,7 +231,7 @@ public class PyrolysisRetortBlockEntity extends SmartBlockEntity implements Comp
 
         int time = recipe.time();
         if (progress < time)
-            progress = Math.min(time, progress + (compressed ? SPEED_MULTIPLIER : 1));
+            progress = Math.min(time, progress + compressionTier.speedFactor());
         if (progress < time) {
             setRunning(true);
             return;
@@ -368,7 +378,7 @@ public class PyrolysisRetortBlockEntity extends SmartBlockEntity implements Comp
 
     private int complete(PyrolysisRecipe recipe) {
         int runs = 0;
-        int max = compressed ? COMPRESSED_RUNS : 1;
+        int max = compressed ? compressionTier.batch(COMPRESSED_RUNS) : 1;
         while (runs < max && recipe.matches(inputInv)) {
             List<ItemStack> items = recipe.rollResults(level.random);
             List<FluidStack> fluids = recipe.getFluidResults();
@@ -452,6 +462,7 @@ public class PyrolysisRetortBlockEntity extends SmartBlockEntity implements Comp
             Component.translatable("createevenmorerecipes.crucible.heat." + heat.key())), ChatFormatting.GRAY));
         if (active && needsHeat)
             tooltip.add(line(Component.translatable("createevenmorerecipes.pyrolysis.needs_heat"), ChatFormatting.RED));
+        compressionTier.addGoggleLine(tooltip);
         containedFluidTooltip(tooltip, isPlayerSneaking, fluidHandler);
         if (stalled)
             tooltip.add(line(Component.translatable("createevenmorerecipes.pyrolysis.stalled"), ChatFormatting.RED));
@@ -520,46 +531,6 @@ public class PyrolysisRetortBlockEntity extends SmartBlockEntity implements Comp
                     return drained;
             }
             return FluidStack.EMPTY;
-        }
-    }
-
-    /** Slots [0, n) are the input slots (insert only items some recipe uses), the rest the output buffer (extract only). */
-    private class RetortItems implements IItemHandler {
-
-        private int inputs() {
-            return inputInv.getSlots();
-        }
-
-        @Override
-        public int getSlots() {
-            return inputs() + outputInv.getSlots();
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return slot < inputs() ? inputInv.getStackInSlot(slot) : outputInv.getStackInSlot(slot - inputs());
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return slot < inputs() ? inputInv.insertItem(slot, stack, simulate) : stack;
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            if (slot >= inputs())
-                return outputInv.extractItem(slot - inputs(), amount, simulate);
-            return isRecipeItem(inputInv.getStackInSlot(slot)) ? ItemStack.EMPTY : inputInv.extractItem(slot, amount, simulate);
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return slot < inputs() ? inputInv.getSlotLimit(slot) : outputInv.getSlotLimit(slot - inputs());
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return slot < inputs() && inputInv.isItemValid(slot, stack);
         }
     }
 }

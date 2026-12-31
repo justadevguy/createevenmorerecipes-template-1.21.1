@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:dish_plating",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dinner_plate"
+    },
+    {
+      "item": "createevenmorerecipes:gulab_jamun"
+    },
+    {
+      "item": "createevenmorerecipes:gulab_jamun"
+    },
+    {
+      "item": "createevenmorerecipes:vanilla_ice_cream"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:jamun_sundae"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WZW",
+    "SMS",
+    "WSW"
+  ],
+  "key": {
+    "W": {
+      "item": "createevenmorerecipes:kiln_brick_wall"
+    },
+    "S": {
+      "item": "minecraft:bricks"
+    },
+    "M": {
+      "item": "createevenmorerecipes:andesite_mechanism"
+    },
+    "Z": {
+      "item": "minecraft:charcoal"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:charcoal_pit_mound_controller",
+    "count": 1
+  }
+}

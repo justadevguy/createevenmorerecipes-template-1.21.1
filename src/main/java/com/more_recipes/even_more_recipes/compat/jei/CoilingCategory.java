@@ -40,6 +40,7 @@ public class CoilingCategory extends CreateRecipeCategory<CoilingRecipe> {
             .addTypedRecipes(CoilWinders.COILING)
             .catalyst(CoilWinders.COIL_WINDER.block()::get)
             .catalyst(CoilWinders.COMPRESSED_COIL_WINDER.block()::get)
+            .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines.COIL_WINDER.block()::get)
             .catalyst(CoilWinders.PARALLEL_COIL_WINDER.block()::get)
             .catalyst(CoilWinders.ROUTED_COIL_WINDER.block()::get)
             .itemIcon(CoilWinders.COIL_WINDER.block().get())

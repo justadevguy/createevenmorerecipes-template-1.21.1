@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:mesh_weaving",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:steel_mesh"
+    },
+    {
+      "item": "create:golden_sheet"
+    },
+    {
+      "item": "create:golden_sheet"
+    },
+    {
+      "item": "create:golden_sheet"
+    },
+    {
+      "item": "create:golden_sheet"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:steel_mesh"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:barrel_organ"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.barrel_organ.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.barrel_organ.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "barrel_organ": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:barrel_organ"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "barrel_organ"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/roll_punch"
+}

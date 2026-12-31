@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:cake_decorating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:vanilla_cupcake"
+    },
+    {
+      "item": "createevenmorerecipes:vanilla_cupcake"
+    },
+    {
+      "item": "createevenmorerecipes:vanilla_cupcake"
+    },
+    {
+      "item": "createevenmorerecipes:sprinkles"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:buttercream",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:buttercream_cupcake",
+      "count": 3
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "coal_washery",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:coal",
+      "count": 8
+    },
+    {
+      "id": "createevenmorerecipes:sulfur",
+      "count": 1
+    }
+  ]
+}

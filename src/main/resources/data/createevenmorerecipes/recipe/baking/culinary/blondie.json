@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:baking",
+  "heat_requirement": "heated",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cookie_dough"
+    },
+    {
+      "item": "createevenmorerecipes:white_chocolate_bar"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:blondie",
+      "count": 4
+    }
+  ]
+}

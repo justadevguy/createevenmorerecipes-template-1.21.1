@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:precision_mechanism"
+    },
+    {
+      "item": "create:brass_casing"
+    },
+    {
+      "item": "create:large_cogwheel"
+    },
+    {
+      "item": "createevenmorerecipes:rope_cable"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:ropeway_drive_station"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "textures": {
+    "face": "createevenmorerecipes:block/price_board_face",
+    "wood": "createevenmorerecipes:block/price_board_wood",
+    "particle": "createevenmorerecipes:block/price_board_wood"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        2,
+        14
+      ],
+      "to": [
+        15,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#face"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    }
+  ]
+}

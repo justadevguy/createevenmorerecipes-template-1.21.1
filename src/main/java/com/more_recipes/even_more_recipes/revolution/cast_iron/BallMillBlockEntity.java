@@ -3,11 +3,14 @@ package com.more_recipes.even_more_recipes.revolution.cast_iron;
 import java.util.List;
 import java.util.Optional;
 
+import com.more_recipes.even_more_recipes.util.SyncedItemHandler;
 import com.more_recipes.even_more_recipes.revolution.RevolutionItems;
 import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.crusher.AbstractCrushingRecipe;
 import com.simibubi.create.content.processing.recipe.ProcessingOutput;
+
+import com.more_recipes.even_more_recipes.revolution.ManualMachine;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -31,14 +34,14 @@ import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
  * Ball Mill BE: requires Cast Iron or Steel Grinding Balls in its media slot to grind crushing/milling recipes
  * at 1.5x (Cast Iron) or 2.0x (Steel) speed.
  */
-public class BallMillBlockEntity extends KineticBlockEntity {
+public class BallMillBlockEntity extends KineticBlockEntity implements ManualMachine {
 
     public static final double STRESS_IMPACT = 8.0;
 
     private final ItemStackHandler media = new ItemStackHandler(1) {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            return stack.is(RevolutionItems.CAST_IRON_BALLS.get()) || stack.is(RevolutionItems.STEEL_BALLS.get());
+            return isMedia(stack);
         }
 
         @Override
@@ -47,20 +50,8 @@ public class BallMillBlockEntity extends KineticBlockEntity {
             sendData();
         }
     };
-    private final ItemStackHandler input = new ItemStackHandler(1) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-            sendData();
-        }
-    };
-    private final ItemStackHandler output = new ItemStackHandler(4) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-            sendData();
-        }
-    };
+    private final ItemStackHandler input = new SyncedItemHandler(1, this);
+    private final ItemStackHandler output = new SyncedItemHandler(4, this);
     private final IItemHandler combined = new CombinedInvWrapper(media, input, output) {
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
@@ -107,16 +98,32 @@ public class BallMillBlockEntity extends KineticBlockEntity {
             progress = 0;
             return;
         }
-        float mediaMult = balls.is(RevolutionItems.STEEL_BALLS.get()) ? 2.0f : 1.5f;
-        progress += (speed / 24f) * mediaMult;
+        progress += (speed / 24f) * mediaMultiplier(balls);
         AbstractCrushingRecipe recipe = recipeOpt.get();
         int targetTime = Math.max(10, recipe.getProcessingDuration());
         if (progress >= targetTime) {
+            for (int run = 0; run < batch() && !media.getStackInSlot(0).isEmpty(); run++) {
+                if (!grind()) {
+                    return;
+                }
+            }
+        }
+    }
+
+    /** One item of the input slot; false when there is nothing to grind or no room. */
+    private boolean grind() {
+            ItemStack balls = media.getStackInSlot(0);
+            Optional<AbstractCrushingRecipe> found = input.getStackInSlot(0).isEmpty()
+                ? Optional.empty() : findRecipe(input.getStackInSlot(0));
+            if (found.isEmpty()) {
+                return false;
+            }
+            AbstractCrushingRecipe recipe = found.get();
             List<ProcessingOutput> results = recipe.getRollableResults();
             for (ProcessingOutput po : results) {
                 ItemStack rolled = po.rollOutput(level.random);
                 if (!rolled.isEmpty() && !ItemHandlerHelper.insertItemStacked(output, rolled.copy(), true).isEmpty()) {
-                    return;
+                    return false;
                 }
             }
             progress = 0;
@@ -127,11 +134,28 @@ public class BallMillBlockEntity extends KineticBlockEntity {
                     ItemHandlerHelper.insertItemStacked(output, rolled.copy(), false);
                 }
             }
-            if (balls.isDamageableItem()) {
-                balls.setDamageValue(balls.getDamageValue() + 1);
-                if (balls.getDamageValue() >= balls.getMaxDamage()) {
-                    media.setStackInSlot(0, ItemStack.EMPTY);
-                }
+            wear(balls);
+            return true;
+    }
+
+    protected boolean isMedia(ItemStack stack) {
+        return stack.is(RevolutionItems.CAST_IRON_BALLS.get()) || stack.is(RevolutionItems.STEEL_BALLS.get());
+    }
+
+    protected float mediaMultiplier(ItemStack balls) {
+        return balls.is(RevolutionItems.STEEL_BALLS.get()) ? 2.0f : 1.5f;
+    }
+
+    /** Items ground per cycle. */
+    protected int batch() {
+        return 1;
+    }
+
+    protected void wear(ItemStack balls) {
+        if (balls.isDamageableItem()) {
+            balls.setDamageValue(balls.getDamageValue() + 1);
+            if (balls.getDamageValue() >= balls.getMaxDamage()) {
+                media.setStackInSlot(0, ItemStack.EMPTY);
             }
         }
     }

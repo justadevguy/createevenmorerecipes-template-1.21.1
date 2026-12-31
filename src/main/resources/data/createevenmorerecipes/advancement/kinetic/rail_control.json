@@ -1,0 +1,101 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:signal_block"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.rail_control.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.rail_control.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/overhead_line",
+  "criteria": {
+    "addressed_station": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:addressed_station"
+          }
+        ]
+      }
+    },
+    "package_stop": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:package_stop"
+          }
+        ]
+      }
+    },
+    "trolley_buffer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:trolley_buffer"
+          }
+        ]
+      }
+    },
+    "signal_block": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:signal_block"
+          }
+        ]
+      }
+    },
+    "rail_booster": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:rail_booster"
+          }
+        ]
+      }
+    },
+    "rail_brake": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:rail_brake"
+          }
+        ]
+      }
+    },
+    "trolley_detector": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:trolley_detector"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "addressed_station",
+      "package_stop",
+      "trolley_buffer",
+      "signal_block",
+      "rail_booster",
+      "rail_brake",
+      "trolley_detector"
+    ]
+  ]
+}

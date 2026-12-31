@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:stainless_steel_counter"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.kitchen.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.kitchen.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "place": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:stainless_steel_counter"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:steel_variants/stainless_fluids"
+}

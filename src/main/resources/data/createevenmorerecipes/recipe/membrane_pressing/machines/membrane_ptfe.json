@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:membrane_pressing",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ptfe_resin"
+    },
+    {
+      "item": "createevenmorerecipes:ptfe_resin"
+    },
+    {
+      "item": "createevenmorerecipes:nylon_bushing"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:membrane",
+      "count": 3
+    }
+  ]
+}

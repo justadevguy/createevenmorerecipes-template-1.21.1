@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:cold_pressing",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:olives"
+    },
+    {
+      "item": "createevenmorerecipes:olives"
+    },
+    {
+      "item": "createevenmorerecipes:olives"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:olive_oil",
+      "amount": 250
+    }
+  ]
+}

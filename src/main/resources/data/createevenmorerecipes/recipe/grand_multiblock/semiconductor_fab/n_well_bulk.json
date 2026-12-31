@@ -1,0 +1,48 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "semiconductor_fab",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:patterned_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:patterned_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:patterned_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:patterned_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:patterned_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:patterned_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:patterned_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:patterned_wafer"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:buffered_oxide_etch",
+      "amount": 400
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:phosphine",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:n_doped_wafer",
+      "count": 8
+    }
+  ],
+  "processing_time": 400,
+  "heat_requirement": "heated"
+}

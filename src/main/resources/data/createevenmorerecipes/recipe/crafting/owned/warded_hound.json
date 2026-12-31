@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " J ",
+    "SHS",
+    " B "
+  ],
+  "key": {
+    "J": {
+      "item": "createevenmorerecipes:warded_jerky"
+    },
+    "S": {
+      "item": "createevenmorerecipes:dread_splinter"
+    },
+    "H": {
+      "item": "createevenmorerecipes:warding_herb"
+    },
+    "B": {
+      "item": "minecraft:bone_block"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:warded_hound"
+  }
+}

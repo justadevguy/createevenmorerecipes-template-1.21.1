@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:cake_decorating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:honeycomb"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:caramel_sauce",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:honeycomb_crunch",
+      "count": 3
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:tracking_tablet"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.package_tracking.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.package_tracking.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/fluid_network",
+  "criteria": {
+    "tracking_tablet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:tracking_tablet"
+          }
+        ]
+      }
+    },
+    "scan_post": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:scan_post"
+          }
+        ]
+      }
+    },
+    "lost_package_office": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:lost_package_office"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tracking_tablet",
+      "scan_post",
+      "lost_package_office"
+    ]
+  ]
+}

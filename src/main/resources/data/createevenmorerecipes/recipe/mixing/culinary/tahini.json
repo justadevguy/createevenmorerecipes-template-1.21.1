@@ -1,0 +1,25 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:toasted_sesame"
+    },
+    {
+      "item": "createevenmorerecipes:toasted_sesame"
+    },
+    {
+      "item": "createevenmorerecipes:toasted_sesame"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:tahini",
+      "count": 2
+    }
+  ]
+}

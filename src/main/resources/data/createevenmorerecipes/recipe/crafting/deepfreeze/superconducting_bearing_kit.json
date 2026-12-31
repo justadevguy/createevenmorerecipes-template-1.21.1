@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CBC",
+    "RMR"
+  ],
+  "key": {
+    "C": {
+      "item": "createevenmorerecipes:superconducting_coil"
+    },
+    "B": {
+      "item": "createevenmorerecipes:cryosteel_bearing_kit"
+    },
+    "R": {
+      "item": "createevenmorerecipes:cryo_treated_bearing_race"
+    },
+    "M": {
+      "item": "createevenmorerecipes:ice_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:superconducting_bearing_kit"
+  }
+}

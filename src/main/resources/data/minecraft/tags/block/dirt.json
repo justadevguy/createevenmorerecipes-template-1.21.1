@@ -1,6 +1,8 @@
 {
   "values": [
+    "createevenmorerecipes:black_earth",
     "createevenmorerecipes:composted_soil",
+    "createevenmorerecipes:graded_loam",
     "createevenmorerecipes:loam"
   ]
 }

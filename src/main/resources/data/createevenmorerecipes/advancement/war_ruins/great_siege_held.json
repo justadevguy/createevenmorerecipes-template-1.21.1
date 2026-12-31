@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:great_siege_trophy"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.great_siege_held.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.great_siege_held.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:war_ruins/siege_held",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:great_siege_trophy"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 200
+  }
+}

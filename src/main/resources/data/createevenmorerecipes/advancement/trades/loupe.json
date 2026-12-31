@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:loupe"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.loupe.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.loupe.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "loupe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:loupe"
+          }
+        ]
+      }
+    },
+    "minecraft:spyglass": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:spyglass"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "loupe",
+      "minecraft:spyglass"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/lens_grinder"
+}

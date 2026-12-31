@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "processing_time": 4,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/silal"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/silal"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:silal_gear"
+    }
+  ]
+}

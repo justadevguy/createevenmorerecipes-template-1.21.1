@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:cip_washing",
+  "ingredients": [
+    {
+      "item": "minecraft:mossy_stone_bricks"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:lye",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:stone_bricks"
+    }
+  ],
+  "processing_time": 60
+}

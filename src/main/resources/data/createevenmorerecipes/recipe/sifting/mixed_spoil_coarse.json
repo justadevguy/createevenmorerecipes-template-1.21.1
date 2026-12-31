@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:mixed_spoil"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:coarse_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:flint",
+      "chance": 0.61
+    },
+    {
+      "id": "minecraft:clay_ball",
+      "chance": 0.24
+    },
+    {
+      "id": "minecraft:stick",
+      "chance": 0.11
+    }
+  ],
+  "processing_time": 42
+}

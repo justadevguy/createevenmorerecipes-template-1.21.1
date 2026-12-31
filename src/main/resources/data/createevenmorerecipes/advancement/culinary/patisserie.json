@@ -1,0 +1,113 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:pain_au_chocolat"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.patisserie.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.patisserie.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "pain_au_chocolat": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pain_au_chocolat"
+          }
+        ]
+      }
+    },
+    "palmier": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:palmier"
+          }
+        ]
+      }
+    },
+    "cinnamon_twist": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cinnamon_twist"
+          }
+        ]
+      }
+    },
+    "cheese_danish": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cheese_danish"
+          }
+        ]
+      }
+    },
+    "berry_danish": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:berry_danish"
+          }
+        ]
+      }
+    },
+    "apple_turnover": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:apple_turnover"
+          }
+        ]
+      }
+    },
+    "ham_and_cheese_croissant": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ham_and_cheese_croissant"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pain_au_chocolat"
+    ],
+    [
+      "palmier"
+    ],
+    [
+      "cinnamon_twist"
+    ],
+    [
+      "cheese_danish"
+    ],
+    [
+      "berry_danish"
+    ],
+    [
+      "apple_turnover"
+    ],
+    [
+      "ham_and_cheese_croissant"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/laminated"
+}

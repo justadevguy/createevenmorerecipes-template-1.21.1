@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:heat_vent"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.heat_vent.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.heat_vent.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "heat_vent": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:heat_vent"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "heat_vent"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/pellet_burner"
+}

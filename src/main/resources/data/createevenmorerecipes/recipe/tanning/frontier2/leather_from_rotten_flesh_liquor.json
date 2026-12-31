@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:tanning",
+  "ingredients": [
+    {
+      "item": "minecraft:rotten_flesh"
+    },
+    {
+      "item": "minecraft:rotten_flesh"
+    },
+    {
+      "item": "minecraft:rotten_flesh"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:tannin_liquor",
+      "amount": 125
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:leather"
+    }
+  ],
+  "processing_time": 120
+}

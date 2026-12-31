@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:conveyor_casting",
+  "processing_time": 20,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:nugget_mold"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_cast_iron",
+      "amount": 10
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cast_iron_nugget"
+    },
+    {
+      "id": "createevenmorerecipes:nugget_mold"
+    }
+  ]
+}

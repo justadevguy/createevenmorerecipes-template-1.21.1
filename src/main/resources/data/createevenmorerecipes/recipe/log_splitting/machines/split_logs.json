@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:log_splitting",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "minecraft:logs_that_burn"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:firewood",
+      "count": 6
+    },
+    {
+      "id": "createevenmorerecipes:bark",
+      "chance": 0.25
+    },
+    {
+      "id": "createevenmorerecipes:sawdust",
+      "chance": 0.25
+    }
+  ]
+}

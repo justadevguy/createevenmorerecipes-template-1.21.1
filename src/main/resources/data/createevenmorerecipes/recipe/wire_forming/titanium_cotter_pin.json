@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:wire_forming",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/titanium"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:titanium_cotter_pin",
+      "count": 36
+    }
+  ]
+}

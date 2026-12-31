@@ -26,8 +26,13 @@ public final class ClientFlights {
     /** Adds the flight, or corrects it when it has drifted more than a block from the server's. */
     public static void sync(TubeItem item, long now) {
         Flight old = FLIGHTS.get(item.id);
-        if (old != null && Math.abs(old.at(now, 0f) - item.d) < 1f)
+        if (old != null && old.item.speed == item.speed && Math.abs(old.at(now, 0f) - item.d) < 1f)
             return;
+        FLIGHTS.put(item.id, new Flight(item, item.d, now));
+    }
+
+    /** Replaces the flight with the server's record (a part changed its speed or held it). */
+    public static void replace(TubeItem item, long now) {
         FLIGHTS.put(item.id, new Flight(item, item.d, now));
     }
 

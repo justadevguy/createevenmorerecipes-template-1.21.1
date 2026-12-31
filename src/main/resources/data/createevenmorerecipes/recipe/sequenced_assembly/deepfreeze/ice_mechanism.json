@@ -1,0 +1,96 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "createevenmorerecipes:frozen_mechanism"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "createevenmorerecipes:ice_mechanism"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_ice_mechanism"
+        },
+        {
+          "type": "neoforge:single",
+          "fluid": "createevenmorerecipes:liquid_nitrogen",
+          "amount": 100
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_ice_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_ice_mechanism"
+        },
+        {
+          "item": "minecraft:blue_ice"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_ice_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_ice_mechanism"
+        },
+        {
+          "item": "createevenmorerecipes:rime_dust"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_ice_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_ice_mechanism"
+        },
+        {
+          "tag": "createevenmorerecipes:gated/plates/hardened_steel"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_ice_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_ice_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_ice_mechanism"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "createevenmorerecipes:incomplete_ice_mechanism"
+  }
+}

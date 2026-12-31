@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "BTB"
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:plastic_bottle"
+    },
+    "T": {
+      "item": "createevenmorerecipes:acrylic_tray"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:plant_cloche"
+  }
+}

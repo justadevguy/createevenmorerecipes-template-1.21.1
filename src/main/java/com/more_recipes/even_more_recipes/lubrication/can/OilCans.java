@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
-import com.more_recipes.even_more_recipes.lubrication.Lubrications;
 
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -67,7 +66,7 @@ public final class OilCans {
         ItemStack stack = event.getItemStack();
         if (!(stack.getItem() instanceof OilCanItem item))
             return;
-        if (Lubrications.machineAt(event.getLevel(), event.getPos()) == null)
+        if (!item.handles(event.getLevel(), event.getPos(), stack))
             return;
         InteractionResult result = item.useOn(new UseOnContext(player, event.getHand(), event.getHitVec()));
         if (result != InteractionResult.PASS) {

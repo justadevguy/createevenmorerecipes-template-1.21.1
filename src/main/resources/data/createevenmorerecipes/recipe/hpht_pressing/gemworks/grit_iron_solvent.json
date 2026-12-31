@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:hpht_pressing",
+  "heat_requirement": "heated",
+  "processing_time": 600,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:graphite"
+    },
+    {
+      "item": "createevenmorerecipes:graphite"
+    },
+    {
+      "tag": "c:nuggets/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:industrial_diamond_grit",
+      "count": 2
+    }
+  ]
+}

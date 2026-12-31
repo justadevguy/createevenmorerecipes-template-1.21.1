@@ -6,8 +6,8 @@
 - Oxy-Hydrogen line (F7): `27-49`, 3.7 KB
 - Recipes on existing machines (F8, `tools/fluids/gen_fluid_recipes.py`): `59-64`, 2.2 KB
 - New items: `97-100`, 0.6 KB
-- PVC fluid tier (F5b): `101-104`, 0.5 KB
-- Coolant tiers and Thermal Store (F9): `109-113`, 0.4 KB
+- PVC fluid tier (F5b): `101-105`, 0.8 KB
+- Coolant tiers and Thermal Store (F9): `110-114`, 0.4 KB
 <!-- /contents -->
 
 Part of `guide/systems/fluid-expansion.md` (the hub holds the TL;DR and the part list).
@@ -101,6 +101,7 @@ Salt, Salt Crust (block), Rubber, Rubber Gasket (`c:gaskets/rubber`), Synthetic 
 ## PVC fluid tier (F5b)
 
 - `FluidTier.Material.PVC(grade 0.5, baseBlock = Blocks.WHITE_CONCRETE (properties copied, strength 1), corrosionResistant = true, maxTemperature = 400 K)`; `FluidTier.PVC("pvc_", Material.PVC, false)` appended at the end. No Compressed PVC.
+- Fluid Expansion III chat 2 adds a second plastic tier, PTFE (grade 2, with a Compressed version, resistance 3, melts above 590 K, leaves a PTFE Sheet): see `guide/systems/fluid-expansion-3.md` "Chat 2 as built". `Material.plastic()` (PVC or PTFE) decides `hasSteamEngine()`.
 - Add `FluidTier.hasSteamEngine()` (false for PVC) and guard `FluidSet`, `TieredFluidsClient`, `TieredFluidPartials` so PVC registers no steam engine. The Smart Pump (after it merges) loops all tiers: add `pvc_` to its generator `PREFIXES`, giving a `pvc_smart_mechanical_pump`.
 - **Melting**: in the Corrosion `randomTick` hook, a PVC block carrying a fluid at >= 400 K (`FluidType.getTemperature`; hot slurries 1300, molten 1500, lava 1300) melts: removed, drops 1 Plastic Sheet, spills like a leak. A PVC tank can't be a boiler (its random tick melts it if a heater is below).
 - Textures: `tools/fluids/gen_pvc_textures.py` maps the Steel set onto a white / light grey plastic ramp (`F2F2EE` / `D8D8D2` / `B4B4AE` / `8E8E88`), like `gen_galvanized_fluid_textures.py`. Recipes: pipes from PVC Pipe items (Extruder), tank / pump / valve / smart pipe from Plastic Sheets + the Create block. Checklist: the Galvanized commit `df2e4090`.

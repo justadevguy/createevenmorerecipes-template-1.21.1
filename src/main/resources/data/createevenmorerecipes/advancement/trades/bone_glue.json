@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:bone_glue"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.bone_glue.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.bone_glue.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "bone_glue": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bone_glue"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bone_glue"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/bone_mill"
+}

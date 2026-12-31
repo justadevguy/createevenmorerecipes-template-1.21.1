@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:custard_cooking",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "tag": "c:eggs"
+    },
+    {
+      "item": "createevenmorerecipes:vanilla_extract"
+    },
+    {
+      "item": "createevenmorerecipes:cream_dollop"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:milk",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:untorched_creme_brulee"
+    }
+  ]
+}

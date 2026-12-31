@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "createevenmorerecipes:block/supercompressed/blazesteel/compressed_fluids_compressed_prilling_tower_side_prilling_tower_side",
+    "top": "createevenmorerecipes:block/supercompressed/blazesteel/compressed_fluids_compressed_prilling_tower_top_prilling_tower_top",
+    "bottom": "createevenmorerecipes:block/supercompressed/blazesteel/compressed_fluids_compressed_prilling_tower_bottom_prilling_tower_bottom",
+    "particle": "createevenmorerecipes:block/supercompressed/blazesteel/compressed_fluids_compressed_prilling_tower_side_prilling_tower_side"
+  }
+}

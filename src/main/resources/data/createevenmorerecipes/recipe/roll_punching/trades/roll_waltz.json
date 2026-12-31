@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:roll_punching",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:blank_music_roll"
+    },
+    {
+      "item": "minecraft:gold_nugget"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:music_roll_waltz"
+    }
+  ],
+  "processing_time": 80
+}

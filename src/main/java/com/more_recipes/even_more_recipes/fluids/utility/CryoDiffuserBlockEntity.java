@@ -5,6 +5,7 @@ import java.util.List;
 import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
 import com.more_recipes.even_more_recipes.fluids.ExpansionFluids;
 import com.more_recipes.even_more_recipes.fluids.ExpansionItems;
+import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.item.ItemHelper;
 
@@ -58,7 +59,7 @@ public class CryoDiffuserBlockEntity extends BlockEntity implements IHaveGoggleI
                 setChanged();
             }
         };
-        fillOnly = new FillOnlyTank();
+        fillOnly = OneTankFluidHandler.fillOnly(tank, stack -> isLiquidNitrogen(stack));
         dryIceInv = new ItemStackHandler(1) {
             @Override
             public boolean isItemValid(int slot, ItemStack stack) {
@@ -186,43 +187,5 @@ public class CryoDiffuserBlockEntity extends BlockEntity implements IHaveGoggleI
             .withStyle(getBlockState().getValue(CryoDiffuserBlock.LIT) ? ChatFormatting.AQUA : ChatFormatting.GRAY)));
         containedFluidTooltip(tooltip, isPlayerSneaking, fillOnly);
         return true;
-    }
-
-    private final class FillOnlyTank implements IFluidHandler {
-
-        @Override
-        public int getTanks() {
-            return 1;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int t) {
-            return tank.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int t) {
-            return tank.getCapacity();
-        }
-
-        @Override
-        public boolean isFluidValid(int t, FluidStack stack) {
-            return isLiquidNitrogen(stack);
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return tank.fill(resource, action);
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
     }
 }

@@ -38,6 +38,7 @@ import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 public class ReactingCategory extends CreateRecipeCategory<ReactingRecipe> {
 
     private static final int ULTRA_COLOR = 0xB07CFF;
+    private static final int TITANIUM_COLOR = 0x7890B8;
 
     public ReactingCategory(Info<ReactingRecipe> info) {
         super(info);
@@ -49,6 +50,9 @@ public class ReactingCategory extends CreateRecipeCategory<ReactingRecipe> {
             .addTypedRecipes(Reactors.REACTING)
             .catalyst(Reactors.REACTOR::get)
             .catalyst(Reactors.COMPRESSED_REACTOR::get)
+            .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.CHEMICAL_REACTOR.block()::get)
+            .catalyst(com.more_recipes.even_more_recipes.fluids3.chem.Chem.TITANIUM_REACTOR::get) // FE3: also the Titanium-only recipes
+            .catalyst(com.more_recipes.even_more_recipes.fluids3.chem.Chem.COMPRESSED_TITANIUM_REACTOR::get)
             .catalyst(AllBlocks.BLAZE_BURNER::get)
             .catalyst(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER::get)
             .catalyst(com.more_recipes.even_more_recipes.fluids.oxyburner.OxyBurners.OXY_BURNER::get)
@@ -106,10 +110,14 @@ public class ReactingCategory extends CreateRecipeCategory<ReactingRecipe> {
     @Override
     protected void draw(ReactingRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics graphics, double mouseX, double mouseY) {
         AllGuiTextures.JEI_ARROW.render(graphics, 80, 33);
-        GuiGameElement.of(Reactors.REACTOR_ITEM.get())
+        GuiGameElement.of(recipe.titanium() ? com.more_recipes.even_more_recipes.fluids3.chem.Chem.TITANIUM_REACTOR_ITEM.get()
+                : Reactors.REACTOR_ITEM.get())
             .scale(1.5)
             .at(81, 4)
             .render(graphics);
+        if (recipe.titanium())
+            graphics.drawString(Minecraft.getInstance().font, Component.translatable("createevenmorerecipes.jei.reacting.titanium_only"),
+                4, 64, TITANIUM_COLOR, false);
         if (recipe.catalyst() != null)
             graphics.drawString(Minecraft.getInstance().font, Component.translatable("createevenmorerecipes.jei.reacting.catalyst_label"),
                 44, 51, 0x808080, false);

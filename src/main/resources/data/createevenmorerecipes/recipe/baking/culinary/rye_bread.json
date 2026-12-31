@@ -1,0 +1,16 @@
+{
+  "type": "createevenmorerecipes:baking",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rye_dough"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rye_bread",
+      "count": 2
+    }
+  ]
+}

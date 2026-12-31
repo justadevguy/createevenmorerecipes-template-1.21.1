@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:anodizing",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:phosphoric_acid",
+      "amount": 25
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:anodized_titanium_sheet"
+    }
+  ]
+}

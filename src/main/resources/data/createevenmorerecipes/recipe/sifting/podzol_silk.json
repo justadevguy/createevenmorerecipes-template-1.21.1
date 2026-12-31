@@ -1,0 +1,42 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:sifting/podzol"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:silk_mesh"
+  },
+  "results": [
+    {
+      "id": "createevenmorerecipes:earthworm",
+      "chance": 0.24
+    },
+    {
+      "id": "createevenmorerecipes:grub",
+      "chance": 0.24
+    },
+    {
+      "id": "minecraft:spruce_sapling",
+      "chance": 0.24
+    },
+    {
+      "id": "minecraft:fern",
+      "chance": 0.42
+    },
+    {
+      "id": "minecraft:large_fern",
+      "chance": 0.12
+    },
+    {
+      "id": "minecraft:sweet_berries",
+      "chance": 0.24
+    },
+    {
+      "id": "minecraft:brown_mushroom",
+      "chance": 0.24
+    }
+  ],
+  "processing_time": 80
+}

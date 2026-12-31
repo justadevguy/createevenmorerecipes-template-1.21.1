@@ -1,0 +1,16 @@
+{
+  "values": [
+    "createevenmorerecipes:artesian_water",
+    "createevenmorerecipes:flowing_artesian_water",
+    "createevenmorerecipes:hard_water",
+    "createevenmorerecipes:flowing_hard_water",
+    "createevenmorerecipes:warm_water",
+    "createevenmorerecipes:flowing_warm_water",
+    "createevenmorerecipes:deep_brine",
+    "createevenmorerecipes:flowing_deep_brine",
+    "createevenmorerecipes:sulfur_water",
+    "createevenmorerecipes:flowing_sulfur_water",
+    "createevenmorerecipes:carbonic_water",
+    "createevenmorerecipes:flowing_carbonic_water"
+  ]
+}

@@ -3,6 +3,11 @@
 import json
 from pathlib import Path
 from PIL import Image, ImageDraw
+import sys
+
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
 
 ROOT = Path(__file__).resolve().parents[2]
 MOD = "createevenmorerecipes"
@@ -29,9 +34,6 @@ ENTRIES = [
     ("foam_cannon", "Foam Cannon", (0x78, 0x82, 0x8E), (0xE8, 0xE8, 0xF0), False, True, "Redstone-triggered area-denial foam projector."),
     ("fractionating_tray", "Fractionating Tray", (0x7C, 0x86, 0x92), (0xB0, 0xB8, 0xC4), False, True, "Early steel distillation column tray."),
     # S4: Tier Gaps & Logistics
-    ("compressed_steam_cracker", "Compressed Steam Cracker", (0x50, 0x58, 0x64), (0xE0, 0x80, 0x30), False, True, "High-throughput compressed steam cracker."),
-    ("compressed_hydrotreater", "Compressed Hydrotreater", (0x50, 0x58, 0x64), (0x40, 0xA0, 0xD8), False, True, "High-throughput compressed hydrotreater."),
-    ("compressed_prilling_tower", "Compressed Prilling Tower", (0x50, 0x58, 0x64), (0xB0, 0xD8, 0xA0), False, True, "High-throughput compressed prilling tower."),
     ("steel_pipe_bridge", "Steel Pipe Bridge", (0x78, 0x82, 0x8E), (0xA8, 0xB4, 0xC0), False, True, "Long-span corrosion-proof steel fluid pipe."),
     ("blast_hatch", "Blast Hatch", (0x58, 0x60, 0x6C), (0xD8, 0xA8, 0x30), False, False, "Reinforced steel airlock hatch; toggle with right-click or redstone."),
     ("steel_winch", "Steel Winch", (0x64, 0x6C, 0x78), (0x90, 0x98, 0xA4), False, True, "Heavy-duty steel winch for cables and hoists."),
@@ -165,11 +167,13 @@ def main():
         ("fuel_cell", "root", "fuel_cell_stack", "goal", "Clean Power", "Craft a Fuel Cell Stack"),
         ("hydraulics", "root", "hydraulic_press", "task", "Heavy Hydraulics", "Craft a Hydraulic Press"),
         ("fire_safety", "hydraulics", "fire_suppression_sprinkler", "task", "Industrial Safety", "Craft a Fire Suppression Sprinkler"),
-        ("compressed_chem", "heat_treatment", "compressed_steam_cracker", "challenge", "Compressed Chemistry", "Craft a Compressed Steam Cracker"),
+        ("compressed_chem", "heat_treatment", "compressed_steam_cracker", "challenge", "Compressed Chemistry", "Craft a Compressed Steam Cracker, Hydrotreater or Prilling Tower"),
         ("arc_welding", "root", "arc_welder", "task", "Arc Welding", "Craft an Arc Welder"),
         ("flamethrower", "arc_welding", "flamethrower", "goal", "Industrial Torch", "Craft a Flamethrower"),
         ("steel_decor", "root", "enamelled_steel_block", "task", "Enamelled Steel", "Craft Enamelled Steel Blocks"),
     ]
+    # advancements that any of several items gives
+    ANY_OF = {"compressed_chem": [f"{MOD}:compressed_{m}" for m in ("steam_cracker", "hydrotreater", "prilling_tower")]}
     for adv_id, parent, icon, frame, title, desc in advs:
         t_key = f"advancements.{MOD}.steelworks.{adv_id}.title"
         d_key = f"advancements.{MOD}.steelworks.{adv_id}.description"
@@ -188,7 +192,7 @@ def main():
             "criteria": {
                 "has_item": {
                     "trigger": "minecraft:inventory_changed",
-                    "conditions": {"items": [{"items": f"{MOD}:{icon}"}]}
+                    "conditions": {"items": [{"items": ANY_OF.get(adv_id, f"{MOD}:{icon}")}]}
                 }
             },
         }

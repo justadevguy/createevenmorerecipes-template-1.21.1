@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ST",
+    "TS"
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "T": {
+      "item": "minecraft:light_blue_terracotta"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:dairy_plant_casing",
+    "count": 4
+  }
+}

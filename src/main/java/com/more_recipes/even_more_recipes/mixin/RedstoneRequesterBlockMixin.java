@@ -6,6 +6,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.more_recipes.even_more_recipes.advanced_logistics.requester.AdvancedRequester;
+import com.more_recipes.even_more_recipes.logistics2.orders.OrderSlips;
 import com.simibubi.create.content.logistics.redstoneRequester.RedstoneRequesterBlock;
 import com.simibubi.create.content.logistics.stockTicker.PackageOrderWithCrafts;
 import com.simibubi.create.content.logistics.stockTicker.StockTickerBlockEntity;
@@ -19,7 +20,7 @@ public abstract class RedstoneRequesterBlockMixin {
     @Inject(method = "programRequester", at = @At("HEAD"), cancellable = true, remap = false)
     private static void createevenmorerecipes$advancedRequester(ServerPlayer player, StockTickerBlockEntity ticker,
                                                                 PackageOrderWithCrafts order, String address, CallbackInfo ci) {
-        if (AdvancedRequester.program(player, ticker, order, address))
+        if (OrderSlips.program(player, ticker, order, address) || AdvancedRequester.program(player, ticker, order, address))
             ci.cancel();
     }
 }

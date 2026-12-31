@@ -1,0 +1,19 @@
+{
+  "level": 2,
+  "vouchers": 22,
+  "reputation": 32,
+  "items": [
+    {
+      "item": "createevenmorerecipes:patty_melt",
+      "count": 6
+    },
+    {
+      "item": "createevenmorerecipes:tuna_melt",
+      "count": 6
+    },
+    {
+      "item": "createevenmorerecipes:mac_and_cheese",
+      "count": 6
+    }
+  ]
+}

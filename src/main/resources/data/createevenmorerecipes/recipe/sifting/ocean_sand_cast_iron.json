@@ -1,0 +1,46 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ocean_sand"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:cast_iron_mesh"
+  },
+  "results": [
+    {
+      "id": "createevenmorerecipes:scallop_shell",
+      "chance": 0.22
+    },
+    {
+      "id": "createevenmorerecipes:conch_shell",
+      "chance": 0.12
+    },
+    {
+      "id": "minecraft:seagrass",
+      "chance": 0.22
+    },
+    {
+      "id": "minecraft:kelp",
+      "chance": 0.17
+    },
+    {
+      "id": "minecraft:sea_pickle",
+      "chance": 0.03
+    },
+    {
+      "id": "minecraft:prismarine_shard",
+      "chance": 0.03
+    },
+    {
+      "id": "createevenmorerecipes:pearl",
+      "chance": 0.017
+    },
+    {
+      "id": "createevenmorerecipes:black_pearl",
+      "chance": 0.003
+    }
+  ],
+  "processing_time": 35
+}

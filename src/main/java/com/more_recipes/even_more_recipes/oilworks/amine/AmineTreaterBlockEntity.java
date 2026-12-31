@@ -22,13 +22,13 @@ public class AmineTreaterBlockEntity extends ChemMachineBlockEntity implements C
     private final boolean compressed;
 
     public AmineTreaterBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
-        super(type, pos, state, ChemRecipe.Kind.AMINE_TREATING, compressed ? COMPRESSED_LAYOUT : LAYOUT, true);
+        super(type, pos, state, ChemRecipe.Kind.AMINE_TREATING, ChemCore.layout(compressed, state, LAYOUT, COMPRESSED_LAYOUT), true);
         this.compressed = compressed;
     }
 
     @Override
     protected float rate() {
-        return compressed ? CompressedMachine.SPEED_MULTIPLIER : 1f;
+        return compressionTier().speedFactor();
     }
 
     @Override

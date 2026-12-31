@@ -1,0 +1,48 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:veneer"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.veneer.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.veneer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "veneer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:veneer"
+          }
+        ]
+      }
+    },
+    "glued_veneer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:glued_veneer"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "veneer"
+    ],
+    [
+      "glued_veneer"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/planer"
+}

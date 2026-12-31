@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:galvanized_strip"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:louvred_vent"
+  }
+}

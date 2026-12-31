@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:ozone_generator"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.booster.ozone.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.booster.ozone.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "got_it": {
+      "trigger": "createevenmorerecipes:booster_ozone",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ],
+  "parent": "createevenmorerecipes:booster/injector"
+}

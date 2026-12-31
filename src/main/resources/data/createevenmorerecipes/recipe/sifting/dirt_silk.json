@@ -1,0 +1,58 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:sifting/dirt"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:silk_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:oak_sapling",
+      "chance": 0.12
+    },
+    {
+      "id": "minecraft:birch_sapling",
+      "chance": 0.12
+    },
+    {
+      "id": "minecraft:spruce_sapling",
+      "chance": 0.12
+    },
+    {
+      "id": "minecraft:jungle_sapling",
+      "chance": 0.12
+    },
+    {
+      "id": "minecraft:acacia_sapling",
+      "chance": 0.12
+    },
+    {
+      "id": "minecraft:dark_oak_sapling",
+      "chance": 0.12
+    },
+    {
+      "id": "minecraft:cherry_sapling",
+      "chance": 0.12
+    },
+    {
+      "id": "minecraft:mangrove_propagule",
+      "chance": 0.12
+    },
+    {
+      "id": "createevenmorerecipes:earthworm",
+      "chance": 0.24
+    },
+    {
+      "id": "minecraft:string",
+      "chance": 0.27
+    },
+    {
+      "id": "createevenmorerecipes:crusted_relic",
+      "chance": 0.03
+    }
+  ],
+  "processing_time": 80
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PMP",
+    "CTC",
+    "P P"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    "M": {
+      "item": "createevenmorerecipes:aero_mechanism"
+    },
+    "C": {
+      "item": "createevenmorerecipes:titanium_casing"
+    },
+    "T": {
+      "item": "create:stock_ticker"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:titanium_logistics_terminal",
+    "count": 1
+  }
+}

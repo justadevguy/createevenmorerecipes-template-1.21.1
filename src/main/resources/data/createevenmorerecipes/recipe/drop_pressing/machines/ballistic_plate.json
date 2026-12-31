@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:drop_pressing",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:armour_plate"
+    },
+    {
+      "item": "createevenmorerecipes:armour_plate"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ballistic_plate"
+    }
+  ]
+}

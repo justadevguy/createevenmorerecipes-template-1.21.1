@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:jacquard_weaving",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:wool_cloth"
+    },
+    {
+      "item": "createevenmorerecipes:wool_cloth"
+    },
+    {
+      "item": "createevenmorerecipes:wool_cloth"
+    },
+    {
+      "item": "createevenmorerecipes:wool_cloth"
+    },
+    {
+      "item": "createevenmorerecipes:music_roll_hymn"
+    },
+    {
+      "item": "minecraft:gold_nugget"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:brocade_cloth",
+      "count": 4
+    }
+  ],
+  "processing_time": 140
+}

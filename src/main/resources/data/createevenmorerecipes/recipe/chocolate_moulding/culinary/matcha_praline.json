@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:chocolate_moulding",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:praline_mould"
+    },
+    {
+      "item": "createevenmorerecipes:matcha_powder"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:tempered_white_chocolate",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:matcha_praline",
+      "count": 2
+    }
+  ]
+}

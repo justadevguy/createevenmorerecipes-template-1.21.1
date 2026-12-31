@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:bottle_of_dread"
+    },
+    {
+      "item": "createevenmorerecipes:dread_key"
+    },
+    {
+      "item": "createevenmorerecipes:dread_key"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:bottle_of_dread_2"
+  }
+}

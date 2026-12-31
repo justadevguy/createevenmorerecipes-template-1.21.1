@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:andesite_casing"
+    },
+    {
+      "item": "create:clipboard"
+    },
+    {
+      "item": "minecraft:barrel"
+    },
+    {
+      "item": "createevenmorerecipes:logistics_mechanism"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:player_order_board"
+  }
+}

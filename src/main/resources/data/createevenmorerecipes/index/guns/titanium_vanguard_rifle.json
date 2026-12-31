@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.titanium_vanguard_rifle.name",
+  "display": "createevenmorerecipes:titanium_vanguard_rifle_display",
+  "data": "createevenmorerecipes:titanium_vanguard_rifle_data",
+  "tooltip": "createevenmorerecipes.gun.titanium_vanguard_rifle.desc",
+  "type": "rifle",
+  "item_type": "modern_kinetic",
+  "sort": 307
+}

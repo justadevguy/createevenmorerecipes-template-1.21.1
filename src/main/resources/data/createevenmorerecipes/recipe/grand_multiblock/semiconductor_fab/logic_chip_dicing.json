@@ -1,0 +1,46 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "semiconductor_fab",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:epitaxial_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:epitaxial_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:n_doped_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:n_doped_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:n_doped_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:p_doped_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:p_doped_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:p_doped_wafer"
+    },
+    {
+      "item": "create:golden_sheet"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:argon",
+      "amount": 300
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:logic_chip",
+      "count": 4
+    }
+  ],
+  "processing_time": 400,
+  "heat_requirement": "none"
+}

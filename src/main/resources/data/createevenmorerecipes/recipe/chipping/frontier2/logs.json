@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:chipping",
+  "ingredients": [
+    {
+      "tag": "minecraft:logs"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:wood_chips",
+      "count": 6
+    }
+  ],
+  "processing_time": 80
+}

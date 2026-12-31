@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
-    "createevenmorerecipes:cargo_crate"
+    "createevenmorerecipes:armoured_crate",
+    "createevenmorerecipes:cargo_crate",
+    "createevenmorerecipes:freight_container",
+    "createevenmorerecipes:hygienic_crate",
+    "createevenmorerecipes:pallet"
   ]
 }

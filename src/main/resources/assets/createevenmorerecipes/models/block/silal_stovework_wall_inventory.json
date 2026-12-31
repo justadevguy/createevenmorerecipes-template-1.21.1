@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "createevenmorerecipes:block/decor/silal_stovework_wall"
+  }
+}

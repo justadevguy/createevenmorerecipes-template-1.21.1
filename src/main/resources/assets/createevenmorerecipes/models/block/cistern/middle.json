@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "createevenmorerecipes:block/towers/cistern_top",
+    "side": "createevenmorerecipes:block/towers/cistern_side_middle"
+  }
+}

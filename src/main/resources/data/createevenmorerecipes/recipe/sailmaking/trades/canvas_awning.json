@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:sailmaking",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:waterproof_canvas"
+    },
+    {
+      "item": "createevenmorerecipes:waterproof_canvas"
+    },
+    {
+      "item": "minecraft:string"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:canvas_awning",
+      "count": 6
+    }
+  ],
+  "processing_time": 80
+}

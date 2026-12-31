@@ -18,6 +18,7 @@ public final class MaintenanceClient {
         com.more_recipes.even_more_recipes.maintenance.cap.client.CapRaisersClient.init(modEventBus);
         com.more_recipes.even_more_recipes.maintenance.tools.client.TabletClient.init(modEventBus);
         com.more_recipes.even_more_recipes.maintenance.service.client.ServiceBaysClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.booster.client.BoosterClient.init(modEventBus);
     }
 
     private static void registerFluids(RegisterClientExtensionsEvent event) {

@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:stacking",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "minecraft:bread"
+    },
+    {
+      "item": "createevenmorerecipes:bacon"
+    },
+    {
+      "item": "minecraft:cooked_chicken"
+    },
+    {
+      "item": "createevenmorerecipes:lettuce"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:club_sandwich"
+    }
+  ]
+}

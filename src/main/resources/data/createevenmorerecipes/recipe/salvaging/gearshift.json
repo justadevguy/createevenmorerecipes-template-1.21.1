@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "create:gearshift"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:cogwheel",
+      "chance": 0.3333
+    }
+  ]
+}

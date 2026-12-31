@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cryosteel_casing"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.cryosteel.decor.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.cryosteel.decor.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:cryosteel_casing",
+              "createevenmorerecipes:cryosteel_plating",
+              "createevenmorerecipes:cryosteel_grating",
+              "createevenmorerecipes:cryosteel_catwalk",
+              "createevenmorerecipes:cryosteel_bars",
+              "createevenmorerecipes:cryosteel_door",
+              "createevenmorerecipes:cryosteel_lamp",
+              "createevenmorerecipes:frost_glass",
+              "createevenmorerecipes:frost_glass_pane"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:cryosteel/cryosteel"
+}

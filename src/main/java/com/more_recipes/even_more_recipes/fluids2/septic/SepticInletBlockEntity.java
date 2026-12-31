@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.fluids2.septic;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.fluids2.Fluids2;
+import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.kinetics.belt.behaviour.DirectBeltInputBehaviour;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
@@ -37,7 +38,7 @@ public class SepticInletBlockEntity extends SmartBlockEntity implements IHaveGog
             setChanged();
         }
     };
-    private final IFluidHandler drainOnly = new DrainOnly();
+    private final IFluidHandler drainOnly = OneTankFluidHandler.drainOnly(tank, CAPACITY);
     private final IItemHandler waste = new WasteIn();
     private boolean dirty;
 
@@ -92,43 +93,6 @@ public class SepticInletBlockEntity extends SmartBlockEntity implements IHaveGog
         return true;
     }
 
-    /** One tank, drain only. */
-    private final class DrainOnly implements IFluidHandler {
-        @Override
-        public int getTanks() {
-            return 1;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int t) {
-            return tank.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int t) {
-            return CAPACITY;
-        }
-
-        @Override
-        public boolean isFluidValid(int t, FluidStack stack) {
-            return false;
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return 0;
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            return tank.drain(resource, action);
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            return tank.drain(maxDrain, action);
-        }
-    }
 
     /** One virtual slot that eats waste items while the tank has room for them. */
     private final class WasteIn implements IItemHandler {

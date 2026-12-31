@@ -26,6 +26,8 @@ public final class MaintenancePonderTags {
         "overdrive_charge", "supercharged_overdrive_charge", "overdrive_coil",
         "bronze_heat_sink", "cast_iron_heat_sink", "steel_heat_sink", "overclock_governor",
         "service_bay", "compressed_service_bay", "service_gauge",
+        "booster_injector", "compressed_booster_injector", "booster_cell", "titanium_heat_sink", "cryosteel_heat_sink",
+        "cryo_governor", "afterburner", "booster_bay",
     };
 
     public static void register(PonderTagRegistrationHelper<ResourceLocation> helper) {

@@ -23,8 +23,8 @@ public class CatalyticCrackerBlockEntity extends ChemKineticBlockEntity implemen
     private final boolean compressed;
 
     public CatalyticCrackerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
-        super(type, pos, state, ChemRecipe.Kind.CATALYTIC_CRACKING, compressed ? COMPRESSED_LAYOUT : LAYOUT,
-            compressed ? CompressedMachine.SPEED_MULTIPLIER : 1f);
+        super(type, pos, state, ChemRecipe.Kind.CATALYTIC_CRACKING, ChemCore.layout(compressed, state, LAYOUT, COMPRESSED_LAYOUT),
+            ChemCore.speed(compressed, state));
         this.compressed = compressed;
     }
 

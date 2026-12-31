@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:blow_moulding",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:pvc_resin"
+    },
+    {
+      "item": "createevenmorerecipes:pvc_resin"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:plastic_can",
+      "count": 2
+    }
+  ]
+}

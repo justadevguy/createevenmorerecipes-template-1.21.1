@@ -5,6 +5,8 @@ import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import com.simibubi.create.foundation.block.IBE;
 
+import com.more_recipes.even_more_recipes.util.ItemStackLists;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
@@ -21,7 +23,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.fluids.FluidUtil;
-import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
  * A heater for basins, machines and boilers that burns a fuel from the {@link HeatExchangerFuel} table (lava,
@@ -70,16 +71,7 @@ public class HeatExchangerBlock extends Block implements IBE<HeatExchangerBlockE
         }
         if (level.isClientSide)
             return ItemInteractionResult.SUCCESS;
-        withBlockEntityDo(level, pos, exchanger -> {
-            ItemStackHandler inv = exchanger.outputInv;
-            for (int slot = 0; slot < inv.getSlots(); slot++) {
-                ItemStack inSlot = inv.getStackInSlot(slot);
-                if (inSlot.isEmpty())
-                    continue;
-                player.getInventory().placeItemBackInInventory(inSlot.copy());
-                inv.setStackInSlot(slot, ItemStack.EMPTY);
-            }
-        });
+        withBlockEntityDo(level, pos, exchanger -> ItemStackLists.takeAll(exchanger.outputInv, player));
         return ItemInteractionResult.SUCCESS;
     }
 

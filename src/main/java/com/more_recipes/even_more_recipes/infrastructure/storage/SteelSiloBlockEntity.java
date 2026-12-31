@@ -14,6 +14,7 @@ import com.simibubi.create.foundation.blockEntity.behaviour.inventory.VersionedI
 import com.simibubi.create.foundation.mixin.accessor.ItemStackHandlerAccessor;
 import com.simibubi.create.foundation.utility.SameSizeCombinedInvWrapper;
 
+import com.more_recipes.even_more_recipes.util.ControllerLookup;
 import net.createmod.catnip.nbt.NBTHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -343,15 +344,9 @@ public class SteelSiloBlockEntity extends SmartBlockEntity implements IMultiBloc
         return controller == null || worldPosition.equals(controller);
     }
 
-    @SuppressWarnings("unchecked")
     @Override
     public SteelSiloBlockEntity getControllerBE() {
-        if (isController())
-            return this;
-        if (level == null)
-            return null;
-        BlockEntity be = level.getBlockEntity(controller);
-        return be instanceof SteelSiloBlockEntity silo ? silo : null;
+        return ControllerLookup.of(this, isController(), controller, SteelSiloBlockEntity.class);
     }
 
     @Override

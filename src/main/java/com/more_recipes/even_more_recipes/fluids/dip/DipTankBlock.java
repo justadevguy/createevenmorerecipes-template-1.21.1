@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.fluids.dip;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
 
@@ -136,7 +137,7 @@ public class DipTankBlock extends Block implements IBE<DipTankBlockEntity>, IWre
 
     @Override
     public BlockEntityType<? extends DipTankBlockEntity> getBlockEntityType() {
-        return compressed ? Dips.COMPRESSED_TANK.type().get() : Dips.TANK.type().get();
+        return WorkshopMachines.typeOf(this, compressed ? Dips.COMPRESSED_TANK.type().get() : Dips.TANK.type().get());
     }
 
     @Override

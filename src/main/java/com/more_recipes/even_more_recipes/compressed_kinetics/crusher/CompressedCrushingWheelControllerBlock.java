@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.compressed_kinetics.crusher;
 
 import com.mojang.serialization.MapCodec;
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.util.Rotations;
 import com.simibubi.create.content.kinetics.crusher.CrushingWheelBlockEntity;
 import com.simibubi.create.content.kinetics.crusher.CrushingWheelControllerBlock;
 import com.simibubi.create.content.kinetics.crusher.CrushingWheelControllerBlockEntity;
@@ -12,7 +13,10 @@ import net.createmod.catnip.data.Iterate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DirectionalBlock;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -42,7 +46,7 @@ public class CompressedCrushingWheelControllerBlock extends CrushingWheelControl
 
             for (Direction d : Iterate.directions) {
                 BlockState neighbour = world.getBlockState(pos.relative(d));
-                if (!neighbour.is(CreateEvenMoreRecipes.COMPRESSED_CRUSHING_WHEEL.get()))
+                if (!neighbour.is(wheelBlock()))
                     continue;
                 if (neighbour.getValue(BlockStateProperties.AXIS) == d.getAxis())
                     continue;
@@ -60,6 +64,11 @@ public class CompressedCrushingWheelControllerBlock extends CrushingWheelControl
         });
     }
 
+    /** The wheels that drive this controller. */
+    protected Block wheelBlock() {
+        return CreateEvenMoreRecipes.COMPRESSED_CRUSHING_WHEEL.get();
+    }
+
     @Override
     public BlockEntityType<? extends CrushingWheelControllerBlockEntity> getBlockEntityType() {
         return CreateEvenMoreRecipes.COMPRESSED_CRUSHING_WHEEL_CONTROLLER_BE.get();
@@ -68,5 +77,15 @@ public class CompressedCrushingWheelControllerBlock extends CrushingWheelControl
     @Override
     protected MapCodec<? extends DirectionalBlock> codec() {
         return CODEC;
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, Rotation rotation) {
+        return Rotations.facing(state, FACING, rotation);
+    }
+
+    @Override
+    public BlockState mirror(BlockState state, Mirror mirror) {
+        return Rotations.facing(state, FACING, mirror);
     }
 }

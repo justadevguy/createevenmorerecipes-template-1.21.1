@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/mine_timber_slab"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/mine_timber_planking"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/mine_timber_slab_top"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:watchmakers_bench"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.watchmakers_bench.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.watchmakers_bench.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "watchmakers_bench": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:watchmakers_bench"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "watchmakers_bench"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

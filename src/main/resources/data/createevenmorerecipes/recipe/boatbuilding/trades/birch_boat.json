@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:boatbuilding",
+  "ingredients": [
+    {
+      "item": "minecraft:birch_planks"
+    },
+    {
+      "item": "minecraft:birch_planks"
+    },
+    {
+      "item": "minecraft:birch_planks"
+    },
+    {
+      "item": "minecraft:birch_planks"
+    },
+    {
+      "item": "createevenmorerecipes:tarred_rope"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:birch_boat"
+    }
+  ],
+  "processing_time": 100
+}

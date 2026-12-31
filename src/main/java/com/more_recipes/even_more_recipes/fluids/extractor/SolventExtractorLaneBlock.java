@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.fluids.extractor;
 
+import com.more_recipes.even_more_recipes.util.Rotations;
 import java.util.function.Supplier;
 
 import com.more_recipes.even_more_recipes.parallel.LaneBasins;
@@ -14,6 +15,8 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -43,6 +46,16 @@ public class SolventExtractorLaneBlock extends SolventExtractorBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder.add(ROW, POSITIVE));
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, Rotation rotation) {
+        return Rotations.lane(state, ROW, POSITIVE, rotation);
+    }
+
+    @Override
+    public BlockState mirror(BlockState state, Mirror mirror) {
+        return Rotations.lane(state, state.getValue(ROW), POSITIVE, mirror);
     }
 
     public static BlockPos masterPos(BlockState state, BlockPos pos) {

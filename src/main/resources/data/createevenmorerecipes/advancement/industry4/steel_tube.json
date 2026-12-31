@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:steel_tube"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry4.steel_tube.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry4.steel_tube.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:steel_tube",
+              "createevenmorerecipes:titanium_tube"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:industry4/root"
+}

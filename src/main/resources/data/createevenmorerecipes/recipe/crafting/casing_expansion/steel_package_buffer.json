@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PCP",
+    "BMB",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "C": {
+      "item": "createevenmorerecipes:steel_casing"
+    },
+    "B": {
+      "item": "minecraft:barrel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:structural_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:steel_package_buffer",
+    "count": 1
+  }
+}

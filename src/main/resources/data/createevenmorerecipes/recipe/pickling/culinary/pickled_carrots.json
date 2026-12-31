@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:pickling",
+  "processing_time": 400,
+  "ingredients": [
+    {
+      "item": "minecraft:carrot"
+    },
+    {
+      "item": "minecraft:carrot"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pickled_carrots",
+      "count": 2
+    }
+  ]
+}

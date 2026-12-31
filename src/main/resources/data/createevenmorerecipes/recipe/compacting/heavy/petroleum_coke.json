@@ -1,0 +1,22 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:asphaltene"
+    },
+    {
+      "item": "createevenmorerecipes:asphaltene"
+    },
+    {
+      "item": "createevenmorerecipes:asphaltene"
+    },
+    {
+      "item": "createevenmorerecipes:asphaltene"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:petroleum_coke"
+    }
+  ]
+}

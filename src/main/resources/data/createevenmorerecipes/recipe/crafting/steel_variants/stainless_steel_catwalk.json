@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "createevenmorerecipes:gated/plates/stainless_steel"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:stainless_steel_catwalk"
+  }
+}

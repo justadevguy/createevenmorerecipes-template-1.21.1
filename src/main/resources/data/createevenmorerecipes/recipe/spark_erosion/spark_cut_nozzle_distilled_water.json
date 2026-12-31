@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:spark_erosion",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/bushings/titanium_carbide"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:distilled_water",
+      "amount": 10
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:spark_cut_nozzle"
+    }
+  ]
+}

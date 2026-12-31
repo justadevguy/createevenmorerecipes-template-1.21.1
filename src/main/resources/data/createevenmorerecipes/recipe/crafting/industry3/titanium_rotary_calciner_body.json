@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rotary_calciner_body"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_sheet_block"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:titanium_rotary_calciner_body",
+    "count": 1
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ZP",
+    "PS"
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "Z": {
+      "item": "minecraft:coal"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:petroleum_complex_casing",
+    "count": 4
+  }
+}

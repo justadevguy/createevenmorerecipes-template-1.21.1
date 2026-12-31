@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createevenmorerecipes:block/pylon_mast/block"
+    },
+    "axis=y": {
+      "model": "createevenmorerecipes:block/pylon_mast/block"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/pylon_mast/block"
+    }
+  }
+}

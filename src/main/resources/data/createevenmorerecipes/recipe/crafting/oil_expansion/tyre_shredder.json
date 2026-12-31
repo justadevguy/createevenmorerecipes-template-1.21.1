@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ZTC",
+    "PMP",
+    "CKC"
+  ],
+  "key": {
+    "C": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "T": {
+      "item": "create:cogwheel"
+    },
+    "P": {
+      "item": "create:crushing_wheel"
+    },
+    "K": {
+      "item": "create:shaft"
+    },
+    "Z": {
+      "item": "minecraft:flint"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:tyre_shredder"
+  }
+}

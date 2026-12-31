@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "wobble=0": {
+      "model": "createevenmorerecipes:block/dessert/flan"
+    },
+    "wobble=1": {
+      "model": "createevenmorerecipes:block/dessert/flan_1"
+    },
+    "wobble=2": {
+      "model": "createevenmorerecipes:block/dessert/flan_2"
+    },
+    "wobble=3": {
+      "model": "createevenmorerecipes:block/dessert/flan_3"
+    },
+    "wobble=4": {
+      "model": "createevenmorerecipes:block/dessert/flan_4"
+    },
+    "wobble=5": {
+      "model": "createevenmorerecipes:block/dessert/flan_5"
+    }
+  }
+}

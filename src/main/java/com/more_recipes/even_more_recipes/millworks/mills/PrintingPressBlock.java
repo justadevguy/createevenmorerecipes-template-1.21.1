@@ -3,6 +3,8 @@ package com.more_recipes.even_more_recipes.millworks.mills;
 import com.simibubi.create.content.kinetics.base.KineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 
+import com.more_recipes.even_more_recipes.util.ItemStackLists;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
@@ -59,9 +61,9 @@ public class PrintingPressBlock extends KineticBlock implements IBE<PrintingPres
         if (press == null)
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (stack.isEmpty()) {
-            if (!takeAll(press.outputs, player))
+            if (!ItemStackLists.takeAll(press.outputs, player))
                 for (ItemStackHandler inv : new ItemStackHandler[] {press.template, press.blank, press.ink})
-                    takeAll(inv, player);
+                    ItemStackLists.takeAll(inv, player);
             press.notifyUpdate();
             return ItemInteractionResult.SUCCESS;
         }
@@ -76,19 +78,6 @@ public class PrintingPressBlock extends KineticBlock implements IBE<PrintingPres
             player.setItemInHand(hand, remainder);
         press.notifyUpdate();
         return ItemInteractionResult.SUCCESS;
-    }
-
-    private static boolean takeAll(ItemStackHandler inv, Player player) {
-        boolean any = false;
-        for (int slot = 0; slot < inv.getSlots(); slot++) {
-            ItemStack inSlot = inv.getStackInSlot(slot);
-            if (inSlot.isEmpty())
-                continue;
-            any = true;
-            player.getInventory().placeItemBackInInventory(inSlot.copy());
-            inv.setStackInSlot(slot, ItemStack.EMPTY);
-        }
-        return any;
     }
 
     @Override

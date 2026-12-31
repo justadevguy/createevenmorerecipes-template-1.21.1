@@ -1,0 +1,36 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "paper_mill_line",
+  "processing_time": 400,
+  "heat_requirement": "heated",
+  "min_weight": 2,
+  "ingredients": [
+    {
+      "tag": "minecraft:logs_that_burn"
+    },
+    {
+      "tag": "minecraft:logs_that_burn"
+    },
+    {
+      "tag": "minecraft:logs_that_burn"
+    },
+    {
+      "tag": "minecraft:logs_that_burn"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:lye",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cellulose_pulp",
+      "amount": 1000
+    },
+    {
+      "id": "createevenmorerecipes:black_liquor",
+      "amount": 600
+    }
+  ]
+}

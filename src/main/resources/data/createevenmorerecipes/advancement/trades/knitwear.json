@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:knit_cap"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.knitwear.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.knitwear.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "knit_cap": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:knit_cap"
+          }
+        ]
+      }
+    },
+    "scarf": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:scarf"
+          }
+        ]
+      }
+    },
+    "knit_socks": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:knit_socks"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "knit_cap",
+      "scarf",
+      "knit_socks"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/knitting_frame"
+}

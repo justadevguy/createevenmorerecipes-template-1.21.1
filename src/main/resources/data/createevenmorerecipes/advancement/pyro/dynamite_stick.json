@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:dynamite_stick"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.dynamite_stick.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.dynamite_stick.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "dynamite_stick": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:dynamite_stick"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "dynamite_stick"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/dynamite_roller"
+}

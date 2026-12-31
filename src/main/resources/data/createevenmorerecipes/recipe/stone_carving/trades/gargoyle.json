@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:stone_carving",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ashlar"
+    },
+    {
+      "item": "createevenmorerecipes:ashlar"
+    },
+    {
+      "item": "createevenmorerecipes:ashlar"
+    },
+    {
+      "item": "minecraft:flint"
+    },
+    {
+      "item": "minecraft:flint"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:gargoyle"
+    }
+  ],
+  "processing_time": 160
+}

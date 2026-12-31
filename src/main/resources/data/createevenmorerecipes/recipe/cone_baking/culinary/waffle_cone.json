@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:cone_baking",
+  "heat_requirement": "heated",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "create:dough"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:waffle_cone",
+      "count": 3
+    }
+  ]
+}

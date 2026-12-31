@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#c:studs/iron",
+    "#c:studs/brass",
+    "#c:studs/bronze",
+    "#c:studs/cast_iron",
+    "#c:studs/steel",
+    "#c:studs/stainless_steel",
+    "#c:studs/titanium",
+    "#c:studs/carbon_steel",
+    "#c:studs/cryosteel"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:laminating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "create:dough"
+    },
+    {
+      "item": "createevenmorerecipes:butter"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:laminated_dough",
+      "count": 2
+    }
+  ]
+}

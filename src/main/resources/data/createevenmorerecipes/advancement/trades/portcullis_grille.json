@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:portcullis_grille"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.portcullis_grille.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.portcullis_grille.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "portcullis_grille": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:portcullis_grille"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "portcullis_grille"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/portcullis_winch"
+}

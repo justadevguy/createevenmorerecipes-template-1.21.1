@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:tandoor",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:risen_dough"
+    },
+    {
+      "item": "createevenmorerecipes:butter"
+    },
+    {
+      "item": "createevenmorerecipes:garlic"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:garlic_naan",
+      "count": 2
+    }
+  ]
+}

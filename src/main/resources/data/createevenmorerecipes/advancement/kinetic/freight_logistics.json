@@ -1,0 +1,68 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:container_packager"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.freight_logistics.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.freight_logistics.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/industrial_logistics",
+  "criteria": {
+    "container_packager": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:container_packager"
+          }
+        ]
+      }
+    },
+    "pallet_wrapper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pallet_wrapper"
+          }
+        ]
+      }
+    },
+    "freight_frogport": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:freight_frogport"
+          }
+        ]
+      }
+    },
+    "freight_postbox": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:freight_postbox"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "container_packager",
+      "pallet_wrapper",
+      "freight_frogport",
+      "freight_postbox"
+    ]
+  ]
+}

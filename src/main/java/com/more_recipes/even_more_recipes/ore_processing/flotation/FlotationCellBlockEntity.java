@@ -4,6 +4,9 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.util.InputOutputItemHandler;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.bulk_processing.BulkRecipeTypes;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import com.more_recipes.even_more_recipes.fan_extension.FanBoost;
@@ -33,6 +36,7 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import com.more_recipes.even_more_recipes.util.ThreeTankFluidHandler;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
@@ -64,7 +68,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * The Compressed Flotation Cell is the same class with the {@code compressed} flag: {@value CompressedMachine#SPEED_MULTIPLIER}x
  * faster, up to {@value #COMPRESSED_RUNS} runs per cycle, 8x the tank size, 8 input and 18 output slots.
  */
-public class FlotationCellBlockEntity extends SmartBlockEntity implements CompressedMachine, IHaveGoggleInformation {
+public class FlotationCellBlockEntity extends SmartBlockEntity implements CompressedMachine, IHaveGoggleInformation, com.more_recipes.even_more_recipes.maintenance.ChemicalMachine {
 
     /** The air speed at which a recipe's {@code processing_time} is measured. */
     public static final int REFERENCE_RPM = 64;
@@ -78,12 +82,13 @@ public class FlotationCellBlockEntity extends SmartBlockEntity implements Compre
 
     // These are assigned after super(), like the Centrifuge's: nothing here may be needed by Create's constructor.
     private final boolean compressed;
+    private final CompressionTier compressionTier;
     public final ItemStackHandler inputInv;
     public final FluidTank input;
     public final FluidTank outputA;
     public final FluidTank outputB;
     public final ItemStackHandler outputInv;
-    private final IFluidHandler fluidHandler = new FlotationFluidHandler();
+    private final IFluidHandler fluidHandler;
     private final IItemHandler itemHandler;
     /** Client: the input tank's fill, smoothed for the renderer. */
     public final LerpedFloat fluidLevel = LerpedFloat.linear().startWithValue(0);
@@ -105,8 +110,9 @@ public class FlotationCellBlockEntity extends SmartBlockEntity implements Compre
     public FlotationCellBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
         super(type, pos, state);
         this.compressed = compressed;
-        int capacity = compressed ? COMPRESSED_TANK_CAPACITY : TANK_CAPACITY;
-        inputInv = new ItemStackHandler(compressed ? COMPRESSED_INPUT_SLOTS : INPUT_SLOTS) {
+        this.compressionTier = WorkshopMachines.tierOf(compressed, state);
+        int capacity = compressionTier.tanks(compressed ? COMPRESSED_TANK_CAPACITY : TANK_CAPACITY);
+        inputInv = new ItemStackHandler(compressionTier.slots(compressed ? COMPRESSED_INPUT_SLOTS : INPUT_SLOTS)) {
             @Override
             public boolean isItemValid(int slot, ItemStack stack) {
                 return isRecipeItem(stack);
@@ -122,14 +128,15 @@ public class FlotationCellBlockEntity extends SmartBlockEntity implements Compre
         input = tank(capacity, true);
         outputA = tank(capacity, false);
         outputB = tank(capacity, false);
-        outputInv = new ItemStackHandler(compressed ? COMPRESSED_OUTPUT_SLOTS : OUTPUT_SLOTS) {
+        fluidHandler = new ThreeTankFluidHandler(input, outputA, outputB, this::isRecipeFluid);
+        outputInv = new ItemStackHandler(compressionTier.slots(compressed ? COMPRESSED_OUTPUT_SLOTS : OUTPUT_SLOTS)) {
             @Override
             protected void onContentsChanged(int slot) {
                 dirty = true;
                 setChanged();
             }
         };
-        itemHandler = new FlotationItems();
+        itemHandler = new InputOutputItemHandler(inputInv, outputInv, this::isRecipeItem);
     }
 
     private FluidTank tank(int capacity, boolean isInput) {
@@ -150,6 +157,11 @@ public class FlotationCellBlockEntity extends SmartBlockEntity implements Compre
     @Override
     public boolean isCompressed() {
         return compressed;
+    }
+
+    @Override
+    public CompressionTier compressionTier() {
+        return compressionTier;
     }
 
     public IFluidHandler fluidHandler() {
@@ -292,7 +304,8 @@ public class FlotationCellBlockEntity extends SmartBlockEntity implements Compre
 
         int time = recipe.time();
         if (progress < time)
-            progress = Math.min(time, progress + airSpeed / REFERENCE_RPM * boost * (compressed ? SPEED_MULTIPLIER : 1));
+            progress = Math.min(time, progress + airSpeed / REFERENCE_RPM * boost * compressionTier.speedFactor()
+                * com.more_recipes.even_more_recipes.maintenance.MachineBuffs.speedFactor(this));
         if (progress < time) {
             setRunning(true);
             return;
@@ -410,7 +423,7 @@ public class FlotationCellBlockEntity extends SmartBlockEntity implements Compre
     /** Runs the recipe as often as the input and the output room allow (once, or up to 16 times compressed). */
     private int complete(FlotationRecipe recipe) {
         int runs = 0;
-        int max = compressed ? COMPRESSED_RUNS : 1;
+        int max = compressed ? compressionTier.batch(COMPRESSED_RUNS) : 1;
         while (runs < max && recipe.matches(inputInv, input.getFluid())) {
             List<ItemStack> items = recipe.rollResults(level.random);
             FluidStack[] fluids = ProcessingOutputs.routeFluids(outputA, outputB, recipe.getFluidResults());
@@ -496,11 +509,13 @@ public class FlotationCellBlockEntity extends SmartBlockEntity implements Compre
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
+        compressionTier.addGoggleLine(tooltip);
         if (aerated)
             tooltip.add(line(Component.translatable("createevenmorerecipes.flotation.aeration",
                 Math.round(airSpeed), boost), ChatFormatting.GRAY));
         else
             tooltip.add(line(Component.translatable("createevenmorerecipes.flotation.no_air"), ChatFormatting.RED));
+        com.more_recipes.even_more_recipes.maintenance.MachineBuffs.addGoggleLines(this, tooltip); // Catalysis
         containedFluidTooltip(tooltip, isPlayerSneaking, fluidHandler);
         if (stalled)
             tooltip.add(line(Component.translatable("createevenmorerecipes.flotation.stalled"), ChatFormatting.RED));
@@ -512,111 +527,4 @@ public class FlotationCellBlockEntity extends SmartBlockEntity implements Compre
     }
 
     // ---- Capabilities -----------------------------------------------------------------------------------------
-
-    /** Three tanks: [0] input, [1] and [2] outputs (the Centrifuge's behaviour). */
-    private class FlotationFluidHandler implements IFluidHandler {
-
-        private boolean accepts(FluidStack stack) {
-            if (stack.isEmpty())
-                return false;
-            if (!input.isEmpty())
-                return FluidStack.isSameFluidSameComponents(input.getFluid(), stack);
-            return isRecipeFluid(stack);
-        }
-
-        /** Input the machine can't use (no recipe takes it, e.g. after a reload) can be drained so it never jams. */
-        private boolean inputStuck() {
-            return !input.isEmpty() && !isRecipeFluid(input.getFluid());
-        }
-
-        @Override
-        public int getTanks() {
-            return 3;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int tank) {
-            return tank == 0 ? input.getFluid() : tank == 1 ? outputA.getFluid() : outputB.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int tank) {
-            return input.getCapacity();
-        }
-
-        @Override
-        public boolean isFluidValid(int tank, FluidStack stack) {
-            return tank == 0 && accepts(stack);
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return accepts(resource) ? input.fill(resource, action) : 0;
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            if (resource.isEmpty())
-                return FluidStack.EMPTY;
-            for (FluidTank tank : new FluidTank[] {outputA, outputB}) {
-                FluidStack drained = tank.drain(resource, action);
-                if (!drained.isEmpty())
-                    return drained;
-            }
-            return inputStuck() ? input.drain(resource, action) : FluidStack.EMPTY;
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            for (FluidTank tank : new FluidTank[] {outputA, outputB}) {
-                FluidStack drained = tank.drain(maxDrain, action);
-                if (!drained.isEmpty())
-                    return drained;
-            }
-            return inputStuck() ? input.drain(maxDrain, action) : FluidStack.EMPTY;
-        }
-    }
-
-    /**
-     * Slots [0, n) are the input slots (insert only items some recipe uses; an item no recipe uses, left over after
-     * a reload, may be taken back out), the rest are the output buffer (extract only).
-     */
-    private class FlotationItems implements IItemHandler {
-
-        private int inputs() {
-            return inputInv.getSlots();
-        }
-
-        @Override
-        public int getSlots() {
-            return inputs() + outputInv.getSlots();
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return slot < inputs() ? inputInv.getStackInSlot(slot) : outputInv.getStackInSlot(slot - inputs());
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return slot < inputs() ? inputInv.insertItem(slot, stack, simulate) : stack;
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            if (slot >= inputs())
-                return outputInv.extractItem(slot - inputs(), amount, simulate);
-            return isRecipeItem(inputInv.getStackInSlot(slot)) ? ItemStack.EMPTY : inputInv.extractItem(slot, amount, simulate);
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return slot < inputs() ? inputInv.getSlotLimit(slot) : outputInv.getSlotLimit(slot - inputs());
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return slot < inputs() && inputInv.isItemValid(slot, stack);
-        }
-    }
 }

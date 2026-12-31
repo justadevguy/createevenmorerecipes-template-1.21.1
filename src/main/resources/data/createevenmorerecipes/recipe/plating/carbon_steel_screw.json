@@ -1,0 +1,42 @@
+{
+  "type": "createevenmorerecipes:plating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/screws/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/screws/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/screws/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/screws/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/screws/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/screws/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/screws/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/screws/carbon_steel"
+    },
+    {
+      "tag": "c:nuggets/zinc"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:carbon_steel_screw",
+      "count": 8,
+      "components": {
+        "createevenmorerecipes:plated": true
+      }
+    }
+  ]
+}

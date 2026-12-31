@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:fletching",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/galvanized_iron"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "minecraft:feather"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:galvanized_arrow",
+      "count": 8
+    }
+  ],
+  "processing_time": 100
+}

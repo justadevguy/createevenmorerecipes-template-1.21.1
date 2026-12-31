@@ -1,0 +1,147 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "m": "minecraft:block/blackstone_top",
+    "particle": "minecraft:block/blackstone_top"
+  },
+  "elements": [
+    {
+      "name": "pipe",
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        16,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ],
+          "texture": "#m"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ],
+          "texture": "#m"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ],
+          "texture": "#m"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ],
+          "texture": "#m"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#m"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#m"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        3.5,
+        6,
+        3.5
+      ],
+      "to": [
+        12.5,
+        8,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.5,
+            8,
+            12.5,
+            10
+          ],
+          "texture": "#m"
+        },
+        "east": {
+          "uv": [
+            3.5,
+            8,
+            12.5,
+            10
+          ],
+          "texture": "#m"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            8,
+            12.5,
+            10
+          ],
+          "texture": "#m"
+        },
+        "west": {
+          "uv": [
+            3.5,
+            8,
+            12.5,
+            10
+          ],
+          "texture": "#m"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            3.5,
+            12.5,
+            12.5
+          ],
+          "texture": "#m"
+        },
+        "down": {
+          "uv": [
+            3.5,
+            3.5,
+            12.5,
+            12.5
+          ],
+          "texture": "#m"
+        }
+      }
+    }
+  ]
+}

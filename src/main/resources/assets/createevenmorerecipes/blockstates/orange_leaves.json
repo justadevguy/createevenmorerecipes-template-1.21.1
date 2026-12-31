@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "ripe=false": {
+      "model": "createevenmorerecipes:block/culinary/orange_leaves"
+    },
+    "ripe=true": {
+      "model": "createevenmorerecipes:block/culinary/orange_leaves_ripe"
+    }
+  }
+}

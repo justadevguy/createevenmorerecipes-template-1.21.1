@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:titanium_fluid_tank"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/carbon_steel"
+    },
+    {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/carbon_steel"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:carbon_steel_fluid_tank"
+  }
+}

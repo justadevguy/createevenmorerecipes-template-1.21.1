@@ -1,0 +1,38 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "composite_works",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:carbon_prepreg"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_prepreg"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_prepreg"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_prepreg"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_prepreg"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_prepreg"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_prepreg"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_prepreg"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:carbon_composite_sheet",
+      "count": 4
+    }
+  ],
+  "processing_time": 200,
+  "heat_requirement": "heated"
+}

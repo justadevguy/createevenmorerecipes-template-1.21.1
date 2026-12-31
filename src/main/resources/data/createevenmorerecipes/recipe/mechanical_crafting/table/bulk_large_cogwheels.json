@@ -1,0 +1,22 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    "CPCP",
+    "PCPC"
+  ],
+  "key": {
+    "C": {
+      "item": "create:cogwheel"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "result": {
+    "count": 5,
+    "id": "create:large_cogwheel"
+  },
+  "accept_mirrored": false,
+  "show_notification": false
+}

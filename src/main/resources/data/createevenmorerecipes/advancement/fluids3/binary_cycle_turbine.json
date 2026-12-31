@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:binary_cycle_turbine"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids3.binary_cycle_turbine.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids3.binary_cycle_turbine.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "binary_cycle_turbine": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:binary_cycle_turbine"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "binary_cycle_turbine"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids3/geothermal_well"
+}

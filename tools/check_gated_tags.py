@@ -11,20 +11,28 @@ Any other `c:<form>/<metal>` input must be listed in UNGATED (a metal other mods
 brass); an unlisted name fails, so a new metal form cannot slip past the gate by being left off METALS.
 
 Checks every recipe under data/*/recipe/ (ingredient side only) and every Java `fromNamespaceAndPath("c", ...)`.
-Also checks that each gated tag a recipe uses exists. Exit 1 on a violation.
+Also checks that each gated tag a recipe uses exists.
+
+Usage (repo root, standard library only):  python3 tools/check_gated_tags.py [--only s] [--changed] [--no-warn]
+
+Errors: gated-tag
 """
-import json
 import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-RES = ROOT / "src" / "main" / "resources"
-METALS = "steel|bronze|forged_bronze|cast_iron|titanium|blazesteel|galvanized_iron|hardened_steel|red_alloy|wrought_iron|pewter|babbitt_metal|brazing_alloy|silicon_bronze|spring_steel|tool_steel|ferrosilicon|nichrome|invar|constantan|titanium_carbide|ductile_iron|gunmetal|stainless_steel"
+from _check_common import RES, cli
+
+NAME = "check_gated_tags"
+PREFIXES = ("gated-tag",)  # finding ids this check emits (stale-allowlist detection)
+METALS = "steel|bronze|forged_bronze|cast_iron|titanium|blazesteel|galvanized_iron|hardened_steel|red_alloy|calloy|wrought_iron|pewter|babbitt_metal|brazing_alloy|silicon_bronze|spring_steel|tool_steel|ferrosilicon|nichrome|invar|constantan|titanium_carbide|ductile_iron|gunmetal|stainless_steel|carbon_steel|fortified_steel|cryosteel|electrical_steel|weathering_steel|armour_steel|white_iron|silal"
+sys.path.insert(0, str(Path(__file__).resolve().parent / "tables"))
+from metals_table import METALS as TABLE_METALS  # noqa: E402
+METALS = "|".join([METALS, *(m["id"] for m in TABLE_METALS)])
 # Names a foreign mod may fill in a c: form without a gate. Anything else under a metal form fails the check.
 UNGATED = {"iron", "copper", "gold", "lead", "tin", "zinc", "nickel", "silver", "aluminum", "uranium", "osmium",
            "brass", "electrum", "obsidian", "redstone", "wooden", "blaze", "fiberglass"}
-FORMS = "ingots|plates|nuggets|rods|wires|gears|bolts|springs|bushings|flanges|storage_blocks|dusts"
+FORMS = "ingots|plates|nuggets|rods|wires|gears|bolts|springs|bushings|flanges|storage_blocks|dusts|washers|lock_washers|shims|circlips|screws|hex_nuts|blind_rivets|ferrules|studs|threaded_rods|staples|cotter_pins|hooks_and_eyes|bevel_gears|worm_gears|helical_gears|racks|sprockets|piston_rings|collars|roller_bearings|thrust_bearings"
 COMMON = re.compile(r"^#?c:(%s)/(%s)$" % (FORMS, METALS))
 GENERIC = re.compile(r"^#?c:(%s)/([a-z_]+)$" % FORMS)
 GATED = re.compile(r"^#?createevenmorerecipes:gated/([a-z_]+)/([a-z_]+)$")
@@ -34,49 +42,45 @@ JAVA = re.compile(r'fromNamespaceAndPath\(\s*"c"\s*,\s*"(%s)/([a-z_]+)"' % FORMS
 def unknown_metal(form, name):
     """True for a c: metal form name that is neither gated nor on the UNGATED list (raw_* storage blocks are ungated)."""
     return name not in UNGATED and not name.startswith("raw_") and not re.fullmatch(METALS, name)
+
+
 OUTPUT_KEYS = {"result", "results", "tag_results"}
 
 
-def walk(node, path, found):
+def input_strings(node, found):
     if isinstance(node, dict):
         for k, v in node.items():
             if k not in OUTPUT_KEYS:
-                walk(v, path, found)
+                input_strings(v, found)
     elif isinstance(node, list):
         for v in node:
-            walk(v, path, found)
+            input_strings(v, found)
     elif isinstance(node, str):
         found.append(node)
 
 
-def main():
-    errors = []
-    for f in sorted(RES.glob("data/*/recipe/**/*.json")):
-        strings = []
-        try:
-            walk(json.loads(f.read_text()), f, strings)
-        except json.JSONDecodeError as e:
-            errors.append(f"{f.relative_to(ROOT)}: bad JSON ({e})")
+def run(ctx):
+    for f in ctx.json_files():
+        parts = f.relative_to(RES).parts
+        if parts[0] != "data" or len(parts) < 4 or parts[2] != "recipe":
             continue
+        strings = []
+        input_strings(ctx.load(f), strings)
         for s in strings:
             if COMMON.match(s):
-                errors.append(f"{f.relative_to(ROOT)}: input uses {s}; use createevenmorerecipes:gated/{s.split(':', 1)[1]}")
+                ctx.error("gated-tag", f"input uses {s}; use createevenmorerecipes:gated/{s.split(':', 1)[1]}", file=f)
             g = GENERIC.match(s)
             if g and unknown_metal(g[1], g[2]):
-                errors.append(f"{f.relative_to(ROOT)}: input uses {s}, a metal form that is neither gated nor in UNGATED (add it to METALS or UNGATED in tools/check_gated_tags.py)")
+                ctx.error("gated-tag", f"input uses {s}, a metal form that is neither gated nor in UNGATED (add it to METALS or UNGATED in tools/check_gated_tags.py)", file=f)
             m = GATED.match(s)
-            if m and not (RES / f"data/createevenmorerecipes/tags/item/gated/{m[1]}/{m[2]}.json").exists():
-                errors.append(f"{f.relative_to(ROOT)}: tag {s} does not exist (add tags/item/gated/{m[1]}/{m[2]}.json)")
-    for f in sorted((ROOT / "src" / "main" / "java").rglob("*.java")):
-        for i, line in enumerate(f.read_text().splitlines(), 1):
-            j = JAVA.search(line)
-            if j and (COMMON.match(f"c:{j[1]}/{j[2]}") or unknown_metal(j[1], j[2])):
-                errors.append(f"{f.relative_to(ROOT)}:{i}: c:{j[1]}/{j[2]} is a gated metal or unlisted; use the createevenmorerecipes gated/ tag or add it to UNGATED")
-    for e in errors:
-        print(e)
-    print(f"check_gated_tags: {len(errors)} problem(s)")
-    return 1 if errors else 0
+            if m and not ctx.has_file(RES / f"data/createevenmorerecipes/tags/item/gated/{m[1]}/{m[2]}.json"):
+                ctx.error("gated-tag", f"tag {s} does not exist (add tags/item/gated/{m[1]}/{m[2]}.json)", file=f)
+    for path, text in ctx.java_files().items():
+        for j in JAVA.finditer(text):
+            if COMMON.match(f"c:{j[1]}/{j[2]}") or unknown_metal(j[1], j[2]):
+                line = text.count("\n", 0, j.start()) + 1
+                ctx.error("gated-tag", f"line {line}: c:{j[1]}/{j[2]} is a gated metal or unlisted; use the createevenmorerecipes gated/ tag or add it to UNGATED", file=path)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(cli(NAME, run))

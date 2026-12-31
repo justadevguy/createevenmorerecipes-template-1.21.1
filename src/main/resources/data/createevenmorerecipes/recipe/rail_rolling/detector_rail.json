@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:rail_rolling",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:stone_pressure_plate"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:detector_rail",
+      "count": 2
+    }
+  ]
+}

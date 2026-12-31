@@ -42,11 +42,15 @@ public class NatureBedCategory extends CreateRecipeCategory<BedRecipe> {
     }
 
     /** The category of one bed type, registered by {@link NatureJEI}. */
-    public static CreateRecipeCategory<BedRecipe> create(String id, WorkshopRecipeType type, Block base, Block compressed) {
-        return new CreateRecipeCategory.Builder<BedRecipe>(BedRecipe.class)
+    public static CreateRecipeCategory<BedRecipe> create(String id, WorkshopRecipeType type, Block base, Block compressed,
+                                                         Block... upgrades) {
+        CreateRecipeCategory.Builder<BedRecipe> builder = new CreateRecipeCategory.Builder<BedRecipe>(BedRecipe.class)
             .addTypedRecipes(type)
             .catalyst(() -> base)
-            .catalyst(() -> compressed)
+            .catalyst(() -> compressed);
+        for (Block upgrade : upgrades)
+            builder.catalyst(() -> upgrade);
+        return builder
             .itemIcon(base)
             .emptyBackground(178, 76)
             .build(NatureJEI.id(id), info -> new NatureBedCategory(info, base));

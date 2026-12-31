@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SLS",
+    " M "
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:cryo_treated_spring"
+    },
+    "L": {
+      "item": "createevenmorerecipes:advanced_spring_loader"
+    },
+    "M": {
+      "item": "createevenmorerecipes:cryo_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:cryo_spring_loader"
+  }
+}

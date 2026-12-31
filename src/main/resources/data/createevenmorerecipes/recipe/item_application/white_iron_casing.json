@@ -1,0 +1,16 @@
+{
+  "type": "create:item_application",
+  "ingredients": [
+    {
+      "item": "create:andesite_casing"
+    },
+    {
+      "item": "createevenmorerecipes:white_iron_grinding_ball"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:white_iron_casing"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:skewer_grilling",
+  "heat_requirement": "heated",
+  "processing_time": 140,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:marinated_beef"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:beef_skewer",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "createevenmorerecipes:gated/plates/electrical_steel"
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:electrical_steel_grating"
+  }
+}

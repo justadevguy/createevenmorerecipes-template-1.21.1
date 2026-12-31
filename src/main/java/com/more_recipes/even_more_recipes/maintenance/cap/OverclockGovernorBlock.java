@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.maintenance.cap;
 
+import java.util.function.Supplier;
+
 import com.simibubi.create.content.kinetics.base.RotatedPillarKineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 
@@ -14,8 +16,15 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 /** Overclock Governor: a steel-cased block on a shaft ({@code AXIS}) that lifts its network's speed cap. */
 public class OverclockGovernorBlock extends RotatedPillarKineticBlock implements IBE<OverclockGovernorBlockEntity> {
 
+    private final Supplier<BlockEntityType<OverclockGovernorBlockEntity>> type;
+
     public OverclockGovernorBlock(Properties properties) {
+        this(properties, () -> CapRaisers.GOVERNOR_BE.get());
+    }
+
+    public OverclockGovernorBlock(Properties properties, Supplier<BlockEntityType<OverclockGovernorBlockEntity>> type) {
         super(properties);
+        this.type = type;
     }
 
     @Override
@@ -35,7 +44,7 @@ public class OverclockGovernorBlock extends RotatedPillarKineticBlock implements
 
     @Override
     public BlockEntityType<? extends OverclockGovernorBlockEntity> getBlockEntityType() {
-        return CapRaisers.GOVERNOR_BE.get();
+        return type.get();
     }
 
     @Override

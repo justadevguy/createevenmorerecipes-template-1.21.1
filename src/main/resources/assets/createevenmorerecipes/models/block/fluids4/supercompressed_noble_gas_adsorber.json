@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "createevenmorerecipes:block/supercompressed/blazesteel/fluids4_compressed_noble_gas_adsorber_top",
+    "side": "createevenmorerecipes:block/supercompressed/blazesteel/fluids4_compressed_noble_gas_adsorber_side",
+    "particle": "createevenmorerecipes:block/supercompressed/blazesteel/fluids4_compressed_noble_gas_adsorber_side"
+  }
+}

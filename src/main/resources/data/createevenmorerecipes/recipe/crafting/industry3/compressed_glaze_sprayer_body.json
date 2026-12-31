@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:glaze_sprayer_body"
+    },
+    {
+      "item": "createevenmorerecipes:blazesteel_sheet_block"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:compressed_glaze_sprayer_body",
+    "count": 1
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:spinning_wheel"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.spinning_wheel.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.spinning_wheel.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "spinning_wheel": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:spinning_wheel"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "spinning_wheel"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/retted_fibre"
+}

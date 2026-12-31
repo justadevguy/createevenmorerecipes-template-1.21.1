@@ -8,7 +8,7 @@ smaller model (Hot Blast Stove, a pipe, a slab-like machine) shows a hole throug
 
 Errors:
   occ-missing  a blockstate whose models (parents followed) have no element covering the whole 16x16x16 cube, for a block
-               registered with `registerBlock` / `registerSimpleBlock` / `register` whose Properties do not contain
+               registered with `BlockKit.block` / `registerBlock` / `registerSimpleBlock` / `register` whose Properties do not contain
                `noOcclusion`, `ofFullCopy` / `ofLegacyCopy` / `copy(` (copies from another block), `forceSolidOff` or `Properties.of`
                built by a helper (a call such as `props(...)`). Blocks whose Block class calls `noOcclusion()` itself are fine.
 Fix: add `.noOcclusion()` (and `.isViewBlocking((s, l, p) -> false)` etc. only if needed); if the model really is a cube
@@ -23,7 +23,7 @@ from _check_common import ASSETS, JAVA, cli
 NAME = "check_occlusion"
 PREFIXES = ("occ-",)
 MODELS = ASSETS / "models"
-REG = re.compile(r'(?:registerBlock|registerSimpleBlock|BLOCKS\s*\.\s*register)\(\s*"([a-z0-9_]+)"')
+REG = re.compile(r'(?:registerBlock|BlockKit\s*\.\s*block|registerSimpleBlock|BLOCKS\s*\.\s*register)\(\s*"([a-z0-9_]+)"')
 
 
 def model_path(ref):
@@ -115,7 +115,7 @@ def run(ctx):
             continue
         if helper_ok(ok_names, stmt):
             continue
-        cls = re.search(r"registerBlock\(\s*\"[a-z0-9_]+\"\s*,\s*([A-Za-z0-9_]+)::new", stmt)
+        cls = re.search(r"(?:registerBlock|BlockKit\s*\.\s*block)\(\s*\"[a-z0-9_]+\"\s*,\s*([A-Za-z0-9_]+)::new", stmt)
         if cls:
             src = next((t for j, t in files.items() if j.endswith("/" + cls.group(1) + ".java")), None)
             if src and "noOcclusion" in src:

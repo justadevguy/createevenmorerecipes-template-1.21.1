@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "PPP",
+    "PCP",
+    "P P"
+  ],
+  "key": {
+    "P": {
+      "item": "createevenmorerecipes:carbon_composite_sheet"
+    },
+    "C": {
+      "item": "createevenmorerecipes:carbon_cloth"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:carbon_composite_leggings"
+  }
+}

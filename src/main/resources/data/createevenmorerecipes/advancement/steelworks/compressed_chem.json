@@ -20,7 +20,11 @@
       "conditions": {
         "items": [
           {
-            "items": "createevenmorerecipes:compressed_steam_cracker"
+            "items": [
+              "createevenmorerecipes:compressed_steam_cracker",
+              "createevenmorerecipes:compressed_hydrotreater",
+              "createevenmorerecipes:compressed_prilling_tower"
+            ]
           }
         ]
       }

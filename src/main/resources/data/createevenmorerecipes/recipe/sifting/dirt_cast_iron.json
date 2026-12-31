@@ -58,6 +58,10 @@
       "chance": 0.04
     },
     {
+      "id": "createevenmorerecipes:earthworm",
+      "chance": 0.09
+    },
+    {
       "id": "minecraft:bone_meal",
       "chance": 0.2
     },
@@ -72,6 +76,10 @@
     {
       "id": "minecraft:string",
       "chance": 0.1
+    },
+    {
+      "id": "createevenmorerecipes:crusted_relic",
+      "chance": 0.009
     }
   ],
   "processing_time": 28

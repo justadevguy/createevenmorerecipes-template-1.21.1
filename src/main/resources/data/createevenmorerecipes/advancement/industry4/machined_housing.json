@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:machined_cast_iron_housing"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry4.machined_housing.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry4.machined_housing.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:machined_cast_iron_housing"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:industry4/housing"
+}

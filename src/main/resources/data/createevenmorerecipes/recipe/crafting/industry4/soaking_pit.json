@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BRB",
+    "GMG",
+    "BCB"
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:blazesteel_sheet_block"
+    },
+    "R": {
+      "item": "createevenmorerecipes:extreme_blaze_burner"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/carbon_steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "C": {
+      "item": "createevenmorerecipes:titanium_casing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:soaking_pit"
+  }
+}

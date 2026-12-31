@@ -1,6 +1,25 @@
 {
   "values": [
     "createevenmorerecipes:slag_wool",
-    "createevenmorerecipes:checkered_rubber_mat"
+    "createevenmorerecipes:checkered_rubber_mat",
+    "createevenmorerecipes:thatch",
+    "createevenmorerecipes:thatch_stairs",
+    "createevenmorerecipes:thatch_slab",
+    "createevenmorerecipes:lemon_leaves",
+    "createevenmorerecipes:orange_leaves",
+    "createevenmorerecipes:olive_leaves",
+    "createevenmorerecipes:peach_leaves",
+    "createevenmorerecipes:straw_bale",
+    "createevenmorerecipes:fodder_bale",
+    "createevenmorerecipes:feed_sack",
+    "createevenmorerecipes:silage_bale",
+    "createevenmorerecipes:bagasse_block",
+    "createevenmorerecipes:straw_bale_stairs",
+    "createevenmorerecipes:straw_bale_slab",
+    "createevenmorerecipes:fodder_bale_stairs",
+    "createevenmorerecipes:fodder_bale_slab",
+    "createevenmorerecipes:tatami_mat_block",
+    "createevenmorerecipes:wrapped_fodder_bale",
+    "createevenmorerecipes:camouflage_netting"
   ]
 }

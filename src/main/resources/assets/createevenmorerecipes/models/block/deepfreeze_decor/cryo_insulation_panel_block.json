@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "createevenmorerecipes:block/deepfreeze_decor/cryo_insulation_panel_block"
+  }
+}

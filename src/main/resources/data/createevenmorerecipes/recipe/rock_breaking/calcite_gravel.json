@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:rock_breaking",
+  "processing_time": 150,
+  "ingredients": [
+    {
+      "item": "minecraft:calcite"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:calcite_gravel"
+    },
+    {
+      "id": "minecraft:flint",
+      "chance": 0.1
+    }
+  ]
+}

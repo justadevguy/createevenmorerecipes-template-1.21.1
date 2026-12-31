@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.workshop.loom;
 
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlock;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
@@ -18,6 +19,6 @@ public class LoomBlock extends WorkshopMachineBlock<LoomBlockEntity> {
 
     @Override
     public BlockEntityType<? extends LoomBlockEntity> getBlockEntityType() {
-        return Looms.LOOM.type().get();
+        return WorkshopMachines.typeOf(this, Looms.LOOM.type().get());
     }
 }

@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:stacking",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "minecraft:bread"
+    },
+    {
+      "item": "createevenmorerecipes:peanut_butter"
+    },
+    {
+      "item": "createevenmorerecipes:berry_jam"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pb_and_j",
+      "count": 2
+    }
+  ]
+}

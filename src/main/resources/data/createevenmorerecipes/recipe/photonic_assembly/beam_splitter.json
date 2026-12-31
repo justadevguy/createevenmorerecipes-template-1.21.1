@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:photonic_assembly",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:prism"
+    },
+    {
+      "item": "createevenmorerecipes:mirror"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:beam_splitter",
+      "count": 2
+    }
+  ]
+}

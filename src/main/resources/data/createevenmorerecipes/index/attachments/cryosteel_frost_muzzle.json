@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.cryosteel_frost_muzzle.name",
+  "display": "createevenmorerecipes:cryosteel_frost_muzzle_display",
+  "data": "createevenmorerecipes:cryosteel_frost_muzzle_data",
+  "tooltip": "createevenmorerecipes.attachment.cryosteel_frost_muzzle.desc",
+  "type": "muzzle",
+  "sort": 235
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/steel_variants/mirror_stainless",
+    "side": "createevenmorerecipes:block/steel_variants/mirror_stainless",
+    "top": "createevenmorerecipes:block/steel_variants/mirror_stainless"
+  }
+}

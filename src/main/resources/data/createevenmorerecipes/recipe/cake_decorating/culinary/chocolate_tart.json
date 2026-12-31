@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:cake_decorating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:pie_crust"
+    },
+    {
+      "item": "createevenmorerecipes:pie_crust"
+    },
+    {
+      "item": "createevenmorerecipes:chocolate_shavings"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:chocolate_ganache",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:chocolate_tart",
+      "count": 2
+    }
+  ]
+}

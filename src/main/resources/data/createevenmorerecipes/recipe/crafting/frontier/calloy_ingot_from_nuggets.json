@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NNN",
+    "NNN",
+    "NNN"
+  ],
+  "key": {
+    "N": {
+      "tag": "createevenmorerecipes:gated/nuggets/calloy"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:calloy_ingot"
+  }
+}

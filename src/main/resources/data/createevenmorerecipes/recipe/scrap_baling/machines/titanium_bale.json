@@ -1,0 +1,38 @@
+{
+  "type": "createevenmorerecipes:scrap_baling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:titanium_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_offcuts"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:titanium_scrap_bale"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:chicken_noodle_soup"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.souper_bowl.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.souper_bowl.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "chicken_noodle_soup": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chicken_noodle_soup"
+          }
+        ]
+      }
+    },
+    "tomato_soup": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:tomato_soup"
+          }
+        ]
+      }
+    },
+    "vegetable_soup": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:vegetable_soup"
+          }
+        ]
+      }
+    },
+    "beef_stew": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:beef_stew"
+          }
+        ]
+      }
+    },
+    "onion_soup": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:onion_soup"
+          }
+        ]
+      }
+    },
+    "miso_soup": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:miso_soup"
+          }
+        ]
+      }
+    },
+    "fish_chowder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fish_chowder"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "chicken_noodle_soup"
+    ],
+    [
+      "tomato_soup"
+    ],
+    [
+      "vegetable_soup"
+    ],
+    [
+      "beef_stew"
+    ],
+    [
+      "onion_soup"
+    ],
+    [
+      "miso_soup"
+    ],
+    [
+      "fish_chowder"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/soup_pot"
+}

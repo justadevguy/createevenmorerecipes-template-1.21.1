@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:bakery_cooling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:brownie"
+    },
+    {
+      "item": "createevenmorerecipes:brownie"
+    },
+    {
+      "item": "createevenmorerecipes:brownie"
+    },
+    {
+      "item": "createevenmorerecipes:brownie"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:chocolate_ganache",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fudge_brownie",
+      "count": 4
+    }
+  ]
+}

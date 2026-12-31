@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:filament_winding",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:carbon_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_fibre"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:epoxy_resin",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:wet_composite_tube",
+      "count": 2
+    }
+  ]
+}

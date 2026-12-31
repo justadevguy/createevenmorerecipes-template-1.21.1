@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:compressed_gas_cylinder"
+    },
+    {
+      "item": "createevenmorerecipes:compressed_gas_cylinder"
+    },
+    {
+      "item": "createevenmorerecipes:compressed_gas_cylinder"
+    },
+    {
+      "item": "createevenmorerecipes:compressed_gas_cylinder"
+    },
+    {
+      "item": "createevenmorerecipes:blazesteel_sheet_block"
+    },
+    {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:supercompressed_gas_cylinder"
+  }
+}

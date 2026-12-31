@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:tandoor_oven"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.tandoor_oven.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.tandoor_oven.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tandoor_oven": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:tandoor_oven"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tandoor_oven"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/tortilla_press"
+}

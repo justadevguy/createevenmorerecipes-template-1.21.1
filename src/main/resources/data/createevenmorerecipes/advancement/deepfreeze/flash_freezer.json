@@ -1,0 +1,39 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:flash_freezer"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.flash_freezer.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.flash_freezer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:deepfreeze/chilled_mechanism",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:flash_freezer",
+              "createevenmorerecipes:compressed_flash_freezer",
+              "createevenmorerecipes:frozen_berries",
+              "createevenmorerecipes:frozen_fish_fillet",
+              "createevenmorerecipes:frozen_meat_cut",
+              "createevenmorerecipes:frozen_vegetables",
+              "createevenmorerecipes:frozen_dough",
+              "createevenmorerecipes:frozen_treat"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

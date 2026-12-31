@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:chocolate_dipping",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:marshmallow"
+    },
+    {
+      "item": "createevenmorerecipes:marshmallow"
+    },
+    {
+      "item": "createevenmorerecipes:marshmallow"
+    },
+    {
+      "item": "createevenmorerecipes:marshmallow"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:chocolate_ganache",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:chocolate_marshmallow",
+      "count": 4
+    }
+  ]
+}

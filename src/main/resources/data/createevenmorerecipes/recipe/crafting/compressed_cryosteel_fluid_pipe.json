@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PSP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "createevenmorerecipes:cryosteel_fluid_pipe"
+    },
+    "S": {
+      "item": "createevenmorerecipes:cryosteel_sheet_block"
+    }
+  },
+  "result": {
+    "count": 8,
+    "id": "createevenmorerecipes:compressed_cryosteel_fluid_pipe"
+  }
+}

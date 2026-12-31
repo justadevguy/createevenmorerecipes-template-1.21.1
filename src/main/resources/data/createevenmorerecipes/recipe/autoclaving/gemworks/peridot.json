@@ -1,0 +1,36 @@
+{
+  "type": "createevenmorerecipes:autoclaving",
+  "heat_requirement": "superheated",
+  "processing_time": 700,
+  "ingredients": [
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "createevenmorerecipes:peridot_dopant"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:nether_brine",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:lab_rough_peridot"
+    },
+    {
+      "id": "createevenmorerecipes:flawless_lab_rough_peridot",
+      "chance": 0.06
+    }
+  ]
+}

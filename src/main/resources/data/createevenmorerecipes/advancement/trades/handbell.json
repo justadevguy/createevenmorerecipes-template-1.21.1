@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:handbell"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.handbell.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.handbell.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "handbell": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:handbell"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "handbell"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/bell_foundry"
+}

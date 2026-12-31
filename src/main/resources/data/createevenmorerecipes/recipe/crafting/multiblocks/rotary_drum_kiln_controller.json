@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WZW",
+    "SMS",
+    "WSW"
+  ],
+  "key": {
+    "W": {
+      "item": "createevenmorerecipes:refractory_drum_casing"
+    },
+    "S": {
+      "item": "createevenmorerecipes:cast_iron_sheet_block"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "Z": {
+      "item": "minecraft:flint"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:rotary_drum_kiln_controller",
+    "count": 1
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "createevenmorerecipes:block/multiblocks/biorefinery_casing",
+    "front": "createevenmorerecipes:block/multiblocks/biorefinery_complex_controller_off",
+    "side": "createevenmorerecipes:block/multiblocks/biorefinery_casing"
+  }
+}

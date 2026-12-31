@@ -1,0 +1,22 @@
+{
+  "values": [
+    {
+      "id": "#c:chests",
+      "required": false
+    },
+    {
+      "id": "#c:barrels",
+      "required": false
+    },
+    "#minecraft:shulker_boxes",
+    "create:item_vault",
+    "createevenmorerecipes:blazesteel_vault",
+    "createevenmorerecipes:bronze_vault",
+    "createevenmorerecipes:cast_iron_vault",
+    "createevenmorerecipes:cryosteel_vault",
+    "createevenmorerecipes:stainless_steel_vault",
+    "createevenmorerecipes:steel_vault",
+    "createevenmorerecipes:titanium_cryo_vault",
+    "createevenmorerecipes:titanium_vault"
+  ]
+}

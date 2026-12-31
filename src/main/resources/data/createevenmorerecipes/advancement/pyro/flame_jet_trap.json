@@ -1,0 +1,68 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:iron_flame_jet_trap"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.flame_jet_trap.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.flame_jet_trap.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "iron_flame_jet_trap": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:iron_flame_jet_trap"
+          }
+        ]
+      }
+    },
+    "bronze_flame_jet_trap": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bronze_flame_jet_trap"
+          }
+        ]
+      }
+    },
+    "steel_flame_jet_trap": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:steel_flame_jet_trap"
+          }
+        ]
+      }
+    },
+    "blazesteel_flame_jet_trap": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:blazesteel_flame_jet_trap"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "iron_flame_jet_trap",
+      "bronze_flame_jet_trap",
+      "steel_flame_jet_trap",
+      "blazesteel_flame_jet_trap"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/fire_mechanism"
+}

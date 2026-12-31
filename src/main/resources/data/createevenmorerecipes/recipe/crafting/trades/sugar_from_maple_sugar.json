@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:maple_sugar"
+    }
+  ],
+  "result": {
+    "id": "minecraft:sugar"
+  }
+}

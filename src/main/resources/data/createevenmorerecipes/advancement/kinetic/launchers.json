@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:launch_cannon"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.launchers.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.launchers.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/ropeways",
+  "criteria": {
+    "launch_cannon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:launch_cannon"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "launch_cannon"
+    ]
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SMS",
+    "TGT",
+    " L "
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/cryosteel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:cryo_mechanism"
+    },
+    "T": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    "G": {
+      "item": "createevenmorerecipes:overclock_governor"
+    },
+    "L": {
+      "item": "createevenmorerecipes:charged_redstone_lattice"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:cryo_governor"
+  }
+}

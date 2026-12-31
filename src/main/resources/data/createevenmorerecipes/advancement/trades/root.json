@@ -1,0 +1,90 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:wool_carder"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.root.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "minecraft:textures/block/white_wool.png"
+  },
+  "criteria": {
+    "wool_carder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:wool_carder"
+          }
+        ]
+      }
+    },
+    "fulling_mill": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fulling_mill"
+          }
+        ]
+      }
+    },
+    "knitting_frame": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:knitting_frame"
+          }
+        ]
+      }
+    },
+    "dye_trough": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:dye_trough"
+          }
+        ]
+      }
+    },
+    "sailmakers_bench": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:sailmakers_bench"
+          }
+        ]
+      }
+    },
+    "net_maker": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:net_maker"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "wool_carder",
+      "fulling_mill",
+      "knitting_frame",
+      "dye_trough",
+      "sailmakers_bench",
+      "net_maker"
+    ]
+  ]
+}

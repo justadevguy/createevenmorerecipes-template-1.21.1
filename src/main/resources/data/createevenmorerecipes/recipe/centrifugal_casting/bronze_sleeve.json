@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:centrifugal_casting",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_bronze",
+      "amount": 180
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bronze_sleeve"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:deep_fryer"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.deep_fryer.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.deep_fryer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "deep_fryer": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:deep_fryer"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "deep_fryer"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/brick_oven"
+}

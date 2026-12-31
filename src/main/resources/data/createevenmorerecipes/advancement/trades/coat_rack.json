@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:coat_rack"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.coat_rack.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.coat_rack.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "coat_rack": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:coat_rack"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "coat_rack"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/bone_fittings"
+}

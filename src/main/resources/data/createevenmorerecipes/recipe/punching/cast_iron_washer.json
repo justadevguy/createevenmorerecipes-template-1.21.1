@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:punching",
+  "processing_time": 40,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cast_iron_washer",
+      "count": 27
+    }
+  ]
+}

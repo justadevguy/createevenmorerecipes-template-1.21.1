@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:pressure_cooking",
+  "heat_requirement": "heated",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rice"
+    },
+    {
+      "item": "createevenmorerecipes:rice"
+    },
+    {
+      "item": "createevenmorerecipes:rice"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cooked_rice",
+      "count": 3
+    }
+  ]
+}

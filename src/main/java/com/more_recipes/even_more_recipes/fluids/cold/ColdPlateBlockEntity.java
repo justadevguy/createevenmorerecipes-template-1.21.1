@@ -5,6 +5,7 @@ import java.util.function.Supplier;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.deepfreeze.ColdNetwork;
 import com.more_recipes.even_more_recipes.fluids.ExpansionFluids;
 import com.more_recipes.even_more_recipes.industry.IndustryFluids;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
@@ -14,7 +15,6 @@ import com.simibubi.create.foundation.utility.CreateLang;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -27,7 +27,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 /**
  * The Cold Plate's tanks and work. A fill-only 4000 mB input tank takes the three cold fluids of {@link #COOLINGS}
- * (Coolant: chilled, Chilled Brine: frozen, Liquid Nitrogen: cryogenic) and a drain-only 4000 mB output tank holds
+ * (Coolant: chilled, Chilled Brine: frozen, Liquid Nitrogen: cryogenic, Liquid Helium: absolute) and a drain-only 4000 mB output tank holds
  * what they turn into (Spent Coolant, Brine, Nitrogen gas). The block's {@code cold} state is the level of the fluid in
  * the input tank (at least {@value #DRAIN} mB of it), working or not. While a neighbouring {@link ColdDemander} asks
  * for cold the fluid gives, {@value #DRAIN} mB are drained every {@value #INTERVAL} ticks and the return goes into the
@@ -60,26 +60,17 @@ public class ColdPlateBlockEntity extends SmartBlockEntity implements IHaveGoggl
         // Fluid Expansion II (X7)
         new Cooling(() -> com.more_recipes.even_more_recipes.fluids2.Fluids2.ANTIFREEZE.source().get(), ColdLevel.CHILLED,
             () -> ExpansionFluids.SPENT_COOLANT.source().get(), DRAIN),
-        new Cooling(() -> com.more_recipes.even_more_recipes.fluids2.Fluids2.LIQUID_HELIUM.source().get(), ColdLevel.CRYOGENIC,
-            () -> ExpansionFluids.HELIUM.source().get(), DRAIN * 4));
+        new Cooling(() -> com.more_recipes.even_more_recipes.fluids2.Fluids2.LIQUID_HELIUM.source().get(), ColdLevel.ABSOLUTE,
+            () -> ExpansionFluids.HELIUM.source().get(), DRAIN * 4),
+        // Fluid Expansion III (chat 3): the Heat Pump's Chilled Water comes back as Warm Water, which the Heat Pump heats with
+        new Cooling(() -> com.more_recipes.even_more_recipes.fluids3.Fluids3.CHILLED_WATER.source().get(), ColdLevel.CHILLED,
+            () -> com.more_recipes.even_more_recipes.fluids3.Fluids3.WARM_WATER.source().get(), DRAIN));
 
     /** What the plate is doing, for goggles. */
     public enum Status { IDLE, WORKING, OUTPUT_FULL }
 
-    public final FluidTank input = new FluidTank(CAPACITY, stack -> coolingOf(stack) != null) {
-        @Override
-        protected void onContentsChanged() {
-            changed = true;
-            setChanged();
-        }
-    };
-    public final FluidTank output = new FluidTank(CAPACITY) {
-        @Override
-        protected void onContentsChanged() {
-            changed = true;
-            setChanged();
-        }
-    };
+    public final FluidTank input;
+    public final FluidTank output;
     private final IFluidHandler handler = new Handler();
 
     private boolean changed = true;
@@ -89,7 +80,26 @@ public class ColdPlateBlockEntity extends SmartBlockEntity implements IHaveGoggl
     private Status status = Status.IDLE;
 
     public ColdPlateBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        this(type, pos, state, CAPACITY);
+    }
+
+    /** {@code capacity}: mB of each tank (4000 for the Cold Plate, 16000 for the Compressed Cold Plate). */
+    public ColdPlateBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int capacity) {
         super(type, pos, state);
+        input = new FluidTank(capacity, stack -> coolingOf(stack) != null) {
+            @Override
+            protected void onContentsChanged() {
+                changed = true;
+                setChanged();
+            }
+        };
+        output = new FluidTank(capacity) {
+            @Override
+            protected void onContentsChanged() {
+                changed = true;
+                setChanged();
+            }
+        };
     }
 
     @Override
@@ -153,16 +163,7 @@ public class ColdPlateBlockEntity extends SmartBlockEntity implements IHaveGoggl
 
     private boolean demandedByNeighbour() {
         ColdLevel mine = fluidLevel();
-        if (mine == ColdLevel.NONE)
-            return false;
-        for (Direction side : Direction.values()) {
-            if (!(level.getBlockEntity(worldPosition.relative(side)) instanceof ColdDemander demander))
-                continue;
-            ColdLevel need = demander.coldDemand();
-            if (need != ColdLevel.NONE && mine.satisfies(need))
-                return true;
-        }
-        return false;
+        return mine != ColdLevel.NONE && ColdNetwork.demanded(level, worldPosition, mine);
     }
 
     private void setStatus(Status now) {
@@ -234,7 +235,7 @@ public class ColdPlateBlockEntity extends SmartBlockEntity implements IHaveGoggl
         Component contents = tank.isEmpty()
             ? Component.translatable("createevenmorerecipes.cold_plate.empty").withStyle(ChatFormatting.DARK_GRAY)
             : Component.empty().append(tank.getFluid().getHoverName())
-                .append(" " + tank.getFluidAmount() + " / " + CAPACITY + " mB").withStyle(ChatFormatting.AQUA);
+                .append(" " + tank.getFluidAmount() + " / " + tank.getCapacity() + " mB").withStyle(ChatFormatting.AQUA);
         CreateLang.builder().add(Component.translatable(key, contents).withStyle(ChatFormatting.GRAY)).forGoggles(tooltip, 1);
     }
 
@@ -255,7 +256,7 @@ public class ColdPlateBlockEntity extends SmartBlockEntity implements IHaveGoggl
 
         @Override
         public int getTankCapacity(int tank) {
-            return CAPACITY;
+            return input.getCapacity();
         }
 
         @Override

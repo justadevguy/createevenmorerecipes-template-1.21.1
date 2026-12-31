@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:pressure_cooking",
+  "heat_requirement": "heated",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dumpling_wrapper"
+    },
+    {
+      "item": "minecraft:porkchop"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:steamed_dumpling",
+      "count": 2
+    }
+  ]
+}

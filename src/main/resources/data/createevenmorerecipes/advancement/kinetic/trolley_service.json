@@ -1,0 +1,79 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:trolley_service_bay"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_service.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_service.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/rail_tiers",
+  "criteria": {
+    "trolley_maintenance_kit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:trolley_maintenance_kit"
+          }
+        ]
+      }
+    },
+    "trolley_service_bay": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:trolley_service_bay"
+          }
+        ]
+      }
+    },
+    "lubricator_arm": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:lubricator_arm"
+          }
+        ]
+      }
+    },
+    "wear_detector": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:wear_detector"
+          }
+        ]
+      }
+    },
+    "sealed_bearing": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:sealed_bearing"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "trolley_maintenance_kit",
+      "trolley_service_bay",
+      "lubricator_arm",
+      "wear_detector",
+      "sealed_bearing"
+    ]
+  ]
+}

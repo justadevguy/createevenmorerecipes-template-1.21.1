@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:compressed_titanium_smart_mechanical_pump"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_steel_sheet_block"
+    },
+    {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/carbon_steel"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_carbon_steel_smart_mechanical_pump"
+  }
+}

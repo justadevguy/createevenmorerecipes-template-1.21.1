@@ -1,0 +1,32 @@
+{
+  "type": "createevenmorerecipes:mesh_weaving",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/nuggets/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/nuggets/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/nuggets/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/nuggets/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/rods/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/rods/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/rods/titanium"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:titanium_mesh"
+    }
+  ]
+}

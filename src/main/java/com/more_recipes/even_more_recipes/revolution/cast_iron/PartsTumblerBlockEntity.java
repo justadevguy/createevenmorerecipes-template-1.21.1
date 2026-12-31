@@ -2,6 +2,9 @@ package com.more_recipes.even_more_recipes.revolution.cast_iron;
 
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
+import com.more_recipes.even_more_recipes.util.SyncedItemHandler;
+import com.more_recipes.even_more_recipes.revolution.ManualMachine;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -23,24 +26,12 @@ import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
 /**
  * Parts Tumbler BE: tumbles sand/gravel/slag/cobblestone into Casting Sand & Basic Slag (zero metal output).
  */
-public class PartsTumblerBlockEntity extends KineticBlockEntity {
+public class PartsTumblerBlockEntity extends KineticBlockEntity implements ManualMachine {
 
     public static final double STRESS_IMPACT = 4.0;
 
-    private final ItemStackHandler input = new ItemStackHandler(1) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-            sendData();
-        }
-    };
-    private final ItemStackHandler output = new ItemStackHandler(2) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-            sendData();
-        }
-    };
+    private final ItemStackHandler input = new SyncedItemHandler(1, this);
+    private final ItemStackHandler output = new SyncedItemHandler(2, this);
     private final IItemHandler combined = new CombinedInvWrapper(input, output) {
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {

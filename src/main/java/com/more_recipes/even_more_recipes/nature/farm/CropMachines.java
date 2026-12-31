@@ -24,7 +24,7 @@ public final class CropMachines {
 
     /** Builds a block entity of one of the area machines. */
     @FunctionalInterface
-    private interface Factory<BE extends CropAreaBlockEntity> {
+    public interface Factory<BE extends CropAreaBlockEntity> {
         BE create(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed);
     }
 

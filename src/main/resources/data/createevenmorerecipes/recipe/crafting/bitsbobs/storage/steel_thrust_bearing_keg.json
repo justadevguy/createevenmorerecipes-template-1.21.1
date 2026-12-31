@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/thrust_bearings/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/thrust_bearings/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/thrust_bearings/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/thrust_bearings/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/thrust_bearings/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/thrust_bearings/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/thrust_bearings/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/thrust_bearings/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/thrust_bearings/steel"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:steel_thrust_bearing_keg",
+    "count": 1
+  }
+}

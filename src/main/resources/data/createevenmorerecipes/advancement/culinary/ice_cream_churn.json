@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:ice_cream_churn"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.ice_cream_churn.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.ice_cream_churn.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "ice_cream_churn": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:ice_cream_churn"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ice_cream_churn"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/confectionery_kettle"
+}

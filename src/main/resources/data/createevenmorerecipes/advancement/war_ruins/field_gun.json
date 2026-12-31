@@ -1,0 +1,50 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:field_cannon"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.field_gun.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.field_gun.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:war_ruins/salvage",
+  "criteria": {
+    "field_cannon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:field_cannon"
+            ]
+          }
+        ]
+      }
+    },
+    "field_mortar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:field_mortar"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "field_cannon",
+      "field_mortar"
+    ]
+  ]
+}

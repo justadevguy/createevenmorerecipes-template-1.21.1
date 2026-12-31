@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.cast_iron_bulwark_stock.name",
+  "display": "createevenmorerecipes:cast_iron_bulwark_stock_display",
+  "data": "createevenmorerecipes:cast_iron_bulwark_stock_data",
+  "tooltip": "createevenmorerecipes.attachment.cast_iron_bulwark_stock.desc",
+  "type": "stock",
+  "sort": 223
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SAS",
+    "AUA",
+    "SAS"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:titanium_sheet_block"
+    },
+    "A": {
+      "item": "minecraft:slime_block"
+    },
+    "U": {
+      "item": "createevenmorerecipes:ultra_glue"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:supercompressed_ultra_glue"
+  }
+}

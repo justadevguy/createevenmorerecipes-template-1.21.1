@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.homestead.dairy;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlock;
 
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -17,7 +18,7 @@ public class DairyChurnBlock extends WorkshopMachineBlock<DairyChurnBlockEntity>
 
     @Override
     public BlockEntityType<? extends DairyChurnBlockEntity> getBlockEntityType() {
-        return isCompressed() ? HomesteadDairy.COMPRESSED_DAIRY_CHURN.type().get()
-                              : HomesteadDairy.DAIRY_CHURN.type().get();
+        return WorkshopMachines.typeOf(this, isCompressed() ? HomesteadDairy.COMPRESSED_DAIRY_CHURN.type().get()
+                              : HomesteadDairy.DAIRY_CHURN.type().get());
     }
 }

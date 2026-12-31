@@ -1,0 +1,160 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "mode": "load"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/bench_install_north"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "mode": "load"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/bench_install_east"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "mode": "load"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/bench_install_south"
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "mode": "load"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/bench_install_west"
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "mode": "load"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/bench_install_up"
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "mode": "load"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/bench_install_down"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "mode": "unload"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/bench_remove_north"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "mode": "unload"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/bench_remove_east"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "mode": "unload"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/bench_remove_south"
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "mode": "unload"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/bench_remove_west"
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "mode": "unload"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/bench_remove_up"
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "mode": "unload"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/bench_remove_down"
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/rail_arm_north"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/rail_arm_east"
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/rail_arm_south"
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/rail_arm_west"
+      }
+    },
+    {
+      "when": {
+        "up": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/rail_arm_up"
+      }
+    },
+    {
+      "when": {
+        "down": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/trolley/rail_arm_down"
+      }
+    }
+  ]
+}

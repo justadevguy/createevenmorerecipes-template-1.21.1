@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/trades/straw_bale_top",
+    "top": "createevenmorerecipes:block/trades/straw_bale_top",
+    "side": "createevenmorerecipes:block/trades/straw_bale"
+  }
+}

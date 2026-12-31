@@ -6,6 +6,8 @@ Textures come from block/distillation/segment_{side,cap,top}.png recoloured per 
 every choice is fixed, so a rerun leaves git status clean. Lang keys are merged into en_us.json (sorted insert-or-replace).
 """
 import json
+import subprocess
+import sys
 from pathlib import Path
 from PIL import Image
 
@@ -328,6 +330,9 @@ def main():
         lang[f"block.{MOD}.{i}.tooltip.behaviour1"] = beh
         lang[f"{MOD}.info.industry.{i}"] = info
     LANG.write_text(json.dumps(lang, indent=2) + "\n")
+    subprocess.run([sys.executable, str(Path(__file__).resolve().parents[1] / "tag_add.py"), "mineable/pickaxe", "distillation_controller",
+                    "distillation_packed_bed", "distillation_pump_around", "distillation_reboiler", "distillation_side_draw"],
+                   check=True, stdout=subprocess.DEVNULL)
 
 
 if __name__ == "__main__":

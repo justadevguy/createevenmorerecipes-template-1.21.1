@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:vulcanizing",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:crumb_rubber"
+    },
+    {
+      "item": "createevenmorerecipes:crumb_rubber"
+    },
+    {
+      "tag": "createevenmorerecipes:sulfur"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rubber"
+    }
+  ]
+}

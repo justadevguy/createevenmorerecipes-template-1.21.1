@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/sausage_stuffer/block"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/sausage_stuffer/block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/sausage_stuffer/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/sausage_stuffer/block",
+      "y": 270
+    }
+  }
+}

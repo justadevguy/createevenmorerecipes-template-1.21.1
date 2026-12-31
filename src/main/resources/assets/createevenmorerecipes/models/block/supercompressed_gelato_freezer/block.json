@@ -1,0 +1,218 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "front": "createevenmorerecipes:block/supercompressed/blazesteel/culinary_compressed_gelato_freezer_front",
+    "side": "createevenmorerecipes:block/supercompressed/blazesteel/culinary_compressed_gelato_freezer_side",
+    "top": "createevenmorerecipes:block/supercompressed/blazesteel/culinary_compressed_gelato_freezer_top",
+    "particle": "createevenmorerecipes:block/supercompressed/blazesteel/culinary_compressed_gelato_freezer_side"
+  },
+  "elements": [
+    {
+      "name": "base",
+      "from": [
+        0,
+        3,
+        0
+      ],
+      "to": [
+        16,
+        11,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            5,
+            16,
+            13
+          ],
+          "texture": "#front"
+        },
+        "east": {
+          "uv": [
+            0,
+            5,
+            16,
+            13
+          ],
+          "texture": "#side"
+        },
+        "south": {
+          "uv": [
+            0,
+            5,
+            16,
+            13
+          ],
+          "texture": "#side"
+        },
+        "west": {
+          "uv": [
+            0,
+            5,
+            16,
+            13
+          ],
+          "texture": "#side"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#top"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "name": "tubs",
+      "from": [
+        1,
+        11,
+        1
+      ],
+      "to": [
+        15,
+        13,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            3,
+            15,
+            5
+          ],
+          "texture": "#front"
+        },
+        "east": {
+          "uv": [
+            1,
+            3,
+            15,
+            5
+          ],
+          "texture": "#side"
+        },
+        "south": {
+          "uv": [
+            1,
+            3,
+            15,
+            5
+          ],
+          "texture": "#side"
+        },
+        "west": {
+          "uv": [
+            1,
+            3,
+            15,
+            5
+          ],
+          "texture": "#side"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#top"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "name": "lid",
+      "from": [
+        1,
+        13,
+        12
+      ],
+      "to": [
+        15,
+        16,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            0,
+            15,
+            3
+          ],
+          "texture": "#front"
+        },
+        "east": {
+          "uv": [
+            1,
+            0,
+            4,
+            3
+          ],
+          "texture": "#side"
+        },
+        "south": {
+          "uv": [
+            1,
+            0,
+            15,
+            3
+          ],
+          "texture": "#side"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            15,
+            3
+          ],
+          "texture": "#side"
+        },
+        "up": {
+          "uv": [
+            1,
+            12,
+            15,
+            15
+          ],
+          "texture": "#top"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            4
+          ],
+          "texture": "#side"
+        }
+      }
+    }
+  ]
+}

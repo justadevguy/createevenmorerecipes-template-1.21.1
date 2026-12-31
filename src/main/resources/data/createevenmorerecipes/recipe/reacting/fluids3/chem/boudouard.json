@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:reacting",
+  "heat_requirement": "superheated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:coke"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:carbon_dioxide",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:carbon_monoxide",
+      "amount": 1000
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:music_roll_march"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.music_roll.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.music_roll.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "music_roll_march": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:music_roll_march"
+          }
+        ]
+      }
+    },
+    "music_roll_waltz": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:music_roll_waltz"
+          }
+        ]
+      }
+    },
+    "music_roll_lullaby": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:music_roll_lullaby"
+          }
+        ]
+      }
+    },
+    "music_roll_hymn": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:music_roll_hymn"
+          }
+        ]
+      }
+    },
+    "music_roll_jig": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:music_roll_jig"
+          }
+        ]
+      }
+    },
+    "music_roll_ballad": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:music_roll_ballad"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "music_roll_march",
+      "music_roll_waltz",
+      "music_roll_lullaby",
+      "music_roll_hymn",
+      "music_roll_jig",
+      "music_roll_ballad"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/roll_punch"
+}

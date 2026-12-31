@@ -1,0 +1,43 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "restaurant_kitchen",
+  "ingredients": [
+    {
+      "item": "minecraft:beef"
+    },
+    {
+      "item": "minecraft:beef"
+    },
+    {
+      "item": "minecraft:brown_mushroom"
+    },
+    {
+      "item": "minecraft:brown_mushroom"
+    },
+    {
+      "item": "createevenmorerecipes:onion"
+    },
+    {
+      "item": "createevenmorerecipes:onion"
+    },
+    {
+      "item": "createevenmorerecipes:grapes"
+    },
+    {
+      "item": "createevenmorerecipes:grapes"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:bone_stock",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:boeuf_bourguignon",
+      "count": 2
+    }
+  ],
+  "processing_time": 200,
+  "heat_requirement": "heated"
+}

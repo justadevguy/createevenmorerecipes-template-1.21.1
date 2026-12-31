@@ -48,6 +48,24 @@
     "createevenmorerecipes:acetone",
     "createevenmorerecipes:flowing_acetone",
     "createevenmorerecipes:methyl_chloride",
-    "createevenmorerecipes:flowing_methyl_chloride"
+    "createevenmorerecipes:flowing_methyl_chloride",
+    "createevenmorerecipes:syngas",
+    "createevenmorerecipes:flowing_syngas",
+    "createevenmorerecipes:carbon_monoxide",
+    "createevenmorerecipes:flowing_carbon_monoxide",
+    "createevenmorerecipes:methane",
+    "createevenmorerecipes:flowing_methane",
+    "createevenmorerecipes:ethane",
+    "createevenmorerecipes:flowing_ethane",
+    "createevenmorerecipes:propane",
+    "createevenmorerecipes:flowing_propane",
+    "createevenmorerecipes:butane",
+    "createevenmorerecipes:flowing_butane",
+    "createevenmorerecipes:dry_natural_gas",
+    "createevenmorerecipes:flowing_dry_natural_gas",
+    "createevenmorerecipes:isobutane",
+    "createevenmorerecipes:flowing_isobutane",
+    "createevenmorerecipes:acetylene",
+    "createevenmorerecipes:flowing_acetylene"
   ]
 }

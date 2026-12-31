@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:brass_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.brass_gear.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.brass_gear.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "brass_pickaxe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:brass_pickaxe"
+          }
+        ]
+      }
+    },
+    "brass_sword": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:brass_sword"
+          }
+        ]
+      }
+    },
+    "brass_axe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:brass_axe"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "brass_pickaxe",
+      "brass_sword",
+      "brass_axe"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/metal_arrow"
+}

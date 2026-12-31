@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "axis=x,lit=false": {
+      "model": "createevenmorerecipes:block/measuring/power_meter_x"
+    },
+    "axis=y,lit=false": {
+      "model": "createevenmorerecipes:block/measuring/power_meter_y"
+    },
+    "axis=z,lit=false": {
+      "model": "createevenmorerecipes:block/measuring/power_meter_z"
+    },
+    "axis=x,lit=true": {
+      "model": "createevenmorerecipes:block/measuring/power_meter_x"
+    },
+    "axis=y,lit=true": {
+      "model": "createevenmorerecipes:block/measuring/power_meter_y"
+    },
+    "axis=z,lit=true": {
+      "model": "createevenmorerecipes:block/measuring/power_meter_z"
+    }
+  }
+}

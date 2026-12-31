@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:drying",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:peach"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:dried_peaches"
+    }
+  ]
+}

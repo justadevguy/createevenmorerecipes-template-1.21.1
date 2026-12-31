@@ -1,0 +1,178 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:flan"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.dessert_trolley.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.dessert_trolley.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "flan": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:flan"
+          }
+        ]
+      }
+    },
+    "chocolate_pudding": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chocolate_pudding"
+          }
+        ]
+      }
+    },
+    "panna_cotta": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:panna_cotta"
+          }
+        ]
+      }
+    },
+    "creme_brulee": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:creme_brulee"
+          }
+        ]
+      }
+    },
+    "chocolate_mousse": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chocolate_mousse"
+          }
+        ]
+      }
+    },
+    "tiramisu": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:tiramisu"
+          }
+        ]
+      }
+    },
+    "meringue": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:meringue"
+          }
+        ]
+      }
+    },
+    "vanilla_macaron": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:vanilla_macaron"
+          }
+        ]
+      }
+    },
+    "berry_macaron": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:berry_macaron"
+          }
+        ]
+      }
+    },
+    "chocolate_macaron": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chocolate_macaron"
+          }
+        ]
+      }
+    },
+    "chocolate_souffle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chocolate_souffle"
+          }
+        ]
+      }
+    },
+    "trifle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:trifle"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "flan"
+    ],
+    [
+      "chocolate_pudding"
+    ],
+    [
+      "panna_cotta"
+    ],
+    [
+      "creme_brulee"
+    ],
+    [
+      "chocolate_mousse"
+    ],
+    [
+      "tiramisu"
+    ],
+    [
+      "meringue"
+    ],
+    [
+      "vanilla_macaron"
+    ],
+    [
+      "berry_macaron"
+    ],
+    [
+      "chocolate_macaron"
+    ],
+    [
+      "chocolate_souffle"
+    ],
+    [
+      "trifle"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/custard_pot"
+}

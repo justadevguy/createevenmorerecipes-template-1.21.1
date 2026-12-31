@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "timber_dry_kiln",
+  "ingredients": [
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:brick",
+      "count": 4
+    }
+  ],
+  "processing_time": 180,
+  "heat_requirement": "none"
+}

@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:case_hardened_gear"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry4.case_hardened.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry4.case_hardened.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:case_hardened_gear",
+              "createevenmorerecipes:case_hardened_bearing_race"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:industry4/carbon_steel"
+}

@@ -13,6 +13,8 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
+import java.util.ArrayList;
+import java.util.stream.Stream;
 
 /**
  * The eighteen sifting gravels: falling blocks that behave like vanilla gravel (properties copied from it), one per stone
@@ -61,10 +63,14 @@ public final class Gravels {
     public static final DeferredItem<BlockItem> END_STONE_GRAVEL_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(END_STONE_GRAVEL);
 
     /** Every gravel block, in creative tab order. */
-    public static final List<DeferredBlock<ColoredFallingBlock>> ALL = List.of(TUFF_GRAVEL, DEEPSLATE_GRAVEL,
+    private static final List<DeferredBlock<ColoredFallingBlock>> BUILT_IN = List.of(TUFF_GRAVEL, DEEPSLATE_GRAVEL,
         BLACKSTONE_GRAVEL, CALCITE_GRAVEL, OCHRUM_GRAVEL, VERIDIUM_GRAVEL, ASURINE_GRAVEL, CRIMSITE_GRAVEL,
         GRANITE_GRAVEL, DIORITE_GRAVEL, ANDESITE_GRAVEL, DRIPSTONE_GRAVEL, LIMESTONE_GRAVEL,
         SCORIA_GRAVEL, SCORCHIA_GRAVEL, NETHERRACK_GRAVEL, BASALT_GRAVEL, END_STONE_GRAVEL);
+
+    /** The ones above and those of the table (GeneratedGravels). */
+    public static final List<DeferredBlock<ColoredFallingBlock>> ALL =
+        Stream.concat(BUILT_IN.stream(), GeneratedGravels.BLOCKS.stream()).toList();
 
     private Gravels() {}
 
@@ -77,10 +83,12 @@ public final class Gravels {
     public static void init() {}
 
     public static List<ItemStack> tabItems() {
-        return List.of(TUFF_GRAVEL_ITEM.toStack(), DEEPSLATE_GRAVEL_ITEM.toStack(), BLACKSTONE_GRAVEL_ITEM.toStack(),
+        List<ItemStack> items = new ArrayList<>(List.of(TUFF_GRAVEL_ITEM.toStack(), DEEPSLATE_GRAVEL_ITEM.toStack(), BLACKSTONE_GRAVEL_ITEM.toStack(),
             CALCITE_GRAVEL_ITEM.toStack(), OCHRUM_GRAVEL_ITEM.toStack(), VERIDIUM_GRAVEL_ITEM.toStack(),
             ASURINE_GRAVEL_ITEM.toStack(), CRIMSITE_GRAVEL_ITEM.toStack(),
             GRANITE_GRAVEL_ITEM.toStack(), DIORITE_GRAVEL_ITEM.toStack(), ANDESITE_GRAVEL_ITEM.toStack(), DRIPSTONE_GRAVEL_ITEM.toStack(), LIMESTONE_GRAVEL_ITEM.toStack(),
-            SCORIA_GRAVEL_ITEM.toStack(), SCORCHIA_GRAVEL_ITEM.toStack(), NETHERRACK_GRAVEL_ITEM.toStack(), BASALT_GRAVEL_ITEM.toStack(), END_STONE_GRAVEL_ITEM.toStack());
+            SCORIA_GRAVEL_ITEM.toStack(), SCORCHIA_GRAVEL_ITEM.toStack(), NETHERRACK_GRAVEL_ITEM.toStack(), BASALT_GRAVEL_ITEM.toStack(), END_STONE_GRAVEL_ITEM.toStack()));
+        GeneratedGravels.ITEMS.forEach(item -> items.add(item.toStack()));
+        return items;
     }
 }

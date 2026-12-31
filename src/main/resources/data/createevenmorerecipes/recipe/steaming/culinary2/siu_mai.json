@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:steaming",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dumpling_wrapper"
+    },
+    {
+      "item": "createevenmorerecipes:ground_pork"
+    },
+    {
+      "item": "createevenmorerecipes:ginger"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:siu_mai",
+      "count": 3
+    }
+  ]
+}

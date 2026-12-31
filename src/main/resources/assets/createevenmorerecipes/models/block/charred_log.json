@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "createevenmorerecipes:block/pyro/charred_log_top",
+    "side": "createevenmorerecipes:block/pyro/charred_log_side"
+  }
+}

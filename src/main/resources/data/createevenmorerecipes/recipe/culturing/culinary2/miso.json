@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:culturing",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:soybeans"
+    },
+    {
+      "item": "createevenmorerecipes:rice"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:miso",
+      "count": 2
+    }
+  ]
+}

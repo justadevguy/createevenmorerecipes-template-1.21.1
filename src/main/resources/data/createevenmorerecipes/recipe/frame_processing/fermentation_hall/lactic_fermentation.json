@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "fermentation_hall",
+  "processing_time": 500,
+  "min_weight": 2,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:glucose_solution",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:lactic_acid",
+      "amount": 600
+    },
+    {
+      "id": "createevenmorerecipes:stillage",
+      "amount": 250
+    }
+  ]
+}

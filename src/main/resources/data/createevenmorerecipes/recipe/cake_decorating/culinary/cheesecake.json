@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:cake_decorating",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:pie_crust"
+    },
+    {
+      "item": "createevenmorerecipes:pie_crust"
+    },
+    {
+      "item": "createevenmorerecipes:candied_berry"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:cream_cheese_frosting",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cheesecake"
+    }
+  ]
+}

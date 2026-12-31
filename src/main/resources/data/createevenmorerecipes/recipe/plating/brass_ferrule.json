@@ -1,0 +1,42 @@
+{
+  "type": "createevenmorerecipes:plating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "c:ferrules/brass"
+    },
+    {
+      "tag": "c:ferrules/brass"
+    },
+    {
+      "tag": "c:ferrules/brass"
+    },
+    {
+      "tag": "c:ferrules/brass"
+    },
+    {
+      "tag": "c:ferrules/brass"
+    },
+    {
+      "tag": "c:ferrules/brass"
+    },
+    {
+      "tag": "c:ferrules/brass"
+    },
+    {
+      "tag": "c:ferrules/brass"
+    },
+    {
+      "tag": "c:nuggets/zinc"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:brass_ferrule",
+      "count": 8,
+      "components": {
+        "createevenmorerecipes:plated": true
+      }
+    }
+  ]
+}

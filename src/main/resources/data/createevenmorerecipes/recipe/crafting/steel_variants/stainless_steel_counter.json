@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP",
+    " C ",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/stainless_steel"
+    },
+    "C": {
+      "item": "createevenmorerecipes:stainless_steel_casing"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:stainless_steel_counter"
+  }
+}

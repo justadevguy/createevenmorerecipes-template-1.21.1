@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:broiling",
+  "heat_requirement": "heated",
+  "processing_time": 240,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:raw_pasta"
+    },
+    {
+      "item": "createevenmorerecipes:ground_beef"
+    },
+    {
+      "item": "createevenmorerecipes:tomato_sauce"
+    },
+    {
+      "item": "createevenmorerecipes:cheese"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:lasagna"
+    }
+  ]
+}

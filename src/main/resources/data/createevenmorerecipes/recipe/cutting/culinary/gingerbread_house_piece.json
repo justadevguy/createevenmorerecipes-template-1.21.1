@@ -1,0 +1,15 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:gingerbread_house"
+    }
+  ],
+  "processing_time": 60,
+  "results": [
+    {
+      "id": "createevenmorerecipes:gingerbread_house_piece",
+      "count": 7
+    }
+  ]
+}

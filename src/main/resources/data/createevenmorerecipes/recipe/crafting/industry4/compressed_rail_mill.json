@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GMG",
+    "SXS",
+    "BSB"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:carbon_steel_sheet_block"
+    },
+    "X": {
+      "item": "createevenmorerecipes:rail_mill"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/carbon_steel"
+    },
+    "B": {
+      "tag": "createevenmorerecipes:gated/bolts/carbon_steel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_rail_mill"
+  }
+}

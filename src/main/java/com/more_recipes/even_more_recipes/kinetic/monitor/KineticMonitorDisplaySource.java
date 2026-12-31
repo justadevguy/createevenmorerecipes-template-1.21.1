@@ -7,6 +7,7 @@ import java.util.Locale;
 import com.more_recipes.even_more_recipes.kinetic.stats.KineticNetworkStats;
 import com.more_recipes.even_more_recipes.kinetic.stats.KineticNetworkStats.Snapshot;
 import com.more_recipes.even_more_recipes.kinetic.storage.AccumulatorKind;
+import com.more_recipes.even_more_recipes.util.DisplayModes;
 import com.simibubi.create.api.behaviour.display.DisplaySource;
 import com.simibubi.create.content.redstone.displayLink.DisplayLinkContext;
 import com.simibubi.create.content.redstone.displayLink.target.DisplayTargetStats;
@@ -77,11 +78,6 @@ public class KineticMonitorDisplaySource extends DisplaySource {
     @Override
     @OnlyIn(Dist.CLIENT)
     public void initConfigurationWidgets(DisplayLinkContext context, ModularGuiLineBuilder builder, boolean isFirstLine) {
-        if (isFirstLine)
-            return;
-        builder.addSelectionScrollInput(0, 120, (si, label) -> si
-            .forOptions(List.of(Component.translatable(KEY + "mode.summary"), Component.translatable(KEY + "mode.consumers"),
-                Component.translatable(KEY + "mode.accumulators")))
-            .titled(Component.translatable(KEY + "mode")), "Mode");
+        DisplayModes.addModeInput(builder, isFirstLine, KEY, "summary", "consumers", "accumulators");
     }
 }

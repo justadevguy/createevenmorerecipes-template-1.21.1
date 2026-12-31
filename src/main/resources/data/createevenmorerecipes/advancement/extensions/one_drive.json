@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:thermal_compressed_extension"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.extensions.one_drive.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.extensions.one_drive.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:extensions/compressed",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

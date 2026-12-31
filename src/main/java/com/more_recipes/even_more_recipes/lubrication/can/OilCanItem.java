@@ -50,11 +50,18 @@ public class OilCanItem extends Item {
 
     public final int capacity;
     public final boolean area;
+    /** The Booster Cell (Booster Fluids): carries booster fluids instead of lubricants, cooling and cutting fluids. */
+    public final boolean booster;
 
     public OilCanItem(Properties properties, int capacity, boolean area) {
+        this(properties, capacity, area, false);
+    }
+
+    public OilCanItem(Properties properties, int capacity, boolean area, boolean booster) {
         super(properties);
         this.capacity = capacity;
         this.area = area;
+        this.booster = booster;
     }
 
     // ---- Contents -----------------------------------------------------------------------------------------------
@@ -84,21 +91,58 @@ public class OilCanItem extends Item {
             ? grade : null;
     }
 
-    /** The item fluid handler: lubricants and Maintenance fluids, one fluid at a time. */
+    /** The booster fluid grade of {@code stack} (what a Booster Injector takes), or null. */
+    public static @Nullable BuffGrade boosterGrade(FluidStack stack) {
+        if (stack.isEmpty())
+            return null;
+        BuffGrade grade = BuffGrades.forFluid(stack.getFluid());
+        return BuffGrades.isBooster(grade) ? grade : null;
+    }
+
+    /** Whether this can or cell holds {@code stack}: its own kind of fluid only. */
+    public boolean carries(FluidStack stack) {
+        return booster ? boosterGrade(stack) != null : canCarry(stack);
+    }
+
+    /** The Maintenance grade of {@code stack} this item applies to a machine, or null. */
+    public @Nullable BuffGrade grade(FluidStack stack) {
+        return booster ? boosterGrade(stack) : buffGrade(stack);
+    }
+
+    /** The item fluid handler: lubricants and Maintenance fluids (or booster fluids for the Booster Cell), one fluid at a time. */
     public static class CanHandler extends FluidHandlerItemStack {
+        private final boolean booster;
+
         public CanHandler(ItemStack container, int capacity) {
+            this(container, capacity, false);
+        }
+
+        public CanHandler(ItemStack container, int capacity, boolean booster) {
             super(Canisters.FLUID_CONTENT, container, capacity);
+            this.booster = booster;
+        }
+
+        private boolean carries(FluidStack stack) {
+            return booster ? boosterGrade(stack) != null : canCarry(stack);
         }
 
         @Override
         public boolean isFluidValid(int tank, FluidStack stack) {
-            return canCarry(stack);
+            return carries(stack);
         }
 
         @Override
         public boolean canFillFluidType(FluidStack fluid) {
-            return canCarry(fluid);
+            return carries(fluid);
         }
+    }
+
+    /** Whether a right-click on {@code pos} is this item's to take before the block's own use (a machine it can buff). */
+    public boolean handles(Level level, BlockPos pos, ItemStack stack) {
+        if (!booster)
+            return Lubrications.machineAt(level, pos) != null;
+        BuffGrade grade = boosterGrade(contents(stack));
+        return grade != null && MachineBuffs.targetAt(level, pos, grade.channel()) != null;
     }
 
     // ---- Use ----------------------------------------------------------------------------------------------------
@@ -112,9 +156,9 @@ public class OilCanItem extends Item {
         FluidStack held = contents(stack);
         boolean creative = player != null && player.getAbilities().instabuild;
 
-        if (Lubricant.isLubricant(held) && Lubrications.machineAt(level, pos) != null)
+        if (!booster && Lubricant.isLubricant(held) && Lubrications.machineAt(level, pos) != null)
             return oil(level, pos, player, stack, held, creative);
-        BuffGrade grade = buffGrade(held);
+        BuffGrade grade = grade(held);
         if (grade != null && MachineBuffs.targetAt(level, pos, grade.channel()) != null)
             return buff(level, pos, player, stack, held, grade, creative);
 
@@ -204,8 +248,8 @@ public class OilCanItem extends Item {
             done++;
             if (level instanceof ServerLevel server) {
                 BlockPos at = machine.getBlockPos();
-                server.sendParticles(grade.channel() == BuffChannel.COOLING ? ParticleTypes.SNOWFLAKE
-                    : ParticleTypes.DRIPPING_WATER, at.getX() + 0.5, at.getY() + 0.9, at.getZ() + 0.5, 6, 0.3, 0.2, 0.3, 0);
+                server.sendParticles(booster ? ParticleTypes.REVERSE_PORTAL : grade.channel() == BuffChannel.COOLING
+                    ? ParticleTypes.SNOWFLAKE : ParticleTypes.DRIPPING_WATER, at.getX() + 0.5, at.getY() + 0.9, at.getZ() + 0.5, 6, 0.3, 0.2, 0.3, 0);
             }
         }
         if (done == 0) {
@@ -274,9 +318,9 @@ public class OilCanItem extends Item {
             drained = handler.drain(held.copyWithAmount(space), IFluidHandler.FluidAction.SIMULATE);
         } else {
             drained = handler.drain(space, IFluidHandler.FluidAction.SIMULATE);
-            if (!canCarry(drained))
+            if (!carries(drained))
                 drained = FluidStack.EMPTY;
-            for (Lubricant lubricant : drained.isEmpty() ? Lubricant.FLUIDS : List.<Lubricant>of()) {
+            for (Lubricant lubricant : drained.isEmpty() && !booster ? Lubricant.FLUIDS : List.<Lubricant>of()) {
                 FluidStack probe = new FluidStack(lubricant.fluid().get(), space);
                 drained = handler.drain(probe, IFluidHandler.FluidAction.SIMULATE);
                 if (!drained.isEmpty() && drained.getFluid().isSame(probe.getFluid()))
@@ -284,7 +328,7 @@ public class OilCanItem extends Item {
                 drained = FluidStack.EMPTY;
             }
         }
-        if (drained.isEmpty() || !canCarry(drained)
+        if (drained.isEmpty() || !carries(drained)
             || (!held.isEmpty() && !FluidStack.isSameFluidSameComponents(held, drained)))
             return InteractionResult.PASS;
         if (level.isClientSide)
@@ -313,7 +357,7 @@ public class OilCanItem extends Item {
 
     @Override
     public int getBarColor(ItemStack stack) {
-        return BAR_COLOR;
+        return booster ? 0x8F7DF0 : BAR_COLOR;
     }
 
     @Override
@@ -326,16 +370,16 @@ public class OilCanItem extends Item {
         } else {
             tooltip.add(Component.translatable("createevenmorerecipes.oil_can.contents", held.getHoverName(),
                 String.format("%,d", held.getAmount()), cap).withStyle(ChatFormatting.GRAY));
-            Lubricant lub = Lubricant.forFluid(held);
+            Lubricant lub = booster ? null : Lubricant.forFluid(held);
             if (lub != null)
                 tooltip.add(Component.translatable("createevenmorerecipes.oil_can.speed",
                     Lubrications.formatFactor(lub.speed())).withStyle(ChatFormatting.GOLD));
-            BuffGrade grade = buffGrade(held);
+            BuffGrade grade = grade(held);
             if (grade != null)
                 tooltip.add(Component.translatable(grade.channel().langKey()).append(": ")
                     .append(MachineBuffs.effect(null, grade)).withStyle(grade.channel().color()));
         }
-        tooltip.add(Component.translatable(area ? "createevenmorerecipes.oil_can.usage_area"
-            : "createevenmorerecipes.oil_can.usage").withStyle(ChatFormatting.DARK_GRAY));
+        tooltip.add(Component.translatable(booster ? "createevenmorerecipes.oil_can.usage_booster" : area
+            ? "createevenmorerecipes.oil_can.usage_area" : "createevenmorerecipes.oil_can.usage").withStyle(ChatFormatting.DARK_GRAY));
     }
 }

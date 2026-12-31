@@ -88,15 +88,34 @@ public final class Fluids2Drinks {
         add("coffee", "mug_of_coffee", true, false, 2, 0.4f, e(MobEffects.MOVEMENT_SPEED, 120, 0), e(MobEffects.DIG_SPEED, 120, 0));
         add("broth", "mug_of_broth", true, false, 6, 0.4f, e(MobEffects.REGENERATION, 6, 0));
         for (Drink drink : DRINK_LIST)
-            ITEMS.put(drink.item(), CreateEvenMoreRecipes.ITEMS.registerItem(drink.item(),
-                props -> new FluidDrinkItem(props.food(new FoodProperties.Builder().nutrition(drink.nutrition())
-                    .saturationModifier(drink.saturation()).alwaysEdible().build()).stacksTo(16), drink)));
+            registerItem(drink);
     }
 
     private Fluids2Drinks() {}
 
     private static Effect e(Holder<MobEffect> effect, int seconds, int amplifier) {
         return new Effect(effect, seconds, amplifier);
+    }
+
+    /** An effect of a drink, for the drinks other systems add through {@link #register}. */
+    public static Effect effect(Holder<MobEffect> effect, int seconds, int amplifier) {
+        return new Effect(effect, seconds, amplifier);
+    }
+
+    /**
+     * Adds a drink from another system (the Culinary update's, generated in {@code CulinaryDrinkTable}) and registers its item.
+     * Call it while the mod is constructing, before the item registry freezes.
+     */
+    public static void register(String fluid, String item, boolean mug, boolean alcoholic, int nutrition, float saturation,
+                                boolean clearsAll, boolean clearsNausea, Effect... effects) {
+        add(fluid, item, mug, alcoholic, nutrition, saturation, clearsAll, clearsNausea, effects);
+        registerItem(BY_FLUID.get(fluid));
+    }
+
+    private static void registerItem(Drink drink) {
+        ITEMS.put(drink.item(), CreateEvenMoreRecipes.ITEMS.registerItem(drink.item(),
+            props -> new FluidDrinkItem(props.food(new FoodProperties.Builder().nutrition(drink.nutrition())
+                .saturationModifier(drink.saturation()).alwaysEdible().build()).stacksTo(16), drink)));
     }
 
     private static void add(String fluid, String item, boolean mug, boolean alcoholic, int nutrition, float saturation,

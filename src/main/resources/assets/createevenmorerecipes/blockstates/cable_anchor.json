@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "createevenmorerecipes:block/cable_anchor/block"
+    },
+    "facing=down": {
+      "model": "createevenmorerecipes:block/cable_anchor/block",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "createevenmorerecipes:block/cable_anchor/block",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/cable_anchor/block",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/cable_anchor/block",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/cable_anchor/block",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "all": "createevenmorerecipes:block/white_iron_decor/white_iron_grating"
+  }
+}

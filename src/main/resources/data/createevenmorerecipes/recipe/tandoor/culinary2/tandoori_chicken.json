@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:tandoor",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:chicken_strips"
+    },
+    {
+      "item": "createevenmorerecipes:chicken_strips"
+    },
+    {
+      "item": "createevenmorerecipes:curry_powder"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:tandoori_chicken",
+      "count": 2
+    }
+  ]
+}

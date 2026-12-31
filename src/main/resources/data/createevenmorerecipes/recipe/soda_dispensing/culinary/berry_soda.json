@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:soda_dispensing",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:berry_jam"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sparkling_water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:berry_soda",
+      "amount": 250
+    }
+  ]
+}

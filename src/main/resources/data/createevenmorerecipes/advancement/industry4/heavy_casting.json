@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:heavy_carbon_steel_casting"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry4.heavy_casting.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry4.heavy_casting.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:heavy_carbon_steel_casting"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:industry4/carbon_steel"
+}

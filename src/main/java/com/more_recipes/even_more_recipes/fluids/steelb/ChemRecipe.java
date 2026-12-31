@@ -5,6 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import com.mojang.serialization.MapCodec;
+import com.more_recipes.even_more_recipes.gasworks.pressure.PressureLevel;
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveHeat;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
@@ -48,7 +49,31 @@ public class ChemRecipe extends ProcessingRecipe<SingleRecipeInput, ChemParams> 
         /** Oil Works Amine Treater: 2 fluids in, 2 fluids out, heat for regeneration. */
         AMINE_TREATING("amine_treating", 2, 2, 0, true, false, false),
         /** Oil Works Fuel Blending Tank: 2 fluids in, 1 fluid out, no heat. */
-        FUEL_BLENDING("fuel_blending", 2, 1, 0, false, false, false);
+        FUEL_BLENDING("fuel_blending", 2, 1, 0, false, false, false),
+        /** Gas Expansion Gas Dehydrator: 1 gas in, up to 2 fluids out, heat to regenerate, desiccant catalyst. */
+        GAS_DRYING("gas_drying", 2, 2, 0, true, false, true),
+        /** Gas Expansion Isomerisation Unit: a gas in, its isomer out, heat and catalyst. */
+        ISOMERISING("isomerising", 1, 1, 0, true, false, true),
+        /** Gas Expansion Carbon Black Furnace: a gas burnt short of air into soot and hydrogen. */
+        GAS_PYROLYSIS("gas_pyrolysis", 1, 1, 1, true, true, false),
+        /** Oil Expansion Shale Shaker: spent mud in, drilling mud and cuttings out. */
+        SHALE_SHAKING("shale_shaking", 1, 1, 2, false, false, false),
+        /** Oil Expansion Three-Phase Separator: live crude in, crude, gas and produced water out. */
+        THREE_PHASE_SEPARATING("three_phase_separating", 1, 3, 0, false, false, false),
+        /** Oil Expansion Produced Water Treater: produced water in (with wash water or heat). */
+        WATER_TREATING("water_treating", 2, 2, 0, true, false, false),
+        /** Oil Expansion Hydrocracker: heavy feed and hydrogen in, light fuels and H2S out, heat, pressure, catalyst. */
+        HYDROCRACKING("hydrocracking", 2, 3, 0, true, false, true),
+        /** Oil Expansion Visbreaker: a heavy residue mildly cracked, heat. */
+        VISBREAKING("visbreaking", 2, 3, 0, true, false, false),
+        /** Oil Expansion Propane Deasphalter: residue and propane in, deasphalted oil and asphaltene out. */
+        DEASPHALTING("deasphalting", 2, 1, 1, false, false, false),
+        /** Oil Expansion Bitumen Oxidiser: residue and air in, blown bitumen out, heat. */
+        BITUMEN_OXIDISING("bitumen_oxidising", 2, 1, 0, true, false, false),
+        /** Oil Expansion Tar Still: tar in; creosote, light oil, naphthalene and pitch out, heat. */
+        TAR_STILLING("tar_stilling", 1, 2, 2, true, false, false),
+        /** Oil Expansion Dewaxing Unit: lube cut and toluene in, motor oil and slack wax out. */
+        DEWAXING("dewaxing", 2, 1, 1, false, false, false);
 
         public final String id;
         public final int maxFluidIn;
@@ -93,6 +118,11 @@ public class ChemRecipe extends ProcessingRecipe<SingleRecipeInput, ChemParams> 
     /** The catalyst ingredient, or null. */
     public @Nullable Ingredient catalyst() {
         return params.catalyst;
+    }
+
+    /** The pressure the recipe needs, or NONE. */
+    public PressureLevel pressure() {
+        return params.pressure;
     }
 
     /** The heat condition to test and show: Ultra implies superheated. */

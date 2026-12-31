@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:dish_plating",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dinner_plate"
+    },
+    {
+      "item": "createevenmorerecipes:french_fries"
+    },
+    {
+      "item": "createevenmorerecipes:french_fries"
+    },
+    {
+      "item": "createevenmorerecipes:fried_fish"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fish_and_chips"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:precision_assembly",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:capacitor"
+    },
+    {
+      "item": "createevenmorerecipes:capacitor"
+    },
+    {
+      "item": "createevenmorerecipes:capacitor"
+    },
+    {
+      "item": "createevenmorerecipes:capacitor"
+    },
+    {
+      "item": "createevenmorerecipes:gold_wire"
+    },
+    {
+      "item": "createevenmorerecipes:rubber"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:industrial_capacitor",
+      "count": 2
+    }
+  ]
+}

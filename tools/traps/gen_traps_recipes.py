@@ -2,6 +2,11 @@
 """Deterministic recipe and advancement generator for Traps & Fortifications."""
 import json
 from pathlib import Path
+import sys
+
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 DATA = ROOT / "src" / "main" / "resources" / "data" / "createevenmorerecipes"
@@ -11,13 +16,13 @@ ADV = DATA / "advancement" / "traps"
 REC.mkdir(parents=True, exist_ok=True)
 ADV.mkdir(parents=True, exist_ok=True)
 
-ALL_7 = ["iron", "galvanized_iron", "bronze", "cast_iron", "steel", "titanium", "blazesteel"]
-CHEM_TIERS = ["bronze", "cast_iron", "steel", "titanium", "blazesteel"]
-CLUSTER_TIERS = ["steel", "titanium", "blazesteel"]
-ELEC_TIERS = ["bronze", "steel", "titanium", "blazesteel"]
+ALL_7 = ["iron", "galvanized_iron", "bronze", "cast_iron", "steel", "titanium", "blazesteel", "cryosteel"]
+CHEM_TIERS = ["bronze", "cast_iron", "steel", "titanium", "blazesteel", "cryosteel"]
+CLUSTER_TIERS = ["steel", "titanium", "blazesteel", "cryosteel"]
+ELEC_TIERS = ["bronze", "steel", "titanium", "blazesteel", "cryosteel"]
 CATAPULT_TIERS = ["iron", "bronze", "steel"]
-GRINDER_TIERS = ["iron", "bronze", "steel", "blazesteel"]
-CLAYMORE_TIERS = ["steel", "titanium", "blazesteel"]
+GRINDER_TIERS = ["iron", "bronze", "steel", "blazesteel", "cryosteel"]
+CLAYMORE_TIERS = ["steel", "titanium", "blazesteel", "cryosteel"]
 TRIPWIRE_TIERS = ["iron", "steel"]
 SPRAYER_TIERS = ["bronze", "steel", "titanium"]
 HEDGEHOG_TIERS = ["cast_iron", "steel", "titanium"]
@@ -283,7 +288,25 @@ def main():
         },
     }, indent=2) + "\n")
 
-    print(f"Generated {count} trap recipes and 2 advancements.")
+    (ADV / "cryosteel.json").write_text(json.dumps({
+        "parent": "createevenmorerecipes:traps/blazesteel",
+        "display": {
+            "icon": {"id": "createevenmorerecipes:cryosteel_spikes"},
+            "title": {"translate": "advancements.createevenmorerecipes.traps.cryosteel.title"},
+            "description": {"translate": "advancements.createevenmorerecipes.traps.cryosteel.description"},
+            "frame": "challenge",
+            "show_toast": True,
+            "announce_to_chat": True,
+        },
+        "criteria": {
+            "has_cryosteel": {
+                "trigger": "minecraft:inventory_changed",
+                "conditions": {"items": [{"items": "createevenmorerecipes:cryosteel_spikes"}]},
+            }
+        },
+    }, indent=2) + "\n")
+
+    print(f"Generated {count} trap recipes and 3 advancements.")
 
 
 if __name__ == "__main__":

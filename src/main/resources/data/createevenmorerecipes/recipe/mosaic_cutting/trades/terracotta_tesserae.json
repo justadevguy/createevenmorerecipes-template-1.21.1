@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:mosaic_cutting",
+  "ingredients": [
+    {
+      "item": "minecraft:terracotta"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:terracotta_tesserae",
+      "count": 4
+    }
+  ],
+  "processing_time": 60
+}

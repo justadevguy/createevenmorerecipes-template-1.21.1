@@ -1,0 +1,11 @@
+{
+  "level": 4,
+  "vouchers": 32,
+  "reputation": 60,
+  "items": [
+    {
+      "item": "createevenmorerecipes:wrought_iron_bolts",
+      "count": 64
+    }
+  ]
+}

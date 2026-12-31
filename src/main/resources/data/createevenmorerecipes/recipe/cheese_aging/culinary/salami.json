@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:cheese_aging",
+  "processing_time": 1200,
+  "ingredients": [
+    {
+      "item": "minecraft:porkchop"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "item": "createevenmorerecipes:black_pepper"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:salami",
+      "count": 2
+    }
+  ]
+}

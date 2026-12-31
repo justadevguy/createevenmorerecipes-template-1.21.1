@@ -1,0 +1,101 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:trolley_assembler"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_workshop.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_workshop.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/rail_tiers",
+  "criteria": {
+    "trolley_assembler": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:trolley_assembler"
+          }
+        ]
+      }
+    },
+    "auto_painter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:auto_painter"
+          }
+        ]
+      }
+    },
+    "route_programmer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:route_programmer"
+          }
+        ]
+      }
+    },
+    "cargo_dumper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cargo_dumper"
+          }
+        ]
+      }
+    },
+    "bulk_loader": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bulk_loader"
+          }
+        ]
+      }
+    },
+    "trolley_inserter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:trolley_inserter"
+          }
+        ]
+      }
+    },
+    "trolley_ejector": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:trolley_ejector"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "trolley_assembler",
+      "auto_painter",
+      "route_programmer",
+      "cargo_dumper",
+      "bulk_loader",
+      "trolley_inserter",
+      "trolley_ejector"
+    ]
+  ]
+}

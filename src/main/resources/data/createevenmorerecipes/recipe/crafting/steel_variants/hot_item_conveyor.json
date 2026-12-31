@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/silal"
+    },
+    "B": {
+      "item": "create:shaft"
+    },
+    "C": {
+      "item": "createevenmorerecipes:silal_casing"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:hot_item_conveyor"
+  }
+}

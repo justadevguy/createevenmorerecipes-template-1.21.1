@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.cryo_launcher.name",
+  "display": "createevenmorerecipes:cryo_launcher_display",
+  "data": "createevenmorerecipes:cryo_launcher_data",
+  "tooltip": "createevenmorerecipes.gun.cryo_launcher.desc",
+  "type": "rpg",
+  "item_type": "modern_kinetic",
+  "sort": 110
+}

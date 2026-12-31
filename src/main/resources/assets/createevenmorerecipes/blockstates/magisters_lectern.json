@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "on=false": {
+      "model": "createevenmorerecipes:block/magisters_lectern"
+    },
+    "on=true": {
+      "model": "createevenmorerecipes:block/magisters_lectern"
+    }
+  }
+}

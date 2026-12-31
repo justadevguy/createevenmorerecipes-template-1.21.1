@@ -1,0 +1,126 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:linseed_oil_bucket"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.early_chemist.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.early_chemist.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "linseed_oil_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:linseed_oil_bucket"
+          }
+        ]
+      }
+    },
+    "tannin_liquor_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:tannin_liquor_bucket"
+          }
+        ]
+      }
+    },
+    "hide_glue_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hide_glue_bucket"
+          }
+        ]
+      }
+    },
+    "molten_beeswax_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:molten_beeswax_bucket"
+          }
+        ]
+      }
+    },
+    "molten_tallow_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:molten_tallow_bucket"
+          }
+        ]
+      }
+    },
+    "lamp_oil_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:lamp_oil_bucket"
+          }
+        ]
+      }
+    },
+    "pine_pitch_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pine_pitch_bucket"
+          }
+        ]
+      }
+    },
+    "retting_liquor_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:retting_liquor_bucket"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "linseed_oil_bucket"
+    ],
+    [
+      "tannin_liquor_bucket"
+    ],
+    [
+      "hide_glue_bucket"
+    ],
+    [
+      "molten_beeswax_bucket"
+    ],
+    [
+      "molten_tallow_bucket"
+    ],
+    [
+      "lamp_oil_bucket"
+    ],
+    [
+      "pine_pitch_bucket"
+    ],
+    [
+      "retting_liquor_bucket"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/lamp_oil"
+}

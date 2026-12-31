@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/fluid_expansion/supercompressed_gas_cylinder"
+    }
+  }
+}

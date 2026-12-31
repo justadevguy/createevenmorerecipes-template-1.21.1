@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GMG",
+    "SXS",
+    "SBS"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:blazesteel_sheet_block"
+    },
+    "X": {
+      "item": "createevenmorerecipes:compressed_shot_peening_cabinet"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/steel"
+    },
+    "B": {
+      "item": "createevenmorerecipes:peened_steel_gear"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:supercompressed_shot_peening_cabinet"
+  }
+}

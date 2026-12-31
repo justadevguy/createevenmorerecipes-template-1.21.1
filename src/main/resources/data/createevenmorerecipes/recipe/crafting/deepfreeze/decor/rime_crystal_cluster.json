@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RR",
+    "RR"
+  ],
+  "key": {
+    "R": {
+      "item": "createevenmorerecipes:rime_crystal"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:rime_crystal_cluster"
+  }
+}

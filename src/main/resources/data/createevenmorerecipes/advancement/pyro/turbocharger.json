@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:turbocharger"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.turbocharger.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.turbocharger.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "turbocharger": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:turbocharger"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "turbocharger"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/gas_engine"
+}

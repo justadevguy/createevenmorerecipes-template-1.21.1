@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "biorefinery_complex",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:lactic_acid",
+      "amount": 4000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pla_pellets",
+      "count": 32
+    }
+  ],
+  "processing_time": 300,
+  "heat_requirement": "heated"
+}

@@ -1,0 +1,74 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:bacon"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.charcuterie.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.charcuterie.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "bacon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bacon"
+          }
+        ]
+      }
+    },
+    "smoked_sausage": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:smoked_sausage"
+          }
+        ]
+      }
+    },
+    "beef_jerky": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:beef_jerky"
+          }
+        ]
+      }
+    },
+    "smoked_brisket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:smoked_brisket"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bacon"
+    ],
+    [
+      "smoked_sausage"
+    ],
+    [
+      "beef_jerky"
+    ],
+    [
+      "smoked_brisket"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/bbq_smoker"
+}

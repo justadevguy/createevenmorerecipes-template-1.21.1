@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:noodle_pressing",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "create:dough"
+    },
+    {
+      "item": "create:dough"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:udon_noodles",
+      "count": 2
+    }
+  ]
+}

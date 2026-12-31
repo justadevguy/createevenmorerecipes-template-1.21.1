@@ -1,0 +1,112 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:french_fries"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.golden_crispy.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.golden_crispy.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "french_fries": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:french_fries"
+          }
+        ]
+      }
+    },
+    "onion_rings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:onion_rings"
+          }
+        ]
+      }
+    },
+    "fried_chicken": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fried_chicken"
+          }
+        ]
+      }
+    },
+    "spicy_fried_chicken": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:spicy_fried_chicken"
+          }
+        ]
+      }
+    },
+    "fried_fish": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fried_fish"
+          }
+        ]
+      }
+    },
+    "tempura_vegetables": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:tempura_vegetables"
+          }
+        ]
+      }
+    },
+    "doughnut": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:doughnut"
+          }
+        ]
+      }
+    },
+    "churro": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:churro"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "french_fries",
+      "onion_rings",
+      "fried_chicken",
+      "spicy_fried_chicken",
+      "fried_fish",
+      "tempura_vegetables",
+      "doughnut",
+      "churro"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/deep_fryer"
+}

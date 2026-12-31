@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:logistics_mechanism"
+    },
+    {
+      "item": "create:brass_casing"
+    },
+    {
+      "item": "create:filter"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:vault_filter",
+    "count": 1
+  }
+}

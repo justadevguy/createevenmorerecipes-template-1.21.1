@@ -136,7 +136,7 @@ public class LandmineBlock extends Block implements EntityBlock, IWrenchable, Di
         }
 
         if (cluster) {
-            int subCount = tier == TrapTier.BLAZESTEEL ? 6 : 4;
+            int subCount = tier == TrapTier.CRYOSTEEL ? 8 : tier == TrapTier.BLAZESTEEL ? 6 : 4;
             for (int i = 0; i < subCount; i++) {
                 double angle = (Math.PI * 2.0 * i) / subCount;
                 PrimedTnt sub = new PrimedTnt(level, center.x, center.y + 0.3, center.z, null);

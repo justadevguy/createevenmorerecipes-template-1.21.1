@@ -1,0 +1,37 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "cleanroom_fab",
+  "ingredients": [
+    {
+      "item": "create:precision_mechanism"
+    },
+    {
+      "item": "create:electron_tube"
+    },
+    {
+      "item": "create:electron_tube"
+    },
+    {
+      "tag": "c:plates/gold"
+    },
+    {
+      "tag": "c:plates/gold"
+    },
+    {
+      "item": "create:transmitter"
+    },
+    {
+      "item": "create:transmitter"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/gears/bronze"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:logistics_mechanism"
+    }
+  ],
+  "processing_time": 150,
+  "heat_requirement": "none"
+}

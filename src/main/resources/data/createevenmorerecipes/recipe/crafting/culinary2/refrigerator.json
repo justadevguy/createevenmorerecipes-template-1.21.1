@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "IPI",
+    "ICI"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "item": "createevenmorerecipes:pantry_cabinet"
+    },
+    "C": {
+      "item": "createevenmorerecipes:cold_plate"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:refrigerator"
+  }
+}

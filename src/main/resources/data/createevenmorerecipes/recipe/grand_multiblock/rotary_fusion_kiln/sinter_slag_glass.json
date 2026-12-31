@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "rotary_fusion_kiln",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:slag"
+    },
+    {
+      "item": "createevenmorerecipes:slag"
+    },
+    {
+      "item": "createevenmorerecipes:slag"
+    },
+    {
+      "item": "createevenmorerecipes:slag"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:obsidian",
+      "count": 2
+    },
+    {
+      "id": "createevenmorerecipes:fuel_gas",
+      "amount": 250
+    }
+  ],
+  "processing_time": 160,
+  "heat_requirement": "superheated"
+}

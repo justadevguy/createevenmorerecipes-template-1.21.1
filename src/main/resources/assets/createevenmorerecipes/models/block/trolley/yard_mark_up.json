@@ -1,0 +1,73 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "#mark",
+    "beam": "createevenmorerecipes:block/trolley/rail_beam",
+    "flange": "createevenmorerecipes:block/trolley/rail_flange",
+    "core": "createevenmorerecipes:block/trolley/rail_core",
+    "hub": "createevenmorerecipes:block/trolley/yard_hub",
+    "mark": "createevenmorerecipes:block/trolley/yard_mark"
+  },
+  "elements": [
+    {
+      "from": [
+        4.5,
+        12.8,
+        4.5
+      ],
+      "to": [
+        11.5,
+        13.8,
+        11.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ],
+          "texture": "#mark"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            2.2,
+            11.5,
+            3.2
+          ],
+          "texture": "#mark"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            2.2,
+            11.5,
+            3.2
+          ],
+          "texture": "#mark"
+        },
+        "south": {
+          "uv": [
+            4.5,
+            2.2,
+            11.5,
+            3.2
+          ],
+          "texture": "#mark"
+        },
+        "north": {
+          "uv": [
+            4.5,
+            2.2,
+            11.5,
+            3.2
+          ],
+          "texture": "#mark"
+        }
+      }
+    }
+  ]
+}

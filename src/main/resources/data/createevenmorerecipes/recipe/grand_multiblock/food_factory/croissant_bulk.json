@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "food_factory",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rich_dough"
+    },
+    {
+      "item": "createevenmorerecipes:rich_dough"
+    },
+    {
+      "item": "createevenmorerecipes:rich_dough"
+    },
+    {
+      "item": "createevenmorerecipes:rich_dough"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:croissant",
+      "count": 12
+    }
+  ],
+  "processing_time": 160,
+  "heat_requirement": "heated"
+}

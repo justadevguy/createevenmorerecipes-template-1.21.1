@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/chlorinator/block"
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/chlorinator/block",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/chlorinator/block",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/chlorinator/block",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "createevenmorerecipes:block/chlorinator/block",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "createevenmorerecipes:block/chlorinator/block",
+      "x": 90
+    }
+  }
+}

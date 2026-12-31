@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:cold_heading",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "tag": "c:ingots/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:iron_ferrule",
+      "count": 21
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CT",
+    "TC"
+  ],
+  "key": {
+    "C": {
+      "tag": "createevenmorerecipes:gated/plates/carbon_steel"
+    },
+    "T": {
+      "item": "minecraft:blue_terracotta"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:annealing_hall_casing",
+    "count": 4
+  }
+}

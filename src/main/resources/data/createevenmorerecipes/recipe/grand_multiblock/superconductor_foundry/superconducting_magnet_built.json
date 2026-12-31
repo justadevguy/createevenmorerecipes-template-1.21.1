@@ -1,0 +1,34 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "superconductor_foundry",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cryosteel_sheet_block"
+    },
+    {
+      "item": "createevenmorerecipes:superconducting_coil"
+    },
+    {
+      "item": "createevenmorerecipes:superconducting_coil"
+    },
+    {
+      "item": "createevenmorerecipes:ice_mechanism"
+    },
+    {
+      "item": "createevenmorerecipes:cryo_mechanism"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:liquid_helium",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:superconducting_magnet",
+      "count": 1
+    }
+  ],
+  "processing_time": 500,
+  "heat_requirement": "none"
+}

@@ -1,0 +1,15 @@
+{
+  "type": "create:milling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cassava"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:tapioca_starch",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cast_iron_housing"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry4.housing.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry4.housing.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:cast_iron_housing"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:industry4/sand_core"
+}

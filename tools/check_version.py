@@ -7,6 +7,7 @@ Errors:
   ver-create-cap  `create_version_range` upper bound widened past `[6.0.10,6.1)` (mixins target Create internals)
   ver-toml        unresolved `${...}` placeholder in neoforge.mods.toml, or wrong dependency types
                   (Create, JEI, TaCZ, NeoForge, Minecraft must be `required`; Sable must be `optional`)
+  ver-conflict    a leftover git merge conflict marker in any tracked or new file
 Warnings:
   ver-changelog   if a CHANGELOG* file exists at repo root, `mod_version` is missing from it
 
@@ -15,12 +16,16 @@ Usage (repo root, standard library only):
 """
 
 import re
+import subprocess
 import sys
 
 from _check_common import MOD, RES, ROOT, cli
 
 NAME = "check_version"
 PREFIXES = ("ver-",)
+
+# Built from repeats so that this file never matches itself.
+CONFLICT_RE = r"^(<{7}|>{7}|\|{7})( |$)"
 
 RANGE_RE = re.compile(r"^[\[(][0-9A-Za-z._+-]*(?:,[0-9A-Za-z._+-]*)?[\])]$")
 
@@ -36,7 +41,19 @@ def parse_properties(path):
     return props
 
 
+def check_conflict_markers(ctx):
+    """A version bump after `git merge main` has committed `<<<<<<<` lines before (they reached main)."""
+    found = subprocess.run(["git", "grep", "--untracked", "-nIE", CONFLICT_RE], cwd=ROOT, capture_output=True, text=True)
+    if found.returncode not in (0, 1):  # 1 = no match
+        ctx.warn("ver-conflict", "git grep failed, conflict markers not checked: %s" % found.stderr.strip())
+        return
+    for hit in found.stdout.splitlines():
+        path, lineno = hit.split(":", 2)[:2]
+        ctx.error("ver-conflict", "merge conflict marker on line %s" % lineno, file=ROOT / path)
+
+
 def run(ctx):
+    check_conflict_markers(ctx)
     gp = ROOT / "gradle.properties"
     toml = ROOT / "src/main/templates/META-INF/neoforge.mods.toml"
     if not gp.exists() or not toml.exists():
@@ -61,7 +78,7 @@ def run(ctx):
         if k.endswith("_version_range") and not RANGE_RE.fullmatch(v):
             ctx.error("ver-props", "%s=%r is not a valid Maven/NeoForge version range" % (k, v), file=gp)
 
-    # Enforce Create version cap [...,6.1) per GEMINI.md
+    # Enforce Create version cap [...,6.1) per CLAUDE.md
     cr = props.get("create_version_range", "")
     m_cr = re.fullmatch(r"[\[(][^,]*,([^)\]]+)[\])]", cr)
     if not m_cr:

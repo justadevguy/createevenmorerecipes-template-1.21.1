@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:o_ring_keg"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:o_ring",
+    "count": 9
+  }
+}

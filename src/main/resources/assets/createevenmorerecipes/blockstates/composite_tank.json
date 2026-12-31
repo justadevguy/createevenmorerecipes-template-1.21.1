@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "part=single": {
+      "model": "createevenmorerecipes:block/composite_tank/single"
+    },
+    "part=bottom": {
+      "model": "createevenmorerecipes:block/composite_tank/bottom"
+    },
+    "part=middle": {
+      "model": "createevenmorerecipes:block/composite_tank/middle"
+    },
+    "part=top": {
+      "model": "createevenmorerecipes:block/composite_tank/top"
+    }
+  }
+}

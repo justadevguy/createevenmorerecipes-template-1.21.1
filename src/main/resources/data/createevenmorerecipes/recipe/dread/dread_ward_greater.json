@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dread_ward"
+    },
+    {
+      "item": "createevenmorerecipes:champion_sigil"
+    },
+    {
+      "item": "createevenmorerecipes:dreadite_shard"
+    },
+    {
+      "item": "createevenmorerecipes:dreadite_shard"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:dread_ward_greater"
+  }
+}

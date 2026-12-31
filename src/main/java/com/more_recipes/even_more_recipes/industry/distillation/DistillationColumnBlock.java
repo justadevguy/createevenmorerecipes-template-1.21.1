@@ -3,6 +3,8 @@ package com.more_recipes.even_more_recipes.industry.distillation;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
 
+import com.more_recipes.even_more_recipes.util.ItemStackLists;
+
 import net.minecraft.core.BlockPos;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.minecraft.world.InteractionHand;
@@ -15,7 +17,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
  * The Distillation Column's base: a full block that reads the heat below it and holds the input tank and the item
@@ -35,16 +36,7 @@ public class DistillationColumnBlock extends Block implements IBE<DistillationCo
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide)
             return ItemInteractionResult.SUCCESS;
-        withBlockEntityDo(level, pos, column -> {
-            ItemStackHandler inv = column.outputInv;
-            for (int slot = 0; slot < inv.getSlots(); slot++) {
-                ItemStack inSlot = inv.getStackInSlot(slot);
-                if (inSlot.isEmpty())
-                    continue;
-                player.getInventory().placeItemBackInInventory(inSlot.copy());
-                inv.setStackInSlot(slot, ItemStack.EMPTY);
-            }
-        });
+        withBlockEntityDo(level, pos, column -> ItemStackLists.takeAll(column.outputInv, player));
         return ItemInteractionResult.SUCCESS;
     }
 

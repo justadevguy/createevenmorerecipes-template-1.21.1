@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:sifting/mycelium"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:fine_mesh"
+  },
+  "results": [
+    {
+      "id": "createevenmorerecipes:grub",
+      "chance": 0.13
+    },
+    {
+      "id": "minecraft:red_mushroom",
+      "chance": 0.16
+    },
+    {
+      "id": "minecraft:brown_mushroom",
+      "chance": 0.16
+    }
+  ],
+  "processing_time": 56
+}

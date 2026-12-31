@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:bell_founding",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    {
+      "item": "minecraft:chain"
+    },
+    {
+      "item": "minecraft:chain"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:gong"
+    }
+  ],
+  "processing_time": 140
+}

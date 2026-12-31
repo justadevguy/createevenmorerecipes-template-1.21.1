@@ -1,0 +1,21 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:linseed_oil",
+      "amount": 800
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:turpentine",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:lamp_oil",
+      "amount": 1000
+    }
+  ]
+}

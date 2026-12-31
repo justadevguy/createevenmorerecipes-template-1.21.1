@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "servings=1": {
+      "model": "createevenmorerecipes:block/charcuterie_board/servings1"
+    },
+    "servings=2": {
+      "model": "createevenmorerecipes:block/charcuterie_board/servings2"
+    },
+    "servings=3": {
+      "model": "createevenmorerecipes:block/charcuterie_board/servings3"
+    },
+    "servings=4": {
+      "model": "createevenmorerecipes:block/charcuterie_board/servings4"
+    },
+    "servings=5": {
+      "model": "createevenmorerecipes:block/charcuterie_board/servings5"
+    },
+    "servings=6": {
+      "model": "createevenmorerecipes:block/charcuterie_board/servings6"
+    }
+  }
+}

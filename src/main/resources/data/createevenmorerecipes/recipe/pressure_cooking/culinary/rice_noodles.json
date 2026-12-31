@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:pressure_cooking",
+  "heat_requirement": "heated",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:raw_rice_noodles"
+    },
+    {
+      "item": "createevenmorerecipes:raw_rice_noodles"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rice_noodles",
+      "count": 2
+    }
+  ]
+}

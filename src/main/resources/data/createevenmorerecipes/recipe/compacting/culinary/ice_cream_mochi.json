@@ -1,0 +1,17 @@
+{
+  "type": "create:compacting",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:mochi"
+    },
+    {
+      "item": "createevenmorerecipes:vanilla_ice_cream"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ice_cream_mochi"
+    }
+  ]
+}

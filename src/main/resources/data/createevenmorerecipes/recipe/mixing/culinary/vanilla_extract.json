@@ -1,0 +1,20 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:vanilla_pod"
+    },
+    {
+      "item": "createevenmorerecipes:vanilla_pod"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:vanilla_extract",
+      "count": 2
+    }
+  ]
+}

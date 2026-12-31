@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:salt_crystallizing",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:nether_brine",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:salt",
+      "count": 2
+    },
+    {
+      "id": "createevenmorerecipes:rose_salt_crystal"
+    }
+  ]
+}

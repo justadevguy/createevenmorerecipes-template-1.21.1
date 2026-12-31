@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/production_planner"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/production_planner",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/production_planner",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/production_planner",
+      "y": 270
+    }
+  }
+}

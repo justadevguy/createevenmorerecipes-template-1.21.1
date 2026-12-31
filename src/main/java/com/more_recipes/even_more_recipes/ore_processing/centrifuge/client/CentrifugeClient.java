@@ -20,6 +20,7 @@ public final class CentrifugeClient {
 
     public static final PartialModel DRUM = partial("centrifuge/drum");
     public static final PartialModel COMPRESSED_DRUM = partial("compressed_centrifuge/drum");
+    public static final PartialModel SUPER_DRUM = partial("supercompressed_centrifuge/drum");
 
     private CentrifugeClient() {}
 
@@ -33,6 +34,7 @@ public final class CentrifugeClient {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(Centrifuges.CENTRIFUGE_BE.get(), CentrifugeRenderer::new);
         event.registerBlockEntityRenderer(Centrifuges.COMPRESSED_CENTRIFUGE_BE.get(), CentrifugeRenderer::new);
+        event.registerBlockEntityRenderer(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.CENTRIFUGE.type().get(), CentrifugeRenderer::new);
     }
 
     public static void registerVisuals() {
@@ -42,6 +44,10 @@ public final class CentrifugeClient {
             .apply();
         SimpleBlockEntityVisualizer.builder(Centrifuges.COMPRESSED_CENTRIFUGE_BE.get())
             .factory(SingleAxisRotatingVisual.of(COMPRESSED_DRUM))
+            .skipVanillaRender(be -> true)
+            .apply();
+        SimpleBlockEntityVisualizer.builder(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.CENTRIFUGE.type().get())
+            .factory(SingleAxisRotatingVisual.of(SUPER_DRUM))
             .skipVanillaRender(be -> true)
             .apply();
     }
@@ -55,7 +61,8 @@ public final class CentrifugeClient {
 
         @Override
         protected SuperByteBuffer getRotatedModel(CentrifugeBlockEntity be, BlockState state) {
-            return CachedBuffers.partial(be.isCompressed() ? COMPRESSED_DRUM : DRUM, state);
+            return CachedBuffers.partial(be.compressionTier() == com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier.SUPER
+                ? SUPER_DRUM : be.isCompressed() ? COMPRESSED_DRUM : DRUM, state);
         }
     }
 }

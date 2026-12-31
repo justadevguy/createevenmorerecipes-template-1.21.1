@@ -1,0 +1,41 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "dairy_cannery_plant",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:empty_can"
+    },
+    {
+      "item": "createevenmorerecipes:empty_can"
+    },
+    {
+      "item": "createevenmorerecipes:empty_can"
+    },
+    {
+      "item": "createevenmorerecipes:apple_jam"
+    },
+    {
+      "item": "createevenmorerecipes:apple_jam"
+    },
+    {
+      "item": "createevenmorerecipes:apple_jam"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:canned_fruit",
+      "count": 3
+    }
+  ],
+  "processing_time": 160,
+  "heat_requirement": "heated"
+}

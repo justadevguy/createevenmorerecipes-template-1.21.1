@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:fleshing",
+  "ingredients": [
+    {
+      "item": "minecraft:rabbit_hide"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:scraped_hide"
+    },
+    {
+      "id": "createevenmorerecipes:fat_scrap"
+    }
+  ],
+  "processing_time": 50
+}

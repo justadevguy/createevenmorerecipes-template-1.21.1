@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:mesh_weaving",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:netting_mesh"
+    },
+    {
+      "item": "createevenmorerecipes:netting"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:netting_mesh"
+    }
+  ]
+}

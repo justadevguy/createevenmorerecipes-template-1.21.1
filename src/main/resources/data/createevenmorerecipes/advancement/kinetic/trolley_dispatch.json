@@ -1,0 +1,79 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:dispatch_controller"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_dispatch.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_dispatch.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/rail_tiers",
+  "criteria": {
+    "dispatch_controller": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:dispatch_controller"
+          }
+        ]
+      }
+    },
+    "demand_station": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:demand_station"
+          }
+        ]
+      }
+    },
+    "parking_yard": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:parking_yard"
+          }
+        ]
+      }
+    },
+    "dispatch_monitor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:dispatch_monitor"
+          }
+        ]
+      }
+    },
+    "priority_tag": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:priority_tag"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "dispatch_controller",
+      "demand_station",
+      "parking_yard",
+      "dispatch_monitor",
+      "priority_tag"
+    ]
+  ]
+}

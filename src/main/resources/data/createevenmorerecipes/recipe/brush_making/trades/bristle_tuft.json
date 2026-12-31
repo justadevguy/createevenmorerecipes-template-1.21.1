@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:brush_making",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:hemp_twine"
+    },
+    {
+      "item": "createevenmorerecipes:hemp_twine"
+    },
+    {
+      "item": "createevenmorerecipes:hemp_twine"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bristle_tuft",
+      "count": 2
+    }
+  ],
+  "processing_time": 40
+}

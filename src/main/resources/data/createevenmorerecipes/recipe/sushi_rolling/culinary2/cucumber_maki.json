@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:sushi_rolling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:nori"
+    },
+    {
+      "item": "createevenmorerecipes:cooked_rice"
+    },
+    {
+      "item": "createevenmorerecipes:cucumber"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cucumber_maki",
+      "count": 2
+    }
+  ]
+}

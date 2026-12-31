@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/supercompressed_glazing_rack/block"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/supercompressed_glazing_rack/block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/supercompressed_glazing_rack/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/supercompressed_glazing_rack/block",
+      "y": 270
+    }
+  }
+}

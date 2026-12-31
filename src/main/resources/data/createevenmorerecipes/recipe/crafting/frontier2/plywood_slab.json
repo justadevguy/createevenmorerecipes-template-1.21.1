@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:plywood"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:plywood_slab",
+    "count": 6
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/shot_peening_cabinet/block"
+    }
+  }
+}

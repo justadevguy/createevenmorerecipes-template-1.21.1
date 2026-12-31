@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "createevenmorerecipes:block/hydroponics_hall_controller_front",
+    "side": "createevenmorerecipes:block/hydroponics_hall_controller",
+    "top": "createevenmorerecipes:block/hydroponics_hall_controller"
+  }
+}

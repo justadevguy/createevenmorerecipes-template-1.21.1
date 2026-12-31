@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:light_roast_beans"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.wake_up.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.wake_up.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "light_roast_beans": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:light_roast_beans"
+          }
+        ]
+      }
+    },
+    "dark_roast_beans": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:dark_roast_beans"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "light_roast_beans",
+      "dark_roast_beans"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/coffee_roaster"
+}

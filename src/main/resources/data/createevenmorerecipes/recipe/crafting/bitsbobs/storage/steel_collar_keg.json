@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/collars/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/collars/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/collars/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/collars/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/collars/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/collars/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/collars/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/collars/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/collars/steel"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:steel_collar_keg",
+    "count": 1
+  }
+}

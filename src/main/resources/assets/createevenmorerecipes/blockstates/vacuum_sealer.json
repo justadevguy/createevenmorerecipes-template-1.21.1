@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/components/vacuum_sealer/block"
+    }
+  }
+}

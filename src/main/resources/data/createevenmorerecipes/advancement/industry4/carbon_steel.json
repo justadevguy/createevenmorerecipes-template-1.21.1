@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:carbon_steel_ingot"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry4.carbon_steel.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry4.carbon_steel.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:carbon_steel_ingot"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:industry4/blister"
+}

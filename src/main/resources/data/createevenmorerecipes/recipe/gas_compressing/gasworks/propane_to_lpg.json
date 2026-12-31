@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:gas_compressing",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:propane",
+      "amount": 3000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:lpg",
+      "amount": 1000
+    }
+  ],
+  "processing_time": 100
+}

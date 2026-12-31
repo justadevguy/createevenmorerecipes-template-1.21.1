@@ -1,0 +1,31 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:kaolin"
+    },
+    {
+      "item": "createevenmorerecipes:kaolin"
+    },
+    {
+      "item": "createevenmorerecipes:kaolin"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:hydrochloric_acid",
+      "amount": 250
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:lye",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:aluminium_hydroxide",
+      "count": 2
+    }
+  ]
+}

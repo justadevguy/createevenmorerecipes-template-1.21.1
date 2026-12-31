@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:photonic_assembly",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:glass_fibre_mat"
+    },
+    {
+      "item": "createevenmorerecipes:glass_tube"
+    },
+    {
+      "item": "createevenmorerecipes:synthetic_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:synthetic_fibre"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fibre_optic_strand",
+      "count": 8
+    }
+  ]
+}

@@ -11,7 +11,7 @@ import com.more_recipes.even_more_recipes.parallel.ParallelTier;
 import com.more_recipes.even_more_recipes.parallel.routing.LaneRoute;
 import com.more_recipes.even_more_recipes.parallel.routing.LaneRoutes;
 import com.more_recipes.even_more_recipes.parallel.routing.PackageProcessing;
-import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachine;
+import com.more_recipes.even_more_recipes.parallel.routing.MasterRoutedMachine;
 import com.more_recipes.even_more_recipes.redstone.recipe.ChargeInfusingParams;
 import com.more_recipes.even_more_recipes.redstone.recipe.ChargeInfusingRecipe;
 import com.simibubi.create.content.logistics.box.PackageItem;
@@ -37,7 +37,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * job takes the sum of those runs' times, so routing adds no speed, and needs the highest {@code min_speed} among them),
  * the results go back into the package ({@link PackageProcessing#stroke}) and the repacked package lands in the output.
  */
-public class ParallelChargeInfuserBlockEntity extends ChargeInfuserBlockEntity implements RoutedMachine {
+public class ParallelChargeInfuserBlockEntity extends ChargeInfuserBlockEntity implements MasterRoutedMachine<ParallelChargeInfuserBlockEntity> {
 
     private static ChargeInfusingRecipe job;
     private static RecipeHolder<ChargeInfusingRecipe> jobHolder;
@@ -69,7 +69,8 @@ public class ParallelChargeInfuserBlockEntity extends ChargeInfuserBlockEntity i
     }
 
     /** The master's block entity (this one for the master), or null while it isn't there. */
-    private @Nullable ParallelChargeInfuserBlockEntity master() {
+    @Override
+    public @Nullable ParallelChargeInfuserBlockEntity master() {
         if (!isLane())
             return this;
         return level != null && level.getBlockEntity(masterPos()) instanceof ParallelChargeInfuserBlockEntity m ? m : null;
@@ -310,7 +311,8 @@ public class ParallelChargeInfuserBlockEntity extends ChargeInfuserBlockEntity i
     // ---- Routes ---------------------------------------------------------------------------------------------------
 
     /** Created lazily: Create calls into this before subclass fields are initialised. */
-    private LaneRoutes routes() {
+    @Override
+    public LaneRoutes routes() {
         if (routes == null)
             routes = new LaneRoutes(LaneBasins.LANES);
         return routes;
@@ -324,21 +326,6 @@ public class ParallelChargeInfuserBlockEntity extends ChargeInfuserBlockEntity i
     @Override
     public int routeCount() {
         return LaneBasins.LANES;
-    }
-
-    @Override
-    public LaneRoute route(int index) {
-        ParallelChargeInfuserBlockEntity master = master();
-        return master == null ? LaneRoute.EMPTY : master.routes().get(index);
-    }
-
-    @Override
-    public void setRoute(int index, LaneRoute route) {
-        ParallelChargeInfuserBlockEntity master = master();
-        if (master == null)
-            return;
-        master.routes().set(index, route);
-        master.notifyUpdate();
     }
 
     @Override

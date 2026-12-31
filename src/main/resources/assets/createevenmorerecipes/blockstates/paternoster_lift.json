@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,flow=still": {
+      "model": "createevenmorerecipes:block/paternoster_lift/block"
+    },
+    "facing=north,flow=forward": {
+      "model": "createevenmorerecipes:block/paternoster_lift/forward"
+    },
+    "facing=north,flow=back": {
+      "model": "createevenmorerecipes:block/paternoster_lift/back"
+    },
+    "facing=east,flow=still": {
+      "model": "createevenmorerecipes:block/paternoster_lift/block",
+      "y": 90
+    },
+    "facing=east,flow=forward": {
+      "model": "createevenmorerecipes:block/paternoster_lift/forward",
+      "y": 90
+    },
+    "facing=east,flow=back": {
+      "model": "createevenmorerecipes:block/paternoster_lift/back",
+      "y": 90
+    },
+    "facing=south,flow=still": {
+      "model": "createevenmorerecipes:block/paternoster_lift/block",
+      "y": 180
+    },
+    "facing=south,flow=forward": {
+      "model": "createevenmorerecipes:block/paternoster_lift/forward",
+      "y": 180
+    },
+    "facing=south,flow=back": {
+      "model": "createevenmorerecipes:block/paternoster_lift/back",
+      "y": 180
+    },
+    "facing=west,flow=still": {
+      "model": "createevenmorerecipes:block/paternoster_lift/block",
+      "y": 270
+    },
+    "facing=west,flow=forward": {
+      "model": "createevenmorerecipes:block/paternoster_lift/forward",
+      "y": 270
+    },
+    "facing=west,flow=back": {
+      "model": "createevenmorerecipes:block/paternoster_lift/back",
+      "y": 270
+    }
+  }
+}

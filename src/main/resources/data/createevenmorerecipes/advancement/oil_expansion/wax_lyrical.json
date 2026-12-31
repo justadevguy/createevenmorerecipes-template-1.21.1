@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:red_crayon"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.oil_expansion.wax_lyrical.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.oil_expansion.wax_lyrical.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:oil_expansion/cold_shoulder",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:red_crayon"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

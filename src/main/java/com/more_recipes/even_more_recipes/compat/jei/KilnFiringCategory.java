@@ -39,6 +39,7 @@ public class KilnFiringCategory extends CreateRecipeCategory<KilnFiringRecipe> {
             .addTypedRecipes(PotteryKilns.KILN_FIRING)
             .catalyst(PotteryKilns.KILN.block()::get)
             .catalyst(PotteryKilns.COMPRESSED_KILN.block()::get)
+            .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines.POTTERY_KILN.block()::get)
             .itemIcon(PotteryKilns.KILN.block().get())
             .emptyBackground(200, 80)
             .build(WorkshopJEI.id("kiln_firing"), KilnFiringCategory::new);

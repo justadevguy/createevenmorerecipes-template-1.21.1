@@ -5,6 +5,8 @@ import java.util.function.Supplier;
 import com.simibubi.create.content.kinetics.base.KineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 
+import com.more_recipes.even_more_recipes.util.ItemStackLists;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
@@ -19,7 +21,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
  * The Brewing Kettle and the Carbonator: powered by a shaft from the top, because the burner that heats the Kettle sits
@@ -59,8 +60,8 @@ public class KettleBlock extends KineticBlock implements IBE<KettleBlockEntity> 
             if (level.isClientSide)
                 return ItemInteractionResult.SUCCESS;
             withBlockEntityDo(level, pos, kettle -> {
-                if (!takeAll(kettle.outputInv, player))
-                    takeAll(kettle.inputInv, player);
+                if (!ItemStackLists.takeAll(kettle.outputInv, player))
+                    ItemStackLists.takeAll(kettle.inputInv, player);
                 kettle.notifyUpdate();
             });
             return ItemInteractionResult.SUCCESS;
@@ -74,19 +75,6 @@ public class KettleBlock extends KineticBlock implements IBE<KettleBlockEntity> 
         if (remainder.getCount() != stack.getCount() && !player.getAbilities().instabuild)
             player.setItemInHand(hand, remainder);
         return ItemInteractionResult.SUCCESS;
-    }
-
-    private static boolean takeAll(ItemStackHandler inv, Player player) {
-        boolean any = false;
-        for (int slot = 0; slot < inv.getSlots(); slot++) {
-            ItemStack inSlot = inv.getStackInSlot(slot);
-            if (inSlot.isEmpty())
-                continue;
-            any = true;
-            player.getInventory().placeItemBackInInventory(inSlot.copy());
-            inv.setStackInSlot(slot, ItemStack.EMPTY);
-        }
-        return any;
     }
 
     /** The burner below may have changed its heat: look again on the next tick. */

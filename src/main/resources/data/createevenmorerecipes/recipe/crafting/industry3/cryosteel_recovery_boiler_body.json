@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:carbon_steel_recovery_boiler_body"
+    },
+    {
+      "item": "createevenmorerecipes:cryosteel_sheet_block"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/cryosteel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/cryosteel"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:cryosteel_recovery_boiler_body",
+    "count": 1
+  }
+}

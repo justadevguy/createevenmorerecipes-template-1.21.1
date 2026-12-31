@@ -1,0 +1,110 @@
+{
+  "variants": {
+    "face=floor,facing=north,hot=false": {
+      "model": "createevenmorerecipes:block/heat_detector"
+    },
+    "face=floor,facing=north,hot=true": {
+      "model": "createevenmorerecipes:block/heat_detector_hot"
+    },
+    "face=floor,facing=east,hot=false": {
+      "model": "createevenmorerecipes:block/heat_detector",
+      "y": 90
+    },
+    "face=floor,facing=east,hot=true": {
+      "model": "createevenmorerecipes:block/heat_detector_hot",
+      "y": 90
+    },
+    "face=floor,facing=south,hot=false": {
+      "model": "createevenmorerecipes:block/heat_detector",
+      "y": 180
+    },
+    "face=floor,facing=south,hot=true": {
+      "model": "createevenmorerecipes:block/heat_detector_hot",
+      "y": 180
+    },
+    "face=floor,facing=west,hot=false": {
+      "model": "createevenmorerecipes:block/heat_detector",
+      "y": 270
+    },
+    "face=floor,facing=west,hot=true": {
+      "model": "createevenmorerecipes:block/heat_detector_hot",
+      "y": 270
+    },
+    "face=wall,facing=north,hot=false": {
+      "model": "createevenmorerecipes:block/heat_detector",
+      "x": 90
+    },
+    "face=wall,facing=north,hot=true": {
+      "model": "createevenmorerecipes:block/heat_detector_hot",
+      "x": 90
+    },
+    "face=wall,facing=east,hot=false": {
+      "model": "createevenmorerecipes:block/heat_detector",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=east,hot=true": {
+      "model": "createevenmorerecipes:block/heat_detector_hot",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=south,hot=false": {
+      "model": "createevenmorerecipes:block/heat_detector",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=south,hot=true": {
+      "model": "createevenmorerecipes:block/heat_detector_hot",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=west,hot=false": {
+      "model": "createevenmorerecipes:block/heat_detector",
+      "x": 90,
+      "y": 270
+    },
+    "face=wall,facing=west,hot=true": {
+      "model": "createevenmorerecipes:block/heat_detector_hot",
+      "x": 90,
+      "y": 270
+    },
+    "face=ceiling,facing=north,hot=false": {
+      "model": "createevenmorerecipes:block/heat_detector",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=north,hot=true": {
+      "model": "createevenmorerecipes:block/heat_detector_hot",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=east,hot=false": {
+      "model": "createevenmorerecipes:block/heat_detector",
+      "x": 180,
+      "y": 270
+    },
+    "face=ceiling,facing=east,hot=true": {
+      "model": "createevenmorerecipes:block/heat_detector_hot",
+      "x": 180,
+      "y": 270
+    },
+    "face=ceiling,facing=south,hot=false": {
+      "model": "createevenmorerecipes:block/heat_detector",
+      "x": 180
+    },
+    "face=ceiling,facing=south,hot=true": {
+      "model": "createevenmorerecipes:block/heat_detector_hot",
+      "x": 180
+    },
+    "face=ceiling,facing=west,hot=false": {
+      "model": "createevenmorerecipes:block/heat_detector",
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=west,hot=true": {
+      "model": "createevenmorerecipes:block/heat_detector_hot",
+      "x": 180,
+      "y": 90
+    }
+  }
+}

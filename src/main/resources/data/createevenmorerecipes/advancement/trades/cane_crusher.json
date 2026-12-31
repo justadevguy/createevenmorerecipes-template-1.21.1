@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cane_crusher"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.cane_crusher.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.cane_crusher.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "cane_crusher": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cane_crusher"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cane_crusher"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

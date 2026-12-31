@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:withering_rack"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.withering_rack.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.withering_rack.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "withering_rack": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:withering_rack"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "withering_rack"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/tea_press"
+}

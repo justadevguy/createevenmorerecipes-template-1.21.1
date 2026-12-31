@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TCT",
+    "T T",
+    "TCT"
+  ],
+  "key": {
+    "T": {
+      "item": "createevenmorerecipes:stainless_trim"
+    },
+    "C": {
+      "item": "createevenmorerecipes:steel_channel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:sheet_locker"
+  }
+}

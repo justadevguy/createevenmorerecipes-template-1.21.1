@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:relay_frogport"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.postal.relay_race.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.postal.relay_race.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:postal/frog_chorus",
+  "criteria": {
+    "relay_frogport": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:relay_frogport"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "relay_frogport"
+    ]
+  ]
+}

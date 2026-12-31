@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:mesh_weaving",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:string_mesh"
+    },
+    {
+      "item": "minecraft:string"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:string_mesh"
+    }
+  ]
+}

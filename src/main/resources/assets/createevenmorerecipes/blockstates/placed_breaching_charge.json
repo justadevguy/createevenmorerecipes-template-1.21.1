@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "on=false": {
+      "model": "createevenmorerecipes:block/placed_breaching_charge"
+    },
+    "on=true": {
+      "model": "createevenmorerecipes:block/placed_breaching_charge"
+    }
+  }
+}

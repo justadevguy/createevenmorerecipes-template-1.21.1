@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:gelato_freezing",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "createevenmorerecipes:cardamom"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:milk",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:kulfi",
+      "count": 2
+    }
+  ]
+}

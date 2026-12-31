@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PSP"
+  ],
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "S": {
+      "item": "createevenmorerecipes:flint_striker"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:tinderbox"
+  }
+}

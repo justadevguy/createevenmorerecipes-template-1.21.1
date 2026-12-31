@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "servings=1": {
+      "model": "createevenmorerecipes:block/culinary/feast/fondue_set_low"
+    },
+    "servings=2": {
+      "model": "createevenmorerecipes:block/culinary/feast/fondue_set_low"
+    },
+    "servings=3": {
+      "model": "createevenmorerecipes:block/culinary/feast/fondue_set_mid"
+    },
+    "servings=4": {
+      "model": "createevenmorerecipes:block/culinary/feast/fondue_set_mid"
+    },
+    "servings=5": {
+      "model": "createevenmorerecipes:block/culinary/feast/fondue_set_full"
+    },
+    "servings=6": {
+      "model": "createevenmorerecipes:block/culinary/feast/fondue_set_full"
+    }
+  }
+}

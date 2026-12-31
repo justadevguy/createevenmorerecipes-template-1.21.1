@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:dye_trough"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.dye_trough.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.dye_trough.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "dye_trough": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:dye_trough"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "dye_trough"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

@@ -1,0 +1,16 @@
+{
+  "values": [
+    "createevenmorerecipes:asphalt",
+    "createevenmorerecipes:asphalt_slab",
+    "createevenmorerecipes:asphalt_stairs",
+    "createevenmorerecipes:rolled_asphalt",
+    "createevenmorerecipes:rolled_asphalt_slab",
+    "createevenmorerecipes:rolled_asphalt_stairs",
+    "createevenmorerecipes:moving_walkway",
+    "createevenmorerecipes:express_walkway",
+    "createevenmorerecipes:escalator",
+    "minecraft:smooth_stone",
+    "minecraft:smooth_stone_slab",
+    "#minecraft:stone_bricks"
+  ]
+}

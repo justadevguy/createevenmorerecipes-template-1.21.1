@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "c:bevel_gears/iron"
+    },
+    {
+      "tag": "c:bevel_gears/iron"
+    },
+    {
+      "tag": "c:bevel_gears/iron"
+    },
+    {
+      "tag": "c:bevel_gears/iron"
+    },
+    {
+      "tag": "c:bevel_gears/iron"
+    },
+    {
+      "tag": "c:bevel_gears/iron"
+    },
+    {
+      "tag": "c:bevel_gears/iron"
+    },
+    {
+      "tag": "c:bevel_gears/iron"
+    },
+    {
+      "tag": "c:bevel_gears/iron"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:iron_bevel_gear_keg",
+    "count": 1
+  }
+}

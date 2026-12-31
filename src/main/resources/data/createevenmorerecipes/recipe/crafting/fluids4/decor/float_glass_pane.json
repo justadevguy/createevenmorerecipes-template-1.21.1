@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "GGG",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "item": "createevenmorerecipes:float_glass"
+    }
+  },
+  "result": {
+    "count": 16,
+    "id": "createevenmorerecipes:float_glass_pane"
+  }
+}

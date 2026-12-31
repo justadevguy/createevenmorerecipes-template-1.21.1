@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PMP",
+    "CLC",
+    "PRP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:structural_mechanism"
+    },
+    "C": {
+      "item": "createevenmorerecipes:steel_casing"
+    },
+    "L": {
+      "item": "create:display_link"
+    },
+    "R": {
+      "item": "minecraft:comparator"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:steel_gauge_aggregator",
+    "count": 1
+  }
+}

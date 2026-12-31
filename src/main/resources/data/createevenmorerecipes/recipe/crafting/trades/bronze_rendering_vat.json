@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PMP",
+    "SRS",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "R": {
+      "item": "createevenmorerecipes:rendering_vat"
+    },
+    "C": {
+      "item": "createevenmorerecipes:bronze_casing"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:bronze_rendering_vat"
+  }
+}

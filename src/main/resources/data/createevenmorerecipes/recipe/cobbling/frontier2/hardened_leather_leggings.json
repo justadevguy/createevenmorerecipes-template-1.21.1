@@ -1,0 +1,41 @@
+{
+  "type": "createevenmorerecipes:cobbling",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:hardened_leather"
+    },
+    {
+      "item": "createevenmorerecipes:hardened_leather"
+    },
+    {
+      "item": "createevenmorerecipes:hardened_leather"
+    },
+    {
+      "item": "createevenmorerecipes:hardened_leather"
+    },
+    {
+      "item": "createevenmorerecipes:hardened_leather"
+    },
+    {
+      "item": "createevenmorerecipes:hardened_leather"
+    },
+    {
+      "item": "createevenmorerecipes:hardened_leather"
+    },
+    {
+      "item": "createevenmorerecipes:leather_strap"
+    },
+    {
+      "item": "createevenmorerecipes:leather_strap"
+    },
+    {
+      "item": "createevenmorerecipes:linen_cloth"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:hardened_leather_leggings"
+    }
+  ],
+  "processing_time": 220
+}

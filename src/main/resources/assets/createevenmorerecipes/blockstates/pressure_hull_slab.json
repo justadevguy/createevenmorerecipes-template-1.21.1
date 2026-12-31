@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/pressure_hull_slab"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/pressure_hull_slab_double"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/pressure_hull_slab_top"
+    }
+  }
+}

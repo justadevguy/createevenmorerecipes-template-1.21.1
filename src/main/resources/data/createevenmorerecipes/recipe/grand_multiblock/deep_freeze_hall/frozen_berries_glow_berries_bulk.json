@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "deep_freeze_hall",
+  "ingredients": [
+    {
+      "item": "minecraft:glow_berries"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:frozen_berries",
+      "count": 1
+    }
+  ],
+  "processing_time": 80,
+  "heat_requirement": "none"
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "createevenmorerecipes:block/logext/compressed_hub"
+    },
+    "powered=true": {
+      "model": "createevenmorerecipes:block/logext/compressed_hub_on"
+    }
+  }
+}

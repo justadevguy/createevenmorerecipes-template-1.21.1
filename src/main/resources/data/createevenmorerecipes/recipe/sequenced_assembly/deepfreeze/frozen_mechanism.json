@@ -1,0 +1,80 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "createevenmorerecipes:chilled_mechanism"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "createevenmorerecipes:frozen_mechanism"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_frozen_mechanism"
+        },
+        {
+          "type": "neoforge:single",
+          "fluid": "createevenmorerecipes:chilled_brine",
+          "amount": 100
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_frozen_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_frozen_mechanism"
+        },
+        {
+          "item": "createevenmorerecipes:frost_quartz"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_frozen_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_frozen_mechanism"
+        },
+        {
+          "item": "createevenmorerecipes:rime_dust"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_frozen_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_frozen_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_frozen_mechanism"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "createevenmorerecipes:incomplete_frozen_mechanism"
+  }
+}

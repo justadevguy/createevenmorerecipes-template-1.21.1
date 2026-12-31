@@ -1,0 +1,21 @@
+{
+  "type": "create:mixing",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "c:eggs"
+    },
+    {
+      "tag": "c:eggs"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:meringue_mix",
+      "count": 2
+    }
+  ]
+}

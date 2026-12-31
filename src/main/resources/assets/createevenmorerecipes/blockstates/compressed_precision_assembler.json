@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/components/compressed_precision_assembler/block"
+    }
+  }
+}

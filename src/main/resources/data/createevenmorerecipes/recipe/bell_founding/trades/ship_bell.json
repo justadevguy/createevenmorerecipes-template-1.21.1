@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:bell_founding",
+  "ingredients": [
+    {
+      "item": "minecraft:bell"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    {
+      "item": "createevenmorerecipes:tarred_rope"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ship_bell"
+    }
+  ],
+  "processing_time": 120
+}

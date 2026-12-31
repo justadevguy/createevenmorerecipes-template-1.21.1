@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/price_board"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/price_board",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/price_board",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/price_board",
+      "y": 270
+    }
+  }
+}

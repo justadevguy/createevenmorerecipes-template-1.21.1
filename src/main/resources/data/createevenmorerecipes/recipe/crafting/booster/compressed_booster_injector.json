@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GMG",
+    "SXS",
+    "SNS"
+  ],
+  "key": {
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/titanium"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "S": {
+      "item": "createevenmorerecipes:titanium_sheet_block"
+    },
+    "X": {
+      "item": "createevenmorerecipes:booster_injector"
+    },
+    "N": {
+      "item": "createevenmorerecipes:ceramic_nozzle"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_booster_injector"
+  }
+}

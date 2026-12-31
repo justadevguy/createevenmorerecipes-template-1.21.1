@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cogeneration_unit"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.cogeneration_unit.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.cogeneration_unit.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "cogeneration_unit": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cogeneration_unit"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cogeneration_unit"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/gas_engine"
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:carbon_steel_cracking_tower_special"
+    },
+    {
+      "item": "createevenmorerecipes:cryo_mechanism"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/cryosteel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/cryosteel"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:cryosteel_cracking_tower_special",
+    "count": 1
+  }
+}

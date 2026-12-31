@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:mosaic_tile_cutter"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.mosaic_tile_cutter.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.mosaic_tile_cutter.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "mosaic_tile_cutter": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:mosaic_tile_cutter"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "mosaic_tile_cutter"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

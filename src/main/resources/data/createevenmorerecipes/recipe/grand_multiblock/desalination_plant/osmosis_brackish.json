@@ -1,0 +1,35 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "desalination_plant",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:membrane"
+    },
+    {
+      "item": "createevenmorerecipes:membrane"
+    },
+    {
+      "item": "createevenmorerecipes:membrane"
+    },
+    {
+      "item": "createevenmorerecipes:membrane"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:brackish_water",
+      "amount": 4000
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:water",
+      "amount": 3200
+    },
+    {
+      "id": "createevenmorerecipes:brine",
+      "amount": 800
+    }
+  ],
+  "processing_time": 300,
+  "heat_requirement": "none"
+}

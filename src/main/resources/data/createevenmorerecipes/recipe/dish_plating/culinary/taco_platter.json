@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:dish_plating",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dinner_plate"
+    },
+    {
+      "item": "createevenmorerecipes:al_pastor_taco"
+    },
+    {
+      "item": "createevenmorerecipes:guacamole"
+    },
+    {
+      "item": "createevenmorerecipes:salsa"
+    },
+    {
+      "item": "createevenmorerecipes:tortilla_chips"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:taco_platter"
+    }
+  ]
+}

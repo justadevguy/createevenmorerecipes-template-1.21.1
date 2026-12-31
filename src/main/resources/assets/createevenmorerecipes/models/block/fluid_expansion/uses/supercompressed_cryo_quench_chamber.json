@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "createevenmorerecipes:block/supercompressed/blazesteel/framed_fluid_expansion_uses_comp_top",
+    "bottom": "createevenmorerecipes:block/supercompressed/blazesteel/framed_fluid_expansion_uses_comp_top",
+    "side": "createevenmorerecipes:block/supercompressed/blazesteel/framed_fluid_expansion_uses_comp_cryo_quench_side",
+    "particle": "createevenmorerecipes:block/supercompressed/blazesteel/framed_fluid_expansion_uses_comp_cryo_quench_side"
+  }
+}

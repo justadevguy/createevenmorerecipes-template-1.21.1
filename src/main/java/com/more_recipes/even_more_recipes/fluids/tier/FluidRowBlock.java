@@ -5,6 +5,7 @@ import java.util.function.Supplier;
 import com.more_recipes.even_more_recipes.parallel.LaneBasins;
 import com.more_recipes.even_more_recipes.parallel.ParallelTier;
 import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachines;
+import com.more_recipes.even_more_recipes.util.Rotations;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
 
@@ -23,6 +24,8 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -72,6 +75,16 @@ public class FluidRowBlock<T extends BlockEntity & RowMachine> extends Block imp
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING);
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, Rotation rotation) {
+        return Rotations.facing(state, FACING, rotation);
+    }
+
+    @Override
+    public BlockState mirror(BlockState state, Mirror mirror) {
+        return Rotations.facing(state, FACING, mirror);
     }
 
     @Override
@@ -180,6 +193,18 @@ public class FluidRowBlock<T extends BlockEntity & RowMachine> extends Block imp
         @Override
         protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
             super.createBlockStateDefinition(builder.add(POSITIVE));
+        }
+
+        /** The row runs across the facing, so the side of the row turns with it. */
+        @Override
+        public BlockState rotate(BlockState state, Rotation rotation) {
+            Direction side = rotation.rotate(Rotations.side(rowAxis(state), state.getValue(POSITIVE)));
+            return super.rotate(state, rotation).setValue(POSITIVE, Rotations.isPositive(side));
+        }
+
+        @Override
+        public BlockState mirror(BlockState state, Mirror mirror) {
+            return Rotations.lane(super.mirror(state, mirror), rowAxis(state), POSITIVE, mirror);
         }
 
         @Override

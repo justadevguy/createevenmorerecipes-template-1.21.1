@@ -1,0 +1,8 @@
+{
+  "values": [
+    "createevenmorerecipes:precision_resistor",
+    "createevenmorerecipes:precision_capacitor",
+    "createevenmorerecipes:precision_inductor",
+    "createevenmorerecipes:precision_servo"
+  ]
+}

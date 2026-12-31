@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/logext/link_reserve"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/logext/link_reserve",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/logext/link_reserve",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/logext/link_reserve",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "createevenmorerecipes:block/logext/link_reserve",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "createevenmorerecipes:block/logext/link_reserve",
+      "x": 90
+    }
+  }
+}

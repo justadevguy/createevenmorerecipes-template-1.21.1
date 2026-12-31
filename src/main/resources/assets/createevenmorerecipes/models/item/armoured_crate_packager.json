@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/packager/item",
+  "textures": {
+    "0": "createevenmorerecipes:block/container_packager/armoured_crate_packager_frame",
+    "1": "createevenmorerecipes:block/container_packager/armoured_crate_packager_details",
+    "particle": "createevenmorerecipes:block/container_packager/armoured_crate_packager_particle",
+    "2": "createevenmorerecipes:block/container_packager/armoured_crate_packager_horizontal_unpowered",
+    "3": "create:block/packager_iris_closed"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:scoria_gravel"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:magnetic_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:iron_nugget",
+      "count": 2,
+      "chance": 0.375
+    },
+    {
+      "id": "createevenmorerecipes:gravel_tailings",
+      "chance": 0.2
+    }
+  ],
+  "tag_results": [
+    {
+      "tag": "c:nuggets/nickel",
+      "chance": 0.1
+    }
+  ],
+  "processing_time": 60
+}

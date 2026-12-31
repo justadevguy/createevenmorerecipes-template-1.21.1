@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:electrolyzing",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:hydrofluoric_acid",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fluorine",
+      "amount": 400
+    },
+    {
+      "id": "createevenmorerecipes:crude_hydrogen",
+      "amount": 400
+    }
+  ]
+}

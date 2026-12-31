@@ -1,0 +1,79 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:aged_cheddar"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.aged_cheese.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.aged_cheese.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "aged_cheddar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:aged_cheddar"
+          }
+        ]
+      }
+    },
+    "gouda": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:gouda"
+          }
+        ]
+      }
+    },
+    "blue_cheese": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:blue_cheese"
+          }
+        ]
+      }
+    },
+    "garlic_herb_cheese": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:garlic_herb_cheese"
+          }
+        ]
+      }
+    },
+    "pepper_jack": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pepper_jack"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "aged_cheddar",
+      "gouda",
+      "blue_cheese",
+      "garlic_herb_cheese",
+      "pepper_jack"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/cheese_cave"
+}

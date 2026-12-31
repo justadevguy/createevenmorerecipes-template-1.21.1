@@ -1,0 +1,60 @@
+{
+  "type": "createevenmorerecipes:riveting",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/threaded_rods/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/threaded_rods/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/threaded_rods/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/threaded_rods/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/studs/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/studs/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/studs/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/studs/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/hex_nuts/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/hex_nuts/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/hex_nuts/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/hex_nuts/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/collars/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/collars/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/collars/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/collars/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:reinforced_frame",
+      "count": 1
+    }
+  ]
+}

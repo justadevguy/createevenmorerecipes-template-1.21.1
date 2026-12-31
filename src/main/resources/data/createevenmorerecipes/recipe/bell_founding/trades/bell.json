@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:bell_founding",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/bronze"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/bronze"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/bronze"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:bell"
+    }
+  ],
+  "processing_time": 160
+}

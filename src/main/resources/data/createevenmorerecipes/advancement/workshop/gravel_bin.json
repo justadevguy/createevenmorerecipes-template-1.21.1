@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:gravel_bin"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.workshop.gravel_bin.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.workshop.gravel_bin.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:workshop/sifter",
+  "criteria": {
+    "gravel_bin": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:gravel_bin"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "gravel_bin"
+    ]
+  ]
+}

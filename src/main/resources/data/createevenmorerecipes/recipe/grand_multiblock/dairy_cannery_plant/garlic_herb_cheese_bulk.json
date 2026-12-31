@@ -1,0 +1,41 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "dairy_cannery_plant",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cheese"
+    },
+    {
+      "item": "createevenmorerecipes:cheese"
+    },
+    {
+      "item": "createevenmorerecipes:cheese"
+    },
+    {
+      "item": "createevenmorerecipes:garlic_powder"
+    },
+    {
+      "item": "createevenmorerecipes:garlic_powder"
+    },
+    {
+      "item": "createevenmorerecipes:garlic_powder"
+    },
+    {
+      "item": "createevenmorerecipes:black_pepper"
+    },
+    {
+      "item": "createevenmorerecipes:black_pepper"
+    },
+    {
+      "item": "createevenmorerecipes:black_pepper"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:garlic_herb_cheese",
+      "count": 3
+    }
+  ],
+  "processing_time": 600,
+  "heat_requirement": "none"
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/package_frogport/head_goggles",
+  "textures": {
+    "0": "create:block/port2",
+    "1": "createevenmorerecipes:block/stainless_long_tongue_frogport/port",
+    "particle": "create:block/port2",
+    "2": "create:block/froggles"
+  }
+}

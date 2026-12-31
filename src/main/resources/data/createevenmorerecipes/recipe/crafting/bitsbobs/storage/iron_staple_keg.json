@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "c:staples/iron"
+    },
+    {
+      "tag": "c:staples/iron"
+    },
+    {
+      "tag": "c:staples/iron"
+    },
+    {
+      "tag": "c:staples/iron"
+    },
+    {
+      "tag": "c:staples/iron"
+    },
+    {
+      "tag": "c:staples/iron"
+    },
+    {
+      "tag": "c:staples/iron"
+    },
+    {
+      "tag": "c:staples/iron"
+    },
+    {
+      "tag": "c:staples/iron"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:iron_staple_keg",
+    "count": 1
+  }
+}

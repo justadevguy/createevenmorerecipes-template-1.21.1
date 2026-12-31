@@ -1,0 +1,35 @@
+{
+  "type": "createevenmorerecipes:plastics_recycling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:polythene_film"
+    },
+    {
+      "item": "createevenmorerecipes:polythene_film"
+    },
+    {
+      "item": "createevenmorerecipes:polythene_film"
+    },
+    {
+      "item": "createevenmorerecipes:polythene_film"
+    },
+    {
+      "item": "createevenmorerecipes:polythene_film"
+    },
+    {
+      "item": "createevenmorerecipes:polythene_film"
+    },
+    {
+      "item": "createevenmorerecipes:polythene_film"
+    },
+    {
+      "item": "createevenmorerecipes:polythene_film"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:plastic_regrind"
+    }
+  ]
+}

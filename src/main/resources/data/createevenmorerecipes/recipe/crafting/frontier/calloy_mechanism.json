@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SNS",
+    "GCG",
+    "SNS"
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/calloy"
+    },
+    "N": {
+      "tag": "createevenmorerecipes:gated/nuggets/calloy"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/calloy"
+    },
+    "C": {
+      "item": "createevenmorerecipes:andesite_mechanism"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:calloy_mechanism"
+  }
+}

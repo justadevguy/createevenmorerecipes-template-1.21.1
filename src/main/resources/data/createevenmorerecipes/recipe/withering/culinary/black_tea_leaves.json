@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:withering",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:withered_tea_leaves"
+    },
+    {
+      "item": "createevenmorerecipes:withered_tea_leaves"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:black_tea_leaves",
+      "count": 2
+    }
+  ]
+}

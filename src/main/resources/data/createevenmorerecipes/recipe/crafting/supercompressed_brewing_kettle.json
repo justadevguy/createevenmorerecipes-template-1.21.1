@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GMG",
+    "SXS",
+    "SRS"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:titanium_sheet_block"
+    },
+    "X": {
+      "item": "createevenmorerecipes:compressed_brewing_kettle"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "G": {
+      "item": "createevenmorerecipes:bronze_gear"
+    },
+    "R": {
+      "item": "createevenmorerecipes:bronze_rivets"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:supercompressed_brewing_kettle"
+  }
+}

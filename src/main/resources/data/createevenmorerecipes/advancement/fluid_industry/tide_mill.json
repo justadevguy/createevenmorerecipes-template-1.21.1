@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:tide_mill"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluid_industry.tide_mill.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluid_industry.tide_mill.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fluid_industry/root",
+  "criteria": {
+    "tide_mill": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:tide_mill"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tide_mill"
+    ]
+  ]
+}

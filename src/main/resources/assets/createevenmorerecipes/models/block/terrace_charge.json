@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "createevenmorerecipes:block/pyro/terrace_charge_side",
+    "top": "createevenmorerecipes:block/pyro/terrace_charge_top",
+    "bottom": "createevenmorerecipes:block/pyro/terrace_charge_bottom",
+    "particle": "createevenmorerecipes:block/pyro/terrace_charge_side"
+  }
+}

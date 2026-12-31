@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:armoured_crate_packager"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.armoured_crate.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.armoured_crate.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:steel_variants/armour_steel",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:armoured_crate_packager"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

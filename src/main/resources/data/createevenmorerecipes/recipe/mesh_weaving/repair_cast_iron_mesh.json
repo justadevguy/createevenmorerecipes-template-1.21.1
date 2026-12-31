@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:mesh_weaving",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cast_iron_mesh"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_nugget"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cast_iron_mesh"
+    }
+  ]
+}

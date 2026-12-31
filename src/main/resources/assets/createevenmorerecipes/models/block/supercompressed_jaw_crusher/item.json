@@ -1,0 +1,11 @@
+{
+  "parent": "createevenmorerecipes:block/jaw_crusher/item",
+  "textures": {
+    "casing": "createevenmorerecipes:block/supercompressed/titanium/compressed_jaw_crusher_casing",
+    "frame": "createevenmorerecipes:block/supercompressed/titanium/compressed_jaw_crusher_casing",
+    "jaw": "createevenmorerecipes:block/supercompressed/titanium/compressed_jaw_crusher_jaw",
+    "cam": "createevenmorerecipes:block/supercompressed/titanium/compressed_jaw_crusher_cam",
+    "bar": "minecraft:block/stripped_dark_oak_log",
+    "particle": "createevenmorerecipes:block/supercompressed/titanium/compressed_jaw_crusher_casing"
+  }
+}

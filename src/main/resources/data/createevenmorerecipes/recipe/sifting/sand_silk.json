@@ -1,0 +1,74 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:sifting/sand"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:silk_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:bone_meal",
+      "chance": 0.24
+    },
+    {
+      "id": "minecraft:dead_bush",
+      "chance": 0.18
+    },
+    {
+      "id": "minecraft:string",
+      "chance": 0.18
+    },
+    {
+      "id": "minecraft:stick",
+      "chance": 0.27
+    },
+    {
+      "id": "minecraft:short_grass",
+      "chance": 0.27
+    },
+    {
+      "id": "createevenmorerecipes:raptor_bone",
+      "chance": 0.004
+    },
+    {
+      "id": "createevenmorerecipes:old_coin",
+      "chance": 0.013
+    },
+    {
+      "id": "createevenmorerecipes:crusted_relic",
+      "chance": 0.03
+    },
+    {
+      "id": "createevenmorerecipes:map_corner",
+      "chance": 0.008
+    },
+    {
+      "id": "minecraft:archer_pottery_sherd",
+      "chance": 0.006
+    },
+    {
+      "id": "minecraft:miner_pottery_sherd",
+      "chance": 0.006
+    },
+    {
+      "id": "minecraft:prize_pottery_sherd",
+      "chance": 0.006
+    },
+    {
+      "id": "minecraft:skull_pottery_sherd",
+      "chance": 0.006
+    },
+    {
+      "id": "minecraft:arms_up_pottery_sherd",
+      "chance": 0.006
+    },
+    {
+      "id": "minecraft:brewer_pottery_sherd",
+      "chance": 0.006
+    }
+  ],
+  "processing_time": 100
+}

@@ -27,9 +27,8 @@ public class HydrostaticPressVisual extends AbstractBlockEntityVisual<Mechanical
 
     public HydrostaticPressVisual(VisualizationContext context, MechanicalPressBlockEntity blockEntity, float partialTick) {
         super(context, blockEntity, partialTick);
-        boolean compressed = ((HydrostaticPressBlock) blockState.getBlock()).multiplier() > 3;
         pressHead = instancerProvider().instancer(InstanceTypes.ORIENTED,
-            Models.partial(compressed ? HydraulicsPartials.COMPRESSED_PRESS_HEAD : HydraulicsPartials.PRESS_HEAD)).createInstance();
+            Models.partial(HydraulicsPartials.pressHead(((HydrostaticPressBlock) blockState.getBlock()).multiplier()))).createInstance();
         Quaternionf q = Axis.YP
             .rotationDegrees(AngleHelper.horizontalAngle(blockState.getValue(MechanicalPressBlock.HORIZONTAL_FACING)));
         pressHead.rotation(q);

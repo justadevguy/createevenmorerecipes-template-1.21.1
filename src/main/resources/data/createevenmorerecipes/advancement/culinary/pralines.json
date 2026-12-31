@@ -1,0 +1,68 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:caramel_praline"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.pralines.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.pralines.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "caramel_praline": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:caramel_praline"
+          }
+        ]
+      }
+    },
+    "honey_praline": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:honey_praline"
+          }
+        ]
+      }
+    },
+    "berry_praline": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:berry_praline"
+          }
+        ]
+      }
+    },
+    "matcha_praline": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:matcha_praline"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "caramel_praline",
+      "honey_praline",
+      "berry_praline",
+      "matcha_praline"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/enrober"
+}

@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:griddling",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:raw_pierogi"
+    },
+    {
+      "item": "createevenmorerecipes:butter"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pierogi",
+      "count": 2
+    }
+  ]
+}

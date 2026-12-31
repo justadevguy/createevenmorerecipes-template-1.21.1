@@ -1,0 +1,7 @@
+{
+  "parent": "createevenmorerecipes:block/fluid_expansion/supercompressed_gas_cylinder",
+  "textures": {
+    "cap": "createevenmorerecipes:block/blazesteel_sheet_block",
+    "particle": "createevenmorerecipes:block/blazesteel_sheet_block"
+  }
+}

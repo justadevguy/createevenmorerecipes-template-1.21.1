@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cryosteel_rod_bundle"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:cryosteel_rod",
+    "count": 9
+  }
+}

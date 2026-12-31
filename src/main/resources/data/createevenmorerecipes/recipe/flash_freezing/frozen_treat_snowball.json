@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:flash_freezing",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:snowball"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:frozen_treat"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "dairy_cannery_plant",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:empty_can"
+    },
+    {
+      "item": "createevenmorerecipes:empty_can"
+    },
+    {
+      "item": "createevenmorerecipes:empty_can"
+    },
+    {
+      "item": "createevenmorerecipes:corn_cob"
+    },
+    {
+      "item": "createevenmorerecipes:corn_cob"
+    },
+    {
+      "item": "createevenmorerecipes:corn_cob"
+    },
+    {
+      "item": "createevenmorerecipes:corn_cob"
+    },
+    {
+      "item": "createevenmorerecipes:corn_cob"
+    },
+    {
+      "item": "createevenmorerecipes:corn_cob"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:canned_corn",
+      "count": 3
+    }
+  ],
+  "processing_time": 160,
+  "heat_requirement": "heated"
+}

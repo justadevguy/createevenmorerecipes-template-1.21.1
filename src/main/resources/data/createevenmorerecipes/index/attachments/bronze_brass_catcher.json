@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.bronze_brass_catcher.name",
+  "display": "createevenmorerecipes:bronze_brass_catcher_display",
+  "data": "createevenmorerecipes:bronze_brass_catcher_data",
+  "tooltip": "createevenmorerecipes.attachment.bronze_brass_catcher.desc",
+  "type": "laser",
+  "sort": 234
+}

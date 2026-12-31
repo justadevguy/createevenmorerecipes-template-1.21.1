@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:hyper_trolley"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.hyper_freight.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.hyper_freight.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/rail_tiers",
+  "criteria": {
+    "cryosteel_trolley": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cryosteel_trolley"
+          }
+        ]
+      }
+    },
+    "hyper_trolley": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hyper_trolley"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cryosteel_trolley",
+      "hyper_trolley"
+    ]
+  ]
+}

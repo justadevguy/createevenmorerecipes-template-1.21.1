@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:magnetic_separating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:stepper_motor"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:inductor_coil"
+    },
+    {
+      "id": "createevenmorerecipes:ferrite_magnet",
+      "chance": 0.5
+    }
+  ]
+}

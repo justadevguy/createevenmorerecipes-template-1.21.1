@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cake_stand"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.cake_stand.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.cake_stand.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "cake_stand": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cake_stand"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cake_stand"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/first_cake"
+}

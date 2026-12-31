@@ -6,6 +6,7 @@ import com.more_recipes.even_more_recipes.traps.TrapBlockHelper;
 import com.more_recipes.even_more_recipes.traps.TrapDamageHelper;
 import com.more_recipes.even_more_recipes.traps.TrapOwnerBlockEntity;
 import com.more_recipes.even_more_recipes.traps.TrapTier;
+import com.more_recipes.even_more_recipes.util.Rotations;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.ProperWaterloggedBlock;
 
@@ -27,6 +28,8 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DirectionalBlock;
 import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -65,6 +68,16 @@ public class SpikeBlock extends Block implements EntityBlock, IWrenchable, Prope
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(DirectionalBlock.FACING, WATERLOGGED);
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, Rotation rotation) {
+        return Rotations.facing(state, DirectionalBlock.FACING, rotation);
+    }
+
+    @Override
+    public BlockState mirror(BlockState state, Mirror mirror) {
+        return Rotations.facing(state, DirectionalBlock.FACING, mirror);
     }
 
     @Override

@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:baking",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:risen_dough"
+    },
+    {
+      "item": "createevenmorerecipes:garlic_powder"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:garlic_bread",
+      "count": 2
+    }
+  ]
+}

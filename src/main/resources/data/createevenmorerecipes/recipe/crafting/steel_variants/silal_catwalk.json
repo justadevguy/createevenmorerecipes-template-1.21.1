@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "createevenmorerecipes:gated/plates/silal"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:silal_catwalk"
+  }
+}

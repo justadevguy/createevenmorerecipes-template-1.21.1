@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:dish_plating",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dinner_plate"
+    },
+    {
+      "item": "createevenmorerecipes:taco_shell"
+    },
+    {
+      "item": "createevenmorerecipes:taco_shell"
+    },
+    {
+      "item": "minecraft:cooked_beef"
+    },
+    {
+      "item": "createevenmorerecipes:tomato"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:beef_taco",
+      "count": 2
+    }
+  ]
+}

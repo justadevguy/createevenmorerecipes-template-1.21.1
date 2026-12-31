@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:salami"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.charcuterie.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.charcuterie.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "salami": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:salami"
+          }
+        ]
+      }
+    },
+    "cured_ham": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cured_ham"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "salami",
+      "cured_ham"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/cheese_cave"
+}

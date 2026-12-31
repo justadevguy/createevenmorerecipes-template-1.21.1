@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.legion_marksman_scope.name",
+  "display": "createevenmorerecipes:legion_marksman_scope_display",
+  "data": "createevenmorerecipes:legion_marksman_scope_data",
+  "tooltip": "createevenmorerecipes.attachment.legion_marksman_scope.desc",
+  "type": "scope",
+  "sort": 251
+}

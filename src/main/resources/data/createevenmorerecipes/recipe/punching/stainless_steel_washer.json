@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:punching",
+  "processing_time": 40,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/stainless_steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:stainless_steel_washer",
+      "count": 27
+    }
+  ]
+}

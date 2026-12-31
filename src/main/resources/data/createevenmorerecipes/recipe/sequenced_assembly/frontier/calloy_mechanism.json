@@ -1,0 +1,79 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "tag": "createevenmorerecipes:gated/plates/calloy"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "chance": 100.0,
+      "id": "createevenmorerecipes:calloy_mechanism"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_calloy_mechanism"
+        },
+        {
+          "tag": "createevenmorerecipes:gated/gears/calloy"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_calloy_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_calloy_mechanism"
+        },
+        {
+          "tag": "createevenmorerecipes:gated/nuggets/calloy"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_calloy_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_calloy_mechanism"
+        },
+        {
+          "item": "createevenmorerecipes:andesite_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_calloy_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_calloy_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_calloy_mechanism"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "createevenmorerecipes:incomplete_calloy_mechanism"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:parcel_locker"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.parcel_service.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.parcel_service.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/stock_awareness",
+  "criteria": {
+    "address_relabeler": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:address_relabeler"
+          }
+        ]
+      }
+    },
+    "package_scanner": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:package_scanner"
+          }
+        ]
+      }
+    },
+    "parcel_locker": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:parcel_locker"
+          }
+        ]
+      }
+    },
+    "order_slip": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:order_slip"
+          }
+        ]
+      }
+    },
+    "order_reader": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:order_reader"
+          }
+        ]
+      }
+    },
+    "order_remote": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:order_remote"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "address_relabeler",
+      "package_scanner",
+      "parcel_locker",
+      "order_slip",
+      "order_reader",
+      "order_remote"
+    ]
+  ]
+}

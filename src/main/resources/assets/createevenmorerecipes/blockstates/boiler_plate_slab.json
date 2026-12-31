@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/boiler_plate_slab"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/boiler_plate"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/boiler_plate_slab_top"
+    }
+  }
+}

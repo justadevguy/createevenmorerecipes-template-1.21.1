@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:spring_coiling",
+  "processing_time": 40,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/rods/brazing_alloy"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:brazing_alloy_spring"
+    }
+  ]
+}

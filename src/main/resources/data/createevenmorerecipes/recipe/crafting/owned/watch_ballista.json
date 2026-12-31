@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "LFL",
+    " L "
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:crossbow"
+    },
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "F": {
+      "item": "createevenmorerecipes:fire_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:watch_ballista"
+  }
+}

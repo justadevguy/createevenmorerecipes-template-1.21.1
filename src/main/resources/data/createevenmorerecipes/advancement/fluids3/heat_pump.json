@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:heat_pump"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids3.heat_pump.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids3.heat_pump.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "heat_pump": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:heat_pump"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "heat_pump"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids3/atmospheric_water_generator"
+}

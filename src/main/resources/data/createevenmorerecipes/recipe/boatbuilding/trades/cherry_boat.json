@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:boatbuilding",
+  "ingredients": [
+    {
+      "item": "minecraft:cherry_planks"
+    },
+    {
+      "item": "minecraft:cherry_planks"
+    },
+    {
+      "item": "minecraft:cherry_planks"
+    },
+    {
+      "item": "minecraft:cherry_planks"
+    },
+    {
+      "item": "createevenmorerecipes:tarred_rope"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:cherry_boat"
+    }
+  ],
+  "processing_time": 100
+}

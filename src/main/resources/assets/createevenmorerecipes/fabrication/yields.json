@@ -139,6 +139,39 @@
     },
     {
       "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/brass_hand",
+      "output": {
+        "id": "create:brass_hand",
+        "count": 3
+      },
+      "inputs": [
+        {
+          "item": "create:brass_sheet",
+          "count": 8
+        },
+        {
+          "item": "create:andesite_alloy",
+          "count": 2
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:andesite_alloy",
+            "count": 1
+          },
+          {
+            "item": "create:brass_sheet",
+            "count": 4
+          }
+        ]
+      },
+      "ratio": 1.5
+    },
+    {
+      "machine": "stamping_press",
       "recipe": "createevenmorerecipes:stamping/brass_ladder",
       "output": {
         "id": "create:brass_ladder",
@@ -857,6 +890,39 @@
     },
     {
       "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/propeller",
+      "output": {
+        "id": "create:propeller",
+        "count": 3
+      },
+      "inputs": [
+        {
+          "item": "create:iron_sheet",
+          "count": 8
+        },
+        {
+          "item": "create:andesite_alloy",
+          "count": 2
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:andesite_alloy",
+            "count": 1
+          },
+          {
+            "item": "create:iron_sheet",
+            "count": 4
+          }
+        ]
+      },
+      "ratio": 1.5
+    },
+    {
+      "machine": "stamping_press",
       "recipe": "createevenmorerecipes:stamping/rail",
       "output": {
         "id": "minecraft:rail",
@@ -1233,6 +1299,40 @@
           {
             "item": "createevenmorerecipes:blazesteel_sheet",
             "count": 1
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "ratio_lubricated": 2.25
+    },
+    {
+      "machine": "extruder",
+      "recipe": "createevenmorerecipes:extruding/brass_hand",
+      "output": {
+        "id": "create:brass_hand",
+        "count": 2
+      },
+      "inputs": [
+        {
+          "item": "create:brass_sheet",
+          "count": 4
+        },
+        {
+          "item": "create:andesite_alloy",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:andesite_alloy",
+            "count": 1
+          },
+          {
+            "item": "create:brass_sheet",
+            "count": 4
           }
         ]
       },
@@ -1653,6 +1753,40 @@
     },
     {
       "machine": "extruder",
+      "recipe": "createevenmorerecipes:extruding/propeller",
+      "output": {
+        "id": "create:propeller",
+        "count": 2
+      },
+      "inputs": [
+        {
+          "item": "create:iron_sheet",
+          "count": 4
+        },
+        {
+          "item": "create:andesite_alloy",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:andesite_alloy",
+            "count": 1
+          },
+          {
+            "item": "create:iron_sheet",
+            "count": 4
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "ratio_lubricated": 2.25
+    },
+    {
+      "machine": "extruder",
       "recipe": "createevenmorerecipes:extruding/shaft",
       "output": {
         "id": "create:shaft",
@@ -1967,6 +2101,40 @@
           {
             "tag": "minecraft:planks",
             "count": 1
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "ratio_lubricated": 2.25
+    },
+    {
+      "machine": "extruder",
+      "recipe": "createevenmorerecipes:extruding/whisk",
+      "output": {
+        "id": "create:whisk",
+        "count": 2
+      },
+      "inputs": [
+        {
+          "item": "create:iron_sheet",
+          "count": 5
+        },
+        {
+          "item": "create:andesite_alloy",
+          "count": 2
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:andesite_alloy",
+            "count": 2
+          },
+          {
+            "item": "create:iron_sheet",
+            "count": 5
           }
         ]
       },

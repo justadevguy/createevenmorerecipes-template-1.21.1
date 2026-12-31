@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:wax_pressing",
+  "ingredients": [
+    {
+      "item": "minecraft:copper_block"
+    },
+    {
+      "item": "minecraft:copper_block"
+    },
+    {
+      "item": "minecraft:copper_block"
+    },
+    {
+      "item": "minecraft:copper_block"
+    },
+    {
+      "item": "createevenmorerecipes:beeswax"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:waxed_copper_block",
+      "count": 4
+    }
+  ],
+  "processing_time": 60
+}

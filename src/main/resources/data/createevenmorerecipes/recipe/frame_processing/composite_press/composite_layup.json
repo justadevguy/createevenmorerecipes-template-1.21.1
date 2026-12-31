@@ -1,0 +1,44 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "composite_press",
+  "processing_time": 400,
+  "heat_requirement": "heated",
+  "min_weight": 2,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:fiberglass_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:fiberglass_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:fiberglass_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:fiberglass_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:polyester_cloth"
+    },
+    {
+      "item": "createevenmorerecipes:polyester_cloth"
+    },
+    {
+      "item": "createevenmorerecipes:polyester_cloth"
+    },
+    {
+      "item": "createevenmorerecipes:polyester_cloth"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:epoxy_resin",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:composite_panel",
+      "count": 4
+    }
+  ]
+}

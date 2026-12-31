@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/white_iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:white_iron_sheet"
+    }
+  ]
+}

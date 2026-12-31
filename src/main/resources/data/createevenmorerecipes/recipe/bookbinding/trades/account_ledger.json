@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:bookbinding",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:bound_journal"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    },
+    {
+      "item": "createevenmorerecipes:parchment"
+    },
+    {
+      "item": "createevenmorerecipes:parchment"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:account_ledger"
+    }
+  ],
+  "processing_time": 120
+}

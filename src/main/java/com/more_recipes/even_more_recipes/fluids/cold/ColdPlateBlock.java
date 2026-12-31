@@ -26,7 +26,7 @@ import net.neoforged.neoforge.fluids.FluidUtil;
 public class ColdPlateBlock extends Block implements IBE<ColdPlateBlockEntity> {
 
     public static final MapCodec<ColdPlateBlock> CODEC = simpleCodec(ColdPlateBlock::new);
-    /** Blockstate property {@code cold}: none, chilled, frozen, cryogenic. */
+    /** Blockstate property {@code cold}: none, chilled, frozen, cryogenic, absolute. */
     public static final EnumProperty<ColdLevel> COLD = EnumProperty.create("cold", ColdLevel.class);
 
     public ColdPlateBlock(Properties properties) {
@@ -66,9 +66,9 @@ public class ColdPlateBlock extends Block implements IBE<ColdPlateBlockEntity> {
         ColdLevel cold = state.getValue(COLD);
         if (cold == ColdLevel.NONE || random.nextInt(8 - cold.ordinal() * 2) != 0)
             return;
-        level.addParticle(cold == ColdLevel.CRYOGENIC ? ParticleTypes.CLOUD : ParticleTypes.SNOWFLAKE,
+        level.addParticle(cold.satisfies(ColdLevel.CRYOGENIC) ? ParticleTypes.CLOUD : ParticleTypes.SNOWFLAKE,
             pos.getX() + random.nextDouble(), pos.getY() + 1.0, pos.getZ() + random.nextDouble(),
-            0, cold == ColdLevel.CRYOGENIC ? 0.01 : -0.01, 0);
+            0, cold.satisfies(ColdLevel.CRYOGENIC) ? 0.01 : -0.01, 0);
     }
 
     @Override

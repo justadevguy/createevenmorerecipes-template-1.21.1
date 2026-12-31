@@ -1,0 +1,19 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:waxed_paper"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:tar",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:tar_paper",
+      "count": 2
+    }
+  ]
+}

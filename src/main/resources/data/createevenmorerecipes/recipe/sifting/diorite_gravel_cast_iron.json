@@ -12,6 +12,10 @@
     {
       "id": "create:zinc_nugget",
       "chance": 0.105
+    },
+    {
+      "id": "createevenmorerecipes:gravel_tailings",
+      "chance": 0.2
     }
   ],
   "tag_results": [

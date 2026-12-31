@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:cryo_treating",
+  "processing_time": 150,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:case_hardened_gear"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:liquid_helium",
+      "amount": 25
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cryo_treated_gear"
+    }
+  ]
+}

@@ -1,0 +1,456 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compressed_coke_battery_body"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry.frame_tier_compressed.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry.frame_tier_compressed.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:industry/root",
+  "criteria": {
+    "coke_battery": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_coke_battery_body"
+          }
+        ]
+      }
+    },
+    "cracking_tower": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_cracking_tower_body"
+          }
+        ]
+      }
+    },
+    "reverb_smelter": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_reverb_smelter_body"
+          }
+        ]
+      }
+    },
+    "float_glass_line": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_float_glass_line_body"
+          }
+        ]
+      }
+    },
+    "tunnel_kiln": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_tunnel_kiln_body"
+          }
+        ]
+      }
+    },
+    "evaporation_hall": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_evaporation_hall_body"
+          }
+        ]
+      }
+    },
+    "recovery_boiler": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_recovery_boiler_body"
+          }
+        ]
+      }
+    },
+    "scrubber_tower": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_scrubber_tower_body"
+          }
+        ]
+      }
+    },
+    "rotary_calciner": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_rotary_calciner_body"
+          }
+        ]
+      }
+    },
+    "pickling_line": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_pickling_line_body"
+          }
+        ]
+      }
+    },
+    "sintering_hall": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_sintering_hall_body"
+          }
+        ]
+      }
+    },
+    "fermentation_hall": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_fermentation_hall_body"
+          }
+        ]
+      }
+    },
+    "spray_dryer_tower": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_spray_dryer_tower_body"
+          }
+        ]
+      }
+    },
+    "paper_mill_line": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_paper_mill_line_body"
+          }
+        ]
+      }
+    },
+    "hydroponics_hall": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_hydroponics_hall_body"
+          }
+        ]
+      }
+    },
+    "water_treatment_tower": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_water_treatment_tower_body"
+          }
+        ]
+      }
+    },
+    "gasifier": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_gasifier_body"
+          }
+        ]
+      }
+    },
+    "fischer_tropsch_reactor": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_fischer_tropsch_reactor_body"
+          }
+        ]
+      }
+    },
+    "solvay_soda_tower": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_solvay_soda_tower_body"
+          }
+        ]
+      }
+    },
+    "contact_sulfuric_line": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_contact_sulfuric_line_body"
+          }
+        ]
+      }
+    },
+    "ostwald_nitric_tower": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_ostwald_nitric_tower_body"
+          }
+        ]
+      }
+    },
+    "coal_washery": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_coal_washery_body"
+          }
+        ]
+      }
+    },
+    "soap_works": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_soap_works_body"
+          }
+        ]
+      }
+    },
+    "chlor_alkali_hall": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_chlor_alkali_hall_body"
+          }
+        ]
+      }
+    },
+    "oil_expeller": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_oil_expeller_body"
+          }
+        ]
+      }
+    },
+    "transesterifier": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_transesterifier_body"
+          }
+        ]
+      }
+    },
+    "bioplastic_polymerizer": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_bioplastic_polymerizer_body"
+          }
+        ]
+      }
+    },
+    "siemens_reactor": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_siemens_reactor_body"
+          }
+        ]
+      }
+    },
+    "photoresist_coater": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_photoresist_coater_body"
+          }
+        ]
+      }
+    },
+    "lithography_cell": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_lithography_cell_body"
+          }
+        ]
+      }
+    },
+    "doping_chamber": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_doping_chamber_body"
+          }
+        ]
+      }
+    },
+    "wet_etch_bench": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_wet_etch_bench_body"
+          }
+        ]
+      }
+    },
+    "glaze_sprayer": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_glaze_sprayer_body"
+          }
+        ]
+      }
+    },
+    "fibre_spinneret": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_fibre_spinneret_body"
+          }
+        ]
+      }
+    },
+    "dye_vat": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_dye_vat_body"
+          }
+        ]
+      }
+    },
+    "composite_press": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_composite_press_body"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "coke_battery",
+      "cracking_tower",
+      "reverb_smelter",
+      "float_glass_line",
+      "tunnel_kiln",
+      "evaporation_hall",
+      "recovery_boiler",
+      "scrubber_tower",
+      "rotary_calciner",
+      "pickling_line",
+      "sintering_hall",
+      "fermentation_hall",
+      "spray_dryer_tower",
+      "paper_mill_line",
+      "hydroponics_hall",
+      "water_treatment_tower",
+      "gasifier",
+      "fischer_tropsch_reactor",
+      "solvay_soda_tower",
+      "contact_sulfuric_line",
+      "ostwald_nitric_tower",
+      "coal_washery",
+      "soap_works",
+      "chlor_alkali_hall",
+      "oil_expeller",
+      "transesterifier",
+      "bioplastic_polymerizer",
+      "siemens_reactor",
+      "photoresist_coater",
+      "lithography_cell",
+      "doping_chamber",
+      "wet_etch_bench",
+      "glaze_sprayer",
+      "fibre_spinneret",
+      "dye_vat",
+      "composite_press"
+    ]
+  ]
+}

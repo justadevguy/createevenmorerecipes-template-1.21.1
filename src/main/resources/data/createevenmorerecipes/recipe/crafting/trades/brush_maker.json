@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XMX",
+    "SCS",
+    "PZP"
+  ],
+  "key": {
+    "M": {
+      "item": "createevenmorerecipes:andesite_mechanism"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "C": {
+      "item": "create:andesite_casing"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "X": {
+      "item": "minecraft:feather"
+    },
+    "Z": {
+      "item": "minecraft:wheat"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:brush_maker"
+  }
+}

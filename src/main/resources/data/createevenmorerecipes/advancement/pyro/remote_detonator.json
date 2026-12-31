@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:remote_detonator"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.remote_detonator.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.remote_detonator.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "remote_detonator": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:remote_detonator"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "remote_detonator"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/plunger_detonator"
+}

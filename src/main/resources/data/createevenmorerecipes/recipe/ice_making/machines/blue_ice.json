@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:ice_making",
+  "processing_time": 400,
+  "ingredients": [
+    {
+      "item": "minecraft:packed_ice"
+    },
+    {
+      "item": "minecraft:packed_ice"
+    },
+    {
+      "item": "minecraft:packed_ice"
+    },
+    {
+      "item": "minecraft:packed_ice"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:blue_ice"
+    }
+  ],
+  "cold": "frozen"
+}

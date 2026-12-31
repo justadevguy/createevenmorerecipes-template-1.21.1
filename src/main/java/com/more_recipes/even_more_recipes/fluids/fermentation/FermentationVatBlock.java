@@ -1,6 +1,9 @@
 package com.more_recipes.even_more_recipes.fluids.fermentation;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.simibubi.create.foundation.block.IBE;
+
+import com.more_recipes.even_more_recipes.util.ItemStackLists;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
@@ -15,7 +18,6 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
-import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
  * The Fermentation Vat: a banded barrel. A bucket or tank item fills the input tanks or takes the output fluid; a held
@@ -46,8 +48,8 @@ public class FermentationVatBlock extends Block implements IBE<FermentationVatBl
             if (level.isClientSide)
                 return ItemInteractionResult.SUCCESS;
             withBlockEntityDo(level, pos, vat -> {
-                if (!takeAll(vat.outputInv, player))
-                    takeAll(vat.inputInv, player);
+                if (!ItemStackLists.takeAll(vat.outputInv, player))
+                    ItemStackLists.takeAll(vat.inputInv, player);
             });
             return ItemInteractionResult.SUCCESS;
         }
@@ -63,19 +65,6 @@ public class FermentationVatBlock extends Block implements IBE<FermentationVatBl
                 player.setItemInHand(hand, rest);
         });
         return ItemInteractionResult.SUCCESS;
-    }
-
-    private static boolean takeAll(ItemStackHandler inv, Player player) {
-        boolean any = false;
-        for (int slot = 0; slot < inv.getSlots(); slot++) {
-            ItemStack inSlot = inv.getStackInSlot(slot);
-            if (inSlot.isEmpty())
-                continue;
-            any = true;
-            player.getInventory().placeItemBackInInventory(inSlot.copy());
-            inv.setStackInSlot(slot, ItemStack.EMPTY);
-        }
-        return any;
     }
 
     @Override
@@ -106,6 +95,6 @@ public class FermentationVatBlock extends Block implements IBE<FermentationVatBl
 
     @Override
     public BlockEntityType<? extends FermentationVatBlockEntity> getBlockEntityType() {
-        return compressed ? FermentationVats.COMPRESSED_VAT.type().get() : FermentationVats.VAT.type().get();
+        return WorkshopMachines.typeOf(this, compressed ? FermentationVats.COMPRESSED_VAT.type().get() : FermentationVats.VAT.type().get());
     }
 }

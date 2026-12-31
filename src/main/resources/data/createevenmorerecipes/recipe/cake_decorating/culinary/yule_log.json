@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:cake_decorating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:chocolate_sponge"
+    },
+    {
+      "item": "createevenmorerecipes:chocolate_shavings"
+    },
+    {
+      "item": "createevenmorerecipes:chocolate_shavings"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:chocolate_ganache",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:yule_log",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:roll_punching",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:blank_music_roll"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:music_roll_lullaby"
+    }
+  ],
+  "processing_time": 80
+}

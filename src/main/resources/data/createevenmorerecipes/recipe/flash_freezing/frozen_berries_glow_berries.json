@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:flash_freezing",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "minecraft:glow_berries"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:frozen_berries"
+    }
+  ]
+}

@@ -14,6 +14,7 @@ import com.more_recipes.even_more_recipes.foundry.heat.HotBlastTarget;
 import com.more_recipes.even_more_recipes.foundry.heat.Temperature;
 import com.more_recipes.even_more_recipes.foundry.heat.TemperatureSource;
 import com.more_recipes.even_more_recipes.infrastructure.smokestack.SmokestackDraft;
+import com.more_recipes.even_more_recipes.util.InsertOnlyItemHandler;
 import com.more_recipes.even_more_recipes.workshop.bellows.BellowsTarget;
 import com.more_recipes.even_more_recipes.workshop.coke_oven.CokeOvens;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
@@ -85,7 +86,8 @@ public class HotBlastStoveBlockEntity extends SmartBlockEntity
                 sendData();
         }
     };
-    private final IItemHandler insertOnly = new InsertOnly();
+    /** The Coke slot: hoppers, funnels and arms put Coke in, nothing takes it out. */
+    private final IItemHandler insertOnly = new InsertOnlyItemHandler(inv);
 
     // Air (server only): the sum of the Bellows strengths of the tick stamped airStamp, and of the tick before it.
     private long airStamp = Long.MIN_VALUE / 2;
@@ -451,38 +453,5 @@ public class HotBlastStoveBlockEntity extends SmartBlockEntity
 
     private static void line(List<Component> tooltip, Component text) {
         tooltip.add(Component.literal("    ").append(text));
-    }
-
-    /** The Coke slot: hoppers, funnels and arms put Coke in, nothing takes it out. */
-    private final class InsertOnly implements IItemHandler {
-        @Override
-        public int getSlots() {
-            return inv.getSlots();
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return inv.getStackInSlot(slot);
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return inv.insertItem(slot, stack, simulate);
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return ItemStack.EMPTY;
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return inv.getSlotLimit(slot);
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return inv.isItemValid(slot, stack);
-        }
     }
 }

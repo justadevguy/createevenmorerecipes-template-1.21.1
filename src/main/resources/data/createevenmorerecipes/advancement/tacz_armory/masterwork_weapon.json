@@ -2,7 +2,12 @@
   "parent": "createevenmorerecipes:tacz_armory/first_weapon",
   "display": {
     "icon": {
-      "id": "createevenmorerecipes:masterwork_carbine"
+      "id": "tacz:modern_kinetic_gun",
+      "components": {
+        "minecraft:custom_data": {
+          "GunId": "createevenmorerecipes:masterwork_carbine"
+        }
+      }
     },
     "frame": "challenge",
     "show_toast": true,
@@ -15,19 +20,57 @@
     }
   },
   "criteria": {
-    "has": {
+    "masterwork_carbine": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
-            "items": [
-              "createevenmorerecipes:masterwork_carbine",
-              "createevenmorerecipes:masterwork_battle_rifle",
-              "createevenmorerecipes:masterwork_marksman_rifle"
-            ]
+            "items": "tacz:modern_kinetic_gun",
+            "predicates": {
+              "minecraft:custom_data": {
+                "GunId": "createevenmorerecipes:masterwork_carbine"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "masterwork_battle_rifle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "tacz:modern_kinetic_gun",
+            "predicates": {
+              "minecraft:custom_data": {
+                "GunId": "createevenmorerecipes:masterwork_battle_rifle"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "masterwork_marksman_rifle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "tacz:modern_kinetic_gun",
+            "predicates": {
+              "minecraft:custom_data": {
+                "GunId": "createevenmorerecipes:masterwork_marksman_rifle"
+              }
+            }
           }
         ]
       }
     }
-  }
+  },
+  "requirements": [
+    [
+      "masterwork_carbine",
+      "masterwork_battle_rifle",
+      "masterwork_marksman_rifle"
+    ]
+  ]
 }

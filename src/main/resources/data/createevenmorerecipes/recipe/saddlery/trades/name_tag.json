@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:saddlery",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:leather_strap"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:ink_sac"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:name_tag"
+    }
+  ],
+  "processing_time": 60
+}

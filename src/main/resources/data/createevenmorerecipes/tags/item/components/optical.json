@@ -1,0 +1,9 @@
+{
+  "values": [
+    "createevenmorerecipes:mirror",
+    "createevenmorerecipes:photodiode",
+    "createevenmorerecipes:laser_diode",
+    "createevenmorerecipes:beam_splitter",
+    "createevenmorerecipes:fibre_optic_strand"
+  ]
+}

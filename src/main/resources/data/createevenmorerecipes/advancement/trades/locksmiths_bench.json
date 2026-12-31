@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:locksmiths_bench"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.locksmiths_bench.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.locksmiths_bench.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "locksmiths_bench": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:locksmiths_bench"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "locksmiths_bench"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

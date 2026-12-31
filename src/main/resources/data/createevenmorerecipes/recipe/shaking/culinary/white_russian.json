@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:shaking",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dark_roast_beans"
+    },
+    {
+      "item": "minecraft:ice"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:cream_liqueur",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:white_russian",
+      "amount": 250
+    }
+  ]
+}

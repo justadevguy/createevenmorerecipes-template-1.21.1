@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/carpet",
+  "textures": {
+    "wool": "createevenmorerecipes:block/frontier2/gray_rug"
+  }
+}

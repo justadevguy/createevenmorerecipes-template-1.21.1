@@ -1,0 +1,14 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createevenmorerecipes:block/weathering_steel_ring/block",
+      "y": 90
+    },
+    "axis=y": {
+      "model": "createevenmorerecipes:block/weathering_steel_ring/block"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/weathering_steel_ring/block"
+    }
+  }
+}

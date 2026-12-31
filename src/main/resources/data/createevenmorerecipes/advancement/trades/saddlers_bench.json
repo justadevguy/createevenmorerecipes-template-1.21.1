@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:saddlers_bench"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.saddlers_bench.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.saddlers_bench.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "saddlers_bench": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:saddlers_bench"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "saddlers_bench"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

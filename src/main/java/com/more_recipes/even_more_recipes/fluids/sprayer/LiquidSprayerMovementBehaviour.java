@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.fluids.sprayer;
 
+import com.more_recipes.even_more_recipes.util.ActorFacing;
 import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
 import com.simibubi.create.content.contraptions.behaviour.MovementContext;
 
@@ -34,7 +35,7 @@ public class LiquidSprayerMovementBehaviour implements MovementBehaviour {
         if (data == null || !context.state.hasProperty(LiquidSprayerBlock.FACING))
             return;
 
-        Direction facing = context.state.getValue(LiquidSprayerBlock.FACING);
+        Direction facing = ActorFacing.world(context, context.state.getValue(LiquidSprayerBlock.FACING));
         BlockPos worldPos = BlockPos.containing(context.position).relative(facing);
         long packed = worldPos.asLong();
         if (data.contains("LastSprayPos") && data.getLong("LastSprayPos") == packed)

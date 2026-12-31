@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "createevenmorerecipes:item/frontier2/brass_axe"
+  }
+}

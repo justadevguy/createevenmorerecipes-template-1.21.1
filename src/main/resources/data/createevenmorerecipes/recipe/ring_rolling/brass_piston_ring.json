@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:ring_rolling",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "tag": "c:ingots/brass"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:brass_piston_ring",
+      "count": 20
+    }
+  ]
+}

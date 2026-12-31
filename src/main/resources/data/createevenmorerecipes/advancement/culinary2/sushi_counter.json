@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:sushi_counter"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.sushi_counter.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.sushi_counter.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "sushi_counter": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:sushi_counter"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "sushi_counter"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/tortilla_press"
+}

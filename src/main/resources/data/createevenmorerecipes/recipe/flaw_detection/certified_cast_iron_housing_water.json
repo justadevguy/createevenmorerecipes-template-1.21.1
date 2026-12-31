@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:flaw_detection",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:machined_cast_iron_housing"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 10
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:certified_cast_iron_housing"
+    }
+  ]
+}

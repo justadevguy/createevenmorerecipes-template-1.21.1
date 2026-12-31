@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:sailmaking",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:canvas"
+    },
+    {
+      "item": "createevenmorerecipes:canvas"
+    },
+    {
+      "item": "createevenmorerecipes:tarred_rope"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:canvas_tarp",
+      "count": 4
+    }
+  ],
+  "processing_time": 60
+}

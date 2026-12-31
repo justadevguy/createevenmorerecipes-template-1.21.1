@@ -31,6 +31,7 @@ public class HomesteadSmokingCategory extends CreateRecipeCategory<HomesteadSmok
             .addTypedRecipes(HomesteadKitchen.HOMESTEAD_SMOKING)
             .catalyst(HomesteadKitchen.SMOKEHOUSE.block()::get)
             .catalyst(HomesteadKitchen.COMPRESSED_SMOKEHOUSE.block()::get)
+            .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines.SMOKEHOUSE.block()::get)
             .itemIcon(HomesteadKitchen.SMOKEHOUSE.block().get())
             .emptyBackground(178, 72)
             .build(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "homestead_smoking"), HomesteadSmokingCategory::new);

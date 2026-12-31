@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:telescope"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.telescope.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.telescope.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "telescope": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:telescope"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "telescope"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

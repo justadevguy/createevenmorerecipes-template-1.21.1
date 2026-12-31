@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "food_factory",
+  "ingredients": [
+    {
+      "item": "create:dough"
+    },
+    {
+      "item": "create:dough"
+    },
+    {
+      "item": "create:dough"
+    },
+    {
+      "item": "create:dough"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:raw_pasta",
+      "count": 8
+    }
+  ],
+  "processing_time": 100,
+  "heat_requirement": "none"
+}

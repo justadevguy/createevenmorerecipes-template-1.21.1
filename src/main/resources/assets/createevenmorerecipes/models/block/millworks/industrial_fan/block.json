@@ -1,5 +1,6 @@
 {
   "parent": "block/block",
+  "render_type": "minecraft:cutout",
   "textures": {
     "3": "createevenmorerecipes:block/millworks/industrial_fan_frame",
     "back": "createevenmorerecipes:block/millworks/industrial_fan_back",

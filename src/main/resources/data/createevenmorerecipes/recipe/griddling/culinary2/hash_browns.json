@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:griddling",
+  "heat_requirement": "heated",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:potato"
+    },
+    {
+      "item": "minecraft:potato"
+    },
+    {
+      "item": "createevenmorerecipes:onion"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:hash_browns",
+      "count": 3
+    }
+  ]
+}

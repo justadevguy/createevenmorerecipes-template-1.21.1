@@ -5,6 +5,7 @@ import java.util.List;
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.fluids.steelb.ChemBlock;
 
+import com.more_recipes.even_more_recipes.util.BlockKit;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.SoundType;
@@ -27,7 +28,14 @@ public final class SteamCrackers {
     public static final DeferredItem<BlockItem> ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(CRACKER);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SteamCrackerBlockEntity>> BE =
         CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("steam_cracker", () -> BlockEntityType.Builder.of(
-            (pos, state) -> new SteamCrackerBlockEntity(SteamCrackers.BE.get(), pos, state), CRACKER.get()).build(null));
+            (pos, state) -> new SteamCrackerBlockEntity(SteamCrackers.BE.get(), pos, state, false), CRACKER.get()).build(null));
+
+    public static final BlockKit<ChemBlock<SteamCrackerBlockEntity>, SteamCrackerBlockEntity> COMPRESSED =
+        BlockKit.block("compressed_steam_cracker",
+                props -> new ChemBlock<>(props, SteamCrackerBlockEntity.class, () -> SteamCrackers.COMPRESSED.type()),
+                BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(4f, 8f).sound(SoundType.NETHERITE_BLOCK).noOcclusion())
+            .<SteamCrackerBlockEntity>entity((type, pos, state) -> new SteamCrackerBlockEntity(type, pos, state, true))
+            .items(be -> be.core().itemHandler).fluids(be -> be.core().fluidHandler);
 
     private SteamCrackers() {}
 
@@ -40,6 +48,6 @@ public final class SteamCrackers {
     }
 
     public static List<ItemStack> tabItems() {
-        return List.of(ITEM.toStack());
+        return List.of(ITEM.toStack(), COMPRESSED.stack());
     }
 }

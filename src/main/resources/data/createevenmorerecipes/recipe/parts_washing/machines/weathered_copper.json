@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:parts_washing",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:weathered_copper"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:exposed_copper"
+    }
+  ]
+}

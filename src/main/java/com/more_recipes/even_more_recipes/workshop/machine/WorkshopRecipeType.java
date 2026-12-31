@@ -54,6 +54,14 @@ public final class WorkshopRecipeType implements IRecipeTypeInfo {
         return new WorkshopRecipeType(name, serializerFactory);
     }
 
+    /** A type whose recipes only have limits: no recipe class needed, they are {@link LimitedRecipe}s. */
+    public static WorkshopRecipeType create(String name, RecipeLimits limits) {
+        WorkshopRecipeType[] type = new WorkshopRecipeType[1];
+        StandardProcessingRecipe.Factory<LimitedRecipe> factory = params -> new LimitedRecipe(type[0], params, limits);
+        type[0] = create(name, factory);
+        return type[0];
+    }
+
     /** Called once from {@code Workshop.register}. */
     public static void register(IEventBus modEventBus) {
         SERIALIZERS.register(modEventBus);

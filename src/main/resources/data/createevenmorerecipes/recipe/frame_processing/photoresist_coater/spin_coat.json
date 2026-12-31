@@ -1,0 +1,43 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "photoresist_coater",
+  "processing_time": 200,
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:silicon_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:silicon_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:silicon_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:silicon_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:silicon_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:silicon_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:silicon_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:silicon_wafer"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:photoresist",
+      "amount": 400
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:coated_wafer",
+      "count": 8
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:rain_water_bucket"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids3.all_waters.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids3.all_waters.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "rain_water_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:rain_water_bucket"
+          }
+        ]
+      }
+    },
+    "atmospheric_water_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:atmospheric_water_bucket"
+          }
+        ]
+      }
+    },
+    "artesian_water_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:artesian_water_bucket"
+          }
+        ]
+      }
+    },
+    "hard_water_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hard_water_bucket"
+          }
+        ]
+      }
+    },
+    "soft_water_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:soft_water_bucket"
+          }
+        ]
+      }
+    },
+    "boiler_feedwater_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:boiler_feedwater_bucket"
+          }
+        ]
+      }
+    },
+    "potable_water_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:potable_water_bucket"
+          }
+        ]
+      }
+    },
+    "warm_water_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:warm_water_bucket"
+          }
+        ]
+      }
+    },
+    "chilled_water_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chilled_water_bucket"
+          }
+        ]
+      }
+    },
+    "condensate_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:condensate_bucket"
+          }
+        ]
+      }
+    },
+    "hot_spring_water_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hot_spring_water_bucket"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "rain_water_bucket"
+    ],
+    [
+      "atmospheric_water_bucket"
+    ],
+    [
+      "artesian_water_bucket"
+    ],
+    [
+      "hard_water_bucket"
+    ],
+    [
+      "soft_water_bucket"
+    ],
+    [
+      "boiler_feedwater_bucket"
+    ],
+    [
+      "potable_water_bucket"
+    ],
+    [
+      "warm_water_bucket"
+    ],
+    [
+      "chilled_water_bucket"
+    ],
+    [
+      "condensate_bucket"
+    ],
+    [
+      "hot_spring_water_bucket"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids3/water_treatment_tower"
+}

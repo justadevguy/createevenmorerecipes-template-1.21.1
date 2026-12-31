@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " PP",
+    "EH ",
+    "E  "
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "H": {
+      "item": "createevenmorerecipes:hoarfrost_heart"
+    },
+    "E": {
+      "item": "createevenmorerecipes:everfrost_shard"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:hoarfrost_cannon"
+  }
+}

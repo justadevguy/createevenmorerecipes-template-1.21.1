@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GMG",
+    "SXS",
+    "RSR"
+  ],
+  "key": {
+    "G": {
+      "item": "createevenmorerecipes:steel_gear"
+    },
+    "M": {
+      "item": "createevenmorerecipes:chemical_mechanism"
+    },
+    "S": {
+      "item": "createevenmorerecipes:steel_sheet_block"
+    },
+    "X": {
+      "item": "createevenmorerecipes:steam_cracker"
+    },
+    "R": {
+      "item": "createevenmorerecipes:steel_bolts"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_steam_cracker"
+  }
+}

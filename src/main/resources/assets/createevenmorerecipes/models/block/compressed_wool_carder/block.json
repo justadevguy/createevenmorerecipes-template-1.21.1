@@ -1,0 +1,358 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "name": "plinth",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        3,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "table",
+      "from": [
+        1,
+        3,
+        1
+      ],
+      "to": [
+        15,
+        7,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            9,
+            15,
+            13
+          ],
+          "texture": "#wood"
+        },
+        "east": {
+          "uv": [
+            1,
+            9,
+            15,
+            13
+          ],
+          "texture": "#wood"
+        },
+        "south": {
+          "uv": [
+            1,
+            9,
+            15,
+            13
+          ],
+          "texture": "#wood"
+        },
+        "west": {
+          "uv": [
+            1,
+            9,
+            15,
+            13
+          ],
+          "texture": "#wood"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#wood"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "board",
+      "from": [
+        1,
+        7,
+        1
+      ],
+      "to": [
+        15,
+        14,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            2,
+            15,
+            9
+          ],
+          "texture": "#log"
+        },
+        "east": {
+          "uv": [
+            13,
+            2,
+            15,
+            9
+          ],
+          "texture": "#log"
+        },
+        "south": {
+          "uv": [
+            1,
+            2,
+            15,
+            9
+          ],
+          "texture": "#log"
+        },
+        "west": {
+          "uv": [
+            1,
+            2,
+            3,
+            9
+          ],
+          "texture": "#log"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            3
+          ],
+          "texture": "#log"
+        },
+        "down": {
+          "uv": [
+            1,
+            13,
+            15,
+            15
+          ],
+          "texture": "#log"
+        }
+      }
+    },
+    {
+      "name": "teeth",
+      "from": [
+        2,
+        8,
+        3
+      ],
+      "to": [
+        14,
+        13,
+        3.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            3,
+            14,
+            8
+          ],
+          "texture": "#iron"
+        },
+        "east": {
+          "uv": [
+            12.5,
+            3,
+            13,
+            8
+          ],
+          "texture": "#iron"
+        },
+        "south": {
+          "uv": [
+            2,
+            3,
+            14,
+            8
+          ],
+          "texture": "#iron"
+        },
+        "west": {
+          "uv": [
+            3,
+            3,
+            3.5,
+            8
+          ],
+          "texture": "#iron"
+        },
+        "up": {
+          "uv": [
+            2,
+            3,
+            14,
+            3.5
+          ],
+          "texture": "#iron"
+        },
+        "down": {
+          "uv": [
+            2,
+            12.5,
+            14,
+            13
+          ],
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "tuft",
+      "from": [
+        3,
+        7,
+        5
+      ],
+      "to": [
+        13,
+        9,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            7,
+            13,
+            9
+          ],
+          "texture": "#wool"
+        },
+        "east": {
+          "uv": [
+            3,
+            7,
+            11,
+            9
+          ],
+          "texture": "#wool"
+        },
+        "south": {
+          "uv": [
+            3,
+            7,
+            13,
+            9
+          ],
+          "texture": "#wool"
+        },
+        "west": {
+          "uv": [
+            5,
+            7,
+            13,
+            9
+          ],
+          "texture": "#wool"
+        },
+        "up": {
+          "uv": [
+            3,
+            5,
+            13,
+            13
+          ],
+          "texture": "#wool"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            11
+          ],
+          "texture": "#wool"
+        }
+      }
+    }
+  ],
+  "textures": {
+    "casing": "createevenmorerecipes:block/trades/tiers/compressed_wool_carder/create_block_andesite_casing",
+    "wood": "createevenmorerecipes:block/trades/tiers/compressed_wool_carder/minecraft_block_spruce_planks",
+    "log": "createevenmorerecipes:block/trades/tiers/compressed_wool_carder/minecraft_block_stripped_spruce_log",
+    "iron": "createevenmorerecipes:block/trades/tiers/compressed_wool_carder/minecraft_block_iron_block",
+    "wool": "createevenmorerecipes:block/trades/tiers/compressed_wool_carder/minecraft_block_white_wool",
+    "particle": "createevenmorerecipes:block/trades/tiers/compressed_wool_carder/minecraft_block_spruce_planks"
+  }
+}

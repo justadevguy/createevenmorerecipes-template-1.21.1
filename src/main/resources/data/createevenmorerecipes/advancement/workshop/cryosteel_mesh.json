@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cryosteel_mesh"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.workshop.cryosteel_mesh.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.workshop.cryosteel_mesh.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:workshop/blazesteel_mesh",
+  "criteria": {
+    "cryosteel_mesh": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cryosteel_mesh"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cryosteel_mesh"
+    ]
+  ]
+}

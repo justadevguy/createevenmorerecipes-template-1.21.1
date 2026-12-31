@@ -1,0 +1,68 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cola_bottle"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.soda_jerk.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.soda_jerk.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "cola_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cola_bottle"
+          }
+        ]
+      }
+    },
+    "cream_soda_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cream_soda_bottle"
+          }
+        ]
+      }
+    },
+    "berry_soda_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:berry_soda_bottle"
+          }
+        ]
+      }
+    },
+    "apple_soda_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:apple_soda_bottle"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cola_bottle",
+      "cream_soda_bottle",
+      "berry_soda_bottle",
+      "apple_soda_bottle"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/soda_fountain"
+}

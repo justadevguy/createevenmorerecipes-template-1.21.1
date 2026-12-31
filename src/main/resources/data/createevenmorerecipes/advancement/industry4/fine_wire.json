@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:fine_steel_wire"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry4.fine_wire.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry4.fine_wire.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:fine_steel_wire"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:industry4/root"
+}

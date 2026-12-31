@@ -1,0 +1,68 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:hanging_lantern"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_decor.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_decor.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/overhead_line",
+  "criteria": {
+    "gantry_support": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:gantry_support"
+          }
+        ]
+      }
+    },
+    "platform_canopy": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:platform_canopy"
+          }
+        ]
+      }
+    },
+    "station_sign": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:station_sign"
+          }
+        ]
+      }
+    },
+    "hanging_lantern": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hanging_lantern"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "gantry_support",
+      "platform_canopy",
+      "station_sign",
+      "hanging_lantern"
+    ]
+  ]
+}

@@ -26,6 +26,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 public abstract class GlobalStationMixin {
 
     private static final String CARGO_KEY = "CreateEvenMoreRecipesCargo";
+    private static final String FREIGHT_KEY = "CreateEvenMoreRecipesFreight";
 
     /** Unloading packages from the train into the station's ports (Create's second insert; the first loads the train). */
     @WrapOperation(method = "runMailTransfer", at = @At(value = "INVOKE",
@@ -44,6 +45,8 @@ public abstract class GlobalStationMixin {
                                                               @Local(argsOnly = true) Map.Entry<BlockPos, GlobalPackagePort> entry) {
         if (CargoPostboxes.isCargo(entry.getValue()))
             tag.putBoolean(CARGO_KEY, true);
+        if (CargoPostboxes.isFreight(entry.getValue()))
+            tag.putBoolean(FREIGHT_KEY, true);
         return tag;
     }
 
@@ -52,6 +55,7 @@ public abstract class GlobalStationMixin {
     private Object createevenmorerecipes$readCargo(Map<Object, Object> ports, Object pos, Object port, Operation<Object> original,
                                                   @Local(argsOnly = true) CompoundTag tag) {
         CargoPostboxes.setCargo((GlobalPackagePort) port, tag.getBoolean(CARGO_KEY));
+        CargoPostboxes.setFreight((GlobalPackagePort) port, tag.getBoolean(FREIGHT_KEY));
         return original.call(ports, pos, port);
     }
 }

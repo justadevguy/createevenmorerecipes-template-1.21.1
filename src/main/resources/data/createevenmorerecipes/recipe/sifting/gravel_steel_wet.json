@@ -56,6 +56,10 @@
       "chance": 0.17
     },
     {
+      "id": "createevenmorerecipes:crusted_relic",
+      "chance": 0.013
+    },
+    {
       "id": "minecraft:angler_pottery_sherd",
       "chance": 0.003
     },
@@ -94,6 +98,10 @@
     {
       "id": "create:zinc_nugget",
       "chance": 0.075
+    },
+    {
+      "id": "createevenmorerecipes:gravel_tailings",
+      "chance": 0.2
     }
   ],
   "processing_time": 30

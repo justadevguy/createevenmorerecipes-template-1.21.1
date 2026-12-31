@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:lens_grinding",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:optic_lens"
+    },
+    {
+      "item": "createevenmorerecipes:optic_lens"
+    },
+    {
+      "item": "create:brass_sheet"
+    },
+    {
+      "item": "create:brass_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:leather_strap"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:spyglass"
+    }
+  ],
+  "processing_time": 120
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " H ",
+    "PMP"
+  ],
+  "key": {
+    "H": {
+      "item": "minecraft:redstone_torch"
+    },
+    "P": {
+      "item": "create:iron_sheet"
+    },
+    "M": {
+      "item": "create:electron_tube"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:low_level_plate"
+  }
+}

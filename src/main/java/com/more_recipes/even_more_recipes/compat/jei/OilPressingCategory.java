@@ -31,6 +31,7 @@ public class OilPressingCategory extends CreateRecipeCategory<OilPressingRecipe>
             .addTypedRecipes(OilPresses.OIL_PRESSING)
             .catalyst(OilPresses.PRESS.block()::get)
             .catalyst(OilPresses.COMPRESSED_PRESS.block()::get)
+            .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines.SEED_OIL_PRESS.block()::get)
             .itemIcon(OilPresses.PRESS.block().get())
             .emptyBackground(178, 72)
             .build(WorkshopJEI.id("oil_pressing"), OilPressingCategory::new);

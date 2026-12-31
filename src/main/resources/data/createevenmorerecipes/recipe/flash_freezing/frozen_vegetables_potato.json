@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:flash_freezing",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:potato"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:frozen_vegetables"
+    }
+  ]
+}

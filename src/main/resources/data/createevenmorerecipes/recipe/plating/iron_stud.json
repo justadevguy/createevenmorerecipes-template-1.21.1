@@ -1,0 +1,42 @@
+{
+  "type": "createevenmorerecipes:plating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "c:studs/iron"
+    },
+    {
+      "tag": "c:studs/iron"
+    },
+    {
+      "tag": "c:studs/iron"
+    },
+    {
+      "tag": "c:studs/iron"
+    },
+    {
+      "tag": "c:studs/iron"
+    },
+    {
+      "tag": "c:studs/iron"
+    },
+    {
+      "tag": "c:studs/iron"
+    },
+    {
+      "tag": "c:studs/iron"
+    },
+    {
+      "tag": "c:nuggets/zinc"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:iron_stud",
+      "count": 8,
+      "components": {
+        "createevenmorerecipes:plated": true
+      }
+    }
+  ]
+}

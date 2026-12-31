@@ -75,6 +75,7 @@ public final class PolymersJEI {
                 .addTypedRecipes(Molding.MOLDING)
                 .catalyst(Molding.MOLDER::get)
                 .catalyst(Molding.COMPRESSED_MOLDER::get)
+                .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.INJECTION_MOLDER.block()::get)
                 .catalyst(() -> Molding.PARALLEL.master().get())
                 .catalyst(() -> Molding.ROUTED.master().get())
                 .itemIcon(Molding.MOLDER.get())

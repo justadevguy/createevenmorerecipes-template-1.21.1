@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:brake_forming",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:galvanized_strip"
+    },
+    {
+      "item": "createevenmorerecipes:galvanized_strip"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:galvanized_bracket"
+    }
+  ]
+}

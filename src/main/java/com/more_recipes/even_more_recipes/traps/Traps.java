@@ -121,21 +121,22 @@ public final class Traps {
         }
 
         for (TrapTier tier : new TrapTier[] {
-                TrapTier.BRONZE, TrapTier.CAST_IRON, TrapTier.STEEL, TrapTier.TITANIUM, TrapTier.BLAZESTEEL }) {
+                TrapTier.BRONZE, TrapTier.CAST_IRON, TrapTier.STEEL, TrapTier.TITANIUM, TrapTier.BLAZESTEEL,
+                TrapTier.CRYOSTEEL }) {
             DeferredBlock<ChemicalLandmineBlock> b = registerBlock(tier.id + "_chemical_landmine",
                     () -> new ChemicalLandmineBlock(tier, metalProps(tier, false)));
             CHEMICAL_MINES.put(tier, b);
             CHEMICAL_MINE_BLOCKS.add(b);
         }
 
-        for (TrapTier tier : new TrapTier[] { TrapTier.STEEL, TrapTier.TITANIUM, TrapTier.BLAZESTEEL }) {
+        for (TrapTier tier : new TrapTier[] { TrapTier.STEEL, TrapTier.TITANIUM, TrapTier.BLAZESTEEL, TrapTier.CRYOSTEEL }) {
             CLUSTER_MINES.put(tier, registerOwnerBlock("compressed_" + tier.id + "_cluster_mine",
                     () -> new LandmineBlock(tier, true, metalProps(tier, false))));
             CLAYMORES.put(tier, registerOwnerBlock(tier.id + "_claymore_mine",
                     () -> new ClaymoreBlock(tier, metalProps(tier, false))));
         }
 
-        for (TrapTier tier : new TrapTier[] { TrapTier.BRONZE, TrapTier.STEEL, TrapTier.TITANIUM, TrapTier.BLAZESTEEL }) {
+        for (TrapTier tier : new TrapTier[] { TrapTier.BRONZE, TrapTier.STEEL, TrapTier.TITANIUM, TrapTier.BLAZESTEEL, TrapTier.CRYOSTEEL }) {
             ELECTRIFIED_WIRE.put(tier, registerOwnerBlock(tier.id + "_electrified_wire",
                     () -> new BarbedWireBlock(tier, true, metalProps(tier, false))));
         }
@@ -147,7 +148,7 @@ public final class Traps {
             KINETIC_BLOCKS.add(cat);
         }
 
-        for (TrapTier tier : new TrapTier[] { TrapTier.IRON, TrapTier.BRONZE, TrapTier.STEEL, TrapTier.BLAZESTEEL }) {
+        for (TrapTier tier : new TrapTier[] { TrapTier.IRON, TrapTier.BRONZE, TrapTier.STEEL, TrapTier.BLAZESTEEL, TrapTier.CRYOSTEEL }) {
             DeferredBlock<SpinningGrinderBlock> grin = registerBlock(tier.id + "_spinning_grinder",
                     () -> new SpinningGrinderBlock(tier, metalProps(tier, true)));
             SPINNING_GRINDERS.put(tier, grin);

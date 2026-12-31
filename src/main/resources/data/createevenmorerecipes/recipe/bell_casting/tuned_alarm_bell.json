@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:bell_casting",
+  "processing_time": 600,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:wax_mould"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "createevenmorerecipes:cast_bronze_fitting"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_bronze",
+      "amount": 540
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:tuned_alarm_bell"
+    }
+  ]
+}

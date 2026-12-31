@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/barrel_organ"
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/barrel_organ"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/barrel_organ",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/barrel_organ",
+      "y": 90
+    }
+  }
+}

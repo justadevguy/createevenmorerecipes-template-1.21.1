@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:compressed_blazesteel_smart_mechanical_pump"
+    },
+    {
+      "item": "createevenmorerecipes:cryosteel_sheet_block"
+    },
+    {
+      "item": "createevenmorerecipes:cryo_mechanism"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/cryosteel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/cryosteel"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_cryosteel_smart_mechanical_pump"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:brick_pressing",
+  "ingredients": [
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "createevenmorerecipes:clay_slip"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:green_roof_tile",
+      "count": 4
+    }
+  ],
+  "processing_time": 60
+}

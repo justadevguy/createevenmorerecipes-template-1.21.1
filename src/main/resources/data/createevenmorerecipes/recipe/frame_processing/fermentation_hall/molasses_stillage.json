@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "fermentation_hall",
+  "processing_time": 600,
+  "min_weight": 2,
+  "special": 1,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molasses",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ethanol",
+      "amount": 350
+    },
+    {
+      "id": "createevenmorerecipes:stillage",
+      "amount": 400
+    }
+  ]
+}

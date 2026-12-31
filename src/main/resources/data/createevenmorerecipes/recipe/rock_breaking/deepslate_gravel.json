@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:rock_breaking",
+  "processing_time": 150,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:deepslate_stones"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:deepslate_gravel"
+    },
+    {
+      "id": "minecraft:flint",
+      "chance": 0.1
+    }
+  ]
+}

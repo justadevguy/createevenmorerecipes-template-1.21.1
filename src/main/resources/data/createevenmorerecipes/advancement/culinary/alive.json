@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:sourdough_starter"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.alive.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.alive.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "sourdough_starter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:sourdough_starter"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "sourdough_starter"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/sourdough_crock"
+}

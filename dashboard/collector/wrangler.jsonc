@@ -1,0 +1,10 @@
+// No account id or URL here: this repo is public. Secrets: INGEST_TOKEN, VIEW_TOKEN (see ../README.md).
+{
+  "name": "agent-dashboard",
+  "main": "src/index.js",
+  "compatibility_date": "2026-09-01",
+  "send_metrics": false,
+  "assets": { "directory": "./public" },
+  "durable_objects": { "bindings": [{ "name": "HUB", "class_name": "Hub" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Hub"] }]
+}

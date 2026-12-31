@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:white_iron_plating"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:ribbed_white_iron_panel"
+  }
+}

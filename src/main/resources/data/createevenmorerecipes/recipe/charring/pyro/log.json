@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:charring",
+  "ingredients": [
+    {
+      "tag": "minecraft:logs"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:charred_log"
+    }
+  ]
+}

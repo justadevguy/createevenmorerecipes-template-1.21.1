@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createevenmorerecipes:block/routed_tar_still/block"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/routed_tar_still/block",
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:thatch_slab"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.master_builder.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.master_builder.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "thatch_slab": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:thatch_slab"
+          }
+        ]
+      }
+    },
+    "plywood_slab": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:plywood_slab"
+          }
+        ]
+      }
+    },
+    "ashlar_slab": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ashlar_slab"
+          }
+        ]
+      }
+    },
+    "ashlar_brick_slab": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ashlar_brick_slab"
+          }
+        ]
+      }
+    },
+    "timber_frame": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:timber_frame"
+          }
+        ]
+      }
+    },
+    "mine_timber_slab": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mine_timber_slab"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "thatch_slab"
+    ],
+    [
+      "plywood_slab"
+    ],
+    [
+      "ashlar_slab"
+    ],
+    [
+      "ashlar_brick_slab"
+    ],
+    [
+      "timber_frame"
+    ],
+    [
+      "mine_timber_slab"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/timber_frame"
+}

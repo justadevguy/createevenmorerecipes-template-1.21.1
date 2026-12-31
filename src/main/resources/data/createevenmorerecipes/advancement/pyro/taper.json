@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:taper"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.taper.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.taper.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "taper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:taper"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "taper"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/root"
+}

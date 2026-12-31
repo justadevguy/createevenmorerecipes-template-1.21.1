@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "sawmill_hall",
+  "ingredients": [
+    {
+      "item": "minecraft:spruce_log"
+    },
+    {
+      "item": "minecraft:spruce_log"
+    },
+    {
+      "item": "minecraft:spruce_log"
+    },
+    {
+      "item": "minecraft:spruce_log"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:spruce_planks",
+      "count": 24
+    },
+    {
+      "id": "createevenmorerecipes:sawdust",
+      "count": 8
+    }
+  ],
+  "processing_time": 100,
+  "heat_requirement": "none"
+}

@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:water_clock"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.water_clock.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.water_clock.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "water_clock": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:water_clock"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "water_clock"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

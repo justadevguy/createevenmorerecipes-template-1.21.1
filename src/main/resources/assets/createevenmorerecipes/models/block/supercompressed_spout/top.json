@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/spout/top",
+  "textures": {
+    "0": "createevenmorerecipes:block/supercompressed/titanium/compressed_spout_spout_nozzle",
+    "particle": "createevenmorerecipes:block/supercompressed/titanium/compressed_spout_spout_nozzle"
+  }
+}

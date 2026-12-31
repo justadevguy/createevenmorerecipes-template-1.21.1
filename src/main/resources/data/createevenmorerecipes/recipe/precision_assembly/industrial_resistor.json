@@ -1,0 +1,33 @@
+{
+  "type": "createevenmorerecipes:precision_assembly",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:resistor"
+    },
+    {
+      "item": "createevenmorerecipes:resistor"
+    },
+    {
+      "item": "createevenmorerecipes:resistor"
+    },
+    {
+      "item": "createevenmorerecipes:resistor"
+    },
+    {
+      "item": "createevenmorerecipes:gold_wire"
+    },
+    {
+      "item": "createevenmorerecipes:gold_wire"
+    },
+    {
+      "item": "createevenmorerecipes:glass_tube"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:industrial_resistor",
+      "count": 2
+    }
+  ]
+}

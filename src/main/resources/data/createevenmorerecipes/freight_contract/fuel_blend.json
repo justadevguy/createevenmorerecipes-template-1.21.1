@@ -1,0 +1,15 @@
+{
+  "level": 4,
+  "vouchers": 32,
+  "reputation": 60,
+  "fluids": [
+    {
+      "fluid": "createevenmorerecipes:ethanol",
+      "amount": 16000
+    },
+    {
+      "fluid": "createevenmorerecipes:biodiesel",
+      "amount": 8000
+    }
+  ]
+}

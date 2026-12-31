@@ -6,6 +6,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.fluids.tier.FluidRowBlock;
 import com.more_recipes.even_more_recipes.fluids.tier.RowMachine;
+import com.more_recipes.even_more_recipes.parallel.routing.MasterRoutedMachine;
 import com.more_recipes.even_more_recipes.logistics_node.LogisticsNodes;
 import com.more_recipes.even_more_recipes.ore_processing.ProcessingOutputs;
 import com.more_recipes.even_more_recipes.parallel.LaneBasins;
@@ -62,7 +63,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * cycle, the loose-item time, no speed bonus); results go back into the package, and the repacked package, addressed
  * by the route, lands in the output slot.
  */
-public class DipRowBlockEntity extends SmartBlockEntity implements RowMachine, IHaveGoggleInformation {
+public class DipRowBlockEntity extends SmartBlockEntity implements RowMachine, MasterRoutedMachine<DipRowBlockEntity>, IHaveGoggleInformation {
 
     public static final int ROW_CAPACITY = 12000;
 
@@ -134,7 +135,8 @@ public class DipRowBlockEntity extends SmartBlockEntity implements RowMachine, I
         return getBlockState().getBlock() instanceof FluidRowBlock.Lane<?>;
     }
 
-    private @Nullable DipRowBlockEntity master() {
+    @Override
+    public @Nullable DipRowBlockEntity master() {
         if (!isLane())
             return this;
         return level != null && level.getBlockEntity(FluidRowBlock.Lane.masterPos(getBlockState(), worldPosition))
@@ -503,7 +505,8 @@ public class DipRowBlockEntity extends SmartBlockEntity implements RowMachine, I
 
     // ---- Routes -------------------------------------------------------------------------------------------------
 
-    private LaneRoutes routes() {
+    @Override
+    public LaneRoutes routes() {
         if (routes == null)
             routes = new LaneRoutes(LaneBasins.LANES);
         return routes;
@@ -517,21 +520,6 @@ public class DipRowBlockEntity extends SmartBlockEntity implements RowMachine, I
     @Override
     public int routeCount() {
         return LaneBasins.LANES;
-    }
-
-    @Override
-    public LaneRoute route(int index) {
-        DipRowBlockEntity master = master();
-        return master == null ? LaneRoute.EMPTY : master.routes().get(index);
-    }
-
-    @Override
-    public void setRoute(int index, LaneRoute route) {
-        DipRowBlockEntity master = master();
-        if (master == null)
-            return;
-        master.routes().set(index, route);
-        master.notifyUpdate();
     }
 
     // ---- Block entity plumbing ----------------------------------------------------------------------------------

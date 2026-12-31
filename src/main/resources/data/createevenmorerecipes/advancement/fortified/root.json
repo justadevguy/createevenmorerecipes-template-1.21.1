@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:fortified_steel_ingot"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fortified.root.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fortified.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/cyan_terracotta.png"
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:fortified_steel_ingot"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

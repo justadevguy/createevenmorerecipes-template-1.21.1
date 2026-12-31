@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "createevenmorerecipes:item/fluid_expansion/buffered_oxide_etch_bucket"
+  }
+}

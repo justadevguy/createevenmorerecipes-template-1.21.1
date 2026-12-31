@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:superconducting_coil"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.cryosteel.superconducting.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.cryosteel.superconducting.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:cryosteel/cryo_treated",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:superconductor_winder",
+              "createevenmorerecipes:compressed_superconductor_winder",
+              "createevenmorerecipes:superconducting_coil"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

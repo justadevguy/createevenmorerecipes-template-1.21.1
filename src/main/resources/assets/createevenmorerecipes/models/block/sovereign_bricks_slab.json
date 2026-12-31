@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/decor/sovereign_bricks",
+    "side": "createevenmorerecipes:block/decor/sovereign_bricks",
+    "top": "createevenmorerecipes:block/decor/sovereign_bricks"
+  }
+}

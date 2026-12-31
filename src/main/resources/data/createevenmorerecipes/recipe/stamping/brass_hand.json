@@ -1,0 +1,41 @@
+{
+  "type": "createevenmorerecipes:stamping",
+  "die": "createevenmorerecipes:plate_die",
+  "processing_time": 2,
+  "ingredients": [
+    {
+      "item": "create:brass_sheet"
+    },
+    {
+      "item": "create:brass_sheet"
+    },
+    {
+      "item": "create:brass_sheet"
+    },
+    {
+      "item": "create:brass_sheet"
+    },
+    {
+      "item": "create:brass_sheet"
+    },
+    {
+      "item": "create:brass_sheet"
+    },
+    {
+      "item": "create:brass_sheet"
+    },
+    {
+      "item": "create:brass_sheet"
+    }
+  ],
+  "supply": {
+    "item": "create:andesite_alloy"
+  },
+  "supply_count": 2,
+  "results": [
+    {
+      "id": "create:brass_hand",
+      "count": 3
+    }
+  ]
+}

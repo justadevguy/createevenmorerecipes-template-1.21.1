@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:drop_forging",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:soaked_steel_billet"
+    },
+    {
+      "item": "createevenmorerecipes:soaked_steel_billet"
+    },
+    {
+      "item": "createevenmorerecipes:forging_die_insert"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:drop_forged_steel_blank",
+      "count": 2
+    }
+  ]
+}

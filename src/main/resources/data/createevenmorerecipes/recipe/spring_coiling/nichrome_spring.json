@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:spring_coiling",
+  "processing_time": 40,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/rods/nichrome"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:nichrome_spring"
+    }
+  ]
+}

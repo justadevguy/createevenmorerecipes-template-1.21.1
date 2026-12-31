@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:brush_making",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:bristle_tuft"
+    },
+    {
+      "item": "createevenmorerecipes:bristle_tuft"
+    },
+    {
+      "item": "createevenmorerecipes:bristle_tuft"
+    },
+    {
+      "item": "createevenmorerecipes:bristle_tuft"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "minecraft:string"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bristle_mat",
+      "count": 2
+    }
+  ],
+  "processing_time": 80
+}

@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:war_drum"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.arena_champion.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.arena_champion.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "won": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "won"
+    ]
+  ],
+  "parent": "createevenmorerecipes:war_ruins/root"
+}

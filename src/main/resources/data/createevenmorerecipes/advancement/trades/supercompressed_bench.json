@@ -1,0 +1,310 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:supercompressed_wool_carder"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.supercompressed_bench.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.supercompressed_bench.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "supercompressed_wool_carder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_wool_carder"
+          }
+        ]
+      }
+    },
+    "supercompressed_fulling_mill": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_fulling_mill"
+          }
+        ]
+      }
+    },
+    "supercompressed_knitting_frame": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_knitting_frame"
+          }
+        ]
+      }
+    },
+    "supercompressed_net_maker": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_net_maker"
+          }
+        ]
+      }
+    },
+    "supercompressed_hide_scraper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_hide_scraper"
+          }
+        ]
+      }
+    },
+    "supercompressed_wheelwrights_bench": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_wheelwrights_bench"
+          }
+        ]
+      }
+    },
+    "supercompressed_potters_wheel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_potters_wheel"
+          }
+        ]
+      }
+    },
+    "supercompressed_glaze_mill": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_glaze_mill"
+          }
+        ]
+      }
+    },
+    "supercompressed_brick_press": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_brick_press"
+          }
+        ]
+      }
+    },
+    "supercompressed_cob_mixer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_cob_mixer"
+          }
+        ]
+      }
+    },
+    "supercompressed_stone_carver": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_stone_carver"
+          }
+        ]
+      }
+    },
+    "supercompressed_bone_mill": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_bone_mill"
+          }
+        ]
+      }
+    },
+    "supercompressed_thresher": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_thresher"
+          }
+        ]
+      }
+    },
+    "supercompressed_chaff_cutter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_chaff_cutter"
+          }
+        ]
+      }
+    },
+    "supercompressed_hay_baler": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_hay_baler"
+          }
+        ]
+      }
+    },
+    "supercompressed_cane_crusher": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_cane_crusher"
+          }
+        ]
+      }
+    },
+    "supercompressed_flour_bolter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_flour_bolter"
+          }
+        ]
+      }
+    },
+    "supercompressed_sap_boiler": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_sap_boiler"
+          }
+        ]
+      }
+    },
+    "supercompressed_wax_press": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_wax_press"
+          }
+        ]
+      }
+    },
+    "supercompressed_candle_dipper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_candle_dipper"
+          }
+        ]
+      }
+    },
+    "supercompressed_alloy_annealer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_alloy_annealer"
+          }
+        ]
+      }
+    },
+    "supercompressed_pasteuriser": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_pasteuriser"
+          }
+        ]
+      }
+    },
+    "supercompressed_hygienic_mixer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_hygienic_mixer"
+          }
+        ]
+      }
+    },
+    "supercompressed_cip_washer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_cip_washer"
+          }
+        ]
+      }
+    },
+    "supercompressed_pickling_bath": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_pickling_bath"
+          }
+        ]
+      }
+    },
+    "supercompressed_magnetic_separator": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_magnetic_separator"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "supercompressed_wool_carder",
+      "supercompressed_fulling_mill",
+      "supercompressed_knitting_frame",
+      "supercompressed_net_maker",
+      "supercompressed_hide_scraper",
+      "supercompressed_wheelwrights_bench",
+      "supercompressed_potters_wheel",
+      "supercompressed_glaze_mill",
+      "supercompressed_brick_press",
+      "supercompressed_cob_mixer",
+      "supercompressed_stone_carver",
+      "supercompressed_bone_mill",
+      "supercompressed_thresher",
+      "supercompressed_chaff_cutter",
+      "supercompressed_hay_baler",
+      "supercompressed_cane_crusher",
+      "supercompressed_flour_bolter",
+      "supercompressed_sap_boiler",
+      "supercompressed_wax_press",
+      "supercompressed_candle_dipper",
+      "supercompressed_alloy_annealer",
+      "supercompressed_pasteuriser",
+      "supercompressed_hygienic_mixer",
+      "supercompressed_cip_washer",
+      "supercompressed_pickling_bath",
+      "supercompressed_magnetic_separator"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/compressed_bench"
+}

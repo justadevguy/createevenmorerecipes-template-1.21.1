@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "deep_freeze_hall",
+  "ingredients": [
+    {
+      "item": "minecraft:honey_bottle"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:frozen_treat",
+      "count": 1
+    },
+    {
+      "id": "minecraft:glass_bottle",
+      "count": 1
+    }
+  ],
+  "processing_time": 100,
+  "heat_requirement": "none"
+}

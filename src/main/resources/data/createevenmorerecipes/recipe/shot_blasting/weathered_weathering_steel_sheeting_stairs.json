@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:shot_blasting",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:weathered_weathering_steel_sheeting_stairs"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:weathering_steel_sheeting_stairs"
+    }
+  ]
+}

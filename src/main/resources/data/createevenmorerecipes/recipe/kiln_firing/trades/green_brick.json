@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:kiln_firing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:green_brick"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:brick"
+    }
+  ],
+  "processing_time": 100
+}

@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.hardened_bear_revolver.name",
+  "display": "createevenmorerecipes:hardened_bear_revolver_display",
+  "data": "createevenmorerecipes:hardened_bear_revolver_data",
+  "tooltip": "createevenmorerecipes.gun.hardened_bear_revolver.desc",
+  "type": "pistol",
+  "item_type": "modern_kinetic",
+  "sort": 308
+}

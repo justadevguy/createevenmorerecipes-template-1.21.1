@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:ring_rolling",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/carbon_steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:carbon_steel_collar",
+      "count": 13
+    }
+  ]
+}

@@ -120,10 +120,14 @@ public final class LogisticsNodePackets {
         }
 
         AddressFilter node = AddressFilter.of(held);
+        // A new Smart, Switch or Balancer node starts in block mode with nothing blocked, so it passes everything until
+        // set up (it is often placed only for its route cost, contents rule or redstone).
         if (held.is(LogisticsNodes.SMART_ITEM.get()))
-            // A new Smart node starts in block mode with nothing blocked, so it passes everything until set up
-            // (it is often placed only for its route cost or contents rule).
-            node = (node.isEmpty() ? AddressFilter.of(true, List.of(), "") : node).withSmart(true);
+            node = node.withSmart(true).orPassAll();
+        else if (held.is(LogisticsNodes.SWITCH_ITEM.get()))
+            node = node.withRole(AddressFilter.Role.SWITCH, node.invert()).orPassAll();
+        else if (held.is(LogisticsNodes.BALANCER_ITEM.get()))
+            node = node.withRole(AddressFilter.Role.BALANCER, false).orPassAll();
         LogisticsNodes.setNode(be, packet.connection(), node);
         if (!player.getAbilities().instabuild)
             held.shrink(1);
@@ -139,8 +143,12 @@ public final class LogisticsNodePackets {
     private static void openScreen(ServerPlayer player, BlockPos lift, BlockPos connection, AddressFilter node) {
         player.openMenu(new SimpleMenuProvider(
                 (id, inventory, p) -> new LogisticsNodeMenu(id, inventory, lift, connection, node),
-                Component.translatable(node.smart() ? "item.createevenmorerecipes.smart_logistics_node"
-                    : "item.createevenmorerecipes.logistics_node")),
+                Component.translatable(switch (node.role()) {
+                    case SWITCH -> "item.createevenmorerecipes.switch_logistics_node";
+                    case BALANCER -> "item.createevenmorerecipes.balancer_node";
+                    default -> node.smart() ? "item.createevenmorerecipes.smart_logistics_node"
+                        : "item.createevenmorerecipes.logistics_node";
+                })),
             buf -> LogisticsNodeMenu.writeLinkData(buf, lift, connection, node));
     }
 
@@ -157,6 +165,8 @@ public final class LogisticsNodePackets {
         if (be == null || LogisticsNodes.get(be, packet.connection()) == null)
             return;
         // The node's kind stays what was placed; only its settings change.
-        LogisticsNodes.setNode(be, packet.connection(), packet.filter().withSmart(LogisticsNodes.get(be, packet.connection()).smart()));
+        AddressFilter existing = LogisticsNodes.get(be, packet.connection());
+        LogisticsNodes.setNode(be, packet.connection(),
+            packet.filter().withSmart(existing.smart()).withRole(existing.role(), packet.filter().invert()));
     }
 }

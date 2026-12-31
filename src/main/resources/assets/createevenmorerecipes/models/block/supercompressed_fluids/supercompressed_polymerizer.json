@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "createevenmorerecipes:block/supercompressed/blazesteel/framed_compressed_fluids_compressed_polymerizer_side_polymerizer_side",
+    "top": "createevenmorerecipes:block/supercompressed/blazesteel/framed_compressed_fluids_compressed_polymerizer_top_polymerizer_top",
+    "bottom": "createevenmorerecipes:block/supercompressed/blazesteel/framed_compressed_fluids_compressed_polymerizer_bottom_polymerizer_bottom",
+    "particle": "createevenmorerecipes:block/supercompressed/blazesteel/framed_compressed_fluids_compressed_polymerizer_side_polymerizer_side"
+  }
+}

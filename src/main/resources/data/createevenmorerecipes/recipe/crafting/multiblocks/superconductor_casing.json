@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CI",
+    "IC"
+  ],
+  "key": {
+    "C": {
+      "tag": "createevenmorerecipes:gated/plates/cryosteel"
+    },
+    "I": {
+      "item": "createevenmorerecipes:cryo_insulation_panel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:superconductor_casing",
+    "count": 4
+  }
+}

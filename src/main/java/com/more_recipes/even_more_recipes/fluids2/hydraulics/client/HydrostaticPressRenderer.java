@@ -34,9 +34,8 @@ public class HydrostaticPressRenderer extends SafeBlockEntityRenderer<Mechanical
         BlockState blockState = be.getBlockState();
         PressingBehaviour pressing = be.getPressingBehaviour();
         float headOffset = pressing.getRenderedHeadOffset(partialTicks) * pressing.mode.headOffset;
-        boolean compressed = ((HydrostaticPressBlock) blockState.getBlock()).multiplier() > 3;
         SuperByteBuffer head = CachedBuffers.partialFacing(
-            compressed ? HydraulicsPartials.COMPRESSED_PRESS_HEAD : HydraulicsPartials.PRESS_HEAD, blockState,
+            HydraulicsPartials.pressHead(((HydrostaticPressBlock) blockState.getBlock()).multiplier()), blockState,
             blockState.getValue(HORIZONTAL_FACING));
         head.translate(0, -headOffset, 0)
             .light(light)

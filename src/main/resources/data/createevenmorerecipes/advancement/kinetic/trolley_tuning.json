@@ -1,0 +1,79 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:self_drive_motor"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_tuning.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_tuning.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/rail_tiers",
+  "criteria": {
+    "trolley_bearing_ii": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:trolley_bearing_ii"
+          }
+        ]
+      }
+    },
+    "trolley_bearing_iii": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:trolley_bearing_iii"
+          }
+        ]
+      }
+    },
+    "trolley_rack_ii": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:trolley_rack_ii"
+          }
+        ]
+      }
+    },
+    "trolley_rack_iii": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:trolley_rack_iii"
+          }
+        ]
+      }
+    },
+    "self_drive_motor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:self_drive_motor"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "trolley_bearing_ii",
+      "trolley_bearing_iii",
+      "trolley_rack_ii",
+      "trolley_rack_iii",
+      "self_drive_motor"
+    ]
+  ]
+}

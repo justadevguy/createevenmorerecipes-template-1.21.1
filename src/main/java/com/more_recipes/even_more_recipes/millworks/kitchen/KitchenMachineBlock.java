@@ -5,6 +5,7 @@ import java.util.function.Supplier;
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlock;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockEntity;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -17,10 +18,10 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 
 /**
- * Block of the Pressure Cooker and the Rendering Vat: a Workshop machine block (shaft from below) with a horizontal
+ * Block of the Pressure Cooker, the Rendering Vat and the Culinary kitchen stations: a Workshop machine block (shaft from below) with a horizontal
  * {@code facing}; the block against the back (opposite of facing) and the one above are the heat sources.
  */
-public class KitchenMachineBlock<BE extends HeatedKitchenBlockEntity<?>> extends WorkshopMachineBlock<BE> {
+public class KitchenMachineBlock<BE extends WorkshopMachineBlockEntity<?>> extends WorkshopMachineBlock<BE> {
 
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 
@@ -28,7 +29,12 @@ public class KitchenMachineBlock<BE extends HeatedKitchenBlockEntity<?>> extends
     private final Supplier<BlockEntityType<? extends BE>> beType;
 
     public KitchenMachineBlock(Properties properties, Class<BE> beClass, Supplier<BlockEntityType<? extends BE>> beType) {
-        super(properties, false);
+        this(properties, beClass, beType, false);
+    }
+
+    /** {@code compressed}: a Compressed or Supercompressed twin of a kitchen machine (Culinary chat 5). */
+    public KitchenMachineBlock(Properties properties, Class<BE> beClass, Supplier<BlockEntityType<? extends BE>> beType, boolean compressed) {
+        super(properties, compressed);
         this.beClass = beClass;
         this.beType = beType;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));

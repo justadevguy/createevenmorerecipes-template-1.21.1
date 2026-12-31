@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FS ",
+    "SXS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:blazesteel_sheet_block"
+    },
+    "X": {
+      "item": "createevenmorerecipes:compressed_centrifuge"
+    },
+    "F": {
+      "tag": "createevenmorerecipes:flawless_crystals"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:supercompressed_centrifuge"
+  }
+}

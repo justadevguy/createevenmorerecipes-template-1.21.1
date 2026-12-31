@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SMS",
+    "GXG",
+    "SCS"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:bronze_sheet_block"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "G": {
+      "item": "createevenmorerecipes:bronze_gear"
+    },
+    "X": {
+      "item": "createevenmorerecipes:rocket_roller"
+    },
+    "C": {
+      "item": "createevenmorerecipes:combustion_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:compressed_rocket_roller"
+  }
+}

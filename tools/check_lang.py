@@ -12,6 +12,8 @@ Errors:
   lang-tooltip  `<id>.tooltip.conditionN` without `behaviourN` (or the reverse), N not 1..k, or conditions without
                 `.tooltip.summary` (Create's shift-tooltip shows nothing or garbage)
   lang-format   mixed `%s` and `%1$s` placeholders in one value, `%d` / `%f` (the game only formats %s), a non-string value
+  lang-args     `Component.translatable("key", ...)` passes more or fewer values than the text has `%s`: with fewer the game
+                shows the raw `%s` (keys built at run time are not seen)
 Warnings:
   lang-orphan   an `item.` / `block.` key for an id with no item model or blockstate (a stale key after a rename)
   lang-space    a value that is empty or has a doubled space inside
@@ -27,6 +29,34 @@ NAME = "check_lang"
 PREFIXES = ("lang-",)  # finding ids this check emits (stale-allowlist detection)
 
 KEY_LITERAL = re.compile(r'"((?:[a-z_]+\.)?createevenmorerecipes\.[a-z0-9_.]*[a-z0-9_])"')
+
+
+TRANSLATABLE = re.compile(r'Component\.translatable\(\s*"([a-z0-9_.]+)"\s*([,)])')
+
+
+def count_args(text, pos):
+    """Arguments from `pos` to the bracket that closes the call; None when they cannot be counted (an array passed on)."""
+    depth, commas, start, quote = 1, 0, pos, False
+    while pos < len(text):
+        c = text[pos]
+        if quote:
+            if c == "\\":
+                pos += 1
+            elif c == '"':
+                quote = False
+        elif c == '"':
+            quote = True
+        elif c in "([{":
+            depth += 1
+        elif c in ")]}":
+            depth -= 1
+            if depth == 0:
+                only = text[start:pos].strip()
+                return None if not commas and (only in ("args", "arguments") or only.startswith("new Object[]")) else commas + 1
+        elif c == "," and depth == 1:
+            commas += 1
+        pos += 1
+    return None
 
 
 def advancement_keys(node):
@@ -69,6 +99,20 @@ def run(ctx):
             if re.match(r"\s*\+", tail) or ".formatted" in text[m.end():m.end() + 14]:
                 continue
             ctx.error("lang-key", "Java names lang key %s, which does not exist" % key, file=path)
+
+    # The values a Java call passes against the %s in the text.
+    for path, text in ctx.java_files().items():
+        for m in TRANSLATABLE.finditer(text):
+            value = lang.get(m.group(1))
+            if not isinstance(value, str):
+                continue
+            given = 0 if m.group(2) == ")" else count_args(text, m.end())
+            plain = value.replace("%%", "")
+            wanted = max([plain.count("%s")] + [int(n) for n in re.findall(r"%(\d+)\$s", plain)])
+            if given is not None and given != wanted:
+                ctx.error("lang-args", "%s takes %d value(s) but Java passes %d (%s): %r" % (
+                    m.group(1), wanted, given, "the game shows the raw %s" if given < wanted else "one is never shown", value[:60]),
+                    file=path, key=m.group(1))
 
     # Create's tooltip layout.
     stems = {}

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:chocolate_surprise_egg"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.surprise_egg.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.surprise_egg.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "chocolate_surprise_egg": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chocolate_surprise_egg"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "chocolate_surprise_egg"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/bean_to_bar"
+}

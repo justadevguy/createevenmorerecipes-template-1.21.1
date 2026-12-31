@@ -1,0 +1,27 @@
+{
+  "slot": "createevenmorerecipes:attachment/slot/blazesteel_4x_scope",
+  "model": "tacz:attachment/scope_elcan_4x_geo",
+  "texture": "createevenmorerecipes:attachment/uv/blazesteel_4x_scope",
+  "lod": {
+    "model": "tacz:attachment/lod/scope_elcan_4x",
+    "texture": "tacz:attachment/lod/scope_elcan_4x"
+  },
+  "zoom": [
+    4.25,
+    1.25
+  ],
+  "views": [
+    2,
+    2
+  ],
+  "views_fov": [
+    35.0,
+    55.0
+  ],
+  "idle_scope_height_adjust": 0.75,
+  "scope": true,
+  "sounds": {
+    "install": "tacz:attachments/scope_general_d",
+    "uninstall": "tacz:attachments/scope_general_d"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:mirror_glass"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.vacuum_deposition.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.vacuum_deposition.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:deepfreeze/cryo_crystallizer",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:vacuum_deposition_chamber",
+              "createevenmorerecipes:compressed_vacuum_deposition_chamber",
+              "createevenmorerecipes:mirror_glass",
+              "createevenmorerecipes:insulated_glass"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

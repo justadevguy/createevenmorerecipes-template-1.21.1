@@ -1,0 +1,33 @@
+{
+  "values": [
+    "createevenmorerecipes:vanilla_ice_cream",
+    "createevenmorerecipes:chocolate_ice_cream",
+    "createevenmorerecipes:berry_ice_cream",
+    "createevenmorerecipes:caramel_ice_cream",
+    "createevenmorerecipes:honey_ice_cream",
+    "createevenmorerecipes:popsicle",
+    "createevenmorerecipes:sorbet",
+    "createevenmorerecipes:vanilla_gelato",
+    "createevenmorerecipes:chocolate_gelato",
+    "createevenmorerecipes:stracciatella_gelato",
+    "createevenmorerecipes:berry_gelato",
+    "createevenmorerecipes:matcha_gelato",
+    "createevenmorerecipes:caramel_gelato",
+    "createevenmorerecipes:vanilla_soft_serve",
+    "createevenmorerecipes:chocolate_soft_serve",
+    "createevenmorerecipes:swirl_soft_serve",
+    "createevenmorerecipes:matcha_soft_serve",
+    "createevenmorerecipes:berry_shaved_ice",
+    "createevenmorerecipes:melon_shaved_ice",
+    "createevenmorerecipes:caramel_shaved_ice",
+    "createevenmorerecipes:matcha_shaved_ice",
+    "createevenmorerecipes:vanilla_ice_cream_sandwich",
+    "createevenmorerecipes:chocolate_ice_cream_sandwich",
+    "createevenmorerecipes:choc_ice",
+    "createevenmorerecipes:berry_choc_bar",
+    "createevenmorerecipes:sundae",
+    "createevenmorerecipes:banana_split",
+    "createevenmorerecipes:kulfi",
+    "createevenmorerecipes:ice_cream_mochi"
+  ]
+}

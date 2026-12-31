@@ -1,0 +1,39 @@
+{
+  "parent": "createevenmorerecipes:multiblocks/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:rotary_drum_kiln_controller"
+    },
+    "title": {
+      "translate": "advancement.createevenmorerecipes.multiblocks.cast_iron"
+    },
+    "description": {
+      "translate": "advancement.createevenmorerecipes.multiblocks.cast_iron.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_any": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:rotary_drum_kiln_controller",
+              "createevenmorerecipes:cupola_melt_tower_controller",
+              "createevenmorerecipes:sawmill_hall_controller",
+              "createevenmorerecipes:boiler_house_controller",
+              "createevenmorerecipes:foundry_casting_floor_controller",
+              "createevenmorerecipes:hyperbolic_cooling_tower_controller",
+              "createevenmorerecipes:bulk_silo_complex_controller",
+              "createevenmorerecipes:fountain_works_controller",
+              "createevenmorerecipes:restaurant_kitchen_controller"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

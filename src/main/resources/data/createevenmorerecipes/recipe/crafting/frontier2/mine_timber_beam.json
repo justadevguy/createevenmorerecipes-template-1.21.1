@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TNT"
+  ],
+  "key": {
+    "T": {
+      "item": "createevenmorerecipes:mine_timber"
+    },
+    "N": {
+      "tag": "c:nuggets/iron"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:mine_timber_beam",
+    "count": 2
+  }
+}

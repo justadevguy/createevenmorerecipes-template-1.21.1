@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/trades/ceramic_mosaic",
+    "top": "createevenmorerecipes:block/trades/ceramic_mosaic",
+    "side": "createevenmorerecipes:block/trades/ceramic_mosaic"
+  }
+}

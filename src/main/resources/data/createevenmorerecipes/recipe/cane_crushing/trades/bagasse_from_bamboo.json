@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:cane_crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:bamboo"
+    },
+    {
+      "item": "minecraft:bamboo"
+    },
+    {
+      "item": "minecraft:bamboo"
+    },
+    {
+      "item": "minecraft:bamboo"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bagasse"
+    }
+  ],
+  "processing_time": 60
+}

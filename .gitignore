@@ -42,3 +42,8 @@ repo/
 
 ### Python tools ###
 __pycache__/
+
+### Agent dashboard ###
+.wrangler/
+.dev.vars
+node_modules/

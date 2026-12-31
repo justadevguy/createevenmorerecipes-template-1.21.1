@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:water_treating",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:produced_water",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:brine",
+      "amount": 400
+    },
+    {
+      "id": "createevenmorerecipes:crude_oil",
+      "amount": 50
+    }
+  ]
+}

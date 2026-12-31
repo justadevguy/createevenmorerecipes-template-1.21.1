@@ -33,7 +33,7 @@ CLIENT_JAR = Path.home() / ".gradle/caches/neoformruntime/artifacts/minecraft_1.
 TABLE = """
 crude_oil:OILY:1A1410:P sour_crude:OILY:2A2412 shale_oil:OILY:3A2A18 bio_crude:OILY:3B3015 bitumen:OILY:0C0A08:P
 base_oil:OILY:C8A040 diesel:OILY:D6C25A gasoline:OILY:F0D878 petroleum_gas:GAS:D9D2C0 lpg:OILY:E8E4F0
-ethylene:GAS:E0F0E8 propylene:GAS:F0E8D8 benzene:WATERY:F4F0C8 drilling_mud:OILY:6B5038 seawater:WATERY:2E6FA8
+ethylene:GAS:E0F0E8 propylene:GAS:F0E8D8 benzene:WATERY:F4F0C8 drilling_mud:OILY:6B5038 spent_mud:OILY:4A3A2C seawater:WATERY:2E6FA8
 brine:WATERY:A8C8D8:P purified_brine:WATERY:D0E4EE chilled_brine:CRYO:98D8F0 spent_coolant:WATERY:3A9AA8
 lye:WATERY:E8E0F0:P chlorine:GAS:C8E870 crude_hydrogen:GAS:D8E0F0 dry_hydrogen:GAS:F4F8FF oxygen:GAS:B8D8FF
 compressed_air:GAS:E8F0F8 liquid_air:CRYO:B0E0F8 liquid_nitrogen:CRYO:D8F4FF:P nitrogen:GAS:E0E8F0
@@ -50,18 +50,75 @@ lng:CRYO:C8E0F0 helium:GAS:F8E0F0 reformate:OILY:F4E0A0 toluene:WATERY:F2ECC0 al
 premium_gasoline:OILY:FFE488 jet_fuel:OILY:E8D8A8 biodiesel:OILY:C8D860 lube_cut:OILY:B8902C
 asphalt_binder:OILY:14100C rich_amine:WATERY:7AA8C0 lean_amine:WATERY:A8D0E0 fire_foam:WATERY:F4F4F4
 octane_booster:WATERY:D8C8F0 cetane_improver:WATERY:E8F0D0 road_paint:WATERY:F8F8F0 oil_slick:OILY:0C0A08:P
+live_crude:OILY:2A1E14 sour_live_crude:OILY:34301A produced_water:WATERY:8A8470 injection_water:WATERY:9AC4D8
+deasphalted_oil:OILY:4A3418 blown_bitumen:OILY:0E0A08
+motor_oil:OILY:9A6A18 bunker_fuel:OILY:241A10
+methane:GAS:DCEFF2 ethane:GAS:E4E0F4 propane:GAS:F4DCD0 butane:GAS:F0E4B8 dry_natural_gas:GAS:F2F4E0 acetylene:GAS:FFF2B0
 """
 FLUIDS = []
 for tok in TABLE.split():
     p = tok.split(":")
     FLUIDS.append((p[0], p[1], tuple(int(p[2][i:i + 2], 16) for i in (0, 2, 4)), len(p) > 3))
-assert len(FLUIDS) == 83
+assert len(FLUIDS) == 98
 
 # Fluid Expansion II fluids (tools/fluids2/fe2_fluids.py is their single table)
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "fluids2"))
 from fe2_fluids import FLUIDS as FE2_FLUIDS  # noqa: E402
 
 for _f in FE2_FLUIDS:
+    FLUIDS.append((_f[0], _f[1], tuple(int(_f[2][i:i + 2], 16) for i in (0, 2, 4)), "P" in _f[3].split(",")))
+
+# Fluid Expansion III fluids (tools/fluids3/fe3_fluids.py)
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "fluids3"))
+from fe3_fluids import FLUIDS as FE3_FLUIDS  # noqa: E402
+
+for _f in FE3_FLUIDS:
+    FLUIDS.append((_f[0], _f[1], tuple(int(_f[2][i:i + 2], 16) for i in (0, 2, 4)), "P" in _f[3].split(",")))
+
+# Fluid Expansion IV fluids (tools/fluids4/fe4_fluids.py)
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "fluids4"))
+from fe4_fluids import FLUIDS as FE4_FLUIDS  # noqa: E402
+
+for _f in FE4_FLUIDS:
+    FLUIDS.append((_f[0], _f[1], tuple(int(_f[2][i:i + 2], 16) for i in (0, 2, 4)), "P" in _f[3].split(",")))
+
+# Culinary chat 4 drink fluids (tools/culinary/culinary_drinks_table.py)
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "culinary"))
+from culinary_drinks_table import FLUIDS as CULINARY_FLUIDS  # noqa: E402
+
+for _f in CULINARY_FLUIDS:
+    FLUIDS.append((_f[0], _f[1], tuple(int(_f[2][i:i + 2], 16) for i in (0, 2, 4)), "P" in _f[3].split(",")))
+
+# Gulab Syrup (tools/culinary/culinary_mithai_table.py)
+from culinary_mithai_table import MITHAI_FLUIDS  # noqa: E402
+
+for _f in MITHAI_FLUIDS:
+    FLUIDS.append((_f[0], _f[1], tuple(int(_f[2][i:i + 2], 16) for i in (0, 2, 4)), "P" in _f[3].split(",")))
+
+# Tempered chocolate (tools/culinary/culinary_chocolate_table.py)
+from culinary_chocolate_table import CHOCOLATE_FLUIDS  # noqa: E402
+
+for _f in CHOCOLATE_FLUIDS:
+    FLUIDS.append((_f[0], _f[1], tuple(int(_f[2][i:i + 2], 16) for i in (0, 2, 4)), "P" in _f[3].split(",")))
+
+# Bakery frosting fluids (tools/culinary/culinary_bakery_table.py)
+from culinary_bakery_table import FLUIDS as BAKERY_FLUIDS  # noqa: E402
+
+for _f in BAKERY_FLUIDS:
+    FLUIDS.append((_f[0], _f[1], tuple(int(_f[2][i:i + 2], 16) for i in (0, 2, 4)), "P" in _f[3].split(",")))
+
+# Culinary II press fluids (tools/culinary2/culinary2_table.py)
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "culinary2"))
+from culinary2_table import ALL_FLUIDS2 as CULINARY2_FLUIDS  # noqa: E402
+
+for _f in CULINARY2_FLUIDS:
+    FLUIDS.append((_f[0], _f[1], tuple(int(_f[2][i:i + 2], 16) for i in (0, 2, 4)), "P" in _f[3].split(",")))
+
+# Frontier + Workshop expansion fluids (tools/frontier2/f2_fluids.py)
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "frontier2"))
+from f2_fluids import FLUIDS as F2_FLUIDS  # noqa: E402
+
+for _f in F2_FLUIDS:
     FLUIDS.append((_f[0], _f[1], tuple(int(_f[2][i:i + 2], 16) for i in (0, 2, 4)), "P" in _f[3].split(",")))
 
 STILL_OF = {"WATERY": "slurry", "MOLTEN": "molten", "OILY": "oily", "CRYO": "cryo"}

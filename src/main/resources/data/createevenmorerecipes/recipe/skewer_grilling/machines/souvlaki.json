@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:skewer_grilling",
+  "heat_requirement": "heated",
+  "processing_time": 140,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:marinated_pork"
+    },
+    {
+      "item": "createevenmorerecipes:thyme"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:souvlaki",
+      "count": 2
+    }
+  ]
+}

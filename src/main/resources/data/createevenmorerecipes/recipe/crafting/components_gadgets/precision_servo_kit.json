@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:servo_kit"
+    },
+    {
+      "item": "createevenmorerecipes:precision_servo"
+    },
+    {
+      "item": "createevenmorerecipes:logic_chip"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:precision_servo_kit",
+    "count": 1
+  }
+}

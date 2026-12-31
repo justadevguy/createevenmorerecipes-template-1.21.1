@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:mochi_pounding",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:taro"
+    },
+    {
+      "item": "createevenmorerecipes:taro"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:taro_paste",
+      "count": 2
+    }
+  ]
+}

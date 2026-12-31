@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "on=false": {
+      "model": "createevenmorerecipes:block/alarm_gong"
+    },
+    "on=true": {
+      "model": "createevenmorerecipes:block/alarm_gong"
+    }
+  }
+}

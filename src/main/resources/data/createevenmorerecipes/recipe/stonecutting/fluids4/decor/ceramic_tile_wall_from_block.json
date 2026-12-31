@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:ceramic_tile_block"
+  },
+  "result": {
+    "id": "createevenmorerecipes:ceramic_tile_wall",
+    "count": 1
+  }
+}

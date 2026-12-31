@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:matcha_powder"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.matcha_made.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.matcha_made.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "matcha_powder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:matcha_powder"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "matcha_powder"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/tea_press"
+}

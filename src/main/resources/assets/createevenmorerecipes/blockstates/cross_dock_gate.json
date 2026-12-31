@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/indlog/cross_dock_gate"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/indlog/cross_dock_gate",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/indlog/cross_dock_gate",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/indlog/cross_dock_gate",
+      "y": 270
+    }
+  }
+}

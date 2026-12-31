@@ -85,6 +85,11 @@ neoForge {
     runs {
         client {
             client()
+            // tools/check_client.py --world: the list of blocks to take pictures of (gametest/WorldShots)
+            if (project.hasProperty('shots')) {
+                systemProperty 'emr.worldshots', project.property('shots').toString()
+                programArguments.addAll '--width', '1280', '--height', '720'
+            }
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
@@ -101,6 +106,10 @@ neoForge {
         gameTestServer {
             type = "gameTestServer"
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            // tools/probe.py: what to watch (gametest/ProbeGameTests)
+            if (project.hasProperty('probe')) {
+                systemProperty 'emr.probe', project.property('probe').toString()
+            }
         }
 
         data {
@@ -238,9 +247,17 @@ publishing {
     }
 }
 
+// The mod has more than 65535 files, past the limit of a plain zip.
+tasks.withType(Zip).configureEach {
+    zip64 = true
+}
+
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
 }
+
+// The jar holds more than 65535 files
+tasks.withType(Zip).configureEach { zip64 = true }
 
 // IDEA no longer automatically downloads sources/javadoc jars for dependencies, so we need to explicitly enable the behavior.
 idea {
@@ -249,3 +266,6 @@ idea {
         downloadJavadoc = true
     }
 }
+
+// The jar holds more than 65535 files
+tasks.withType(Zip).configureEach { zip64 = true }

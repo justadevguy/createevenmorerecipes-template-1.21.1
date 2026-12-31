@@ -1,11 +1,13 @@
 package com.more_recipes.even_more_recipes.fluids.hydrotreater;
 
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.fluids.steelb.ChemKineticBlock;
 import com.simibubi.create.api.stress.BlockStressValues;
 
+import com.more_recipes.even_more_recipes.util.BlockKit;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.SoundType;
@@ -28,7 +30,15 @@ public final class Hydrotreaters {
     public static final DeferredItem<BlockItem> ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(HYDROTREATER);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HydrotreaterBlockEntity>> BE =
         CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("hydrotreater", () -> BlockEntityType.Builder.of(
-            (pos, state) -> new HydrotreaterBlockEntity(Hydrotreaters.BE.get(), pos, state), HYDROTREATER.get()).build(null));
+            (pos, state) -> new HydrotreaterBlockEntity(Hydrotreaters.BE.get(), pos, state, false), HYDROTREATER.get()).build(null));
+
+    public static final BlockKit<ChemKineticBlock<HydrotreaterBlockEntity>, HydrotreaterBlockEntity> COMPRESSED =
+        BlockKit.block("compressed_hydrotreater",
+                props -> new ChemKineticBlock<>(props, HydrotreaterBlockEntity.class, () -> Hydrotreaters.COMPRESSED.type()),
+                BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(4f, 8f).sound(SoundType.NETHERITE_BLOCK).noOcclusion())
+            .<HydrotreaterBlockEntity>entity((type, pos, state) -> new HydrotreaterBlockEntity(type, pos, state, true))
+            .stress(HydrotreaterBlockEntity.STRESS * CompressedMachine.STRESS_MULTIPLIER)
+            .items(be -> be.core().itemHandler).fluids(be -> be.core().fluidHandler);
 
     private Hydrotreaters() {}
 
@@ -46,6 +56,6 @@ public final class Hydrotreaters {
     }
 
     public static List<ItemStack> tabItems() {
-        return List.of(ITEM.toStack());
+        return List.of(ITEM.toStack(), COMPRESSED.stack());
     }
 }

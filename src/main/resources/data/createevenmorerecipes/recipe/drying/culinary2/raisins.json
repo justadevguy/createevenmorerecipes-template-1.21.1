@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:drying",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:grapes"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:raisins"
+    }
+  ]
+}

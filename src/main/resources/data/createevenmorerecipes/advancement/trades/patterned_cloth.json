@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:damask_cloth"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.patterned_cloth.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.patterned_cloth.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "damask_cloth": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:damask_cloth"
+          }
+        ]
+      }
+    },
+    "brocade_cloth": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:brocade_cloth"
+          }
+        ]
+      }
+    },
+    "tartan_cloth": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:tartan_cloth"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "damask_cloth",
+      "brocade_cloth",
+      "tartan_cloth"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/jacquard_loom"
+}

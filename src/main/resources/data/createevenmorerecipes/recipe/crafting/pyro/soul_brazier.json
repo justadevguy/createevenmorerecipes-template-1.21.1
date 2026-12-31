@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PSP",
+    "IMI",
+    "I I"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:soul_torch"
+    },
+    "S": {
+      "item": "minecraft:soul_soil"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "M": {
+      "item": "createevenmorerecipes:fire_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:soul_brazier"
+  }
+}

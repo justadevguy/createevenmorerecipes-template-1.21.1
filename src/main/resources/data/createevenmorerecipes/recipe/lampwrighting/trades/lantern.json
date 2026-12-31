@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:lampwrighting",
+  "ingredients": [
+    {
+      "item": "minecraft:torch"
+    },
+    {
+      "tag": "c:nuggets/iron"
+    },
+    {
+      "tag": "c:nuggets/iron"
+    },
+    {
+      "tag": "c:nuggets/iron"
+    },
+    {
+      "tag": "c:nuggets/iron"
+    },
+    {
+      "item": "minecraft:glass_pane"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:lantern"
+    }
+  ],
+  "processing_time": 80
+}

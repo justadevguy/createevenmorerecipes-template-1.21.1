@@ -1,0 +1,19 @@
+{
+  "level": 1,
+  "vouchers": 14,
+  "reputation": 20,
+  "items": [
+    {
+      "item": "createevenmorerecipes:schnitzel",
+      "count": 4
+    },
+    {
+      "item": "createevenmorerecipes:yakitori",
+      "count": 4
+    },
+    {
+      "item": "createevenmorerecipes:salsa",
+      "count": 4
+    }
+  ]
+}

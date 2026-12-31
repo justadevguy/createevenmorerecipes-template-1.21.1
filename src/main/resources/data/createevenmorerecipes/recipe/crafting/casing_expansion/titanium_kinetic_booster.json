@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PSP",
+    "CMC",
+    "PSP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "C": {
+      "item": "createevenmorerecipes:titanium_casing"
+    },
+    "M": {
+      "item": "createevenmorerecipes:aero_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:titanium_kinetic_booster",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:chaff_cutting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:chaff"
+    },
+    {
+      "item": "createevenmorerecipes:chaff"
+    },
+    {
+      "item": "createevenmorerecipes:chaff"
+    },
+    {
+      "item": "minecraft:carrot"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fodder",
+      "count": 3
+    }
+  ],
+  "processing_time": 80
+}

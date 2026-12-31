@@ -1,0 +1,9 @@
+{
+  "slot": "createevenmorerecipes:attachment/slot/titanium_vertical_grip",
+  "model": "tacz:attachment/grip_vertical_talon_geo",
+  "texture": "createevenmorerecipes:attachment/uv/titanium_vertical_grip",
+  "sounds": {
+    "install": "tacz:attachments/attachment_general_b",
+    "uninstall": "tacz:attachments/attachment_general_uninstall"
+  }
+}

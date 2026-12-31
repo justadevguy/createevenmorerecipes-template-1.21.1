@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/trades/fodder_bale_top",
+    "top": "createevenmorerecipes:block/trades/fodder_bale_top",
+    "side": "createevenmorerecipes:block/trades/fodder_bale"
+  }
+}

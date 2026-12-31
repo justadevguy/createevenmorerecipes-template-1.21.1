@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:weiring",
+  "ingredients": [
+    {
+      "item": "minecraft:kelp"
+    },
+    {
+      "item": "minecraft:kelp"
+    },
+    {
+      "item": "minecraft:kelp"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:tropical_fish"
+    }
+  ],
+  "processing_time": 400
+}

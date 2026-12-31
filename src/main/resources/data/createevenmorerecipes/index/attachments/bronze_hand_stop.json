@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.bronze_hand_stop.name",
+  "display": "createevenmorerecipes:bronze_hand_stop_display",
+  "data": "createevenmorerecipes:bronze_hand_stop_data",
+  "tooltip": "createevenmorerecipes.attachment.bronze_hand_stop.desc",
+  "type": "grip",
+  "sort": 225
+}

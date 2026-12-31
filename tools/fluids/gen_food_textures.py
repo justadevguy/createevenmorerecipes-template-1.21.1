@@ -8,7 +8,7 @@ from pathlib import Path
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "workshop"))
-from workshop_common import minecraft_texture, recolour  # noqa: E402
+from workshop_common import food_art_owns, minecraft_texture, recolour  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 ASSETS = ROOT / "src/main/resources/assets/createevenmorerecipes"
@@ -60,7 +60,8 @@ def make_pancakes():
 
 def write_item(name, img):
     ITEM_TEX.mkdir(parents=True, exist_ok=True)
-    img.save(ITEM_TEX / (name + ".png"))
+    if not food_art_owns("item/fluid_expansion/" + name):
+        img.save(ITEM_TEX / (name + ".png"))
     model = ASSETS / ("models/item/%s.json" % name)
     model.write_text(json.dumps({
         "parent": "minecraft:item/generated",

@@ -42,6 +42,9 @@ public final class HeatDemand {
         if (level.isClientSide)
             return HeatCondition.NONE;
         BlockPos basinPos = heaterPos.above();
+        // Pyro chat 6: a Heat Conduit on the heater carries the demand of the work on the Heat Vent at the line's end.
+        if (com.more_recipes.even_more_recipes.pyro.heat.HeatConduits.isConduit(level.getBlockState(basinPos)))
+            return com.more_recipes.even_more_recipes.pyro.heat.HeatConduits.demandThrough(level, heaterPos);
         if (!(level.getBlockEntity(basinPos) instanceof BasinBlockEntity basin) || basin.isEmpty())
             return HeatCondition.NONE;
         if (!(level.getBlockEntity(basinPos.above(2)) instanceof BasinOperatingBlockEntity operator))

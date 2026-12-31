@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SNS",
+    "BXB",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/blazesteel"
+    },
+    "X": {
+      "item": "createevenmorerecipes:cargo_packager"
+    },
+    "N": {
+      "item": "createevenmorerecipes:network_mechanism"
+    },
+    "B": {
+      "item": "minecraft:barrel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:pallet_wrapper"
+  }
+}

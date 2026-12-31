@@ -1,0 +1,61 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:calloy_mechanical_loom"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.loom_ladder.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.loom_ladder.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "calloy_mechanical_loom": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:calloy_mechanical_loom"
+          }
+        ]
+      }
+    },
+    "compressed_mechanical_loom": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_mechanical_loom"
+          }
+        ]
+      }
+    },
+    "supercompressed_mechanical_loom": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_mechanical_loom"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "calloy_mechanical_loom"
+    ],
+    [
+      "compressed_mechanical_loom"
+    ],
+    [
+      "supercompressed_mechanical_loom"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/supercompressed_workshop"
+}

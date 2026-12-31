@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:shot_peening",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/gears/steel"
+    },
+    {
+      "item": "createevenmorerecipes:casting_sand"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:peened_steel_gear"
+    }
+  ]
+}

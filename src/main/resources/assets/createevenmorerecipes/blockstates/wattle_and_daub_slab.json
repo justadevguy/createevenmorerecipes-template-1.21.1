@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/wattle_and_daub_slab"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/wattle_and_daub"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/wattle_and_daub_slab_top"
+    }
+  }
+}

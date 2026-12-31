@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:candle_dipping",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:beeswax"
+    },
+    {
+      "item": "createevenmorerecipes:beeswax"
+    },
+    {
+      "item": "minecraft:string"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:candle",
+      "count": 5
+    }
+  ],
+  "processing_time": 80
+}

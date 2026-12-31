@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:wood_ash"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:cryosteel_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:bone_meal",
+      "chance": 0.64
+    },
+    {
+      "id": "createevenmorerecipes:brimstone",
+      "chance": 0.11
+    },
+    {
+      "id": "minecraft:charcoal",
+      "chance": 0.18
+    }
+  ],
+  "processing_time": 9
+}

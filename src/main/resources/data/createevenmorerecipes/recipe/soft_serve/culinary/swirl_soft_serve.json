@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:soft_serve",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:ice_cream_cones"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "createevenmorerecipes:cocoa_powder"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:milk",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:swirl_soft_serve"
+    }
+  ]
+}

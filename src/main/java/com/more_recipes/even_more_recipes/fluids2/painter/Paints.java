@@ -44,6 +44,11 @@ public final class Paints {
 
     public static void commonSetup() {
         MovementBehaviour.REGISTRY.register(PAINTER.get(), new SprayPainterMovementBehaviour());
+        // The painter recolours the solid block in front of it: a piston pushing along its face must not drag that block in.
+        com.simibubi.create.api.contraption.BlockMovementChecks.registerNotSupportiveCheck((state, direction) ->
+            state.is(PAINTER.get()) && state.getValue(SprayPainterBlock.FACING) == direction
+                ? com.simibubi.create.api.contraption.BlockMovementChecks.CheckResult.SUCCESS
+                : com.simibubi.create.api.contraption.BlockMovementChecks.CheckResult.PASS);
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {

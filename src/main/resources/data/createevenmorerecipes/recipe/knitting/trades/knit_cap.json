@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:knitting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:wool_yarn"
+    },
+    {
+      "item": "createevenmorerecipes:wool_yarn"
+    },
+    {
+      "item": "createevenmorerecipes:wool_yarn"
+    },
+    {
+      "item": "createevenmorerecipes:felt"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:knit_cap"
+    }
+  ],
+  "processing_time": 80
+}

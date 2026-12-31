@@ -1,0 +1,15 @@
+{
+  "level": 4,
+  "vouchers": 26,
+  "reputation": 55,
+  "items": [
+    {
+      "item": "create:track",
+      "count": 64
+    },
+    {
+      "item": "create:track_signal",
+      "count": 8
+    }
+  ]
+}

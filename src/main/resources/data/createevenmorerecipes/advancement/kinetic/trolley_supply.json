@@ -1,0 +1,90 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:gauge_station"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_supply.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_supply.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/rail_tiers",
+  "criteria": {
+    "gauge_station": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:gauge_station"
+          }
+        ]
+      }
+    },
+    "batch_station": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:batch_station"
+          }
+        ]
+      }
+    },
+    "cross_dock": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cross_dock"
+          }
+        ]
+      }
+    },
+    "overflow_warehouse": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:overflow_warehouse"
+          }
+        ]
+      }
+    },
+    "shortage_alarm": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:shortage_alarm"
+          }
+        ]
+      }
+    },
+    "return_stamp": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:return_stamp"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "gauge_station",
+      "batch_station",
+      "cross_dock",
+      "overflow_warehouse",
+      "shortage_alarm",
+      "return_stamp"
+    ]
+  ]
+}

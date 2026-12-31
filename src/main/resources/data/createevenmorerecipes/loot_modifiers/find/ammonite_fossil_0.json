@@ -1,0 +1,16 @@
+{
+  "type": "createevenmorerecipes:find",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:blocks/stone"
+    },
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.001
+    }
+  ],
+  "item": "createevenmorerecipes:ammonite_fossil",
+  "max": 1,
+  "replace": false
+}

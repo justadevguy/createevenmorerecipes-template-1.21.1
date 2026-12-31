@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:precision_assembly",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:servo_motor"
+    },
+    {
+      "item": "createevenmorerecipes:circuit_board"
+    },
+    {
+      "item": "createevenmorerecipes:relay"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:industrial_servo",
+      "count": 1
+    }
+  ]
+}

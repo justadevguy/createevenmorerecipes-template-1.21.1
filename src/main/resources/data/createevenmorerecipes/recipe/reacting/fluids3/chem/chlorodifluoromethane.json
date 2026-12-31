@@ -1,0 +1,31 @@
+{
+  "type": "createevenmorerecipes:reacting",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "catalyst": {
+    "item": "createevenmorerecipes:zeolite_catalyst"
+  },
+  "titanium": true,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:chloroform",
+      "amount": 250
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:hydrofluoric_acid",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:chlorodifluoromethane",
+      "amount": 250
+    },
+    {
+      "id": "createevenmorerecipes:hydrochloric_acid",
+      "amount": 250
+    }
+  ]
+}

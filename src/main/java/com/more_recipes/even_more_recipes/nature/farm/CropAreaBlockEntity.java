@@ -2,6 +2,8 @@ package com.more_recipes.even_more_recipes.nature.farm;
 
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
 import net.minecraft.ChatFormatting;
@@ -26,6 +28,8 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * <b>Reach</b>: radius {@code clamp(2 + |rpm| / 32, 2, cap)}: base cap 5 (11 x 11), Compressed cap 7 (15 x 15). Below
  * {@value #MIN_RPM} RPM it does nothing. <b>Speed</b>: base 4 jobs every 40 ticks, Compressed 16 every 20 (8x, matching its
  * 8x stress). Nine item slots: the Harvester's output buffer or the Planter's seed store (see subclasses).
+ * <b>Supercompressed</b> (a block registered by {@link WorkshopMachines#registerSuper}): a pass every {@value #SUPER_INTERVAL}
+ * ticks (1.5x faster), 32 jobs per pass (2x), 18 slots (2x); the reach stays that of the Compressed machine.
  */
 public abstract class CropAreaBlockEntity extends KineticBlockEntity {
 
@@ -34,22 +38,14 @@ public abstract class CropAreaBlockEntity extends KineticBlockEntity {
     public static final float MIN_RPM = 8;
     public static final int DEPTH = 2;
     public static final int BASE_CAP = 5, COMPRESSED_CAP = 7;
-    public static final int BASE_INTERVAL = 40, COMPRESSED_INTERVAL = 20;
+    public static final int BASE_INTERVAL = 40, COMPRESSED_INTERVAL = 20, SUPER_INTERVAL = 13;
     public static final int BASE_ACTIONS = 4, COMPRESSED_ACTIONS = 16;
     public static final int SLOTS = 9;
 
     protected final boolean compressed;
-    protected final ItemStackHandler inventory = new ItemStackHandler(SLOTS) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return acceptsItem(stack);
-        }
-    };
+    /** NONE, COMPRESSED, or SUPER for a Supercompressed block. */
+    protected final CompressionTier tier;
+    protected final ItemStackHandler inventory;
     private int cooldown;
     /** Fraction of a job left over by the Fertile multiplier. */
     private float workCarry;
@@ -57,15 +53,27 @@ public abstract class CropAreaBlockEntity extends KineticBlockEntity {
     protected CropAreaBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
         super(type, pos, state);
         this.compressed = compressed;
+        this.tier = WorkshopMachines.tierOf(compressed, state);
+        this.inventory = new ItemStackHandler(tier.slots(SLOTS)) {
+            @Override
+            protected void onContentsChanged(int slot) {
+                setChanged();
+            }
+
+            @Override
+            public boolean isItemValid(int slot, ItemStack stack) {
+                return acceptsItem(stack);
+            }
+        };
         this.cooldown = interval();
     }
 
     public int interval() {
-        return compressed ? COMPRESSED_INTERVAL : BASE_INTERVAL;
+        return tier == CompressionTier.SUPER ? SUPER_INTERVAL : compressed ? COMPRESSED_INTERVAL : BASE_INTERVAL;
     }
 
     public int actionsPerPass() {
-        return compressed ? COMPRESSED_ACTIONS : BASE_ACTIONS;
+        return compressed ? tier.batch(COMPRESSED_ACTIONS) : BASE_ACTIONS;
     }
 
     /** Radius in blocks for the current speed, 0 when too slow. */
@@ -108,6 +116,11 @@ public abstract class CropAreaBlockEntity extends KineticBlockEntity {
      * Entities of {@code type} within reach: a box of the radius horizontally and 3 blocks up and down, measured in world
      * space (the machine is projected out of a Sable sub-level, distances go through {@code SableCompat}).
      */
+    /** Whether this farming machine works animals (Liquid Experience boosts these, Liquid Light the others). */
+    public boolean isAnimalMachine() {
+        return false;
+    }
+
     protected <T extends net.minecraft.world.entity.Entity> List<T> entitiesInReach(ServerLevel server, int radius, Class<T> type) {
         net.minecraft.world.phys.Vec3 centre = net.minecraft.world.phys.Vec3.atCenterOf(worldPosition);
         net.minecraft.world.phys.Vec3 world = dev.ryanhcode.sable.companion.SableCompanion.INSTANCE.projectOutOfSubLevel(server, centre);
@@ -169,6 +182,7 @@ public abstract class CropAreaBlockEntity extends KineticBlockEntity {
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
+        tier.addGoggleLine(tooltip);
         int radius = radius();
         if (radius > 0)
             tooltip.add(line(Component.translatable("createevenmorerecipes.nature.farm.radius", radius, radius * 2 + 1),

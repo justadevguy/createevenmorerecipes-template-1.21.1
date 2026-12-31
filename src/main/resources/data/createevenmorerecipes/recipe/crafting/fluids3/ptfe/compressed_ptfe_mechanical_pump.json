@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ptfe_mechanical_pump"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    {
+      "item": "createevenmorerecipes:ptfe_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:ptfe_sheet"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_ptfe_mechanical_pump"
+  }
+}

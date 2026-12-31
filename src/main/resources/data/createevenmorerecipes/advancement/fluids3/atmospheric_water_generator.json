@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:atmospheric_water_generator"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids3.atmospheric_water_generator.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids3.atmospheric_water_generator.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "atmospheric_water_generator": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:atmospheric_water_generator"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "atmospheric_water_generator"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids3/rain_catcher"
+}

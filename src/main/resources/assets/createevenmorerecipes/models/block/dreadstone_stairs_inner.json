@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/decor/dreadstone",
+    "side": "createevenmorerecipes:block/decor/dreadstone",
+    "top": "createevenmorerecipes:block/decor/dreadstone"
+  }
+}

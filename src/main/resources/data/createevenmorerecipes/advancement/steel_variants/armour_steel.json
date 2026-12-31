@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:armour_steel_ingot"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.armour_steel.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.armour_steel.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "armour_steel_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:armour_steel_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "armour_steel_ingot"
+    ]
+  ],
+  "parent": "createevenmorerecipes:steel_variants/root"
+}

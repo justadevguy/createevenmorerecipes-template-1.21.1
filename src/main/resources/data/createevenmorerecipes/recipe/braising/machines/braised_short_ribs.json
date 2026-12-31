@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:braising",
+  "heat_requirement": "heated",
+  "processing_time": 320,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:beef_brisket"
+    },
+    {
+      "item": "createevenmorerecipes:bbq_rub"
+    },
+    {
+      "item": "createevenmorerecipes:onion"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:bone_stock",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:braised_short_ribs"
+    }
+  ]
+}

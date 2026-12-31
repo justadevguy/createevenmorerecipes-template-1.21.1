@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:spring_coiling",
+  "processing_time": 40,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/rods/wrought_iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:wrought_iron_spring"
+    }
+  ]
+}

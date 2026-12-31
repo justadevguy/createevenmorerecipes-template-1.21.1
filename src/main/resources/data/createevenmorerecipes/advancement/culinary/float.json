@@ -1,0 +1,68 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cola_float_bottle"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.float.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.float.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "cola_float_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cola_float_bottle"
+          }
+        ]
+      }
+    },
+    "cream_soda_float_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cream_soda_float_bottle"
+          }
+        ]
+      }
+    },
+    "berry_float_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:berry_float_bottle"
+          }
+        ]
+      }
+    },
+    "apple_float_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:apple_float_bottle"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cola_float_bottle",
+      "cream_soda_float_bottle",
+      "berry_float_bottle",
+      "apple_float_bottle"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/sundae_counter"
+}

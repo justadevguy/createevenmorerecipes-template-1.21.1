@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:bone_button"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.bone_fittings.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.bone_fittings.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "bone_button": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bone_button"
+          }
+        ]
+      }
+    },
+    "bone_hook": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bone_hook"
+          }
+        ]
+      }
+    },
+    "bone_comb": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bone_comb"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bone_button",
+      "bone_hook",
+      "bone_comb"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/horners_bench"
+}

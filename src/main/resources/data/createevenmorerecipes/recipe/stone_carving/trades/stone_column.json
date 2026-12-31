@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:stone_carving",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ashlar"
+    },
+    {
+      "item": "createevenmorerecipes:ashlar"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:stone_column",
+      "count": 2
+    }
+  ],
+  "processing_time": 80
+}

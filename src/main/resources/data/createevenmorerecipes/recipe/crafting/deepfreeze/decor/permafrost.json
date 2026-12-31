@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "FP",
+    "PF"
+  ],
+  "key": {
+    "F": {
+      "item": "createevenmorerecipes:frosted_cobble"
+    },
+    "P": {
+      "item": "minecraft:packed_ice"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:permafrost"
+  }
+}

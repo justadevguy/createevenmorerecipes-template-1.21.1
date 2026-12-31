@@ -1,0 +1,11 @@
+{
+  "parent": "create:block/crushing_wheel/textures",
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "model": "create:models/block/crushing_wheel/crushing_wheel.obj",
+  "textures": {
+    "plates": "createevenmorerecipes:block/supercompressed/blazesteel/compressed_kinetics_crushing_wheel_plates",
+    "insert": "createevenmorerecipes:block/supercompressed/blazesteel/compressed_kinetics_crushing_wheel_insert",
+    "particle": "createevenmorerecipes:block/supercompressed/blazesteel/compressed_kinetics_palettes_stone_types_cut_andesite_cut"
+  }
+}

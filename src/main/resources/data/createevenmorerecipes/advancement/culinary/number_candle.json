@@ -1,0 +1,134 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:number_candle_0"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.number_candle.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.number_candle.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "number_candle_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:number_candle_0"
+          }
+        ]
+      }
+    },
+    "number_candle_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:number_candle_1"
+          }
+        ]
+      }
+    },
+    "number_candle_2": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:number_candle_2"
+          }
+        ]
+      }
+    },
+    "number_candle_3": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:number_candle_3"
+          }
+        ]
+      }
+    },
+    "number_candle_4": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:number_candle_4"
+          }
+        ]
+      }
+    },
+    "number_candle_5": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:number_candle_5"
+          }
+        ]
+      }
+    },
+    "number_candle_6": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:number_candle_6"
+          }
+        ]
+      }
+    },
+    "number_candle_7": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:number_candle_7"
+          }
+        ]
+      }
+    },
+    "number_candle_8": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:number_candle_8"
+          }
+        ]
+      }
+    },
+    "number_candle_9": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:number_candle_9"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "number_candle_0",
+      "number_candle_1",
+      "number_candle_2",
+      "number_candle_3",
+      "number_candle_4",
+      "number_candle_5",
+      "number_candle_6",
+      "number_candle_7",
+      "number_candle_8",
+      "number_candle_9"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/birthday_cake"
+}

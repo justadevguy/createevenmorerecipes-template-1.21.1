@@ -22,6 +22,7 @@ public final class TrapsInfo {
         addInfo(reg, Traps.BRONZE_MINE_DETECTOR.get(), "createevenmorerecipes.info.traps.mine_detector");
         addInfo(reg, Traps.MINE_SWEEPER.get(), "createevenmorerecipes.info.traps.mine_sweeper");
         addInfo(reg, Traps.SPIKES.get(TrapTier.IRON).get(), "createevenmorerecipes.info.traps.spikes");
+        addInfo(reg, Traps.SPIKES.get(TrapTier.CRYOSTEEL).get(), "createevenmorerecipes.info.traps.cryosteel");
         addInfo(reg, Traps.LANDMINES.get(TrapTier.IRON).get(), "createevenmorerecipes.info.traps.landmines");
         addInfo(reg, Traps.CHEMICAL_MINES.get(TrapTier.BRONZE).get(), "createevenmorerecipes.info.traps.chemical_landmines");
         addInfo(reg, Traps.BARBED_WIRE.get(TrapTier.IRON).get(), "createevenmorerecipes.info.traps.barbed_wire");

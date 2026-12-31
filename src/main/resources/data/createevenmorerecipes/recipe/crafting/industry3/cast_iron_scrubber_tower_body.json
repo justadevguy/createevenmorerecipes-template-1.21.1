@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:compressed_scrubber_tower_body"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_sheet_block"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:cast_iron_scrubber_tower_body",
+    "count": 1
+  }
+}

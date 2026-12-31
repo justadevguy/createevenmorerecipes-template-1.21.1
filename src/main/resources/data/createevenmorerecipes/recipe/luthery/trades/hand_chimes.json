@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:luthery",
+  "ingredients": [
+    {
+      "item": "create:brass_nugget"
+    },
+    {
+      "item": "create:brass_nugget"
+    },
+    {
+      "item": "create:brass_nugget"
+    },
+    {
+      "item": "create:brass_nugget"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:hand_chimes"
+    }
+  ],
+  "processing_time": 100
+}

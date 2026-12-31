@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TT",
+    "TT"
+  ],
+  "key": {
+    "T": {
+      "item": "createevenmorerecipes:mine_timber"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:mine_timber_cribbing",
+    "count": 2
+  }
+}

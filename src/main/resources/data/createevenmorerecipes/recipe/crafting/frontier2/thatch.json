@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "FF",
+    "FF"
+  ],
+  "key": {
+    "F": {
+      "item": "createevenmorerecipes:plant_fibre"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:thatch",
+    "count": 2
+  }
+}

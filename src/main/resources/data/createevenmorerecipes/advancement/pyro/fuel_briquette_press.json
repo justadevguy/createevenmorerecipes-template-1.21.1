@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:fuel_briquette_press"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.fuel_briquette_press.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.fuel_briquette_press.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fuel_briquette_press": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:fuel_briquette_press"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fuel_briquette_press"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/root"
+}

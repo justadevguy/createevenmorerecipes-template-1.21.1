@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:cut_gray_scoria_bricks"
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:cut_gray_scoria_brick_slab"
+  }
+}

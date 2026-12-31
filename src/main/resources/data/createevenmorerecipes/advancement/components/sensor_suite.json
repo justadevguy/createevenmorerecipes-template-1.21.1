@@ -1,0 +1,100 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:gyroscope"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.components.sensor_suite.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.components.sensor_suite.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hall_sensor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hall_sensor"
+          }
+        ]
+      }
+    },
+    "radio_antenna": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:radio_antenna"
+          }
+        ]
+      }
+    },
+    "accelerometer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:accelerometer"
+          }
+        ]
+      }
+    },
+    "thermopile": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:thermopile"
+          }
+        ]
+      }
+    },
+    "crystal_resonator": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:crystal_resonator"
+          }
+        ]
+      }
+    },
+    "gyroscope": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:gyroscope"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hall_sensor"
+    ],
+    [
+      "radio_antenna"
+    ],
+    [
+      "accelerometer"
+    ],
+    [
+      "thermopile"
+    ],
+    [
+      "crystal_resonator"
+    ],
+    [
+      "gyroscope"
+    ]
+  ],
+  "parent": "createevenmorerecipes:components/precision_assembler"
+}

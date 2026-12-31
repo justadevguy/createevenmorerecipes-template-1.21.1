@@ -1,0 +1,16 @@
+{
+  "values": [
+    "minecraft:phantom",
+    "minecraft:ghast",
+    "minecraft:vex",
+    "minecraft:blaze",
+    "minecraft:wither",
+    "createevenmorerecipes:clockwork_leviathan",
+    "createevenmorerecipes:scout_kite",
+    "createevenmorerecipes:legion_bomber",
+    "createevenmorerecipes:gunship_drone",
+    "createevenmorerecipes:balloon_spotter",
+    "createevenmorerecipes:air_marshal",
+    "createevenmorerecipes:sky_leviathan"
+  ]
+}

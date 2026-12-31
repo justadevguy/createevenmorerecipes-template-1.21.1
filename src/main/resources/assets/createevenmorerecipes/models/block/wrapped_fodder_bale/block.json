@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "createevenmorerecipes:block/oil_expansion/plastics_wrapped_fodder_bale",
+    "particle": "createevenmorerecipes:block/oil_expansion/plastics_wrapped_fodder_bale"
+  }
+}

@@ -13,6 +13,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -37,12 +38,22 @@ public class CompressedCrushingWheelBlock extends CrushingWheelBlock {
         return CreateEvenMoreRecipes.COMPRESSED_CRUSHING_WHEEL_BE.get();
     }
 
-    private static boolean isWheel(BlockState state) {
-        return state.is(CreateEvenMoreRecipes.COMPRESSED_CRUSHING_WHEEL.get());
+    /** The wheel block this one pairs with (itself: the Supercompressed wheel overrides these three). */
+    protected Block wheelBlock() {
+        return CreateEvenMoreRecipes.COMPRESSED_CRUSHING_WHEEL.get();
     }
 
-    private static boolean isController(BlockState state) {
-        return state.is(CreateEvenMoreRecipes.COMPRESSED_CRUSHING_WHEEL_CONTROLLER.get());
+    /** The invisible controller placed between a pair. */
+    protected CompressedCrushingWheelControllerBlock controllerBlock() {
+        return CreateEvenMoreRecipes.COMPRESSED_CRUSHING_WHEEL_CONTROLLER.get();
+    }
+
+    private boolean isWheel(BlockState state) {
+        return state.is(wheelBlock());
+    }
+
+    private boolean isController(BlockState state) {
+        return state.is(controllerBlock());
     }
 
     @Override
@@ -105,7 +116,7 @@ public class CompressedCrushingWheelBlock extends CrushingWheelBlock {
             return;
         }
 
-        CompressedCrushingWheelControllerBlock controller = CreateEvenMoreRecipes.COMPRESSED_CRUSHING_WHEEL_CONTROLLER.get();
+        CompressedCrushingWheelControllerBlock controller = controllerBlock();
         if (!controllerExists) {
             if (!controllerState.canBeReplaced())
                 return;

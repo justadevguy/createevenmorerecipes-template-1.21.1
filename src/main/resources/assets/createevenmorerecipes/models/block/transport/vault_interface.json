@@ -1,5 +1,6 @@
 {
   "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
   "textures": {
     "front": "createevenmorerecipes:block/transport/steel_vault_front_small",
     "body": "createevenmorerecipes:block/transport/steel_vault_side_small",
@@ -71,6 +72,29 @@
             0,
             16,
             6
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0.5
+      ],
+      "to": [
+        16,
+        16,
+        0.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
           ],
           "texture": "#body"
         }

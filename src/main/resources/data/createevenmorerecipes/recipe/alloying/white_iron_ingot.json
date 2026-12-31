@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:alloying",
+  "processing_time": 180,
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/cast_iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/cast_iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/cast_iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/nichrome"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:white_iron_ingot",
+      "count": 4
+    }
+  ]
+}

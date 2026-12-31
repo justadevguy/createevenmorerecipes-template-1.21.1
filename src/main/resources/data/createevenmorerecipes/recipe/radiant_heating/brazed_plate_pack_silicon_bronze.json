@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:radiant_heating",
+  "heat_requirement": "superheated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:stacked_plate_pack"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/silicon_bronze"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:brazed_plate_pack"
+    }
+  ]
+}

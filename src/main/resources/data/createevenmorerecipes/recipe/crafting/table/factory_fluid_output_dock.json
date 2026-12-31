@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SHS",
+    " E "
+  ],
+  "key": {
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "S": {
+      "tag": "c:plates/brass"
+    },
+    "H": {
+      "item": "create:fluid_pipe"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:factory_fluid_output_dock"
+  }
+}

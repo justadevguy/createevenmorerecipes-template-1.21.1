@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "on=false": {
+      "model": "createevenmorerecipes:block/hex_rune"
+    },
+    "on=true": {
+      "model": "createevenmorerecipes:block/hex_rune_on"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "biorefinery_complex",
+  "ingredients": [
+    {
+      "tag": "c:seeds"
+    },
+    {
+      "tag": "c:seeds"
+    },
+    {
+      "tag": "c:seeds"
+    },
+    {
+      "tag": "c:seeds"
+    },
+    {
+      "tag": "c:seeds"
+    },
+    {
+      "tag": "c:seeds"
+    },
+    {
+      "tag": "c:seeds"
+    },
+    {
+      "tag": "c:seeds"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:press_cake",
+      "count": 2
+    },
+    {
+      "id": "createevenmorerecipes:plant_oil",
+      "amount": 360
+    }
+  ],
+  "processing_time": 120,
+  "heat_requirement": "none"
+}

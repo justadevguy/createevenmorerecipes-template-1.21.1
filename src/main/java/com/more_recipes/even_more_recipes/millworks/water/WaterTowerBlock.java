@@ -135,6 +135,7 @@ public class WaterTowerBlock extends Block implements IWrenchable, IBE<WaterTowe
 
     @Override
     public BlockEntityType<? extends WaterTowerBlockEntity> getBlockEntityType() {
-        return compressed ? WaterWorks.COMPRESSED_WATER_TOWER_BE.get() : WaterWorks.WATER_TOWER_BE.get();
+        return com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines.typeOf(this,
+            compressed ? WaterWorks.COMPRESSED_WATER_TOWER_BE.get() : WaterWorks.WATER_TOWER_BE.get());
     }
 }

@@ -1,0 +1,16 @@
+{
+  "level": 3,
+  "vouchers": 30,
+  "reputation": 45,
+  "time": 1200,
+  "items": [
+    {
+      "item": "create:cogwheel",
+      "count": 64
+    },
+    {
+      "item": "create:large_cogwheel",
+      "count": 32
+    }
+  ]
+}

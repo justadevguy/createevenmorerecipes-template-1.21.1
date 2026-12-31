@@ -1,0 +1,20 @@
+{
+  "type": "create:compacting",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dango"
+    },
+    {
+      "item": "createevenmorerecipes:matcha_powder"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:hanami_dango"
+    }
+  ]
+}

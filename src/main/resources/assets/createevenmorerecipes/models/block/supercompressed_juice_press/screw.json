@@ -1,0 +1,7 @@
+{
+  "parent": "createevenmorerecipes:block/seed_oil_press/screw",
+  "textures": {
+    "plate": "createevenmorerecipes:block/supercompressed/titanium/compressed_seed_oil_press_plate",
+    "particle": "createevenmorerecipes:block/supercompressed/titanium/compressed_juice_press_vat"
+  }
+}

@@ -33,6 +33,7 @@ public class JuicingCategory extends CreateRecipeCategory<JuicingRecipe> {
             .addTypedRecipes(Juicing.JUICING)
             .catalyst(Juicing.PRESS.block()::get)
             .catalyst(Juicing.COMPRESSED_PRESS.block()::get)
+            .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines.JUICE_PRESS.block()::get)
             .itemIcon(Juicing.PRESS.block().get())
             .emptyBackground(178, 72)
             .build(BreweryJEI.id("juicing"), JuicingCategory::new);

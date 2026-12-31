@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SCS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:tide_key_shard"
+    },
+    "C": {
+      "item": "createevenmorerecipes:harbourmaster_core"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:abyssal_key"
+  }
+}

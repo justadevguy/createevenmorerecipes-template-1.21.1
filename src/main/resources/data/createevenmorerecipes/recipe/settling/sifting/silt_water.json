@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:settling",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:silt_water",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:water",
+      "amount": 900
+    },
+    {
+      "id": "createevenmorerecipes:river_silt",
+      "chance": 0.5
+    }
+  ],
+  "processing_time": 800
+}

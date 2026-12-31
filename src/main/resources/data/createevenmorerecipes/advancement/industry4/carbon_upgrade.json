@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:carbon_steel_gearset"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry4.carbon_upgrade.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry4.carbon_upgrade.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:carbon_steel_bearing_kit",
+              "createevenmorerecipes:carbon_steel_gearset"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:industry4/case_hardened"
+}

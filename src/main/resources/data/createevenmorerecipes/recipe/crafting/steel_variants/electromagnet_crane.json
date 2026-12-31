@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LSL",
+    "CMC",
+    "FBF"
+  ],
+  "key": {
+    "L": {
+      "item": "createevenmorerecipes:electrical_lamination"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "C": {
+      "item": "minecraft:chain"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "F": {
+      "item": "createevenmorerecipes:ferrite_magnet"
+    },
+    "B": {
+      "item": "createevenmorerecipes:electrical_steel_casing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:electromagnet_crane"
+  }
+}

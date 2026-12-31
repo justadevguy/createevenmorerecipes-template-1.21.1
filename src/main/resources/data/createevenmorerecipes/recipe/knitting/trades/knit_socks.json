@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:knitting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:wool_yarn"
+    },
+    {
+      "item": "createevenmorerecipes:wool_yarn"
+    },
+    {
+      "item": "createevenmorerecipes:leather_strap"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:knit_socks"
+    }
+  ],
+  "processing_time": 60
+}

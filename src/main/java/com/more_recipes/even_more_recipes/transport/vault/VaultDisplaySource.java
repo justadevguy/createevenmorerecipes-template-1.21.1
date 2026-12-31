@@ -37,7 +37,9 @@ public class VaultDisplaySource extends DisplaySource {
             if (stack.isEmpty())
                 continue;
             used++;
-            fill += (float) stack.getCount() / Math.min(handler.getSlotLimit(slot), stack.getMaxStackSize());
+            // a Vault Stack's bigger slots count as full only when they are really full
+            fill += Math.min(1f, (float) stack.getCount() / Math.max(1, Math.min(handler.getSlotLimit(slot),
+                com.more_recipes.even_more_recipes.logext.vault.VaultExt.of(controller).slotLimitFor(stack))));
         }
         List<MutableComponent> lines = new ArrayList<>();
         lines.add(Component.translatable(KEY + "slots", used, slots));

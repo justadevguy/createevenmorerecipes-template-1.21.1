@@ -1,0 +1,38 @@
+{
+  "type": "createevenmorerecipes:scrap_baling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:gold_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:gold_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:gold_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:gold_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:gold_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:gold_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:gold_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:gold_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:gold_offcuts"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:gold_scrap_bale"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:vacuum_sealing",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "create:brass_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:glass_tube"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:nozzle_tip",
+      "count": 4
+    }
+  ]
+}

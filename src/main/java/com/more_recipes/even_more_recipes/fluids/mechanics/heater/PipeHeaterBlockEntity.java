@@ -3,6 +3,8 @@ package com.more_recipes.even_more_recipes.fluids.mechanics.heater;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.fluids.mechanics.HeatedPipe;
+import com.more_recipes.even_more_recipes.util.InsertOnlyItemHandler;
+import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
 import com.more_recipes.even_more_recipes.workshop.BurnerFluidFuel;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.fluids.pipes.StraightPipeBlockEntity;
@@ -60,8 +62,8 @@ public class PipeHeaterBlockEntity extends StraightPipeBlockEntity implements He
             setChanged();
         }
     };
-    private final IFluidHandler fillOnly = new FillOnly();
-    private final IItemHandler insertOnly = new InsertOnly();
+    private final IFluidHandler fillOnly = OneTankFluidHandler.fillOnly(tank, CAPACITY, stack -> BurnerFluidFuel.fuelFor(stack) != null);
+    private final IItemHandler insertOnly = new InsertOnlyItemHandler(fuelSlot);
     /** Ticks the burning unit still lasts. */
     private int burnLeft;
 
@@ -191,77 +193,5 @@ public class PipeHeaterBlockEntity extends StraightPipeBlockEntity implements He
         CreateLang.builder().add(Component.translatable("createevenmorerecipes.pipe_heater.heats", HEATED_LENGTH)
             .withStyle(ChatFormatting.AQUA)).forGoggles(tooltip, 1);
         return true;
-    }
-
-    /** The fuel tank takes fuel fluids and gives nothing back. */
-    private class FillOnly implements IFluidHandler {
-
-        @Override
-        public int getTanks() {
-            return 1;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int index) {
-            return tank.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int index) {
-            return CAPACITY;
-        }
-
-        @Override
-        public boolean isFluidValid(int index, FluidStack stack) {
-            return BurnerFluidFuel.fuelFor(stack) != null;
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return tank.fill(resource, action);
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
-    }
-
-    private class InsertOnly implements IItemHandler {
-
-        @Override
-        public int getSlots() {
-            return 1;
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return fuelSlot.getStackInSlot(slot);
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return fuelSlot.insertItem(slot, stack, simulate);
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return ItemStack.EMPTY;
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return fuelSlot.getSlotLimit(slot);
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return fuelSlot.isItemValid(slot, stack);
-        }
     }
 }

@@ -3,6 +3,17 @@
     "createevenmorerecipes:steel_door",
     "createevenmorerecipes:bronze_door",
     "createevenmorerecipes:cast_iron_door",
-    "createevenmorerecipes:titanium_door"
+    "createevenmorerecipes:titanium_door",
+    "createevenmorerecipes:fortified_steel_door",
+    "createevenmorerecipes:carbon_steel_door",
+    "createevenmorerecipes:cryosteel_door",
+    "createevenmorerecipes:cryo_hatch_door",
+    "createevenmorerecipes:stainless_steel_door",
+    "createevenmorerecipes:electrical_steel_door",
+    "createevenmorerecipes:weathering_steel_door",
+    "createevenmorerecipes:armour_steel_door",
+    "createevenmorerecipes:white_iron_door",
+    "createevenmorerecipes:silal_door",
+    "createevenmorerecipes:dreadite_door"
   ]
 }

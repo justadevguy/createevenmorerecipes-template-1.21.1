@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/deepfreeze_decor/rime_bricks",
+    "top": "createevenmorerecipes:block/deepfreeze_decor/rime_bricks",
+    "side": "createevenmorerecipes:block/deepfreeze_decor/rime_bricks"
+  }
+}

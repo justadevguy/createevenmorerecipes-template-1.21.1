@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/components/compressed_component_assembler/block"
+    }
+  }
+}

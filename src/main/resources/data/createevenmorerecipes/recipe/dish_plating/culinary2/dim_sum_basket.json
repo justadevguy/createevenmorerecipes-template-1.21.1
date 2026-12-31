@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:dish_plating",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dinner_plate"
+    },
+    {
+      "item": "createevenmorerecipes:pork_bao"
+    },
+    {
+      "item": "createevenmorerecipes:siu_mai"
+    },
+    {
+      "item": "createevenmorerecipes:rice_roll"
+    },
+    {
+      "item": "createevenmorerecipes:steamed_dumpling"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:dim_sum_basket"
+    }
+  ]
+}

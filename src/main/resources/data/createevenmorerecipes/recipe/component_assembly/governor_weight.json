@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:component_assembly",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "create:brass_sheet"
+    },
+    {
+      "item": "create:brass_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:iron_rod"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:governor_weight",
+      "count": 4
+    }
+  ]
+}

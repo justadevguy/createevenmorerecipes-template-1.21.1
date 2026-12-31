@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:rail_rolling",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "tag": "c:plates/iron"
+    },
+    {
+      "item": "create:andesite_alloy"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:metal_girder",
+      "count": 4
+    }
+  ]
+}

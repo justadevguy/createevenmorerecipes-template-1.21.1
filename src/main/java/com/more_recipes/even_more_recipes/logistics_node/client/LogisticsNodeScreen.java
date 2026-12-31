@@ -67,6 +67,8 @@ public class LogisticsNodeScreen extends AbstractContainerScreen<LogisticsNodeMe
     private IconButton addButton;
     private IconButton modeButton;
     private int cost;
+    private boolean invert;
+    private IconButton invertButton;
     private Label costLabel;
 
     public LogisticsNodeScreen(LogisticsNodeMenu menu, Inventory inventory, Component title) {
@@ -77,6 +79,7 @@ public class LogisticsNodeScreen extends AbstractContainerScreen<LogisticsNodeMe
         addresses.addAll(menu.initial.addresses());
         deny = menu.initial.deny();
         cost = menu.initial.cost();
+        invert = menu.initial.invert();
     }
 
     @Override
@@ -102,6 +105,16 @@ public class LogisticsNodeScreen extends AbstractContainerScreen<LogisticsNodeMe
         });
         updateModeButton();
         addRenderableWidget(modeButton);
+
+        if (menu.initial.isSwitch() && menu.machine == null) {
+            invertButton = new IconButton(x + imageWidth - 48, y + 4, AllIcons.I_PLAY);
+            invertButton.withCallback(() -> {
+                invert = !invert;
+                updateInvertButton();
+            });
+            updateInvertButton();
+            addRenderableWidget(invertButton);
+        }
 
         if (menu.machine != null) {
             LogisticsNodeMenu.MachineRoute machine = menu.machine;
@@ -148,6 +161,13 @@ public class LogisticsNodeScreen extends AbstractContainerScreen<LogisticsNodeMe
             return;
         send();
         PacketDistributor.sendToServer(new RoutePackets.Open(machine.pos(), index));
+    }
+
+    private void updateInvertButton() {
+        invertButton.setIcon(invert ? AllIcons.I_PAUSE : AllIcons.I_PLAY);
+        invertButton.setToolTip(Component.translatable(invert
+            ? "gui.createevenmorerecipes.logistics_node.switch.unpowered"
+            : "gui.createevenmorerecipes.logistics_node.switch.powered"));
     }
 
     private void updateModeButton() {
@@ -379,7 +399,8 @@ public class LogisticsNodeScreen extends AbstractContainerScreen<LogisticsNodeMe
         if (!input.getValue().isBlank())
             addEntry();
         String filterAddress = menu.getFilter().isEmpty() ? "" : PackageItem.getAddress(menu.getFilter());
-        AddressFilter result = AddressFilter.of(deny, addresses, filterAddress, menu.initial.smart(), menu.getContents(), cost);
+        AddressFilter result = AddressFilter.of(deny, addresses, filterAddress, menu.initial.smart(), menu.getContents(), cost,
+            menu.initial.role(), invert);
         if (menu.machine != null)
             PacketDistributor.sendToServer(new RoutePackets.Configure(menu.machine.pos(), menu.machine.index(),
                 LaneRoute.of(result, output == null ? "" : output.getValue(),

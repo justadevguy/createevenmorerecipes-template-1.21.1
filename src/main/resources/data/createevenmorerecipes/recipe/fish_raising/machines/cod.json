@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:fish_raising",
+  "processing_time": 800,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cod_fry"
+    },
+    {
+      "item": "createevenmorerecipes:fish_feed"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:cod"
+    },
+    {
+      "id": "minecraft:bone_meal",
+      "chance": 0.2
+    },
+    {
+      "id": "createevenmorerecipes:greywater",
+      "amount": 500
+    }
+  ]
+}

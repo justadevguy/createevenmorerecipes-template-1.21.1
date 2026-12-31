@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:flax"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.fibre_harvest.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.fibre_harvest.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "flax": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:flax"
+          }
+        ]
+      }
+    },
+    "hemp": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hemp"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "flax",
+      "hemp"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/root"
+}

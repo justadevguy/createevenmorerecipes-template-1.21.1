@@ -1,0 +1,90 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:stock_sensor"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.stock_awareness.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.stock_awareness.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/compressed_logistics",
+  "criteria": {
+    "priority_link": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:priority_link"
+          }
+        ]
+      }
+    },
+    "reserve_link": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:reserve_link"
+          }
+        ]
+      }
+    },
+    "stock_sensor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:stock_sensor"
+          }
+        ]
+      }
+    },
+    "sorting_manifold": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:sorting_manifold"
+          }
+        ]
+      }
+    },
+    "switch_logistics_node": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:switch_logistics_node"
+          }
+        ]
+      }
+    },
+    "balancer_node": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:balancer_node"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "priority_link",
+      "reserve_link",
+      "stock_sensor",
+      "sorting_manifold",
+      "switch_logistics_node",
+      "balancer_node"
+    ]
+  ]
+}

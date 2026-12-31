@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "SSS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:bagasse"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:bagasse_block"
+  }
+}

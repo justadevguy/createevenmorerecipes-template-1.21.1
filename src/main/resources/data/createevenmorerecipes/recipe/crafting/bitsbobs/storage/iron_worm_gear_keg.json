@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "c:worm_gears/iron"
+    },
+    {
+      "tag": "c:worm_gears/iron"
+    },
+    {
+      "tag": "c:worm_gears/iron"
+    },
+    {
+      "tag": "c:worm_gears/iron"
+    },
+    {
+      "tag": "c:worm_gears/iron"
+    },
+    {
+      "tag": "c:worm_gears/iron"
+    },
+    {
+      "tag": "c:worm_gears/iron"
+    },
+    {
+      "tag": "c:worm_gears/iron"
+    },
+    {
+      "tag": "c:worm_gears/iron"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:iron_worm_gear_keg",
+    "count": 1
+  }
+}

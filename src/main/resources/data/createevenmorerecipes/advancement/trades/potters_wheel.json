@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:potters_wheel"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.potters_wheel.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.potters_wheel.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "potters_wheel": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:potters_wheel"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "potters_wheel"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

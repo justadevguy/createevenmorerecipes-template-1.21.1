@@ -1,0 +1,79 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:mug_of_green_tea"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.cuppa.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.cuppa.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "mug_of_green_tea": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mug_of_green_tea"
+          }
+        ]
+      }
+    },
+    "mug_of_black_tea": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mug_of_black_tea"
+          }
+        ]
+      }
+    },
+    "mug_of_herbal_tea": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mug_of_herbal_tea"
+          }
+        ]
+      }
+    },
+    "mug_of_matcha": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mug_of_matcha"
+          }
+        ]
+      }
+    },
+    "mug_of_chai_tea": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mug_of_chai_tea"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "mug_of_green_tea",
+      "mug_of_black_tea",
+      "mug_of_herbal_tea",
+      "mug_of_matcha",
+      "mug_of_chai_tea"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/tea_press"
+}

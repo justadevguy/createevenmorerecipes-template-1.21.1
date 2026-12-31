@@ -1,0 +1,11 @@
+{
+  "level": 2,
+  "vouchers": 8,
+  "reputation": 4,
+  "items": [
+    {
+      "item": "createevenmorerecipes:silver_coin",
+      "count": 4
+    }
+  ]
+}

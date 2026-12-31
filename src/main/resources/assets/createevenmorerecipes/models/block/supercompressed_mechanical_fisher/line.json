@@ -1,0 +1,6 @@
+{
+  "parent": "createevenmorerecipes:block/mechanical_fisher/line",
+  "textures": {
+    "particle": "createevenmorerecipes:block/supercompressed/titanium/compressed_mechanical_fisher_casing"
+  }
+}

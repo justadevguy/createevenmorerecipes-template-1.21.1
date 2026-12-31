@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/funnel/block_horizontal",
+  "textures": {
+    "base": "createevenmorerecipes:block/transport/silal_funnel",
+    "block": "createevenmorerecipes:block/transport/silal_funnel",
+    "direction": "createevenmorerecipes:block/transport/silal_funnel_push",
+    "particle": "createevenmorerecipes:block/transport/silal_funnel",
+    "redstone": "create:block/funnel/brass_funnel_unpowered"
+  }
+}

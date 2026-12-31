@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "cold=none": {
+      "model": "createevenmorerecipes:block/ice_chest/none"
+    },
+    "cold=chilled": {
+      "model": "createevenmorerecipes:block/ice_chest/chilled"
+    },
+    "cold=frozen": {
+      "model": "createevenmorerecipes:block/ice_chest/frozen"
+    },
+    "cold=cryogenic": {
+      "model": "createevenmorerecipes:block/ice_chest/cryogenic"
+    },
+    "cold=absolute": {
+      "model": "createevenmorerecipes:block/ice_chest/absolute"
+    }
+  }
+}

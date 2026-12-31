@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:mesh_weaving",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:fine_mesh"
+    },
+    {
+      "item": "minecraft:honeycomb"
+    },
+    {
+      "item": "minecraft:honeycomb"
+    },
+    {
+      "item": "minecraft:honeycomb"
+    },
+    {
+      "item": "minecraft:honeycomb"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fine_mesh"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:sous_viding",
+  "heat_requirement": "heated",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "minecraft:beef"
+    },
+    {
+      "item": "createevenmorerecipes:rosemary"
+    },
+    {
+      "item": "createevenmorerecipes:butter"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:sous_vide_steak"
+    }
+  ]
+}

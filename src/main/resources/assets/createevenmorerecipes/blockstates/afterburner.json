@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "createevenmorerecipes:block/afterburner"
+    },
+    "powered=true": {
+      "model": "createevenmorerecipes:block/afterburner_on"
+    }
+  }
+}

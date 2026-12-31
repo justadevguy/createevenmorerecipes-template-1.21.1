@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cob_mixer"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.cob_mixer.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.cob_mixer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "cob_mixer": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cob_mixer"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cob_mixer"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

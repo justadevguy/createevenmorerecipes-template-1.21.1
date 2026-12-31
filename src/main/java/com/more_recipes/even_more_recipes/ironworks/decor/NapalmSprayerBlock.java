@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.ironworks.decor;
 
+import com.more_recipes.even_more_recipes.util.Rotations;
 import java.util.List;
 
 import net.minecraft.core.BlockPos;
@@ -14,6 +15,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DirectionalBlock;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -42,6 +45,16 @@ public class NapalmSprayerBlock extends DirectionalBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, POWERED);
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, Rotation rotation) {
+        return Rotations.facing(state, FACING, rotation);
+    }
+
+    @Override
+    public BlockState mirror(BlockState state, Mirror mirror) {
+        return Rotations.facing(state, FACING, mirror);
     }
 
     @Override
@@ -78,7 +91,7 @@ public class NapalmSprayerBlock extends DirectionalBlock {
             if (level.isEmptyBlock(target) && BaseFireBlock.canBePlacedAt(level, target, facing)) {
                 level.setBlockAndUpdate(target, BaseFireBlock.getState(level, target));
             }
-            List<LivingEntity> mobs = level.getEntitiesOfClass(LivingEntity.class, new AABB(target));
+            List<LivingEntity> mobs = level.getEntitiesOfClass(LivingEntity.class, new AABB(target)); // perf-ok: scheduled block tick, runs once per redstone signal
             for (LivingEntity mob : mobs) {
                 mob.igniteForSeconds(5);
                 mob.hurt(level.damageSources().inFire(), 4.0f);

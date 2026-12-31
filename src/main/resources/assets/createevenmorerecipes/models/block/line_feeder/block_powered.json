@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/packager/block_powered",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "0": "createevenmorerecipes:block/line_feeder/frame",
+    "1": "createevenmorerecipes:block/line_feeder/details",
+    "particle": "createevenmorerecipes:block/line_feeder/particle",
+    "2": "createevenmorerecipes:block/line_feeder/horizontal_powered"
+  }
+}

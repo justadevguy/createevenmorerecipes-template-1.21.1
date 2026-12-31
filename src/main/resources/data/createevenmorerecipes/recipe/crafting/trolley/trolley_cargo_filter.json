@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:filter"
+    },
+    {
+      "item": "create:iron_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:andesite_mechanism"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:trolley_cargo_filter"
+  }
+}

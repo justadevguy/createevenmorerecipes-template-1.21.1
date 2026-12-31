@@ -23,7 +23,7 @@ public final class ChemPonderTags {
         "chemical_reactor", "compressed_chemical_reactor", "parallel_chemical_reactor", "routed_chemical_reactor",
         "chemical_mechanism", "zeolite_catalyst",
         "electrolyzer", "compressed_electrolyzer", "parallel_electrolyzer", "routed_electrolyzer", "copper_electrode",
-        "steam_cracker", "polymerizer", "compressed_polymerizer",
+        "steam_cracker", "compressed_steam_cracker", "polymerizer", "compressed_polymerizer",
         "air_intake", "gas_compressor", "compressed_gas_compressor", "gas_cylinder", "compressed_gas_cylinder", "horton_sphere",
         "fluid_loading_arm", "rail_tank", "compressed_rail_tank",
         "oxy_hydrogen_burner", "ceramic_nozzle",

@@ -58,6 +58,10 @@
       "chance": 0.02
     },
     {
+      "id": "createevenmorerecipes:earthworm",
+      "chance": 0.04
+    },
+    {
       "id": "minecraft:bone_meal",
       "chance": 0.08
     },

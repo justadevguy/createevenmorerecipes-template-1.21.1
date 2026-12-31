@@ -1,5 +1,56 @@
 # Adding Blocks Guide (NeoForge 1.21.1)
 
+**First: does a shortcut already make it?** Most blocks need none of the steps below. `tools/check_templates.py` (in `check_all`) warns when a new file skips one.
+
+| You want | Do this |
+| :--- | :--- |
+| Decor: cube, pillar, stairs, slab, wall (all from one `"partial"`/`"set"` line; a `"full"` line makes a whole Scorchia-style family), fence, bars, or a stock shape (catwalk, railing, pipe, chimney, drainpipe, gutter, lamp, porthole, barrels, cylinders, plinth, statue, table) or your own boxes | One line in `BLOCKS` in `tools/decor/gen_decor.py`, run it; stock shapes live in `tools/decor/shapes.py` |
+| Plain food or ingredient | One line in `FOODS` in `tools/culinary/foods_table.py`, run `tools/culinary/gen_foods.py` |
+| Plain item or part | One line in `ITEMS` in `tools/tables/items_table.py`, run `tools/tables/gen_items.py` |
+| Processing machine with its own recipe type, plus its Compressed and Supercompressed versions, JEI and Ponder | One entry in `MACHINES` in `tools/tables/machines_table.py`, run `tools/tables/gen_machines.py` |
+| The same with a model or art of its own | One `MachineKit.machine(...)` line (`guide/architecture.md`, "Machine kit"), JSON from one `g.machine(...)` call in a `genlib` generator |
+| Recipes of any type, single or in bulk (per metal, wood, colour) | One line in `RECIPES` in `tools/tables/recipes_table.py`, run `tools/tables/gen_recipes.py` (`--list` shows what bulk entries expand to) |
+| Fluid with bucket, tags, JEI page and optional bottle and recipes | One line in `FLUIDS` in `tools/tables/fluids_table.py`, run `tools/tables/gen_fluids.py` |
+| Pipe, pump, valve, tank and Steam Engine set of a material, plain and Compressed | One entry in `SETS` in `tools/tables/fluid_sets_table.py`, run `tools/tables/gen_fluid_sets.py` |
+| Metal: ingot, nugget, sheet, parts, storage blocks, optionally molten with casting and an ore with world generation | One entry in `METALS` in `tools/tables/metals_table.py`, run `tools/tables/gen_metals.py` |
+| Belt Connector, Chutes, Funnel, Tunnel, Vault and Depot of a metal | One entry in `SETS` in `tools/tables/transport_sets_table.py`, run `tools/tables/gen_transport_sets.py` |
+| Engine that burns items or a fluid, or runs on heat, wind or water; exhaust and ash; plain and Compressed, with Ponder scene | One entry in `GENERATORS` in `tools/tables/generators_table.py`, run `tools/tables/gen_generators.py` |
+| Redstone device that reads a block or its surroundings | One entry in `SENSORS` in `tools/tables/sensors_table.py`, run `tools/tables/gen_sensors.py` (Ponder scene included) |
+| Inline pipe device: meter, valve, limiter, dosing pump, one-fluid filter, converter, heater | One entry in `DEVICES` in `tools/tables/pipe_devices_table.py`, run `tools/tables/gen_pipe_devices.py` |
+| Two ends joined by a line: hose, buried pipe, item tube, signal cable | One entry in `LINKS` in `tools/tables/links_table.py`, run `tools/tables/gen_links.py` |
+| Trolley loading station, junction, rail control part or new trolley | One entry in `TROLLEYS` in `tools/tables/trolleys_table.py`, run `tools/tables/gen_trolleys.py` |
+| Plate on a host block (vault, link, gauge, inventory, tank, machine) | One entry in `ATTACHMENTS` in `tools/tables/attachments_table.py`, run `tools/tables/gen_attachments.py` |
+| Pipe-like network: conduit and ports (items, fluid, redstone) | One entry in `NETWORKS` in `tools/tables/networks_table.py`, run `tools/tables/gen_networks.py` |
+| Longer or new-looking heat or cold line | `carries: "heat"` or `"cold"` in `tools/tables/networks_table.py`, run `gen_networks.py` |
+| Drive or transmission between two shafts (ratio, speed governor, clutch) | One entry in `DRIVES` in `tools/tables/drives_table.py`, run `tools/tables/gen_drives.py` |
+| Wall panel or shaft instrument with a dial | One entry in `INSTRUMENTS` in `tools/tables/instruments_table.py`, run `tools/tables/gen_instruments.py` |
+| Trap, jet, fan, sprayer, healing post: works on what is in front of it or round it | One entry in `DEVICES` in `tools/tables/area_devices_table.py`, run `tools/tables/gen_area_devices.py` |
+| One-off device, pump that draws from the world, fluid-to-fluid or two-fluid converter | One entry in `DEVICES` in `tools/tables/devices_table.py` (`does` needs no Java, `code` takes your own block entity), then `python3 tools/tables/gen_devices.py` |
+| Crate, cabinet, museum case, rack or plinth: keeps items and may show them | One entry in `STORAGE` in `tools/tables/storage_table.py`, run `tools/tables/gen_storage.py` |
+| Tank or item store whose equal blocks join into one (up to 3x3, 16 high) | One entry in `TOWERS` in `tools/tables/towers_table.py`, run `tools/tables/gen_towers.py` |
+| Advancement (own, place, effect; also a new tab) | One line in `ADVANCEMENTS` in `tools/tables/advancements_table.py`, run `tools/tables/gen_advancements.py` |
+| Ponder scene of anything else, step by step | One entry in `SCENES` in `tools/tables/scenes_table.py`, run `tools/tables/gen_machine_ponder.py` |
+| Stackable framework multiblock (Industry III): Controller, body and special segments in all six tiers | One entry in `FRAMES` in `tools/tables/frames_table.py`, run `tools/tables/gen_frames.py` |
+| Tool that changes blocks, sprayer, throwable, worn gear with effects | One entry in `GEAR` in `tools/tables/gear_table.py`, run `tools/tables/gen_gear.py` |
+| Armour set with a set bonus | One entry in `ARMOR_SETS` in `tools/tables/armor_sets_table.py`, run `tools/tables/gen_armor_sets.py` |
+| Machine upgrade (speed, stress, minimum speed, by-products, loading) | One entry in `UPGRADES` in `tools/tables/upgrades_table.py`, run `tools/tables/gen_upgrades.py` |
+| Crop, berry bush or herb, wild plants and trades with it | One entry in `CROPS` in `tools/tables/crops_table.py`, run `tools/tables/gen_crops.py` |
+| Fossil, relic, coin: found in chests, digs, blocks, mobs or a sifter, traded | One entry in `TREASURE` in `tools/tables/treasure_table.py`, run `tools/tables/gen_treasure.py` |
+| Display Link source | `DisplayKit.source(id, X.class, DisplayKit.mode(...))` (`util/DisplayKit`) and `.display(SOURCE)` on the `BlockKit` chain; table machines and engines have one |
+| Ponder scene of an existing single-block Workshop machine | One entry in `SCENES` in `tools/tables/ponder_table.py`, run `tools/tables/gen_machine_ponder.py` |
+| Grand Multiblock | One entry in `NEW_MULTIBLOCKS` in `tools/multiblocks/multiblocks_table.py`, run `tools/multiblocks/gen_multiblocks.py` |
+| Machine with its own behaviour, heat, renderer or tiers | `WorkshopMachines.register(...)` and your own classes (same section) |
+| Any other block with a block entity | One `BlockKit.block(...).entity(...)` chain (`util/BlockKit`): stress, item / fluid access and creative tab included |
+| Block whose front faces the player | Extend `util/HorizontalFacingBlock` (combines with `IBE`) |
+| JEI info page | Lang key `createevenmorerecipes.info.item.<id>` only (`g.info(id, text)`); Compressed versions share it |
+| Food class with its own behaviour | `util/FoodSet`; Encased Fan processing type: `util/FanProcessingKit` |
+| Recipe type whose recipes only have limits | `WorkshopRecipeType.create(name, RecipeLimits.items(in, out).withFluids(in, out).withHeat())`: no recipe class, its recipes are `LimitedRecipe`s |
+| Moving parts, items or fluids drawn on a `MachineKit` machine | Extend `workshop/client/KitMachineRenderer`, set it with `MachineKitClient.renderer(TIERS, X::new)` |
+| Drawn textures (casing, plate, noise, item shapes, letter pictures) | `g.casing`, `g.plate`, `g.noise`, `g.item_shape`, `g.pixels`, ... (`tools/art.py`) |
+| New Java files | `python3 tools/java_new.py`: leave out package and imports; `--imports --changed` after edits |
+| Metal casing, encased shafts and cogwheels, metal decor set | `util/MetalCasingKit`, `util/MetalDecorSet` |
+| Anything else (custom model or shape) | The steps below; the JSON still comes from `genlib` (Steps 3-7) |
+
 Uses `colorful_block` as the example throughout. Replace it with your block's name
 everywhere. Names must be lowercase, with underscores instead of spaces.
 
@@ -19,13 +70,13 @@ All paths start at `src/main/resources/` unless they're Java files.
 | Block class *(only for custom shapes/behaviour)* | `java/.../ColorfulBlock.java`            | Create |
 | Creative tab | `java/.../CreateEvenMoreRecipes.java` → `addCreative()`                      | Modify |
 | Textures | `assets/createevenmorerecipes/textures/block/<name>.png`                         | Create |
-| Block model | `assets/createevenmorerecipes/models/block/colorful_block.json`               | Create |
+| Block model | `assets/createevenmorerecipes/models/block/colorful_block/block.json`               | Create |
 | Blockstate | `assets/createevenmorerecipes/blockstates/colorful_block.json`                 | Create |
 | Item model | `assets/createevenmorerecipes/models/item/colorful_block.json`                 | Create |
 | Display name | `assets/createevenmorerecipes/lang/en_us.json`                               | Modify |
 | Loot table (drops) | `data/createevenmorerecipes/loot_table/blocks/colorful_block.json`     | Create |
 | Tool tag *(if it needs a pickaxe etc.)* | `data/minecraft/tags/block/mineable/pickaxe.json` | Modify |
-| Render type *(see-through textures only)* | `assets/createevenmorerecipes/models/block/colorful_block.json` → `"render_type"` | Modify |
+| Render type *(see-through textures only)* | `assets/createevenmorerecipes/models/block/colorful_block/block.json` → `"render_type"` | Modify |
 | Glass-like properties *(see-through blocks only)* | `java/.../CreateEvenMoreRecipes.java` → block properties | Modify |
 | Let light through *(see-through blocks only)* | `TransparentBlock::new` in registration, or `propagatesSkylightDown` in your block class | Modify |
 | Connected textures *(Create-style casings only)* | `<name>_connected.png` sheet + `java/.../CreateEvenMoreRecipesClient.java` | Create + Modify |
@@ -43,7 +94,7 @@ Every block needs a blockstate, models, a loot table, a lang entry, and an entry
 
 These are the mistakes that show up only in game or in the client log:
 
-- Textures with transparent pixels need `"render_type": "minecraft:cutout"` (or `cutout_mipped`) in the block model JSON, or the gaps render black.
+- Textures with transparent pixels need `"render_type": "minecraft:cutout"` (or `cutout_mipped`) in the block model JSON, or the gaps render black. `tools/check_cutout.py` finds these.
 - A baked-model wrapper that merges several models must only return each sub-model's quads for render layers that model declares. Plain models return their quads for any layer, so see-through parts get drawn again in the solid layer as black. `TieredPipeAttachmentModel.getQuads` shows the fix.
 - `display` transforms (`rotation`, `translation`, `scale`) in model JSON must be 3-element arrays; a 2-element one only fails in the client log (`check_assets.py` and the build miss it).
 - Blockstate variant keys use the property's real name, not the field name: a `HORIZONTAL_AXIS` is `axis`, a `FACING` is `facing`. A wrong key silently matches nothing (the block renders as the missing model) and again only the client log says so.
@@ -85,7 +136,7 @@ Draw them in Piskel at **16×16**. Save to `assets/createevenmorerecipes/texture
 1. Save each texture: right-click it in the Textures panel → **Save As**, into
    `assets/createevenmorerecipes/textures/block/`.
 2. **File → Export → Export Block/Item Model**, save as
-   `assets/createevenmorerecipes/models/block/colorful_block.json`.
+   `assets/createevenmorerecipes/models/block/colorful_block/block.json`.
 3. **Open the exported JSON and check it:**
 
 ```json
@@ -129,6 +180,11 @@ If your texture has any clear or see-through pixels, add a `"render_type"` line 
 | `minecraft:cutout` | Pixels are **fully clear or fully solid** | Glass, leaves, ladders |
 | `minecraft:cutout_mipped` | Same, but it looks fuzzy or flickers at a distance | Leaves, grass |
 | `minecraft:translucent` | **Partly see-through** pixels (tinted or faded) | Stained glass, ice |
+
+A vanilla or Create parent (`template_torch`, `rail_flat`, `create:block/chute/block`, ...) does **not** bring a render type:
+Minecraft and Create set theirs in code. Add the line to your own model. `python3 tools/check_assets.py` reports a face that
+shows clear pixels without one. If it is a face reading an empty part of the texture (Create's `axis` is only filled in the
+middle 4 pixels), fix the `uv` instead. On a solid full cube, fill the texture: cutout would let you see through the block.
 
 > Re-exporting from Blockbench may remove this line (like the parent). Check the JSON after
 > every export.
@@ -203,81 +259,27 @@ For a different top/bottom and sides, use `minecraft:block/cube_column` with
 
 ---
 
-# Step 3: Blockstate
+# Steps 3-7: Blockstate, Item Model, Name, Drops, Tool Tag
 
-`assets/createevenmorerecipes/blockstates/colorful_block.json`
+Don't write these by hand: a generator script in `tools/<system>/gen_<name>.py` does it with `tools/genlib.py` (its docstring
+is the manual). For a block with one model:
 
-Tells Minecraft which model to use. For a block with no states (no facing direction etc.):
+```python
+import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import genlib as g
 
-```json
-{
-  "variants": {
-    "": { "model": "createevenmorerecipes:block/colorful_block" }
-  }
-}
+g.cube_blockstate("colorful_block")   # expects the model at models/block/colorful_block/block.json; g.facing_blockstate for a front
+g.block_item("colorful_block")        # the item looks like that model; pass model="ns:block/path" for another one
+g.loot("colorful_block")              # without it, breaking the block drops nothing
+g.tag("minecraft:block/mineable/pickaxe", ["colorful_block"])
+g.lang({"block.createevenmorerecipes.colorful_block": "Colorful Block"})
 ```
 
----
-
-# Step 4: Item Model
-
-`assets/createevenmorerecipes/models/item/colorful_block.json`
-
-Makes the item in your inventory and hand look like the block:
-
-```json
-{ "parent": "createevenmorerecipes:block/colorful_block" }
-```
-
----
-
-# Step 5: Display Name
-
-Add a line to `assets/createevenmorerecipes/lang/en_us.json`:
-
-```json
-"block.createevenmorerecipes.colorful_block": "Colorful Block",
-```
-
-The key is always `block.<modid>.<block_name>`. Remember the comma between lines, and
-no comma after the last line.
-
----
-
-# Step 6: Loot Table (Drops)
-
-`data/createevenmorerecipes/loot_table/blocks/colorful_block.json`
-
-Without this, breaking the block drops nothing.
-
-```json
-{
-  "type": "minecraft:block",
-  "pools": [{
-    "rolls": 1,
-    "entries": [{ "type": "minecraft:item", "name": "createevenmorerecipes:colorful_block" }],
-    "conditions": [{ "condition": "minecraft:survives_explosion" }]
-  }]
-}
-```
-
----
-
-# Step 7: Tool Tag (Optional)
-
-If the block uses `.requiresCorrectToolForDrops()`, it only drops when mined with the
-right tool, and a tag says which tool that is.
-
-`data/minecraft/tags/block/mineable/pickaxe.json` (one file for all your pickaxe blocks):
-
-```json
-{ "values": ["createevenmorerecipes:colorful_block", "createevenmorerecipes:another_block"] }
-```
-
-Other tools: `mineable/axe.json`, `mineable/shovel.json`, `mineable/hoe.json`.
-
-For a tool **tier** (e.g. needs iron or better), also add the block to
-`data/minecraft/tags/block/needs_iron_tool.json` (or `needs_stone_tool`, `needs_diamond_tool`).
+- The tool tag is needed when the block uses `.requiresCorrectToolForDrops()`: it says which tool counts. Others:
+  `mineable/axe`, `mineable/shovel`, `mineable/hoe`. For a tool tier also add `needs_iron_tool` (or `needs_stone_tool`,
+  `needs_diamond_tool`).
+- `en_us.json` is too big to open: a single name goes in with `python3 tools/lang_add.py KEY=VALUE`.
+- Advancements: `g.advancement(...)`. List the new script in `guide/generated-files.md`.
 
 ---
 
@@ -329,6 +331,10 @@ public static final DeferredItem<BlockItem> COLORFUL_BLOCK_ITEM = ITEMS.register
 | `.requiresCorrectToolForDrops()` | Only drops with the right tool (needs Step 7) |
 | `.lightLevel(state -> 15)` | Makes the block glow (0–15) |
 | `.noCollission()` | Walk through it (spelled with two s's in Minecraft's code) |
+
+**A block with a `facing` or `axis` needs `rotate` and `mirror`**, or it faces the wrong way in a rotated schematic. Vanilla's
+`HorizontalDirectionalBlock` has them; `DirectionalBlock` and plain `Block` do not. Use `util/Rotations` (`facing`, `axis`, `lane`,
+`connections`); a smoke test checks it.
 
 > Shortcut: `BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)` copies all of a
 > vanilla block's properties. Works with Create blocks too, e.g. `AllBlocks.BRASS_CASING.get()`.

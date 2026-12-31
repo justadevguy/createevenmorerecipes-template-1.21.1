@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.fluids.dip.client;
 
+import com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.more_recipes.even_more_recipes.fluids.dip.DipTankBlockEntity;
@@ -31,6 +32,7 @@ public final class DipTankClient {
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(Dips.TANK.type().get(), DipRenderer::new);
         event.registerBlockEntityRenderer(Dips.COMPRESSED_TANK.type().get(), DipRenderer::new);
+        event.registerBlockEntityRenderer(SupercompressedMachines.DIP_TANK.type().get(), DipRenderer::new);
     }
 
     public static class DipRenderer extends SafeBlockEntityRenderer<DipTankBlockEntity> {

@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:sauce_milling",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "minecraft:bread"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:breadcrumbs",
+      "count": 4
+    }
+  ]
+}

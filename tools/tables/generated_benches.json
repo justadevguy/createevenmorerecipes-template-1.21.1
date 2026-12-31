@@ -1,0 +1,36 @@
+{
+ "war_salvage_bench": {
+  "hash": "0a6d8abe870e",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/war_salvage_bench/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/war_salvage_bench.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/war_salvage_bench.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/war_salvage_bench.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/benches/war_salvage_bench.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/war_salvage_bench/benches/war_barrel.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/war_salvage_bench/benches/war_drive.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/war_salvage_bench/benches/war_sight.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/war_salvage_bench/benches/arc_coil.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/war_salvage_bench/benches/war_drill.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/war_salvage_bench/benches/war_lens.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/war_salvage_bench/benches/war_filter.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/war_salvage_bench/benches/war_rotor.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/war_salvage_bench/benches/war_canvas.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/war_salvage_bench/benches/war_gyro.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/axe",
+    "createevenmorerecipes:war_salvage_bench"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.war_salvage_bench",
+   "createevenmorerecipes.recipe.war_salvage_bench",
+   "block.createevenmorerecipes.war_salvage_bench.tooltip.summary",
+   "block.createevenmorerecipes.war_salvage_bench.tooltip.condition1",
+   "block.createevenmorerecipes.war_salvage_bench.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.war_salvage_bench"
+  ]
+ }
+}

@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:tincture_press"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.tincture_press.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.tincture_press.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tincture_press": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:tincture_press"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tincture_press"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

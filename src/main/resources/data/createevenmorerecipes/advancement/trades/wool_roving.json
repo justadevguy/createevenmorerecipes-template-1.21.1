@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:wool_roving"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.wool_roving.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.wool_roving.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "wool_roving": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:wool_roving"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "wool_roving"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/wool_carder"
+}

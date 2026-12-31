@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cryo_treated_gear"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.cryosteel.cryo_treated.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.cryosteel.cryo_treated.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:cryosteel/cryo_mechanism",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:cryogenic_treater",
+              "createevenmorerecipes:compressed_cryogenic_treater",
+              "createevenmorerecipes:cryo_treated_gear",
+              "createevenmorerecipes:cryo_treated_bearing_race",
+              "createevenmorerecipes:cryo_treated_saw_blade",
+              "createevenmorerecipes:cryo_treated_spring"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

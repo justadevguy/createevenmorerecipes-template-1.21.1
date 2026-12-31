@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "PRP",
+    "PPP"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "P": {
+      "item": "createevenmorerecipes:permafrost"
+    },
+    "R": {
+      "item": "createevenmorerecipes:rime_crystal"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:frost_vent"
+  }
+}

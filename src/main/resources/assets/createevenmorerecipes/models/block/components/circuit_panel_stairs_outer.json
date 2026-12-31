@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/components/decor_circuit_panel",
+    "top": "createevenmorerecipes:block/components/decor_circuit_panel",
+    "side": "createevenmorerecipes:block/components/decor_circuit_panel"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "foundry_casting_floor",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:casting_sand"
+    },
+    {
+      "item": "createevenmorerecipes:casting_sand"
+    },
+    {
+      "item": "createevenmorerecipes:casting_sand"
+    },
+    {
+      "item": "createevenmorerecipes:casting_sand"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_cast_iron",
+      "amount": 720
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cast_iron_bollard",
+      "count": 12
+    }
+  ],
+  "processing_time": 160,
+  "heat_requirement": "none"
+}

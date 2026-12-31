@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:wheelbarrow"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.wheelbarrow.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.wheelbarrow.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "wheelbarrow": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:wheelbarrow"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "wheelbarrow"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/shod_wheel"
+}

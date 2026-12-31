@@ -1,0 +1,15 @@
+{
+  "level": 3,
+  "vouchers": 36,
+  "reputation": 56,
+  "items": [
+    {
+      "item": "createevenmorerecipes:whole_roast",
+      "count": 2
+    },
+    {
+      "item": "createevenmorerecipes:seafood_tower",
+      "count": 2
+    }
+  ]
+}

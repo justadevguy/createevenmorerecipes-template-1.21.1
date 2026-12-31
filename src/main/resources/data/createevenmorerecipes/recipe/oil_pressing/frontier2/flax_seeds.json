@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:oil_pressing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:flax_seeds"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:linseed_oil",
+      "amount": 60
+    }
+  ],
+  "processing_time": 100
+}

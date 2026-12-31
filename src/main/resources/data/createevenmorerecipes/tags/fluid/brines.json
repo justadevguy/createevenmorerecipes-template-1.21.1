@@ -1,0 +1,14 @@
+{
+  "values": [
+    "createevenmorerecipes:brine",
+    "createevenmorerecipes:purified_brine",
+    "createevenmorerecipes:chilled_brine",
+    "createevenmorerecipes:potash_brine",
+    "createevenmorerecipes:nether_brine",
+    "createevenmorerecipes:deep_brine",
+    "createevenmorerecipes:spent_brine",
+    "createevenmorerecipes:geothermal_brine",
+    "createevenmorerecipes:seawater",
+    "createevenmorerecipes:brackish_water"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:soup_pot"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.soup_pot.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.soup_pot.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "soup_pot": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:soup_pot"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "soup_pot"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/butchers_block"
+}

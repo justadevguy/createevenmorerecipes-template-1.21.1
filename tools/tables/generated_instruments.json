@@ -1,0 +1,26 @@
+{
+ "water_level_dial": {
+  "hash": "81552d553822",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/instruments/water_level_dial.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/water_level_dial/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/water_level_dial.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/water_level_dial.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/water_level_dial.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/instruments/water_level_dial.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:water_level_dial"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.water_level_dial",
+   "block.createevenmorerecipes.water_level_dial.tooltip.summary",
+   "block.createevenmorerecipes.water_level_dial.tooltip.condition1",
+   "block.createevenmorerecipes.water_level_dial.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.water_level_dial"
+  ]
+ }
+}

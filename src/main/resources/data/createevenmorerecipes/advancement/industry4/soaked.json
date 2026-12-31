@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:soaked_carbon_steel_billet"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry4.soaked.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry4.soaked.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:soaked_steel_billet",
+              "createevenmorerecipes:soaked_carbon_steel_billet"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:industry4/carbon_steel"
+}

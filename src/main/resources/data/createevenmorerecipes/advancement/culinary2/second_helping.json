@@ -1,0 +1,90 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:sliced_turkey"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.second_helping.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.second_helping.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "sliced_turkey": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:sliced_turkey"
+          }
+        ]
+      }
+    },
+    "pot_roast_plate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pot_roast_plate"
+          }
+        ]
+      }
+    },
+    "paella_portion": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:paella_portion"
+          }
+        ]
+      }
+    },
+    "hot_pot_bowl": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hot_pot_bowl"
+          }
+        ]
+      }
+    },
+    "fondue_skewer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fondue_skewer"
+          }
+        ]
+      }
+    },
+    "sushi_sampler": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:sushi_sampler"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "sliced_turkey",
+      "pot_roast_plate",
+      "paella_portion",
+      "hot_pot_bowl",
+      "fondue_skewer",
+      "sushi_sampler"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/feast_table"
+}

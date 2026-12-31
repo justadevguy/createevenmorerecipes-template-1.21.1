@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:optics_grinding",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:quartz_sandpaper"
+    },
+    {
+      "item": "createevenmorerecipes:float_pane"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_glass",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:optic_lens",
+      "count": 3
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.fluids.cryo_quench;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlock;
 
 import net.minecraft.core.BlockPos;
@@ -29,6 +30,6 @@ public class CryoQuenchBlock extends WorkshopMachineBlock<CryoQuenchBlockEntity>
 
     @Override
     public BlockEntityType<? extends CryoQuenchBlockEntity> getBlockEntityType() {
-        return isCompressed() ? CryoQuenches.COMPRESSED_CHAMBER.type().get() : CryoQuenches.CHAMBER.type().get();
+        return WorkshopMachines.typeOf(this, isCompressed() ? CryoQuenches.COMPRESSED_CHAMBER.type().get() : CryoQuenches.CHAMBER.type().get());
     }
 }

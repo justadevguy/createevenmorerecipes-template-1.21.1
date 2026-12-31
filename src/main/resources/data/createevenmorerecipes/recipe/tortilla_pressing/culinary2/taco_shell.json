@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:tortilla_pressing",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:corn_tortilla"
+    },
+    {
+      "item": "createevenmorerecipes:corn_tortilla"
+    },
+    {
+      "item": "createevenmorerecipes:butter"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:taco_shell",
+      "count": 2
+    }
+  ]
+}

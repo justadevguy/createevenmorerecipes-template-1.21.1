@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:baking",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rich_dough"
+    },
+    {
+      "item": "createevenmorerecipes:raisins"
+    },
+    {
+      "item": "createevenmorerecipes:candied_berry"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fruitcake",
+      "count": 2
+    }
+  ]
+}

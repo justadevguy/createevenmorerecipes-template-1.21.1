@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates the Kinetic Sifter and Compressed Kinetic Sifter models, their textures and the six mesh item textures (String, Netting, Iron, Bronze, Steel, Blazesteel) and the Steel Wire icon.
+"""Generates the Kinetic Sifter and Compressed Kinetic Sifter models, their textures and the mesh item textures (every mesh but Cast Iron) and the Steel Wire icon.
 
 Usage (from the repo root): python3 tools/workshop/gen_sifter.py
 
@@ -10,7 +10,7 @@ item.json all of it together. The Compressed models are children that swap in th
 written to textures/block/compressed_kinetic_sifter/ (dark copper casing, bronze frame, and a mesh for its item model;
 the trays are shared by both sifters). The base sifter uses
 Create's andesite casing and vanilla spruce; the woven tray textures are textures/block/kinetic_sifter/mesh_<mesh>.png (a weave style and the mesh item's wire
-colours per tier, see TRAYS) and mesh.png (default, and the item model). Items (textures/item/): the six meshes, steel_wire, a wooden/metal frame around a woven grid.
+colours per tier, see TRAYS) and mesh.png (default, and the item model). Items (textures/item/): the meshes, steel_wire, a wooden/metal frame around a woven grid.
 """
 
 import sys
@@ -146,6 +146,12 @@ TRAYS = {
     "bronze": dict(style="plain", pitch=4, thread=(232, 170, 90), thread2=(160, 96, 34), gap=(50, 30, 12)),
     "steel": dict(style="tight", thread=(206, 216, 230), thread2=(118, 130, 148), gap=(40, 46, 58)),
     "blazesteel": dict(style="tight", thread=(255, 150, 50), thread2=(214, 66, 22), gap=(12, 7, 6)),
+    "titanium": dict(style="tight", thread=(214, 214, 222), thread2=(150, 144, 170), gap=(38, 36, 48)),
+    "cryosteel": dict(style="tight", thread=(190, 240, 255), thread2=(96, 172, 214), gap=(14, 30, 46)),
+    "coarse": dict(style="sparse", pitch=8, thread=(150, 150, 146), thread2=(96, 96, 94), gap=(30, 30, 30)),
+    "fine": dict(style="tight", thread=(208, 204, 150), thread2=(136, 150, 84), gap=(34, 36, 18)),
+    "magnetic": dict(style="plain", pitch=4, thread=(206, 80, 70), thread2=(96, 104, 126), gap=(24, 22, 28)),
+    "silk": dict(style="net", pitch=4, thread=(250, 244, 232), thread2=(206, 190, 214), gap=(70, 52, 74)),
 }
 
 
@@ -232,10 +238,17 @@ def main():
     # Sifter metals update: Steel (blue-grey wire, grey frame), Blazesteel (hot orange-red wire, dark frame), Steel Wire.
     item_mesh("steel_mesh", (122, 132, 148), (62, 70, 84), (206, 216, 230), (118, 130, 148))
     item_mesh("blazesteel_mesh", (58, 38, 34), (30, 18, 16), (255, 128, 40), (190, 52, 22))
+    item_mesh("titanium_mesh", (132, 128, 150), (76, 72, 96), (224, 224, 232), (150, 144, 170))
+    item_mesh("cryosteel_mesh", (70, 118, 156), (32, 60, 92), (206, 244, 255), (96, 172, 214))
+    item_mesh("coarse_mesh", (138, 140, 136), (88, 90, 88), (110, 110, 108), (70, 70, 70))
+    item_mesh("fine_mesh", (184, 108, 80), (116, 62, 44), (222, 216, 160), (136, 150, 84))
+    item_mesh("magnetic_mesh", (70, 72, 84), (36, 36, 44), (220, 84, 72), (170, 176, 192))
+    item_mesh("silk_mesh", (212, 170, 60), (140, 104, 30), (250, 244, 232), (206, 190, 214))
     item_wire("steel_wire", (206, 216, 230), (96, 108, 126))
-    for name in ("steel_mesh", "blazesteel_mesh", "steel_wire"):
+    for name in ("steel_mesh", "blazesteel_mesh", "steel_wire", "titanium_mesh", "cryosteel_mesh", "coarse_mesh", "fine_mesh",
+                 "magnetic_mesh", "silk_mesh"):
         write_item_model(name)
-    print("Wrote the Kinetic Sifter models, textures and the six mesh item textures, plus the Steel Wire icon.")
+    print("Wrote the Kinetic Sifter models, textures and the mesh item textures, plus the Steel Wire icon.")
 
 
 if __name__ == "__main__":

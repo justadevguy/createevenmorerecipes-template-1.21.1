@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/pattern_shop_bench/block"
+    }
+  }
+}

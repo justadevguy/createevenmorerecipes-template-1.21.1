@@ -69,7 +69,7 @@ public final class PneumaticPackets {
     }
 
     /** Sends the flight to every player tracking a chunk its route crosses (once each). */
-    static void sendStart(ServerLevel level, TubeItem item) {
+    public static void sendStart(ServerLevel level, TubeItem item) {
         send(level, item, new Start(item.id, item.stack, item.route, item.origin, item.speed, item.d));
     }
 
@@ -96,7 +96,7 @@ public final class PneumaticPackets {
         TubeItem item = new TubeItem(packet.id(), packet.stack(), packet.route(), packet.origin(), packet.speed(), packet.d());
         context.enqueueWork(() -> {
             if (context.player().level() != null)
-                ClientFlights.sync(item, context.player().level().getGameTime());
+                ClientFlights.replace(item, context.player().level().getGameTime());
         });
     }
 

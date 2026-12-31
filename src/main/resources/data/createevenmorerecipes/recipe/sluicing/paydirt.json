@@ -10,7 +10,7 @@
       "amount": 100
     }
   ],
-  "processing_time": 80,
+  "processing_time": 120,
   "results": [
     {
       "id": "minecraft:iron_nugget",

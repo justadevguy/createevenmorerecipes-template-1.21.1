@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:tea_pressing",
+  "heat_requirement": "heated",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cocoa_nibs"
+    },
+    {
+      "item": "createevenmorerecipes:cocoa_nibs"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:milk",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:hot_chocolate",
+      "amount": 250
+    }
+  ]
+}

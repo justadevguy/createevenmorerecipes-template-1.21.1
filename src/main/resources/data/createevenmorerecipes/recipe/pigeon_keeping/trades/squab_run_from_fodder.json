@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:pigeon_keeping",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:fodder"
+    },
+    {
+      "item": "createevenmorerecipes:fodder"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:feather",
+      "count": 2
+    },
+    {
+      "id": "minecraft:egg"
+    }
+  ],
+  "processing_time": 250
+}

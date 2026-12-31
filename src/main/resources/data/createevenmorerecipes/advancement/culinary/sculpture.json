@@ -1,0 +1,68 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:chocolate_bunny"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.sculpture.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.sculpture.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "chocolate_bunny": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chocolate_bunny"
+          }
+        ]
+      }
+    },
+    "chocolate_swan": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chocolate_swan"
+          }
+        ]
+      }
+    },
+    "chocolate_castle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chocolate_castle"
+          }
+        ]
+      }
+    },
+    "chocolate_heart": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chocolate_heart"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "chocolate_bunny",
+      "chocolate_swan",
+      "chocolate_castle",
+      "chocolate_heart"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/bean_to_bar"
+}

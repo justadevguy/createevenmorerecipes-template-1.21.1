@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:annealing",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/electrical_steel"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:electrical_lamination",
+      "count": 2
+    }
+  ],
+  "processing_time": 80
+}

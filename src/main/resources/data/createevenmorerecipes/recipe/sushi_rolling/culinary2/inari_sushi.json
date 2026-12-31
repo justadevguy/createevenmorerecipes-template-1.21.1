@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:sushi_rolling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cooked_rice"
+    },
+    {
+      "item": "createevenmorerecipes:fried_tofu"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:inari_sushi",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,594 @@
+{
+ "shaped_compressed_steam_cracker": {
+  "hash": "62dd510dbeeb",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/compressed_steam_cracker.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "shaped_compressed_hydrotreater": {
+  "hash": "638d4d6548bc",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/compressed_hydrotreater.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "shaped_compressed_prilling_tower": {
+  "hash": "1975ce228b49",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/compressed_prilling_tower.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "shaped_factory_ledger": {
+  "hash": "d51961646ea5",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/factory_ledger.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "shaped_factory_input_dock": {
+  "hash": "db9d8e95578d",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/factory_input_dock.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "shaped_factory_output_dock": {
+  "hash": "634ec5371fce",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/factory_output_dock.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "shaped_steel_factory_ledger": {
+  "hash": "434c47e16861",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/steel_factory_ledger.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "shaped_titanium_factory_ledger": {
+  "hash": "cb8919890456",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/titanium_factory_ledger.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "shaped_factory_fluid_input_dock": {
+  "hash": "2bc8ecb3b21f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/factory_fluid_input_dock.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "shaped_factory_fluid_output_dock": {
+  "hash": "6ff342681794",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/factory_fluid_output_dock.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "shaped_factory_harvest_dock": {
+  "hash": "c228f174b835",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/factory_harvest_dock.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "shaped_factory_survey_tool": {
+  "hash": "21838579f37f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/factory_survey_tool.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "compacting_iron_bales": {
+  "hash": "756b09b5cbd7",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/compacting/table/iron_bales.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "compacting_copper_bales": {
+  "hash": "04d1cab48f6f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/compacting/table/copper_bales.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "compacting_gold_bales": {
+  "hash": "ebaf4bb07b6e",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/compacting/table/gold_bales.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "compacting_brass_bales": {
+  "hash": "1eb3602aa3aa",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/compacting/table/brass_bales.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "compacting_cast_iron_bales": {
+  "hash": "5256c5c05016",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/compacting/table/cast_iron_bales.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "compacting_titanium_bales": {
+  "hash": "6b133d6a91c7",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/compacting/table/titanium_bales.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "quench_tempering_carbon_steel_ingot_polymer": {
+  "hash": "47e9e1ee1d61",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/quench_tempering/table/carbon_steel_ingot_polymer.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "cryo_quenching_hardened_steel_quench_polymer": {
+  "hash": "ec120d31b283",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/cryo_quenching/table/hardened_steel_quench_polymer.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "compacting_shafts_from_logs": {
+  "hash": "506de07984e6",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/compacting/table/shafts_from_logs.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "compacting_cogwheels_from_wood": {
+  "hash": "fa3a5661e944",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/compacting/table/cogwheels_from_wood.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "compacting_large_cogwheels_from_wood": {
+  "hash": "252334dd5bc2",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/compacting/table/large_cogwheels_from_wood.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "mixing_andesite_alloy_from_diorite_iron": {
+  "hash": "b2ee5def2010",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/mixing/table/andesite_alloy_from_diorite_iron.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "mixing_andesite_alloy_from_diorite_zinc": {
+  "hash": "a496ddc23466",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/mixing/table/andesite_alloy_from_diorite_zinc.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "mixing_andesite_alloy_from_granite_iron": {
+  "hash": "b521b50bf1fc",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/mixing/table/andesite_alloy_from_granite_iron.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "mixing_andesite_alloy_from_granite_zinc": {
+  "hash": "8a9fb70684d0",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/mixing/table/andesite_alloy_from_granite_zinc.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "mixing_andesite_alloy_from_tuff_iron": {
+  "hash": "baf10ebc6987",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/mixing/table/andesite_alloy_from_tuff_iron.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "mixing_andesite_alloy_from_tuff_zinc": {
+  "hash": "6335dc27d190",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/mixing/table/andesite_alloy_from_tuff_zinc.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "mixing_andesite_alloy_from_cobbled_deepslate_iron": {
+  "hash": "a175f19e973b",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/mixing/table/andesite_alloy_from_cobbled_deepslate_iron.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "mixing_andesite_alloy_from_cobbled_deepslate_zinc": {
+  "hash": "8b727e2beb52",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/mixing/table/andesite_alloy_from_cobbled_deepslate_zinc.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "mixing_andesite_alloy_from_basalt_iron": {
+  "hash": "42fa35f918f4",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/mixing/table/andesite_alloy_from_basalt_iron.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "mixing_andesite_alloy_from_basalt_zinc": {
+  "hash": "924fd122d353",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/mixing/table/andesite_alloy_from_basalt_zinc.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "mixing_andesite_alloy_from_blackstone_iron": {
+  "hash": "53236e743567",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/mixing/table/andesite_alloy_from_blackstone_iron.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "mixing_andesite_alloy_from_blackstone_zinc": {
+  "hash": "49c7ee2b07cd",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/mixing/table/andesite_alloy_from_blackstone_zinc.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "mixing_andesite_alloy_from_molten_iron": {
+  "hash": "8134aa60b934",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/mixing/table/andesite_alloy_from_molten_iron.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "mixing_andesite_alloy_from_molten_zinc": {
+  "hash": "5866c824e150",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/mixing/table/andesite_alloy_from_molten_zinc.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "glassblowing_electron_tube": {
+  "hash": "cda0678d504e",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/glassblowing/table/electron_tube.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "vacuum_sealing_electron_tube": {
+  "hash": "937b6d37ac66",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/vacuum_sealing/table/electron_tube.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "mixing_rose_quartz_batch": {
+  "hash": "7c57545288b7",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/mixing/table/rose_quartz_batch.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "mixing_rose_quartz_from_molten": {
+  "hash": "986e98d33154",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/mixing/table/rose_quartz_from_molten.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "compacting_rose_quartz_from_blocks": {
+  "hash": "3db48e4546fd",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/compacting/table/rose_quartz_from_blocks.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "shaped_belt_connector_from_rubber": {
+  "hash": "1aebc13d453f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/belt_connector_from_rubber.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "shaped_belt_connector_from_leather": {
+  "hash": "05c177390813",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/belt_connector_from_leather.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "shaped_belt_connector_from_hemp_cloth": {
+  "hash": "ab98b3082c4b",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/belt_connector_from_hemp_cloth.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "filling_super_glue_from_hide_glue": {
+  "hash": "b2dfca16acc4",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/filling/table/super_glue_from_hide_glue.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "mixing_super_glue_from_pine_pitch": {
+  "hash": "2b0403b5e79e",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/mixing/table/super_glue_from_pine_pitch.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "conveyor_casting_iron_sheet": {
+  "hash": "25823eea1643",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/conveyor_casting/table/iron_sheet.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "conveyor_casting_copper_sheet": {
+  "hash": "68a0467e563a",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/conveyor_casting/table/copper_sheet.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "conveyor_casting_gold_sheet": {
+  "hash": "cad01f7026c7",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/conveyor_casting/table/gold_sheet.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "compacting_brass_sheets_from_molten": {
+  "hash": "ffa1d814ed28",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/compacting/table/brass_sheets_from_molten.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "mechanical_crafting_bulk_shafts": {
+  "hash": "c1603e830876",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/mechanical_crafting/table/bulk_shafts.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "mechanical_crafting_bulk_cogwheels": {
+  "hash": "ed89868d0d64",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/mechanical_crafting/table/bulk_cogwheels.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "mechanical_crafting_bulk_large_cogwheels": {
+  "hash": "1dc057e5729c",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/mechanical_crafting/table/bulk_large_cogwheels.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "mechanical_crafting_bulk_electron_tubes": {
+  "hash": "0fea1eeb794f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/mechanical_crafting/table/bulk_electron_tubes.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "shapeless_bottle_of_dread": {
+  "hash": "b6138f198f9f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/bottle_of_dread.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "shaped_dreadite_sword": {
+  "hash": "98d27eb4fdf8",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/dreadite_sword.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "shaped_dreadite_pickaxe": {
+  "hash": "8480a3914b07",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/dreadite_pickaxe.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "shaped_dreadite_axe": {
+  "hash": "c54d46981fab",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/dreadite_axe.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "shaped_dreadite_shovel": {
+  "hash": "47688ece42b5",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/dreadite_shovel.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "shaped_dreadite_hoe": {
+  "hash": "e0ed933777e8",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/dreadite_hoe.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "shapeless_dread_ward": {
+  "hash": "15644dafafea",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/dread_ward.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "mixing_omen_extract": {
+  "hash": "5182988a9242",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/mixing/table/omen_extract.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "centrifuging_dark_omen_extract": {
+  "hash": "cb84bb2275a2",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/centrifuging/table/dark_omen_extract.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "centrifuging_deep_omen_extract": {
+  "hash": "279b3a6dca40",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/centrifuging/table/deep_omen_extract.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "centrifuging_grim_omen_extract": {
+  "hash": "619fb361e7ec",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/centrifuging/table/grim_omen_extract.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "centrifuging_dire_omen_extract": {
+  "hash": "a8d72c7d635b",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/centrifuging/table/dire_omen_extract.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "mixing_deep_omen_extract_from_essence": {
+  "hash": "fe0b8b41555b",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/mixing/table/deep_omen_extract_from_essence.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "mixing_dire_omen_extract_from_essence": {
+  "hash": "95e02956d0b1",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/mixing/table/dire_omen_extract_from_essence.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "filling_ominous_bottle_1": {
+  "hash": "9f74c20a43b0",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/filling/table/ominous_bottle_1.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "filling_ominous_bottle_2": {
+  "hash": "48a0bd319e75",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/filling/table/ominous_bottle_2.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "filling_ominous_bottle_3": {
+  "hash": "9779d4430786",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/filling/table/ominous_bottle_3.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "filling_ominous_bottle_4": {
+  "hash": "5f597a60a69e",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/filling/table/ominous_bottle_4.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "filling_ominous_bottle_5": {
+  "hash": "6c8993649776",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/filling/table/ominous_bottle_5.json"
+  ],
+  "tags": [],
+  "lang": []
+ }
+}

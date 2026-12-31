@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:ship_wheel"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.ship_fittings.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.ship_fittings.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "ship_wheel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ship_wheel"
+          }
+        ]
+      }
+    },
+    "lifebuoy": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:lifebuoy"
+          }
+        ]
+      }
+    },
+    "ship_anchor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ship_anchor"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ship_wheel",
+      "lifebuoy",
+      "ship_anchor"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/boatwrights_bench"
+}

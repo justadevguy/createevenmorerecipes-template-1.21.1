@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:rail_rolling",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "item": "minecraft:redstone_torch"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:activator_rail",
+      "count": 2
+    }
+  ]
+}

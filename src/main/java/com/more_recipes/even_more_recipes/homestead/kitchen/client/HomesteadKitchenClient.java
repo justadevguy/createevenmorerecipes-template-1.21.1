@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.homestead.kitchen.client;
 
+import com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines;
 import com.more_recipes.even_more_recipes.homestead.kitchen.HomesteadKitchen;
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.content.kinetics.base.ShaftRenderer;
@@ -22,6 +23,7 @@ public final class HomesteadKitchenClient {
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(HomesteadKitchen.SMOKEHOUSE.type().get(), ShaftRenderer::new);
         event.registerBlockEntityRenderer(HomesteadKitchen.COMPRESSED_SMOKEHOUSE.type().get(), ShaftRenderer::new);
+        event.registerBlockEntityRenderer(SupercompressedMachines.SMOKEHOUSE.type().get(), ShaftRenderer::new);
     }
 
     private static void clientSetup(FMLClientSetupEvent event) {
@@ -30,6 +32,9 @@ public final class HomesteadKitchenClient {
                 .factory(SingleAxisRotatingVisual.of(AllPartialModels.SHAFT))
                 .apply();
             SimpleBlockEntityVisualizer.builder(HomesteadKitchen.COMPRESSED_SMOKEHOUSE.type().get())
+                .factory(SingleAxisRotatingVisual.of(AllPartialModels.SHAFT))
+                .apply();
+            SimpleBlockEntityVisualizer.builder(SupercompressedMachines.SMOKEHOUSE.type().get())
                 .factory(SingleAxisRotatingVisual.of(AllPartialModels.SHAFT))
                 .apply();
         });

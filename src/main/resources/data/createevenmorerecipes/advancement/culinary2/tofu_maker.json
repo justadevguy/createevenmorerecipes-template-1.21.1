@@ -1,0 +1,68 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:tofu"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.tofu_maker.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.tofu_maker.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tofu": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:tofu"
+          }
+        ]
+      }
+    },
+    "tempeh": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:tempeh"
+          }
+        ]
+      }
+    },
+    "miso": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:miso"
+          }
+        ]
+      }
+    },
+    "soy_sauce": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:soy_sauce"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tofu",
+      "tempeh",
+      "miso",
+      "soy_sauce"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/culturing_crock"
+}

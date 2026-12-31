@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SG",
+    "GS"
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/ingots/steel"
+    },
+    "G": {
+      "item": "minecraft:tinted_glass"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:greenhouse_frame_glass",
+    "count": 4
+  }
+}

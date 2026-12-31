@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "blaze=none": {
+      "model": "createevenmorerecipes:block/forge_hearth"
+    },
+    "blaze=smouldering": {
+      "model": "createevenmorerecipes:block/forge_hearth"
+    },
+    "blaze=fading": {
+      "model": "createevenmorerecipes:block/forge_hearth_lit"
+    },
+    "blaze=kindled": {
+      "model": "createevenmorerecipes:block/forge_hearth_lit"
+    },
+    "blaze=seething": {
+      "model": "createevenmorerecipes:block/forge_hearth_seething"
+    }
+  }
+}

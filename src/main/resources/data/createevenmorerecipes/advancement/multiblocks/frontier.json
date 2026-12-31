@@ -1,0 +1,36 @@
+{
+  "parent": "createevenmorerecipes:multiblocks/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:charcoal_pit_mound_controller"
+    },
+    "title": {
+      "translate": "advancement.createevenmorerecipes.multiblocks.frontier"
+    },
+    "description": {
+      "translate": "advancement.createevenmorerecipes.multiblocks.frontier.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_any": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:charcoal_pit_mound_controller",
+              "createevenmorerecipes:brick_lime_kiln_controller",
+              "createevenmorerecipes:timber_dry_kiln_controller",
+              "createevenmorerecipes:salt_pan_flats_controller",
+              "createevenmorerecipes:rendering_shed_controller",
+              "createevenmorerecipes:pitch_kiln_controller"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

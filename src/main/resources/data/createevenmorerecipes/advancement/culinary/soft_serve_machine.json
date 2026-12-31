@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:soft_serve_machine"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.soft_serve_machine.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.soft_serve_machine.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "soft_serve_machine": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:soft_serve_machine"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "soft_serve_machine"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/cone_iron"
+}

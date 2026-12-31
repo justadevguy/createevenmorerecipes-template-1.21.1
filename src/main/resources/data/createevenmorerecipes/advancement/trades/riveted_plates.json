@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:riveted_plate"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.riveted_plates.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.riveted_plates.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "riveted_plate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:riveted_plate"
+          }
+        ]
+      }
+    },
+    "boiler_plate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:boiler_plate"
+          }
+        ]
+      }
+    },
+    "riveted_pillar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:riveted_pillar"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "riveted_plate",
+      "boiler_plate",
+      "riveted_pillar"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/riveting_bench"
+}

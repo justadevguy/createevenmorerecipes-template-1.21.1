@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "createevenmorerecipes:block/logext/extension_rack_pillar_end",
+    "side": "createevenmorerecipes:block/logext/extension_rack_pillar_side"
+  }
+}

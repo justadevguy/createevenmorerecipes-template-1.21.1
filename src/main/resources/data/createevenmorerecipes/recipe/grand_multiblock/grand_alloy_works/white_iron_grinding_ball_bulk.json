@@ -1,0 +1,31 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "grand_alloy_works",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/white_iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/white_iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/white_iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/white_iron"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 400
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:white_iron_grinding_ball",
+      "count": 16
+    }
+  ],
+  "processing_time": 80,
+  "heat_requirement": "none"
+}

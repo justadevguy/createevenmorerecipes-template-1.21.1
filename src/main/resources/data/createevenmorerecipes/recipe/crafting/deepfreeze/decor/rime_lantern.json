@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NNN",
+    "NRN",
+    "NNN"
+  ],
+  "key": {
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
+    "R": {
+      "item": "createevenmorerecipes:rime_crystal"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:rime_lantern"
+  }
+}

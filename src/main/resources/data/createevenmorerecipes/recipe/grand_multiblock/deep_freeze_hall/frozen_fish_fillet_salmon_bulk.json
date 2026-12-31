@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "deep_freeze_hall",
+  "ingredients": [
+    {
+      "item": "minecraft:salmon"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:frozen_fish_fillet",
+      "count": 1
+    }
+  ],
+  "processing_time": 100,
+  "heat_requirement": "none"
+}

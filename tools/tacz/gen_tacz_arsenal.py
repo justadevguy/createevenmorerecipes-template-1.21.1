@@ -18,6 +18,8 @@ if not TACZ_PACK.exists():  # a git worktree (.worktrees/<name>) uses the main c
     TACZ_PACK = ROOT.parent.parent / "run" / "tacz" / "tacz_default_gun"
 
 PALETTES = {
+    "dreadite": ((132, 72, 196), (84, 40, 132), (232, 190, 255)),
+    "verdigris": ((86, 166, 138), (46, 104, 92), (214, 140, 96)),
     "bronze": ((196, 132, 66), (138, 86, 36), (235, 178, 108)),
     "wrought_iron": ((124, 120, 118), (78, 74, 72), (172, 168, 164)),
     "steel": ((142, 150, 160), (88, 94, 104), (194, 202, 212)),
@@ -32,6 +34,7 @@ PALETTES = {
     "gold": ((236, 196, 62), (174, 128, 24), (255, 236, 128)),
     "wood": ((132, 90, 52), (86, 56, 30), (168, 118, 74)),
     "slime": ((118, 194, 82), (72, 134, 48), (166, 234, 126)),
+    "cryosteel": ((96, 168, 214), (44, 96, 150), (190, 232, 250)),  # Deep Freeze chat 4: the Cryo Launcher
 }
 
 

@@ -1,9 +1,11 @@
 package com.more_recipes.even_more_recipes.workshop.client;
 
+import com.more_recipes.even_more_recipes.workshop.gravel.client.GravelSupplyClient;
 import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
 import com.more_recipes.even_more_recipes.ore_processing.client.OreProcessingClient;
 import com.more_recipes.even_more_recipes.workshop.WorkshopFluids;
 import com.more_recipes.even_more_recipes.workshop.loom.client.LoomClient;
+import com.more_recipes.even_more_recipes.workshop.meshes.client.MeshUpkeepClient;
 import com.more_recipes.even_more_recipes.workshop.bellows.client.BellowsClient;
 import com.more_recipes.even_more_recipes.workshop.composter.client.ComposterClient;
 import com.more_recipes.even_more_recipes.workshop.fisher.client.FisherClient;
@@ -20,6 +22,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import com.more_recipes.even_more_recipes.workshop.screening.client.ScreeningClient;
 
 /**
  * Client side of the Workshop update. Each machine adds ONE line per method (its own {@code <machine>/client/}
@@ -37,6 +40,9 @@ public final class WorkshopClient {
         OilPressClient.init();
         SifterClient.init();
         LoomClient.init();
+        MeshUpkeepClient.init();
+        ScreeningClient.init();
+        GravelSupplyClient.init();
         BellowsClient.init();
         HoneyClient.init();
         VacuumClient.init();
@@ -59,6 +65,9 @@ public final class WorkshopClient {
         OilPressClient.registerRenderers(event);
         SifterClient.registerRenderers(event);
         LoomClient.registerRenderers(event);
+        MeshUpkeepClient.registerRenderers(event);
+        ScreeningClient.registerRenderers(event);
+        GravelSupplyClient.registerRenderers(event);
         BellowsClient.registerRenderers(event);
         HoneyClient.registerRenderers(event);
         VacuumClient.registerRenderers(event);
@@ -74,6 +83,9 @@ public final class WorkshopClient {
         OilPressClient.registerVisuals();
         SifterClient.registerVisuals();
         LoomClient.registerVisuals();
+        MeshUpkeepClient.registerVisuals();
+        ScreeningClient.registerVisuals();
+        GravelSupplyClient.registerVisuals();
         BellowsClient.registerVisuals();
         HoneyClient.registerVisuals();
         VacuumClient.registerVisuals();

@@ -1,0 +1,31 @@
+{
+  "values": {
+    "createevenmorerecipes:weathering_steel_sheeting": {
+      "next_oxidation_stage": "createevenmorerecipes:exposed_weathering_steel_sheeting"
+    },
+    "createevenmorerecipes:weathering_steel_sheeting_slab": {
+      "next_oxidation_stage": "createevenmorerecipes:exposed_weathering_steel_sheeting_slab"
+    },
+    "createevenmorerecipes:weathering_steel_sheeting_stairs": {
+      "next_oxidation_stage": "createevenmorerecipes:exposed_weathering_steel_sheeting_stairs"
+    },
+    "createevenmorerecipes:exposed_weathering_steel_sheeting": {
+      "next_oxidation_stage": "createevenmorerecipes:weathered_weathering_steel_sheeting"
+    },
+    "createevenmorerecipes:exposed_weathering_steel_sheeting_slab": {
+      "next_oxidation_stage": "createevenmorerecipes:weathered_weathering_steel_sheeting_slab"
+    },
+    "createevenmorerecipes:exposed_weathering_steel_sheeting_stairs": {
+      "next_oxidation_stage": "createevenmorerecipes:weathered_weathering_steel_sheeting_stairs"
+    },
+    "createevenmorerecipes:weathered_weathering_steel_sheeting": {
+      "next_oxidation_stage": "createevenmorerecipes:oxidized_weathering_steel_sheeting"
+    },
+    "createevenmorerecipes:weathered_weathering_steel_sheeting_slab": {
+      "next_oxidation_stage": "createevenmorerecipes:oxidized_weathering_steel_sheeting_slab"
+    },
+    "createevenmorerecipes:weathered_weathering_steel_sheeting_stairs": {
+      "next_oxidation_stage": "createevenmorerecipes:oxidized_weathering_steel_sheeting_stairs"
+    }
+  }
+}

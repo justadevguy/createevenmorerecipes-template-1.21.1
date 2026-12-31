@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "createevenmorerecipes:block/large_tyre/block"
+    },
+    "axis=x": {
+      "model": "createevenmorerecipes:block/large_tyre/block",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/large_tyre/block",
+      "x": 90
+    }
+  }
+}

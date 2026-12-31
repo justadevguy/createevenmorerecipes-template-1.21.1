@@ -3,7 +3,7 @@
   "category": "misc",
   "pattern": [
     "SMS",
-    "STS",
+    "ZTS",
     "SBS"
   ],
   "key": {
@@ -18,6 +18,9 @@
     },
     "B": {
       "item": "create:basin"
+    },
+    "Z": {
+      "item": "minecraft:bricks"
     }
   },
   "result": {

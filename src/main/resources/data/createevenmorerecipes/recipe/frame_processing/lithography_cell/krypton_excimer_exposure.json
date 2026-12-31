@@ -1,0 +1,43 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "lithography_cell",
+  "processing_time": 200,
+  "min_weight": 2,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:coated_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:coated_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:coated_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:coated_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:coated_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:coated_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:coated_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:coated_wafer"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:krypton",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:exposed_wafer",
+      "count": 8
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:screening",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:coarse_dirt"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:dirt"
+    },
+    {
+      "id": "minecraft:gravel",
+      "chance": 0.5
+    }
+  ]
+}

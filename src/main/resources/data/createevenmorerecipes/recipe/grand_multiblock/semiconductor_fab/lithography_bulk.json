@@ -1,0 +1,48 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "semiconductor_fab",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:silicon_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:silicon_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:silicon_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:silicon_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:silicon_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:silicon_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:silicon_wafer"
+    },
+    {
+      "item": "createevenmorerecipes:silicon_wafer"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:photoresist",
+      "amount": 400
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:neon",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:patterned_wafer",
+      "count": 8
+    }
+  ],
+  "processing_time": 300,
+  "heat_requirement": "none"
+}

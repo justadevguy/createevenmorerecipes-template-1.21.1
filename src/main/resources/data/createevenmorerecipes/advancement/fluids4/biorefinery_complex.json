@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:biorefinery_complex_controller"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids4.biorefinery_complex.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids4.biorefinery_complex.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "biorefinery_complex_controller": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:biorefinery_complex_controller"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "biorefinery_complex_controller"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids4/biorefinery"
+}

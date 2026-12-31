@@ -13,10 +13,11 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * How cold a machine's surroundings are, the Fluid Expansion's second requirement beside heat. A {@link ColdPlateBlock}
  * block gives it, from the fluid in its tank: Coolant chills, Chilled Brine freezes, Liquid Nitrogen makes it
- * cryogenic. A higher level satisfies every lower one.
+ * cryogenic and Liquid Helium absolute (Cryosteel: the Cryo Forge needs it). A higher level satisfies every lower one.
+ * Constants are only ever appended: NBT, network and blockstates use the ordinal / name.
  */
 public enum ColdLevel implements StringRepresentable {
-    NONE, CHILLED, FROZEN, CRYOGENIC;
+    NONE, CHILLED, FROZEN, CRYOGENIC, ABSOLUTE;
 
     public static final Codec<ColdLevel> CODEC = StringRepresentable.fromEnum(ColdLevel::values);
 
@@ -25,7 +26,7 @@ public enum ColdLevel implements StringRepresentable {
         return ordinal() >= required.ordinal();
     }
 
-    /** Lang key suffix and JSON name: none, chilled, frozen, cryogenic. */
+    /** Lang key suffix and JSON name: none, chilled, frozen, cryogenic, absolute. */
     public String key() {
         return getSerializedName();
     }

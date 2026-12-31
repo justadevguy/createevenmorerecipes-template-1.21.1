@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CC",
+    "CC",
+    "CC"
+  ],
+  "key": {
+    "C": {
+      "item": "createevenmorerecipes:linen_cloth"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:white_curtain",
+    "count": 3
+  }
+}

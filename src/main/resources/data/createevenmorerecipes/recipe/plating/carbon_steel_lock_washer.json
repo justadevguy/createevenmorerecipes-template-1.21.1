@@ -1,0 +1,42 @@
+{
+  "type": "createevenmorerecipes:plating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/lock_washers/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/lock_washers/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/lock_washers/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/lock_washers/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/lock_washers/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/lock_washers/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/lock_washers/carbon_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/lock_washers/carbon_steel"
+    },
+    {
+      "tag": "c:nuggets/zinc"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:carbon_steel_lock_washer",
+      "count": 8,
+      "components": {
+        "createevenmorerecipes:plated": true
+      }
+    }
+  ]
+}

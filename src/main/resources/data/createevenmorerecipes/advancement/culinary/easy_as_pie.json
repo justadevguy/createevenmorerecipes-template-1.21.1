@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:apple_pie"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.easy_as_pie.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.easy_as_pie.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "apple_pie": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:apple_pie"
+          }
+        ]
+      }
+    },
+    "berry_pie": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:berry_pie"
+          }
+        ]
+      }
+    },
+    "chicken_pot_pie": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chicken_pot_pie"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "apple_pie",
+      "berry_pie",
+      "chicken_pot_pie"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/brick_oven"
+}

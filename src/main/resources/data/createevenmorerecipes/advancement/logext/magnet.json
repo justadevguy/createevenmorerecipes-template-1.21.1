@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:vault_magnet_iii"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.logext.magnet.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.logext.magnet.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:logext/root",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:vault_magnet_ii",
+              "createevenmorerecipes:vault_magnet_iii"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ]
+}

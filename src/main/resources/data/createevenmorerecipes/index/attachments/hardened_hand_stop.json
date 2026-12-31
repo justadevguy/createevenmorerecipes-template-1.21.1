@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.hardened_hand_stop.name",
+  "display": "createevenmorerecipes:hardened_hand_stop_display",
+  "data": "createevenmorerecipes:hardened_hand_stop_data",
+  "tooltip": "createevenmorerecipes.attachment.hardened_hand_stop.desc",
+  "type": "grip",
+  "sort": 226
+}

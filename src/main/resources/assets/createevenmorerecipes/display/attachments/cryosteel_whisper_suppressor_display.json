@@ -1,0 +1,10 @@
+{
+  "slot": "createevenmorerecipes:attachment/slot/cryosteel_whisper_suppressor",
+  "model": "tacz:attachment/muzzle_silencer_knight_qd_geo",
+  "texture": "createevenmorerecipes:attachment/uv/cryosteel_whisper_suppressor",
+  "sounds": {
+    "install": "tacz:attachments/muzzle_general",
+    "uninstall": "tacz:attachments/muzzle_general"
+  },
+  "muzzle_flash_offset": 8
+}

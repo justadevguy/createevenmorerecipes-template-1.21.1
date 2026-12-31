@@ -1,0 +1,7 @@
+{
+  "name": "createevenmorerecipes.ammo.rivet.name",
+  "display": "createevenmorerecipes:rivet_display",
+  "stack_size": 60,
+  "tooltip": "createevenmorerecipes.ammo.rivet.desc",
+  "sort": 150
+}

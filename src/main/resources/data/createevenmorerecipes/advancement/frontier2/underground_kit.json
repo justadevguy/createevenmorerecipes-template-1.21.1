@@ -1,0 +1,61 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:safety_lamp"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.underground_kit.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.underground_kit.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "safety_lamp": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:safety_lamp"
+          }
+        ]
+      }
+    },
+    "miners_headlamp": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:miners_headlamp"
+          }
+        ]
+      }
+    },
+    "ore_sounder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ore_sounder"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "safety_lamp"
+    ],
+    [
+      "miners_headlamp"
+    ],
+    [
+      "ore_sounder"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/ore_sounder"
+}

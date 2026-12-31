@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cryosteel_gear_crate"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:cryosteel_gear",
+    "count": 9
+  }
+}

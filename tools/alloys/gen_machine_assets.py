@@ -115,7 +115,7 @@ def main():
         })
         write_json(DATA / f"loot_table/blocks/{bid}.json", simple_loot(bid))
 
-    # Induction Heaters (axis=x/z + heat_level)
+    # Induction Heaters (axis=x/z + Create's BlazeBurnerBlock.HEAT_LEVEL, whose property name is "blaze")
     heat_levels = ["none", "smouldering", "fading", "kindled", "seething"]
     for bid in ["induction_heater", "compressed_induction_heater"]:
         write_json(ASSETS / f"models/block/{bid}.json", {
@@ -143,7 +143,7 @@ def main():
                 entry = {"model": model}
                 if axis == "x":
                     entry["y"] = 90
-                variants[f"axis={axis},heat_level={hl}"] = entry
+                variants[f"axis={axis},blaze={hl}"] = entry
         write_json(ASSETS / f"blockstates/{bid}.json", {"variants": variants})
         write_json(DATA / f"loot_table/blocks/{bid}.json", simple_loot(bid))
 

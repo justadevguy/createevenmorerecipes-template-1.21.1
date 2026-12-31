@@ -19,7 +19,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 /**
- * Registers all 12 utility metals, their full hardware part sets, and their storage blocks.
+ * Registers every utility metal ({@link UtilityMetal}), their full hardware part sets, and their storage blocks.
  */
 public final class UtilityMetals {
 

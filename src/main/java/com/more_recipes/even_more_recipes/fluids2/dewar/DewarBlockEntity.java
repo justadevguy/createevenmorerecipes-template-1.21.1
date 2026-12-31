@@ -5,6 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.fluids.mechanics.FluidHazards;
+import com.more_recipes.even_more_recipes.util.ControllerLookup;
 import com.simibubi.create.api.connectivity.ConnectivityHandler;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.IMultiBlockEntityContainer;
@@ -152,15 +153,9 @@ public class DewarBlockEntity extends SmartBlockEntity implements IMultiBlockEnt
         return controller == null || worldPosition.equals(controller);
     }
 
-    @SuppressWarnings("unchecked")
     @Override
     public DewarBlockEntity getControllerBE() {
-        if (isController())
-            return this;
-        if (level == null)
-            return null;
-        BlockEntity be = level.getBlockEntity(controller);
-        return be instanceof DewarBlockEntity h ? h : null;
+        return ControllerLookup.of(this, isController(), controller, DewarBlockEntity.class);
     }
 
     @Override

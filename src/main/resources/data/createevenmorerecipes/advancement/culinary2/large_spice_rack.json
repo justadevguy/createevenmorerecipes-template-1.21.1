@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:large_spice_rack"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.large_spice_rack.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.large_spice_rack.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "large_spice_rack": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:large_spice_rack"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "large_spice_rack"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/herb_garden"
+}

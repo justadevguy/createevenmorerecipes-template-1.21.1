@@ -1,0 +1,45 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "dairy_cannery_plant",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:orange"
+    },
+    {
+      "item": "createevenmorerecipes:orange"
+    },
+    {
+      "item": "createevenmorerecipes:orange"
+    },
+    {
+      "item": "createevenmorerecipes:orange"
+    },
+    {
+      "item": "createevenmorerecipes:orange"
+    },
+    {
+      "item": "createevenmorerecipes:orange"
+    },
+    {
+      "item": "createevenmorerecipes:orange"
+    },
+    {
+      "item": "createevenmorerecipes:orange"
+    },
+    {
+      "item": "createevenmorerecipes:orange"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:citrus_zest",
+      "count": 3
+    },
+    {
+      "id": "createevenmorerecipes:orange_juice",
+      "amount": 750
+    }
+  ],
+  "processing_time": 120,
+  "heat_requirement": "none"
+}

@@ -57,7 +57,7 @@ public class FluidDrinkItem extends Item {
         ItemStack container = new ItemStack(drink.container());
         ItemStack result = super.finishUsingItem(stack, level, entity);
         if (!level.isClientSide)
-            applyEffects(entity);
+            applyEffects(drink, entity);
         if (result.isEmpty())
             return container;
         if (entity instanceof Player player && !player.hasInfiniteMaterials()) {
@@ -67,7 +67,8 @@ public class FluidDrinkItem extends Item {
         return result;
     }
 
-    private void applyEffects(LivingEntity entity) {
+    /** The effects of one serving of {@code drink}; also used by the Waterskin (Frontier + Workshop expansion). */
+    public static void applyEffects(Fluids2Drinks.Drink drink, LivingEntity entity) {
         if (drink.clearsAll())
             entity.removeAllEffects();
         if (drink.clearsNausea())

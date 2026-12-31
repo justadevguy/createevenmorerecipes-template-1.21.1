@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:briquetting",
+  "ingredients": [
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:pine_pitch",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pitch_brand"
+    }
+  ],
+  "processing_time": 40
+}

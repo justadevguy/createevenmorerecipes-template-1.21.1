@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "createevenmorerecipes:block/ember_oven"
+    },
+    "lit=true": {
+      "model": "createevenmorerecipes:block/ember_oven_lit"
+    }
+  }
+}

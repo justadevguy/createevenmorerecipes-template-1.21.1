@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:steel_helical_gear_keg"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:steel_helical_gear",
+    "count": 9
+  }
+}

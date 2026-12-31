@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "SHS",
+    " M "
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:silal_grate_bar"
+    },
+    "S": {
+      "item": "createevenmorerecipes:silal_sheet_block"
+    },
+    "H": {
+      "item": "createevenmorerecipes:forge_hearth"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_forge_hearth"
+  }
+}

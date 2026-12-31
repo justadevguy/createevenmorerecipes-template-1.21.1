@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:wax_pressing",
+  "ingredients": [
+    {
+      "item": "minecraft:exposed_copper"
+    },
+    {
+      "item": "minecraft:exposed_copper"
+    },
+    {
+      "item": "minecraft:exposed_copper"
+    },
+    {
+      "item": "minecraft:exposed_copper"
+    },
+    {
+      "item": "createevenmorerecipes:beeswax"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:waxed_exposed_copper",
+      "count": 4
+    }
+  ],
+  "processing_time": 60
+}

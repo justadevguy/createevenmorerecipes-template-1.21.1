@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_gauge_backplate"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_gauge_backplate",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_gauge_backplate",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_gauge_backplate",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_gauge_backplate",
+      "x": -90
+    },
+    "facing=down": {
+      "model": "createevenmorerecipes:block/casing_expansion/cast_iron_gauge_backplate",
+      "x": 90
+    }
+  }
+}

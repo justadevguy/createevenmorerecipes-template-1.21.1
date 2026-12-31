@@ -12,6 +12,7 @@ import com.more_recipes.even_more_recipes.lubrication.Lubricant;
 import com.more_recipes.even_more_recipes.lubrication.Lubrications;
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander;
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveHeat;
+import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
 import com.more_recipes.even_more_recipes.workshop.machine.MachineLayout;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
@@ -97,7 +98,7 @@ public class ExtruderBlockEntity extends WorkshopMachineBlockEntity<ExtrudingRec
                 markDirty();
             }
         };
-        lubricantHandler = new LubricantHandler();
+        lubricantHandler = OneTankFluidHandler.fillOnly(lubricant, LUBRICANT_CAPACITY, stack -> isLubricant(stack));
     }
 
     @Override
@@ -356,43 +357,5 @@ public class ExtruderBlockEntity extends WorkshopMachineBlockEntity<ExtrudingRec
             ? Component.translatable("createevenmorerecipes.extruder.any").withStyle(ChatFormatting.GRAY)
             : Component.translatable("createevenmorerecipes.extruder.making", filter.getHoverName()).withStyle(ChatFormatting.AQUA)));
         return true;
-    }
-
-    /** The lubricant tank: fill only, any fluid lubricant. */
-    private class LubricantHandler implements IFluidHandler {
-        @Override
-        public int getTanks() {
-            return 1;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int tank) {
-            return lubricant.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int tank) {
-            return LUBRICANT_CAPACITY;
-        }
-
-        @Override
-        public boolean isFluidValid(int tank, FluidStack stack) {
-            return isLubricant(stack);
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return lubricant.fill(resource, action);
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
     }
 }

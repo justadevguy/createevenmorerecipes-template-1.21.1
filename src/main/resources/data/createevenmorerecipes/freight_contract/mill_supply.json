@@ -1,0 +1,11 @@
+{
+  "level": 2,
+  "vouchers": 10,
+  "reputation": 20,
+  "items": [
+    {
+      "item": "createevenmorerecipes:white_flour",
+      "count": 64
+    }
+  ]
+}

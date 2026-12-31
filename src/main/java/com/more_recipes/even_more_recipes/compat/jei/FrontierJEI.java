@@ -47,6 +47,13 @@ public final class FrontierJEI {
         // FR19 Copper Tools
         // FR20 Galvanized Item Vacuum
         // FR21 Ponder and Advancements
+        // FR23 Alloy Crucible
+        categories.add(CrucibleAlloyingCategory.create());
+        // Frontier + Workshop expansion (frontier2/)
+        com.more_recipes.even_more_recipes.compat.jei.frontier2.Frontier2JEI.addCategories(categories);
+        // Trades update (trades/)
+        com.more_recipes.even_more_recipes.compat.jei.trades.TradesJEI.addCategories(categories);
+        com.more_recipes.even_more_recipes.compat.jei.pyro.PyroJEI.addCategories(categories);
     }
 
     /** Info pages and extra recipes. */
@@ -82,6 +89,13 @@ public final class FrontierJEI {
         CopperToolsInfo.register(registration);
         // FR20 Galvanized Item Vacuum
         // FR21 Ponder and Advancements
+        // FR23 Alloy Crucible
+        CrucibleAlloyingCategory.registerInfo(registration);
+        // Frontier + Workshop expansion (frontier2/)
+        com.more_recipes.even_more_recipes.compat.jei.frontier2.Frontier2JEI.registerRecipes(registration);
+        // Trades update (trades/)
+        com.more_recipes.even_more_recipes.compat.jei.trades.TradesJEI.registerRecipes(registration);
+        com.more_recipes.even_more_recipes.compat.jei.pyro.PyroJEI.registerRecipes(registration);
     }
 
     /** Frontier machines as catalysts on Create's (or other updates') pages. */
@@ -107,5 +121,13 @@ public final class FrontierJEI {
         // FR19 Copper Tools
         // FR20 Galvanized Item Vacuum
         // FR21 Ponder and Advancements
+        // FR25 Calloy Machines
+        registration.addRecipeCatalyst(com.more_recipes.even_more_recipes.frontier.calloy_machines.CalloyMachines.ROLLING_MILL.stack(),
+            mezz.jei.api.recipe.RecipeType.create("create", "pressing", com.simibubi.create.content.kinetics.press.PressingRecipe.class));
+        registration.addRecipeCatalyst(com.more_recipes.even_more_recipes.frontier.calloy_machines.CalloyMachines.ORE_WASHER_ITEM.toStack(),
+            mezz.jei.api.recipe.RecipeType.create("create", "splashing", com.simibubi.create.content.kinetics.fan.processing.SplashingRecipe.class));
+        // Frontier + Workshop expansion (frontier2/): tier twins
+        com.more_recipes.even_more_recipes.compat.jei.frontier2.Frontier2JEI.registerCatalysts(registration);
+        com.more_recipes.even_more_recipes.compat.jei.trades.TradesJEI.registerCatalysts(registration); // trades chat 11
     }
 }

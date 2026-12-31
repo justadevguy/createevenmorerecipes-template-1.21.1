@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "createevenmorerecipes:block/multiblocks/waterworks_casing",
+    "front": "createevenmorerecipes:block/multiblocks/municipal_waterworks_controller_off",
+    "side": "createevenmorerecipes:block/multiblocks/waterworks_casing"
+  }
+}

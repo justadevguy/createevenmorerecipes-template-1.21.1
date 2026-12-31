@@ -1,0 +1,82 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:armour_steel_chestplate"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.full_armour.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.steel_variants.full_armour.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:steel_variants/armour_steel",
+  "criteria": {
+    "armour_steel_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:armour_steel_helmet"
+            ]
+          }
+        ]
+      }
+    },
+    "armour_steel_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:armour_steel_chestplate"
+            ]
+          }
+        ]
+      }
+    },
+    "armour_steel_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:armour_steel_leggings"
+            ]
+          }
+        ]
+      }
+    },
+    "armour_steel_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:armour_steel_boots"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "armour_steel_helmet"
+    ],
+    [
+      "armour_steel_chestplate"
+    ],
+    [
+      "armour_steel_leggings"
+    ],
+    [
+      "armour_steel_boots"
+    ]
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:waterjet_cutting",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:prismarine"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:high_pressure_water",
+      "amount": 250
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:abrasive_slurry",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:prismarine_shard",
+      "count": 4
+    }
+  ]
+}

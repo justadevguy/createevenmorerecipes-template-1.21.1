@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "createevenmorerecipes:block/heat_recovery_grate"
+    },
+    "lit=true": {
+      "model": "createevenmorerecipes:block/heat_recovery_grate_lit"
+    }
+  }
+}

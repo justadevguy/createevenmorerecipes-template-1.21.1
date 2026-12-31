@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:wax_pressing",
+  "ingredients": [
+    {
+      "item": "minecraft:weathered_cut_copper"
+    },
+    {
+      "item": "minecraft:weathered_cut_copper"
+    },
+    {
+      "item": "minecraft:weathered_cut_copper"
+    },
+    {
+      "item": "minecraft:weathered_cut_copper"
+    },
+    {
+      "item": "createevenmorerecipes:beeswax"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:waxed_weathered_cut_copper",
+      "count": 4
+    }
+  ],
+  "processing_time": 60
+}

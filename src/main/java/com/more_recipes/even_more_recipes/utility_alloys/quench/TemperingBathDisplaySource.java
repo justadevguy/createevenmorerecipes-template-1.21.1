@@ -22,7 +22,7 @@ public class TemperingBathDisplaySource extends DisplaySource {
             case RUNNING -> Component.translatable("createevenmorerecipes.tempering_bath.status.running", be.progressPercent());
             case TOO_SLOW -> Component.translatable("createevenmorerecipes.tempering_bath.status.too_slow");
             case STALLED -> Component.translatable("createevenmorerecipes.tempering_bath.status.stalled");
-            case IDLE -> Component.translatable("createevenmorerecipes.tempering_bath.status.idle");
+            case IDLE, NEEDS_HEAT -> Component.translatable("createevenmorerecipes.tempering_bath.status.idle");
         };
         return List.of(line);
     }

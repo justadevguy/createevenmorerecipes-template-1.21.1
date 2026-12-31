@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:vacuum_sealing",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:piezo_element"
+    },
+    {
+      "item": "createevenmorerecipes:diaphragm"
+    },
+    {
+      "item": "create:brass_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:copper_wire"
+    },
+    {
+      "item": "createevenmorerecipes:copper_wire"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pressure_sensor",
+      "count": 2
+    }
+  ]
+}

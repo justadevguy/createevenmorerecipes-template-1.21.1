@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:dish_plating",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dinner_plate"
+    },
+    {
+      "item": "createevenmorerecipes:beef_strips"
+    },
+    {
+      "item": "createevenmorerecipes:tofu"
+    },
+    {
+      "item": "createevenmorerecipes:cabbage"
+    },
+    {
+      "item": "createevenmorerecipes:miso_soup"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:hot_pot"
+    }
+  ]
+}

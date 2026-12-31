@@ -1,0 +1,66 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:sifting/red_sand"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:silk_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:bone_meal",
+      "chance": 0.24
+    },
+    {
+      "id": "minecraft:dead_bush",
+      "chance": 0.36
+    },
+    {
+      "id": "minecraft:string",
+      "chance": 0.18
+    },
+    {
+      "id": "minecraft:stick",
+      "chance": 0.27
+    },
+    {
+      "id": "minecraft:short_grass",
+      "chance": 0.27
+    },
+    {
+      "id": "createevenmorerecipes:map_corner",
+      "chance": 0.008
+    },
+    {
+      "id": "minecraft:burn_pottery_sherd",
+      "chance": 0.006
+    },
+    {
+      "id": "minecraft:danger_pottery_sherd",
+      "chance": 0.006
+    },
+    {
+      "id": "minecraft:friend_pottery_sherd",
+      "chance": 0.006
+    },
+    {
+      "id": "minecraft:heart_pottery_sherd",
+      "chance": 0.006
+    },
+    {
+      "id": "minecraft:heartbreak_pottery_sherd",
+      "chance": 0.006
+    },
+    {
+      "id": "minecraft:howl_pottery_sherd",
+      "chance": 0.006
+    },
+    {
+      "id": "minecraft:sheaf_pottery_sherd",
+      "chance": 0.006
+    }
+  ],
+  "processing_time": 100
+}

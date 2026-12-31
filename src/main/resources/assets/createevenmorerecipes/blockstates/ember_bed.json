@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "createevenmorerecipes:block/ember_bed"
+    },
+    "lit=true": {
+      "model": "createevenmorerecipes:block/ember_bed_lit"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:component_assembly",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:bakelite_sheet"
+    },
+    {
+      "item": "create:copper_sheet"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bare_pcb",
+      "count": 4
+    }
+  ]
+}

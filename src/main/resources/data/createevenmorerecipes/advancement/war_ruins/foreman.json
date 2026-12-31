@@ -1,0 +1,42 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:legion_foreman_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.foreman.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.foreman.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:war_ruins/tunnel_salvage",
+  "criteria": {
+    "legion_foreman": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:legion_foreman"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "legion_foreman"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

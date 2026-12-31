@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:belt_grinding",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cast_iron_housing"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ground_cast_iron_housing"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.gloam_bayonet.name",
+  "display": "createevenmorerecipes:gloam_bayonet_display",
+  "data": "createevenmorerecipes:gloam_bayonet_data",
+  "tooltip": "createevenmorerecipes.attachment.gloam_bayonet.desc",
+  "type": "muzzle",
+  "sort": 263
+}

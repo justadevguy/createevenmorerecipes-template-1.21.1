@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/crop",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "crop": "createevenmorerecipes:block/culinary/strawberry_bush_stage3"
+  }
+}

@@ -251,16 +251,18 @@ def io(item, count):
 
 
 ZEOLITE = {"item": f"{MOD}:zeolite_catalyst"}
+# Coked catalyst fines, burnt clean again in the Catalyst Regenerator (Oil Expansion chat 10).
+SPENT = {"id": f"{MOD}:spent_catalyst", "chance": 0.1}
 
 # kind -> [(name, time, heat or None, catalyst?, [ingredients], [results])]
 RECIPES = {
     "catalytic_cracking": [
         ("fuel_oil", 240, "superheated", True, [fl("fuel_oil", 1000)],
-         [fo("gasoline", 450), fo("petroleum_gas", 200), fo("propylene", 100), fo("diesel", 200), io("petroleum_coke", 1)]),
+         [fo("gasoline", 450), fo("petroleum_gas", 200), fo("propylene", 100), fo("diesel", 200), io("petroleum_coke", 1), SPENT]),
         ("heavy_crude", 240, "superheated", True, [fl("heavy_crude", 1000)],
-         [fo("gasoline", 300), fo("diesel", 250), fo("fuel_oil", 250), io("petroleum_coke", 2)]),
+         [fo("gasoline", 300), fo("diesel", 250), fo("fuel_oil", 250), io("petroleum_coke", 2), SPENT]),
         ("shale_oil", 240, "superheated", True, [fl("shale_oil", 1000)],
-         [fo("gasoline", 350), fo("diesel", 250), io("petroleum_coke", 1)]),
+         [fo("gasoline", 350), fo("diesel", 250), io("petroleum_coke", 1), SPENT]),
     ],
     "delayed_coking": [
         ("bitumen", 600, "superheated", False, [fl("bitumen", 1000)],

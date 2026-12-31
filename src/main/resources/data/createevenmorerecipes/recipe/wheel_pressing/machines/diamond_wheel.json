@@ -1,0 +1,33 @@
+{
+  "type": "createevenmorerecipes:wheel_pressing",
+  "heat_requirement": "heated",
+  "processing_time": 240,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:diamond_grit"
+    },
+    {
+      "item": "createevenmorerecipes:diamond_grit"
+    },
+    {
+      "item": "createevenmorerecipes:diamond_grit"
+    },
+    {
+      "item": "createevenmorerecipes:diamond_grit"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "createevenmorerecipes:emerald_abrasive_wheel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:diamond_abrasive_wheel"
+    }
+  ]
+}

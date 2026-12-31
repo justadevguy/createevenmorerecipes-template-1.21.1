@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GTG",
+    "SCS",
+    "BHB"
+  ],
+  "key": {
+    "G": {
+      "tag": "createevenmorerecipes:gated/worm_gears/steel"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "C": {
+      "item": "createevenmorerecipes:steel_casing"
+    },
+    "B": {
+      "tag": "createevenmorerecipes:gated/thrust_bearings/steel"
+    },
+    "H": {
+      "item": "createevenmorerecipes:heavy_drive_pack"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:worm_drive",
+    "count": 1
+  }
+}

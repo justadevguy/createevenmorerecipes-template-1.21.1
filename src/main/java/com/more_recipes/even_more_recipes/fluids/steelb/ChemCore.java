@@ -5,8 +5,11 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.gasworks.pressure.PressureLevel;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.ore_processing.ProcessingOutputs;
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveHeat;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
 
 import net.minecraft.core.HolderLookup;
@@ -17,6 +20,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
@@ -41,10 +45,28 @@ public final class ChemCore {
     public static final int IN_TANKS = 2;
 
     /** What the machine is doing (goggles). */
-    public enum State { IDLE, RUNNING, STALLED, NEEDS_HEAT, NEEDS_CATALYST, NEEDS_POWER, NEEDS_SEGMENT }
+    public enum State { IDLE, RUNNING, STALLED, NEEDS_HEAT, NEEDS_CATALYST, NEEDS_POWER, NEEDS_SEGMENT, NEEDS_PRESSURE }
 
     /** Size of a machine: output fluid tanks, output item slots, a catalyst slot, tank capacity. */
-    public record Layout(int outTanks, int outSlots, boolean catalystSlot, int capacity) {}
+    public record Layout(int outTanks, int outSlots, boolean catalystSlot, int capacity) {
+
+        /** The Supercompressed layout of a Compressed one: 2x the output slots, 4x the tank capacity. */
+        public Layout supercompressed() {
+            return new Layout(outTanks, outSlots * CompressionTier.SUPER_SLOT_FACTOR, catalystSlot,
+                capacity * CompressionTier.SUPER_TANK_FACTOR);
+        }
+    }
+
+    /** The layout of a machine block: Create-tier {@code plain}, or the Compressed / Supercompressed one (by the block). */
+    public static Layout layout(boolean compressed, BlockState state, Layout plain, Layout compressedLayout) {
+        CompressionTier tier = WorkshopMachines.tierOf(compressed, state);
+        return tier == CompressionTier.SUPER ? compressedLayout.supercompressed() : compressed ? compressedLayout : plain;
+    }
+
+    /** Working speed factor of a machine block (1, Compressed 2, Supercompressed 3). */
+    public static float speed(boolean compressed, BlockState state) {
+        return WorkshopMachines.tierOf(compressed, state).speedFactor();
+    }
 
     private record Cached(RecipeManager manager, List<RecipeHolder<ChemRecipe>> recipes) {}
 
@@ -66,6 +88,9 @@ public final class ChemCore {
     private int time;
     private boolean recheck = true;
     private long lastFind = -100;
+    /** The best Pressure Booster beside the owner, looked at every 10 ticks. */
+    private PressureLevel pressure = PressureLevel.NONE;
+    private long lastPressureScan = -100;
 
     public ChemCore(ChemRecipe.Kind kind, Layout layout, Runnable changed) {
         this.kind = kind;
@@ -177,19 +202,44 @@ public final class ChemCore {
             || (catalystInv.getSlots() > 0 && recipe.catalyst().test(catalystInv.getStackInSlot(0)));
     }
 
-    /** The recipe the tanks satisfy, preferring one whose heat and catalyst are in order. */
+    /**
+     * The recipe the tanks satisfy. Among those whose heat, pressure and catalyst are in order the one needing the most
+     * pressure; else the one needing the least, which then waits.
+     */
     private @Nullable ChemRecipe find(AutoclaveHeat heat) {
         ChemRecipe found = null;
+        boolean foundReady = false;
         for (RecipeHolder<ChemRecipe> holder : recipes()) {
             ChemRecipe candidate = holder.value();
             if (match(candidate) == null)
                 continue;
-            if (candidate.heatSatisfied(heat) && catalystOk(candidate))
-                return candidate;
-            if (found == null)
+            boolean ready = candidate.heatSatisfied(heat) && catalystOk(candidate) && pressure.satisfies(candidate.pressure());
+            boolean better = found == null || (ready && !foundReady) || (ready == foundReady
+                && (ready ? candidate.pressure().ordinal() > found.pressure().ordinal()
+                    : candidate.pressure().ordinal() < found.pressure().ordinal()));
+            if (better) {
                 found = candidate;
+                foundReady = ready;
+            }
         }
         return found;
+    }
+
+    public PressureLevel pressure() {
+        return pressure;
+    }
+
+    private void scanPressure(Level level) {
+        long now = level.getGameTime();
+        if (owner == null || now - lastPressureScan < 10)
+            return;
+        lastPressureScan = now;
+        PressureLevel found = PressureLevel.around(level, owner.getBlockPos());
+        if (found != pressure) {
+            pressure = found;
+            recheck = true;
+            changed.run();
+        }
     }
 
     // ---- Cycle --------------------------------------------------------------------------------------------------
@@ -233,6 +283,7 @@ public final class ChemCore {
      */
     public void tick(Level level, float rate, AutoclaveHeat heat, int itemScale, @Nullable State block) {
         this.level = level;
+        scanPressure(level);
         if (recipe != null && match(recipe) == null) {
             recipe = null;
             progress = 0;
@@ -261,6 +312,10 @@ public final class ChemCore {
         time = recipe.time();
         if (!recipe.heatSatisfied(heat)) {
             setState(State.NEEDS_HEAT);
+            return;
+        }
+        if (!pressure.satisfies(recipe.pressure())) {
+            setState(State.NEEDS_PRESSURE);
             return;
         }
         if (!catalystOk(recipe)) {
@@ -358,6 +413,7 @@ public final class ChemCore {
         tag.putFloat("Progress", progress);
         tag.putInt("Time", time);
         tag.putInt("State", state.ordinal());
+        tag.putInt("Pressure", pressure.ordinal());
         for (int i = 0; i < IN_TANKS; i++)
             tag.put("In" + i, in[i].writeToNBT(registries, new CompoundTag()));
         for (int i = 0; i < out.length; i++)
@@ -371,6 +427,7 @@ public final class ChemCore {
         time = tag.getInt("Time");
         State[] states = State.values();
         state = states[Math.floorMod(tag.getInt("State"), states.length)];
+        pressure = PressureLevel.byOrdinal(tag.getInt("Pressure"));
         for (int i = 0; i < IN_TANKS; i++)
             in[i].readFromNBT(registries, tag.getCompound("In" + i));
         for (int i = 0; i < out.length; i++)
@@ -387,6 +444,9 @@ public final class ChemCore {
     public void goggles(List<Component> tooltip) {
         tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.chem.state",
             Component.translatable("createevenmorerecipes.chem.state." + state.name().toLowerCase()))));
+        if (pressure != PressureLevel.NONE || (recipe != null && recipe.pressure() != PressureLevel.NONE))
+            tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.chem.pressure",
+                Component.translatable("createevenmorerecipes.pressure." + pressure.key()))));
         if (catalystInv.getSlots() > 0) {
             ItemStack catalyst = catalystInv.getStackInSlot(0);
             tooltip.add(Component.literal("    ").append(catalyst.isEmpty()

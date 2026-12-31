@@ -2,6 +2,8 @@ package com.more_recipes.even_more_recipes.revolution.bronze;
 
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
+import com.more_recipes.even_more_recipes.revolution.ManualMachine;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -18,7 +20,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 /**
  * Rotary Indexing Table BE: 4 station slots rotated 90 degrees per cycle so adjacent machines can work each station.
  */
-public class IndexingTableBlockEntity extends KineticBlockEntity {
+public class IndexingTableBlockEntity extends KineticBlockEntity implements ManualMachine {
 
     public static final double STRESS_IMPACT = 4.0;
 

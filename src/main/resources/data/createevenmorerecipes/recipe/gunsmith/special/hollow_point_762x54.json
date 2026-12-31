@@ -1,0 +1,23 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "item": "createevenmorerecipes:rifle_cartridge_pack"
+      },
+      "count": 4
+    },
+    {
+      "item": {
+        "tag": "c:plates/copper"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "type": "ammo",
+    "group": "ifp_rifle_cartridges",
+    "id": "createevenmorerecipes:hollow_point_762x54",
+    "count": 60
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:press_riveting",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/rods/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:steel_rivets",
+      "count": 4
+    }
+  ]
+}

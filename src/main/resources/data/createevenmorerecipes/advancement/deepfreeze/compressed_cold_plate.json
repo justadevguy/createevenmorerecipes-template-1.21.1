@@ -1,0 +1,32 @@
+{
+  "parent": "createevenmorerecipes:deepfreeze/frozen_mechanism",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compressed_cold_plate"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.compressed_cold_plate.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.compressed_cold_plate.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:compressed_cold_plate"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

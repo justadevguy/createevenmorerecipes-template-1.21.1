@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.maintenance;
 
 import org.jetbrains.annotations.Nullable;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 
 /**
@@ -12,6 +13,7 @@ import net.minecraft.nbt.CompoundTag;
 public final class BuffState {
 
     public static final String NBT_KEY = "CemrBuffs";
+    public static final String EXT_KEY = "CemrExt";
 
     private final @Nullable BuffGrade[] grades = new BuffGrade[BuffChannel.VALUES.length];
     private final long[] until = new long[BuffChannel.VALUES.length];
@@ -27,6 +29,16 @@ public final class BuffState {
     long refreshAt;
     /** Server, not saved: game time a heater last used fuel ({@link MachineBuffs#running}; B12 Oxygen Lance). */
     long lastBurn = Long.MIN_VALUE;
+    /**
+     * Extension boost (Extensions update): the speed factor an adjacent Extension block grants, offered by the
+     * extension every {@value MachineBuffs#EXTENSION_REFRESH_TICKS} ticks. Server: valid until {@link #extUntil};
+     * client: valid until the server syncs 1 (a change is sent, a refresh is not). Counts inside the speed cap.
+     */
+    float extFactor = 1;
+    /** Server, not saved: game time the extension's offer runs out. */
+    long extUntil;
+    /** Server, not saved: the extension that made the offer. */
+    @Nullable BlockPos extSource;
 
     public @Nullable BuffGrade grade(BuffChannel channel) {
         return grades[channel.ordinal()];
@@ -63,7 +75,42 @@ public final class BuffState {
         return false;
     }
 
+    public float extension() {
+        return extFactor;
+    }
+
+    /**
+     * An extension offers {@code factor} until {@code until}. The best offer wins (extensions do not stack); the
+     * current source may always change or withdraw its own. Returns true when the effective factor changed (the host
+     * must then sync the client).
+     */
+    boolean offerExtension(BlockPos source, float factor, long until, long now) {
+        boolean valid = extFactor > 1 && now <= extUntil && extSource != null;
+        boolean mine = source.equals(extSource);
+        if (valid && !mine && factor <= extFactor)
+            return false;
+        if (!valid && factor <= 1)
+            return false;
+        float old = extFactor;
+        extFactor = factor > 1 ? factor : 1;
+        extUntil = factor > 1 ? until : 0;
+        extSource = factor > 1 ? source : null;
+        return Math.abs(old - extFactor) > 1e-4f;
+    }
+
+    /** Server: the extension at {@code source} is gone. True when that changed the factor. */
+    boolean releaseExtension(BlockPos source) {
+        if (extFactor <= 1 || !source.equals(extSource))
+            return false;
+        extFactor = 1;
+        extUntil = 0;
+        extSource = null;
+        return true;
+    }
+
     public void write(CompoundTag tag) {
+        if (extFactor > 1)
+            tag.putFloat(EXT_KEY, extFactor);
         CompoundTag buffs = new CompoundTag();
         for (BuffChannel channel : BuffChannel.VALUES) {
             BuffGrade grade = grades[channel.ordinal()];
@@ -79,6 +126,9 @@ public final class BuffState {
     }
 
     public void read(CompoundTag tag) {
+        // After a reload the offer is expired (extUntil 0): the server clears it on the first tick unless the extension
+        // offers again; the client keeps what the server sent.
+        extFactor = tag.contains(EXT_KEY) ? Math.max(1, tag.getFloat(EXT_KEY)) : 1;
         CompoundTag buffs = tag.getCompound(NBT_KEY);
         for (BuffChannel channel : BuffChannel.VALUES) {
             BuffGrade grade = null;

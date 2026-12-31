@@ -1,32 +1,42 @@
 #!/usr/bin/env python3
 """Reruns every generator (tools/**/gen_*.py) in a throwaway copy of the repo and fails on any difference.
 
-Usage (repo root, standard library only):  python3 tools/check_generated.py [--script <substr>] [--serial] [--jobs N] [--keep] [--only s] [--no-warn]
+Usage (repo root, standard library only):  python3 tools/check_generated.py [--script <substr>] [--shard I/N] [--jobs N] [--keep] [--only s] [--no-warn]
 
-guide/generated-files.md promises that a generator run leaves `git status` clean. This checks it without touching your
-working tree: it copies tools/, guide/, gradle.properties and src/main/{resources,java} (APFS clones, in parallel), runs
-the generators and compares file hashes with the working tree.
+guide/generated-files.md promises that a generator run leaves `git status` clean. This checks it for each generator on its
+own, without touching your working tree: it copies tools/, guide/, gradle.properties and src/main/{resources,java} (one APFS
+clone per directory on macOS) and runs the generators in the copy.
 
-Speed: every generator runs through tools/_gen_trace.py, which records the files it reads and writes. The first run (or any
-run after a generator was added, removed or reordered) is serial, in the order of tools/generators.json, and saves the
-dependency graph to build/check_generated_deps.json. Later runs start generators that do not depend on each other at the
-same time, longest chain first. After a parallel run the recorded reads and writes are checked against the graph: if any
-generator read a file an unordered generator wrote (the graph is stale), the findings of that run are discarded and the whole
-check reruns serially, so the result is always the one a serial run gives. --serial forces the serial run (and rebuilds the graph).
+Speed: when every generator leaves the tree as it is, no generator can depend on another one's run, so they all run at the
+same time in any order. tools/_gen_sandbox/sitecustomize.py makes that safe: a write that changes nothing never touches the
+disk, and a clear-and-rebuild never shows the cleared state to the others.
+
+Reliability: that first pass only decides who is suspect. Every generator that changed or deleted a file, failed, or did
+something the sandbox cannot model reruns alone, without the sandbox, in a fresh copy that is put back after each run (up to
+RERUN_COPIES of them side by side, each with its own copy); only this plain rerun reports errors. A last comparison of the first copy catches anything done behind the
+sandbox's back: if the suspects do not explain it, every generator is rerun plainly.
+
+Setup: generators read Create's jar, the Minecraft client jar and TaCZ's default pack, so when one is missing the check stops at
+once with gen-setup instead of running for minutes and reporting a hundred failures.
 
 Errors:
-  gen-drift   a generator rewrites a file: the file was hand-edited (never do that) or the generator is out of date
-              (extend the script so a rerun keeps the file)
+  gen-setup   a file the generators read is not on this machine yet; the message says which command makes it
+  gen-drift   a generator rewrites or deletes a file: the file was hand-edited (never do that), the generator is out of date
+              (extend the script so a rerun keeps the file), or it clears a directory another generator also writes
   gen-fail    a generator exits non-zero (its own rule checks, such as the yield cap and the gates, exit 1 on a violation)
   gen-new     a generator creates a file that is not in the working tree (run it and commit, or the file is stale output)
 
---script limits the run to generators whose path contains the substring (serial); --keep leaves the copy (path printed).
+--script limits the run to generators whose path contains the substring; --shard I/N runs every N-th generator, starting at the
+I-th, so that N runs with I = 1..N cover each one exactly once (CI runs the halves on two runners); --jobs 1 runs one at a time; --keep leaves the copy
+(path printed). Every run also saves which files each generator writes to build/generated_files.json: tools/which_gen.py answers
+from it. CHECK_GENERATED_TIMING=1 prints where the time goes and which generators were rerun.
 """
 
 import concurrent.futures
-import hashlib
+import ctypes
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -36,72 +46,84 @@ from pathlib import Path
 
 from _check_common import ROOT, TOOLS, cli
 
+sys.path.append(str(TOOLS / "_gen_sandbox"))
+from png_same import same_picture
+
 NAME = "check_generated"
 PREFIXES = ("gen-",)  # finding ids this check emits (stale-allowlist detection)
 COPY = ["tools", "guide", "gradle.properties", "src/main/resources", "src/main/java"]
-TRACER = TOOLS / "_gen_trace.py"
-CACHE = ROOT / "build" / "check_generated_deps.json"
-CLONE_SPLIT = 250  # a directory with more entries than this is cloned in chunks of this size (in parallel); others whole
+SANDBOX = TOOLS / "_gen_sandbox"
+# {script: {"wrote": [files]}} of the last run, for tools/which_gen.py. A script that wrote nothing compares first and leaves an equal
+# file alone: {"read": [files]}, its own output and whatever else it reads.
+FILE_MAP = ROOT / "build" / "generated_files.json"
+SECONDS = ROOT / "build" / "check_generated_seconds.json"  # {script: seconds} of the last run: only used to start the slow ones first
+TIMEOUT = 300
+RERUN_COPIES = 6
 
 
 # ---- the throwaway copy ---------------------------------------------------------------------------------------------
 
-def _cp(srcs, dst):
-    """Clone files/directories into the directory `dst` (APFS clonefile on macOS, plain copy elsewhere)."""
-    cmd = ["cp", "-cR"] if sys.platform == "darwin" else ["cp", "-R"]
-    if subprocess.run(cmd + [str(s) for s in srcs] + [str(dst)], capture_output=True).returncode == 0:
-        return
-    for s in srcs:
-        if s.is_dir():
-            shutil.copytree(s, dst / s.name, dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__"))
-        else:
-            shutil.copy2(s, dst / s.name)
-
-
-def clone_all(work, jobs):
-    """Copy COPY into `work`; directories near the top are split into many cp calls that run side by side."""
-    tasks = []  # (list of sources, destination directory)
-
-    def expand(src, depth):
-        dst = work / src.relative_to(ROOT)
-        entries = sorted(e for e in src.iterdir() if e.name != "__pycache__") if src.is_dir() else []
-        if src.is_file() or (depth > 3 and len(entries) <= CLONE_SPLIT):
-            tasks.append(([src], dst.parent))
-            return
-        dst.mkdir(parents=True, exist_ok=True)
-        files = []
-        for e in entries:
-            if e.is_dir() and not e.is_symlink():
-                expand(e, depth + 1)
-            else:
-                files.append(e)
-        for i in range(0, len(files), CLONE_SPLIT):
-            tasks.append((files[i:i + CLONE_SPLIT], dst))
-
-    for sub in COPY:
-        expand(ROOT / sub, 1)
-    with concurrent.futures.ThreadPoolExecutor(jobs) as pool:
-        list(pool.map(lambda task: _cp(*task), tasks))
-
-
-# ---- hashing the results --------------------------------------------------------------------------------------------
-
-def md5(path):
+def _clonefile(src, dst):
+    """Clone a file or a whole directory tree with one macOS system call (about 2 s for the repo; `cp -cR` takes 10+ s)."""
+    if sys.platform != "darwin":
+        return False
     try:
-        return hashlib.md5(Path(path).read_bytes()).hexdigest()
+        return ctypes.CDLL(None, use_errno=True).clonefile(os.fsencode(src), os.fsencode(dst), 0) == 0
+    except (OSError, AttributeError):
+        return False
+
+
+def _cp(src, dst):
+    """Copy a directory with GNU cp, about twice as fast as shutil.copytree for the 50k small files; False = use the slow way."""
+    if sys.platform != "linux" or not src.is_dir() or src.parts[-2] != "main":  # tools/ holds __pycache__, which must stay behind
+        return False
+    try:
+        return subprocess.run(["cp", "-a", "--reflink=auto", "-T", str(src), str(dst)], capture_output=True).returncode == 0
     except OSError:
-        return None
+        return False
 
 
-def list_files(base):
-    """Relative paths of every file under the COPY entries of `base` (stat-free scandir walk)."""
-    out = set()
+def make_copy(source=None):
+    """A new throwaway copy of COPY (from the working tree, or from another copy); returns its path."""
+    work = Path(os.path.realpath(tempfile.mkdtemp(prefix="cemr_generated_")))
     for sub in COPY:
-        top = base / sub
-        if top.is_file():
-            out.add(sub)
+        src, dst = (source or ROOT) / sub, work / sub
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        if _clonefile(src, dst) or _cp(src, dst):
             continue
-        stack = [top]
+        if src.is_dir():
+            shutil.copytree(src, dst, dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__"))
+        else:
+            shutil.copy2(src, dst)
+    run_dir = ROOT / "run"
+    if not run_dir.exists():  # a git worktree: the git-ignored run/ (TaCZ default pack) lives in the main checkout
+        try:
+            common = subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], cwd=ROOT,
+                                    capture_output=True, text=True, timeout=20).stdout.strip()
+            run_dir = Path(common).parent / "run" if common else run_dir
+        except (OSError, subprocess.SubprocessError):
+            pass
+    if run_dir.exists():
+        os.symlink(run_dir, work / "run")
+    return work
+
+
+def drop_copy(work):
+    """Delete a copy without waiting for it (removing 50k files takes several seconds)."""
+    try:
+        subprocess.Popen(["rm", "-rf", str(work)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    except OSError:
+        shutil.rmtree(work, ignore_errors=True)
+
+
+def snapshot(base):
+    """{relative path: (mtime_ns, inode, size)} of every file under the COPY entries of `base`."""
+    out, cut = {}, len(str(base)) + 1
+    for sub in COPY:
+        stack = [str(base / sub)]
+        if os.path.isfile(stack[0]):
+            st = os.stat(stack.pop())
+            out[sub] = (st.st_mtime_ns, st.st_ino, st.st_size)
         while stack:
             with os.scandir(stack.pop()) as it:
                 for e in it:
@@ -109,279 +131,223 @@ def list_files(base):
                         if e.name != "__pycache__":
                             stack.append(e.path)
                     else:
-                        out.add(os.path.relpath(e.path, base))
+                        st = e.stat(follow_symlinks=False)
+                        out[e.path[cut:]] = (st.st_mtime_ns, st.st_ino, st.st_size)
     return out
 
 
-def modified_since(base, started_ns):
-    """Relative paths of files touched after `started_ns` (cheap stat walk; only those get re-hashed)."""
-    out = []
-    for sub in COPY:
-        top = base / sub
-        stack = [top]
-        while stack:
-            d = stack.pop()
-            if d.is_file():
-                if d.stat().st_mtime_ns >= started_ns:
-                    out.append(d.relative_to(base).as_posix())
-                continue
-            with os.scandir(d) as it:
-                for e in it:
-                    if e.is_dir(follow_symlinks=False):
-                        if e.name != "__pycache__":
-                            stack.append(Path(e.path))
-                    elif e.stat().st_mtime_ns >= started_ns:
-                        out.append(Path(e.path).relative_to(base).as_posix())
-    return out
-
-
-# ---- the dependency graph -------------------------------------------------------------------------------------------
-
-class Node:
-    """What one generator did: exact files read / written, directories listed, directory trees removed."""
-
-    def __init__(self, trace):
-        self.reads = set(trace["reads"])
-        self.listed = set(trace["listed"])
-        self.writes = set(trace["writes"])
-        self.trees = tuple(trace.get("trees", ()))
-        self.opaque = trace["opaque"]
-        self.wdirs = set()  # every ancestor directory of a written file ("" is the repo root)
-        for w in self.writes:
-            while "/" in w:
-                w = w.rsplit("/", 1)[0]
-                if w in self.wdirs:
-                    break
-                self.wdirs.add(w)
-        self.wdirs.add("")
-        self.rw = self.reads | self.writes
-
-
-def must_follow(a, b):
-    """True when b (later in the order) has to wait for a: it reads, lists or writes what a writes, or writes what a reads."""
-    if a.opaque or b.opaque:
-        return True
-    if a.writes & b.rw or b.writes & a.reads:
-        return True
-    if a.wdirs & b.listed or b.wdirs & a.listed:
-        return True
-    for tree in a.trees:  # a removed a whole directory: anything of b below it conflicts
-        pre = tree + "/"
-        if any(r.startswith(pre) for r in b.rw) or any(d == tree or d.startswith(pre) for d in b.listed):
-            return True
-    for tree in b.trees:
-        pre = tree + "/"
-        if any(r.startswith(pre) for r in a.reads) or any(d == tree or d.startswith(pre) for d in a.listed):
-            return True
-    return False
-
-
-def conflict_edges(nodes):
-    """{j: [i, ...]} for every pair i < j that must keep its order (before transitive reduction)."""
-    return {j: [i for i in range(j) if must_follow(nodes[i], nodes[j])] for j in range(len(nodes))}
-
-
-def reduce_edges(edges):
-    """Transitive reduction: drop i from j's list when another kept dependency of j already (transitively) follows i."""
-    closure, kept = [], {}
-    for j in range(len(edges)):
-        reach, keep = 0, []
-        for i in sorted(edges[j], reverse=True):
-            if not (reach >> i) & 1:
-                keep.append(i)
-                reach |= closure[i]
-        closure.append(reach | 1 << j)
-        kept[j] = sorted(keep)
-    return kept, closure
-
-
-def load_cache(plan):
-    try:
-        data = json.loads(CACHE.read_text())
-    except (OSError, ValueError):
-        return None
-    if data.get("plan") != plan:
-        return None
-    return data
-
-
-def save_cache(plan, kept, seconds):
-    CACHE.parent.mkdir(parents=True, exist_ok=True)
-    CACHE.write_text(json.dumps({"plan": plan, "deps": {str(j): d for j, d in kept.items()},
-                                 "seconds": [round(s, 2) for s in seconds]}))
-
-
-# ---- one attempt ----------------------------------------------------------------------------------------------------
-
-def attempt(plan, deps, seconds, jobs, keep):
-    """Run `plan` once with the given dependency lists. Returns (findings, nodes, durations, work path or None).
-
-    findings: [(id, message, repo-relative file, key)]."""
-    findings = []
-    work = Path(tempfile.mkdtemp(prefix="cemr_generated_"))
-    traces = Path(tempfile.mkdtemp(prefix="cemr_traces_"))
-    started_all = time.time_ns() - 50_000_000
-    try:
-        t_clone = time.time()
-        clone_all(work, jobs)
-        clone_secs = time.time() - t_clone
-        if (ROOT / "run").exists() and not (work / "run").exists():
-            os.symlink(ROOT / "run", work / "run")
-        env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
-        root_hash, seen = {}, {}  # hashes of the working tree (lazy) and of the copy as it stands after the finished runs
-
-        def want(k):
-            if k not in root_hash:
-                root_hash[k] = md5(ROOT / k) if (ROOT / k).is_file() else None
-            return root_hash[k]
-
-        def run_one(j):
-            script = plan[j]
-            t0 = time.time()
-            trace = traces / ("%d.json" % j)
-            try:
-                proc = subprocess.run([sys.executable, str(TRACER), str(trace), script], cwd=work, capture_output=True,
-                                      text=True, timeout=300, env=env)
-                rc, tail = proc.returncode, (proc.stderr or proc.stdout).strip().splitlines()[-1:] or [""]
-            except subprocess.TimeoutExpired:
-                rc, tail = "timeout", ["exceeded 300 s"]
-            return j, rc, tail, time.time() - t0, time.time_ns()
-
-        nodes, durations = [None] * len(plan), [0.0] * len(plan)
-
-        def finish(j, rc, tail, secs, t_start_ns):
-            script = plan[j]
-            durations[j] = secs
-            if rc != 0:
-                findings.append(("gen-fail", "%s exited %s: %s" % (script, rc, tail[0][:300]), script, script))
-            try:
-                nodes[j] = Node(json.loads((traces / ("%d.json" % j)).read_text()))
-            except (OSError, ValueError):
-                nodes[j] = Node({"reads": [], "listed": [], "writes": [], "opaque": True})  # no trace: treat as a barrier
-            node = nodes[j]
-            written = {w for w in node.writes if not w.startswith("tools/")}
-            if node.opaque:  # it started other processes: find what changed by modification time, as nothing else ran
-                written |= {k for k in modified_since(work, t_start_ns - int(secs * 1e9) - 50_000_000) if not k.startswith("tools/")}
-            changed = []
-            for k in sorted(written):
-                f = work / k
-                if not f.is_file():
-                    continue
-                h = md5(f)
-                if h != seen.get(k, want(k)):
-                    changed.append(k)
-                seen[k] = h
-            for k in changed[:6]:
-                kind = "gen-drift" if want(k) is not None else "gen-new"
-                what = "rewrites" if want(k) is not None else "creates"
-                findings.append((kind, "%s %s %s (hand-edited, or the generator is stale)" % (script, what, k), k, script))
-            if len(changed) > 6:
-                findings.append(("gen-drift", "%s changes %d more files" % (script, len(changed) - 6), script, script))
-
-        # Schedule: a generator starts once everything it depends on has finished; longest remaining chain first.
-        n = len(plan)
-        waiting = {j: set(deps[j]) for j in range(n)}
-        followers = {j: [] for j in range(n)}
-        for j in range(n):
-            for i in deps[j]:
-                followers[i].append(j)
-        tail_len = [0.0] * n  # longest chain of (previous) durations from j to the end
-        for j in range(n - 1, -1, -1):
-            tail_len[j] = seconds[j] + max((tail_len[f] for f in followers[j]), default=0.0)
-        ready = [j for j in range(n) if not waiting[j]]
-        t_sched = time.time()
-        with concurrent.futures.ThreadPoolExecutor(jobs) as pool:
-            running = {}
-            while ready or running:
-                ready.sort(key=lambda j: (-tail_len[j], j))
-                while ready and len(running) < jobs:
-                    j = ready.pop(0)
-                    running[pool.submit(run_one, j)] = j
-                done, _ = concurrent.futures.wait(running, return_when=concurrent.futures.FIRST_COMPLETED)
-                for fut in done:
-                    del running[fut]
-                    j, rc, tail, secs, t_end = fut.result()
-                    finish(j, rc, tail, secs, t_end)
-                    for f in followers[j]:
-                        waiting[f].discard(j)
-                        if not waiting[f]:
-                            ready.append(f)
-
-        sched_secs = time.time() - t_sched
-        t_final = time.time()
-        # Whatever the traces did not show (files made or deleted behind their back).
-        work_files, root_files = list_files(work), list_files(ROOT)
-        for k in sorted(root_files - work_files):
-            if not k.startswith("tools/"):
-                findings.append(("gen-drift", "a generator deletes %s" % k, k, None))
-        for k in modified_since(work, started_all):
-            if k.startswith("tools/") or k in seen:
-                continue
-            h = md5(work / k)
-            if h != want(k):
-                kind = "gen-drift" if want(k) is not None else "gen-new"
-                findings.append((kind, "a generator changes %s (not seen in any trace)" % k, k, None))
-        if os.environ.get("CHECK_GENERATED_TIMING"):
-            print("timing: clone %.1fs, generators %.1fs (sum of runs %.1fs), final pass %.1fs"
-                  % (clone_secs, sched_secs, sum(durations), time.time() - t_final))
-        return findings, nodes, durations, work
-    finally:
-        shutil.rmtree(traces, ignore_errors=True)
-        if keep:
-            print("copy kept at", work)
+def differences(work, original, before):
+    """(changed, created, deleted, new snapshot) of `work` against `original`; reads only files whose stat moved since `before`."""
+    after = snapshot(work)
+    changed, created = [], []
+    for k, st in after.items():
+        if before.get(k) == st:
+            continue
+        if not (original / k).is_file():
+            created.append(k)
         else:
-            shutil.rmtree(work, ignore_errors=True)
+            new, old = (work / k).read_bytes(), (original / k).read_bytes()
+            if new != old and not (k.endswith(".png") and same_picture(old, new)):
+                changed.append(k)
+    return sorted(changed), sorted(created), sorted(k for k in before if k not in after), after
+
+
+# ---- running generators ---------------------------------------------------------------------------------------------
+
+def run_script(script, work, sandbox_out=None):
+    """Run one generator in `work`; returns (return code, last line of its output, seconds)."""
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+    if sandbox_out:
+        env.update(GEN_SANDBOX_ROOT=str(work), GEN_SANDBOX_OUT=str(sandbox_out),
+                   PYTHONPATH=os.pathsep.join([str(SANDBOX)] + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else [])))
+    started = time.time()
+    try:
+        proc = subprocess.run([sys.executable, script], cwd=work, capture_output=True, text=True, timeout=TIMEOUT, env=env)
+        rc, tail = proc.returncode, ((proc.stderr.strip() or proc.stdout.strip()).splitlines() or [""])[-1]
+    except subprocess.TimeoutExpired:
+        rc, tail = "timeout", "exceeded %d s" % TIMEOUT
+    return rc, tail, time.time() - started
+
+
+def first_pass(plan, work, jobs, seconds):
+    """Run all of `plan` side by side in the sandbox; returns ({script: why it is suspect}, {script: seconds}, paths touched, {script: its FILE_MAP entry})."""
+    records = Path(tempfile.mkdtemp(prefix="cemr_records_"))
+    suspects, took, touched, wrote = {}, {}, set(), {}
+
+    def one(j):
+        out = records / str(j)
+        out.mkdir()
+        rc, tail, secs = run_script(plan[j], work, out)
+        entries = [json.loads(p.read_text()) for p in out.iterdir()]
+        paths = {kind: sorted({x for e in entries for x in e[kind]}) for kind in ("wrote", "read", "changed", "deleted", "unsure")}
+        files, read = paths.pop("wrote"), [f for f in paths.pop("read") if f.startswith("src/main/")]
+        wrote[plan[j]] = {"wrote": files} if files else {"read": read}
+        why = ["%s %s" % (kind, v[0]) for kind, v in paths.items() if v]
+        if rc != 0:
+            why.append("exit %s: %s" % (rc, tail[:200]))
+        elif not entries:
+            why.append("left no sandbox record")
+        return plan[j], why, secs, paths["changed"] + paths["deleted"] + paths["unsure"]
+
+    # Slowest first, so no long generator is left over at the end; unknown ones count as slow.
+    order = sorted(range(len(plan)), key=lambda j: (-seconds.get(plan[j], 5.0), j))
+    try:
+        with concurrent.futures.ThreadPoolExecutor(jobs) as pool:
+            for script, why, secs, paths in pool.map(one, order):
+                took[script] = secs
+                touched.update(paths)
+                if why:
+                    suspects[script] = "; ".join(why)
+    finally:
+        shutil.rmtree(records, ignore_errors=True)
+    return suspects, took, touched, wrote
+
+
+def plain_rerun(scripts, jobs, original, copies):
+    """Rerun `scripts` unsandboxed, spread over private copies (added to `copies`); returns (findings in script order, paths they touched)."""
+    n = max(1, min(jobs, RERUN_COPIES, len(scripts) // 3))
+    works = [make_copy(original) for _ in range(n)]
+    copies += works
+    queue, findings, touched = list(enumerate(scripts)), {}, set()
+
+    def worker(work):
+        before = snapshot(work)
+        while True:
+            try:
+                i, script = queue.pop(0)
+            except IndexError:
+                return
+            findings[i], paths, before = rerun_one(script, work, original, before)
+            touched.update(paths)
+
+    with concurrent.futures.ThreadPoolExecutor(n) as pool:
+        list(pool.map(worker, works))
+    return [f for i in sorted(findings) for f in findings[i]], touched
+
+
+def rerun_one(script, work, original, before):
+    """Run one script in `work` (a tree equal to `original`), then put the copy back; returns ([(id, message, file, key)], touched paths, snapshot)."""
+    findings = []
+    rc, tail, _ = run_script(script, work)
+    if rc != 0:
+        findings.append(("gen-fail", "%s exited %s: %s" % (script, rc, tail[:300]), script, script))
+    changed, created, deleted, after = differences(work, original, before)
+    rows = ([("gen-drift", "%s rewrites %s (hand-edited, or the generator is stale)" % (script, k), k) for k in changed]
+            + [("gen-new", "%s creates %s (run it and commit, or the generator is stale)" % (script, k), k) for k in created]
+            + [("gen-drift", "%s deletes %s (stale file, or another generator's output)" % (script, k), k) for k in deleted])
+    rows = [r for r in rows if not r[2].startswith("tools/")]
+    findings += [r + (script,) for r in rows[:6]]
+    if len(rows) > 6:
+        findings.append(("gen-drift", "%s changes %d more files" % (script, len(rows) - 6), script, script))
+    for k in created:
+        (work / k).unlink()
+    for k in changed + deleted:
+        (work / k).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(original / k, work / k)
+    return findings, changed + created + deleted, (snapshot(work) if changed or created or deleted else after)
+
+
+# ---- the check ------------------------------------------------------------------------------------------------------
+
+def check(plan, jobs, seconds, keep=False, timing=False):
+    """Run the generators of `plan`; returns (findings, {script: seconds}, number of plain reruns, {script: its FILE_MAP entry})."""
+    clock = [time.time()]
+
+    def lap(what):
+        if timing:
+            print("timing: %-13s %5.1fs" % (what, time.time() - clock[0]))
+        clock[0] = time.time()
+
+    original = make_copy()  # untouched, to compare with (so you may edit the working tree meanwhile)
+    work = make_copy(original)
+    copies = [original, work]
+    try:
+        before = snapshot(work)
+        lap("copies")
+        suspects, took, touched, wrote = first_pass(plan, work, jobs, seconds)
+        lap("generators")
+        changed, created, deleted, _ = differences(work, original, before)
+        hidden = {k for k in changed + created + deleted if not k.startswith("tools/")} - touched
+        lap("comparison")
+        rerun, findings = [s for s in plan if s in suspects], []
+        if rerun:
+            if timing:
+                print("\n".join("timing: rerun %s (%s)" % (s, suspects[s][:200]) for s in rerun))
+            findings, paths = plain_rerun(rerun, jobs, original, copies)
+            hidden -= paths
+        if hidden:  # done behind the sandbox's back, and no suspect does it: find out who
+            print("note: %s changed outside the sandbox: rerunning every generator without it" % min(hidden))
+            rest = [s for s in plan if s not in suspects]
+            findings += plain_rerun(rest, jobs, original, copies)[0]
+            rerun += rest
+        lap("plain reruns")
+        return findings, took, len(rerun), wrote
+    finally:
+        for c in copies:
+            if keep:
+                print("copy kept at", c)
+            else:
+                drop_copy(c)
+
+
+def shard_of(plan, spec):
+    """Part I of N ("I/N") of `plan`: every N-th script from the I-th. A bad spec raises, so that no run silently checks nothing."""
+    m = re.fullmatch(r"(\d+)/(\d+)", spec)
+    if not m or not 1 <= int(m.group(1)) <= int(m.group(2)):
+        raise SystemExit("--shard wants I/N with 1 <= I <= N, not %r" % spec)
+    return plan[int(m.group(1)) - 1::int(m.group(2))]
+
+
+def missing_setup():
+    """[(what, command that makes it)] of the files outside the repo's tracked tree that generators read and this machine lacks."""
+    caches = Path.home() / ".gradle/caches"
+    version = re.search(r"(?m)^create_version *= *(\S+)", (ROOT / "gradle.properties").read_text()).group(1)
+    compile_java = "python3 tools/build_quiet.py compileJava"
+    needed = [
+        ("Create's jar", compile_java, list((caches / "modules-2/files-2.1/com.simibubi.create/create-1.21.1" / version).glob("*/*%s.jar" % version))),
+        ("the Minecraft client jar", compile_java, list((caches / "neoformruntime/artifacts").glob("minecraft_1.21.1_client.jar"))),
+        ("TaCZ's default pack (run/tacz)", "python3 tools/check_boot.py", list((ROOT / "run/tacz").glob("*/assets/tacz/display/ammo"))),
+    ]
+    return [(what, command) for what, command, hits in needed if not hits]
+
+
+def save_file_map(wrote, scripts):
+    """Keep which files each generator wrote; a run with --script updates only its own entries."""
+    try:
+        known = json.loads(FILE_MAP.read_text())
+    except (OSError, ValueError):
+        known = {}
+    FILE_MAP.write_text(json.dumps({s: files for s, files in {**known, **wrote}.items() if s in scripts}))
 
 
 def run(ctx):
+    missing = missing_setup()
+    for what, command in missing:
+        ctx.error("gen-setup", "%s is missing, no generator was run: first run `%s`" % (what, command))
+    if missing:
+        return
     manifest = json.loads((TOOLS / "generators.json").read_text())
     argv = sys.argv[1:]
     only_script = argv[argv.index("--script") + 1] if "--script" in argv else None
     jobs = int(argv[argv.index("--jobs") + 1]) if "--jobs" in argv else (os.cpu_count() or 4)
     scripts = sorted(p.relative_to(ROOT).as_posix() for p in TOOLS.glob("**/gen_*.py"))
-    ordered = [s for s in manifest["first"] if s in scripts]
-    last = [s for s in manifest["last"] if s in scripts]
-    middle = [s for s in scripts if s not in ordered and s not in last]
-    plan = [s for s in ordered + middle + last if s not in manifest.get("skip", {})]
-    full = not only_script
-    if only_script:
-        plan = [s for s in plan if only_script in s]
     for s in manifest["first"] + manifest["last"]:
         if s not in scripts:
             ctx.error("gen-fail", "tools/generators.json names %s, which does not exist" % s)
-    keep = "--keep" in argv
-    n = len(plan)
-    serial = {j: ([j - 1] if j else []) for j in range(n)}
-
-    cache = load_cache(plan) if full and "--serial" not in argv else None
-    findings, mode = None, "serial"
-    if cache:
-        deps = {int(j): d for j, d in cache["deps"].items()}
-        seconds = cache["seconds"]
-        found, nodes, durations, _ = attempt(plan, deps, seconds, jobs, keep)
-        # Did every pair that must keep its order actually keep it? (edges found from this run's own traces)
-        reach = []
-        for j in range(n):
-            r = 1 << j
-            for i in deps[j]:
-                r |= reach[i]
-            reach.append(r)
-        stale = [(i, j) for j, ins in conflict_edges(nodes).items() for i in ins if not (reach[j] >> i) & 1]
-        if stale:
-            i, j = stale[0]
-            print("note: dependency graph is stale (%s and %s touch the same files unordered; %d such pairs): rerunning serially"
-                  % (plan[i], plan[j], len(stale)))
-        else:
-            findings, mode = found, "parallel, %d jobs" % jobs
-            save_cache(plan, reduce_edges(conflict_edges(nodes))[0], durations)
-    if findings is None:
-        found, nodes, durations, _ = attempt(plan, serial, [0.0] * n, 1, keep)
-        findings = found
-        if full:
-            save_cache(plan, reduce_edges(conflict_edges(nodes))[0], durations)
+    plan = [s for s in scripts if s not in manifest.get("skip", {}) and (not only_script or only_script in s)]
+    if "--shard" in argv:
+        plan = shard_of(plan, argv[argv.index("--shard") + 1])
+    try:
+        seconds = json.loads(SECONDS.read_text())
+    except (OSError, ValueError):
+        seconds = {}
+    findings, took, reruns, wrote = check(plan, jobs, seconds, "--keep" in argv, bool(os.environ.get("CHECK_GENERATED_TIMING")))
     for kind, msg, file, key in findings:
-        ctx.error(kind, msg, file=ROOT / file if file else None, key=key)
-    print("%d generator(s) run (%s)" % (n, mode))
+        ctx.error(kind, msg, file=ROOT / file, key=key)
+    SECONDS.parent.mkdir(parents=True, exist_ok=True)
+    save_file_map(wrote, scripts)
+    SECONDS.write_text(json.dumps({**seconds, **{s: round(t, 2) for s, t in took.items()}}))
+    print("%d generator(s) run, %d job(s), %d rerun alone" % (len(plan), jobs, reruns))
 
 
 if __name__ == "__main__":

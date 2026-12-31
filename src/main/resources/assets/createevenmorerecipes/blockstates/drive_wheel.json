@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/trolley/wheel_north"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/trolley/wheel_east"
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/trolley/wheel_south"
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/trolley/wheel_west"
+    },
+    "facing=up": {
+      "model": "createevenmorerecipes:block/trolley/wheel_up"
+    },
+    "facing=down": {
+      "model": "createevenmorerecipes:block/trolley/wheel_down"
+    }
+  }
+}

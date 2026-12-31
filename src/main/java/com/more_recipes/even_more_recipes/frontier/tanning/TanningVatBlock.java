@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.frontier.tanning;
 
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlock;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
@@ -18,6 +19,6 @@ public class TanningVatBlock extends WorkshopMachineBlock<TanningVatBlockEntity>
 
     @Override
     public BlockEntityType<? extends TanningVatBlockEntity> getBlockEntityType() {
-        return Tanning.TANNING_VAT.type().get();
+        return WorkshopMachines.typeOf(this, Tanning.TANNING_VAT.type().get());
     }
 }

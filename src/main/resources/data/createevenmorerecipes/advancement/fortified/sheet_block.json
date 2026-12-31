@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:fortified_steel_sheet_block"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fortified.sheet_block.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fortified.sheet_block.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:fortified_steel_sheet_block"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:fortified/root"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:shot_peening",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/springs/steel"
+    },
+    {
+      "tag": "c:nuggets/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:peened_steel_spring"
+    }
+  ]
+}

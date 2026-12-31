@@ -48,13 +48,13 @@ public class ChargeInfuserBlockEntity extends WorkshopMachineBlockEntity<ChargeI
         this(type, pos, state, false, LAYOUT, 1);
     }
 
-    protected ChargeInfuserBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed,
+    public ChargeInfuserBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed,
                                        MachineLayout layout, float speedFactor) {
         super(type, pos, state, compressed, layout);
         this.speedFactor = speedFactor;
         IItemHandler all = itemHandler();
-        fromAbove = new View(all, 0, layout.inputSlots(), true, false);
-        fromBelow = new View(all, layout.inputSlots(), layout.outputSlots(), false, true);
+        fromAbove = new View(all, 0, this.layout.inputSlots(), true, false);
+        fromBelow = new View(all, this.layout.inputSlots(), this.layout.outputSlots(), false, true);
     }
 
     @Override

@@ -106,6 +106,58 @@ def oil_deposits():
     return s
 
 
+def drilling_rig():
+    """A Wellhead (3, 1, 3) carrying a Rotary Table (3, 2, 3, shaft along x) with three Derrick Masts above; a shaft and a
+    motor from the west over two casings; a Shale Shaker (6, 1, 3) with a motor on top."""
+    s = Structure("fluids/drilling_rig", 9, 7, 7)
+    s.put(3, 1, 3, ours("wellhead"))
+    s.put(3, 2, 3, ours("rotary_table"), facing="east")
+    for y in (3, 4, 5):
+        s.put(3, y, 3, ours("derrick_mast"))
+    s.put(1, 1, 3, "create:andesite_casing")
+    s.put(2, 1, 3, "create:andesite_casing")
+    shaft(s, 2, 2, 3, "x")
+    motor(s, 1, 2, 3, "east")
+    s.put(6, 1, 3, ours("shale_shaker"))
+    motor(s, 6, 2, 3, "down")
+    return s
+
+
+def well_control():
+    """A Wellhead (3, 1, 3) with its Rotary Table and masts, a Blowout Preventer west of it and a Well Logger south; a
+    second Wellhead (6, 1, 3) carries a Production Choke with a tank piped to it."""
+    s = Structure("fluids/well_control", 9, 7, 7)
+    s.put(3, 1, 3, ours("wellhead"))
+    s.put(3, 2, 3, ours("rotary_table"), facing="north")
+    for y in (3, 4, 5):
+        s.put(3, y, 3, ours("derrick_mast"))
+    s.put(2, 1, 3, ours("blowout_preventer"))
+    s.put(3, 1, 2, ours("well_logger"))
+    s.put(6, 1, 3, ours("wellhead"))
+    s.put(6, 2, 3, ours("production_choke"))
+    pipe(s, 7, 1, 3, "west", "east")
+    tank(s, 8, 1, 3)
+    return s
+
+
+def well_recovery():
+    """A Wellhead (3, 1, 3) with its Pumpjack and a Gas Lift Valve west of it; pipes east into a Three-Phase Separator
+    (5, 1, 3), then a Produced Water Treater (7, 1, 3); an Injection Well (3, 1, 6)."""
+    s = Structure("fluids/well_recovery", 9, 5, 9)
+    s.put(3, 1, 3, ours("wellhead"))
+    s.put(3, 2, 3, ours("pumpjack"), facing="east")
+    s.put(2, 1, 3, ours("gas_lift_valve"))
+    pipe(s, 4, 1, 3, "west", "east")
+    s.put(5, 1, 3, ours("three_phase_separator"))
+    motor(s, 5, 2, 3, "down")
+    pipe(s, 6, 1, 3, "west", "east")
+    s.put(7, 1, 3, ours("produced_water_treater"))
+    motor(s, 7, 2, 3, "down")
+    s.put(3, 1, 6, ours("injection_well"))
+    motor(s, 3, 2, 6, "down")
+    return s
+
+
 def tree_tap():
     """An oak with leaves (log x = 9, z = 3, y 1-5) carrying a Tree Tap at (10, 2, 3) facing east, a pipe and a tank beside
     it; a bare log at (1, 1-3, 7) with a second tap at (2, 2, 7), more than 7 blocks away so no leaf is in range."""
@@ -204,5 +256,5 @@ def pyrolysis_retort():
     return s
 
 
-STRUCTURES = [corrosion, viscosity, cold, oil_deposits, tree_tap, fermentation_vat, evaporation_pan, settling_tank,
+STRUCTURES = [corrosion, viscosity, cold, oil_deposits, drilling_rig, well_control, well_recovery, tree_tap, fermentation_vat, evaporation_pan, settling_tank,
               dip_tank, vulcanizer, pyrolysis_retort]

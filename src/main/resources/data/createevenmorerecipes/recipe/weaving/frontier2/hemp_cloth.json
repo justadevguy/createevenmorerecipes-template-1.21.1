@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:weaving",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:hemp_twine"
+    },
+    {
+      "item": "createevenmorerecipes:hemp_twine"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:hemp_cloth"
+    }
+  ],
+  "processing_time": 40
+}

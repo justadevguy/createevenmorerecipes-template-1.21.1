@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " F ",
+    "TET",
+    " F "
+  ],
+  "key": {
+    "F": {
+      "item": "createevenmorerecipes:forged_bronze_sheet_block"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "E": {
+      "item": "createevenmorerecipes:machine_extension"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:compressed_extension",
+    "count": 1
+  }
+}

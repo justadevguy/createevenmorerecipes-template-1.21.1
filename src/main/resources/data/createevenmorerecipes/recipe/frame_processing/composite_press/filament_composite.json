@@ -1,0 +1,43 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "composite_press",
+  "processing_time": 300,
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:fiberglass_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:fiberglass_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:glass_filament"
+    },
+    {
+      "item": "createevenmorerecipes:glass_filament"
+    },
+    {
+      "item": "createevenmorerecipes:glass_filament"
+    },
+    {
+      "item": "createevenmorerecipes:glass_filament"
+    },
+    {
+      "item": "createevenmorerecipes:glass_filament"
+    },
+    {
+      "item": "createevenmorerecipes:glass_filament"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:epoxy_resin",
+      "amount": 300
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:composite_panel",
+      "count": 3
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "level": 2,
+  "vouchers": 22,
+  "reputation": 32,
+  "items": [
+    {
+      "item": "createevenmorerecipes:tonkotsu_ramen",
+      "count": 4
+    },
+    {
+      "item": "createevenmorerecipes:beef_pho",
+      "count": 4
+    },
+    {
+      "item": "createevenmorerecipes:kitsune_udon",
+      "count": 4
+    }
+  ]
+}

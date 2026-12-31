@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.dread_longrifle.name",
+  "display": "createevenmorerecipes:dread_longrifle_display",
+  "data": "createevenmorerecipes:dread_longrifle_data",
+  "tooltip": "createevenmorerecipes.gun.dread_longrifle.desc",
+  "type": "sniper",
+  "item_type": "modern_kinetic",
+  "sort": 300
+}

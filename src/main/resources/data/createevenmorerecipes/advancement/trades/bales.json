@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:straw_bale"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.bales.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.bales.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "straw_bale": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:straw_bale"
+          }
+        ]
+      }
+    },
+    "fodder_bale": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fodder_bale"
+          }
+        ]
+      }
+    },
+    "thatch": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:thatch"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "straw_bale",
+      "fodder_bale",
+      "thatch"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/hay_baler"
+}

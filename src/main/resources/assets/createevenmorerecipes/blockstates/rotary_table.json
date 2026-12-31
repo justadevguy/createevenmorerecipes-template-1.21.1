@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/rotary_table/block",
+      "y": 90
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/rotary_table/block"
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/rotary_table/block",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/rotary_table/block"
+    }
+  }
+}

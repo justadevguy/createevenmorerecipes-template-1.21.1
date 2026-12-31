@@ -1,0 +1,43 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "composite_works",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:carbon_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_fibre"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:epoxy_resin",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:wet_composite_tube",
+      "count": 4
+    }
+  ],
+  "processing_time": 120,
+  "heat_requirement": "none"
+}

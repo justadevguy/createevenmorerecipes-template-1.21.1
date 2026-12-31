@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:check_valve"
+    },
+    {
+      "item": "createevenmorerecipes:diaphragm"
+    },
+    {
+      "item": "createevenmorerecipes:rubber"
+    },
+    {
+      "tag": "c:plates/brass"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:one_way_valve",
+    "count": 1
+  }
+}

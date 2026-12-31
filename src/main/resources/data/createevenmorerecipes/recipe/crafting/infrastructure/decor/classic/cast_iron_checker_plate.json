@@ -2,12 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "pattern": [
-    "PP",
+    "ZP",
     "PP"
   ],
   "key": {
     "P": {
       "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "Z": {
+      "item": "minecraft:flint"
     }
   },
   "result": {

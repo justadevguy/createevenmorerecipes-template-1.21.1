@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:gloam_glaive"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.dread.duskforge.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.dread.duskforge.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:dread/key",
+  "criteria": {
+    "gloam_glaive": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:gloam_glaive"
+            ]
+          }
+        ]
+      }
+    },
+    "gloam_flail": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:gloam_flail"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "gloam_glaive"
+    ],
+    [
+      "gloam_flail"
+    ]
+  ]
+}

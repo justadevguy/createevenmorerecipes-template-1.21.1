@@ -1,0 +1,31 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "scrubber_tower",
+  "processing_time": 300,
+  "min_weight": 2,
+  "special": 1,
+  "ingredients": [
+    {
+      "item": "minecraft:calcite"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:fumarole_gas",
+      "amount": 2000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fluorite",
+      "count": 1
+    },
+    {
+      "id": "createevenmorerecipes:hydrofluoric_acid",
+      "amount": 150
+    },
+    {
+      "id": "createevenmorerecipes:carbon_dioxide",
+      "amount": 500
+    }
+  ]
+}

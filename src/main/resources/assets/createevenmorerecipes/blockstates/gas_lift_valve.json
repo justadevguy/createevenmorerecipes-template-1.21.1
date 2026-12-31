@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/gas_lift_valve/block"
+    }
+  }
+}

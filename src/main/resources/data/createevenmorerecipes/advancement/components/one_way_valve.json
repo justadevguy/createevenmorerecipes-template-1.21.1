@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:one_way_valve"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.components.one_way_valve.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.components.one_way_valve.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "one_way_valve": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:one_way_valve"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "one_way_valve"
+    ]
+  ],
+  "parent": "createevenmorerecipes:components/fluid_set"
+}

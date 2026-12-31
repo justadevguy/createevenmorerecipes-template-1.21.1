@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:account_ledger"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.account_ledger.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.account_ledger.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "account_ledger": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:account_ledger"
+          }
+        ]
+      }
+    },
+    "bound_journal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bound_journal"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "account_ledger",
+      "bound_journal"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/bookbinders_bench"
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:package_frogport"
+    },
+    {
+      "item": "create:brass_casing"
+    },
+    {
+      "item": "minecraft:tripwire_hook"
+    },
+    {
+      "item": "create:package_filter"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:parcel_locker"
+  }
+}

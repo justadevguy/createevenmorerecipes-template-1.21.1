@@ -1,0 +1,9 @@
+{
+  "parent": "createevenmorerecipes:block/pot_still/block",
+  "textures": {
+    "casing": "createevenmorerecipes:block/supercompressed/titanium/compressed_pot_still_casing",
+    "copper": "createevenmorerecipes:block/supercompressed/titanium/compressed_pot_still_copper",
+    "band": "createevenmorerecipes:block/supercompressed/titanium/compressed_pot_still_band",
+    "particle": "createevenmorerecipes:block/supercompressed/titanium/compressed_pot_still_copper"
+  }
+}

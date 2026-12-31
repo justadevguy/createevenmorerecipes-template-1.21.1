@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SB",
+    "BS"
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "B": {
+      "item": "createevenmorerecipes:terracotta_kitchen_tile"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:restaurant_kitchen_casing",
+    "count": 4
+  }
+}

@@ -80,6 +80,7 @@ public class FlywheelAccumulatorBlock extends RotatedPillarKineticBlock implemen
             case ACCUMULATOR -> KineticTier.FLYWHEEL_ACCUMULATOR_BE.get();
             case COMPRESSED -> KineticTier.COMPRESSED_FLYWHEEL_ACCUMULATOR_BE.get();
             case SPRING -> KineticTier.CLOCKWORK_SPRING_BE.get();
+            case PUMPED -> KineticTier.PUMPED_STORAGE_BE.get();
         };
     }
 

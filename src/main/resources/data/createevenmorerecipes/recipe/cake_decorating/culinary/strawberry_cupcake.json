@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:cake_decorating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:vanilla_cupcake"
+    },
+    {
+      "item": "createevenmorerecipes:vanilla_cupcake"
+    },
+    {
+      "item": "createevenmorerecipes:vanilla_cupcake"
+    },
+    {
+      "item": "createevenmorerecipes:candied_berry"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:whipped_cream",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:strawberry_cupcake",
+      "count": 3
+    }
+  ]
+}

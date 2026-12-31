@@ -39,7 +39,8 @@ def trip_anvil():
                                      "up": "#base", "down": "#base"}, uv=side_uv, name="plinth"),
         box([4, 5, 3.5], [12, 8, 12.5], "#anvil", faces=("north", "east", "south", "west"), name="waist"),
         box([1, 8, 2], [15, 13, 14], {"north": "#anvil", "east": "#anvil", "south": "#anvil", "west": "#anvil",
-                                      "up": "#anvil_top", "down": "#anvil"}, name="face"),
+                                      "up": "#anvil_top", "down": "#anvil"},
+            uv={"up": [3, 1, 13, 15]}, name="face"),  # the drawn part of the vanilla texture; the rest is see-through (black)
         # Bronze corner bolts on the plinth.
     ]
     for i, (x, z) in enumerate([(1, 1), (13, 1), (1, 13), (13, 13)]):

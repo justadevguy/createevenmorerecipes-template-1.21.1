@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:baking",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:meringue_mix"
+    },
+    {
+      "item": "createevenmorerecipes:cocoa_powder"
+    },
+    {
+      "item": "createevenmorerecipes:cream_dollop"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:chocolate_souffle"
+    }
+  ]
+}

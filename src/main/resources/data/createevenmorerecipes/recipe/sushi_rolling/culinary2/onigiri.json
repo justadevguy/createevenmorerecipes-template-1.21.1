@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:sushi_rolling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cooked_rice"
+    },
+    {
+      "item": "createevenmorerecipes:cooked_rice"
+    },
+    {
+      "item": "createevenmorerecipes:nori"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:onigiri",
+      "count": 2
+    }
+  ]
+}

@@ -2,6 +2,8 @@ package com.more_recipes.even_more_recipes.oilworks.fuel;
 
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
+
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -33,7 +35,7 @@ public class FuelPumpBlockEntity extends SmartBlockEntity implements IHaveGoggle
             onFluidChanged();
         }
     };
-    private final IFluidHandler fillOnly = new FillOnly();
+    private final IFluidHandler fillOnly = OneTankFluidHandler.fillOnly(tank);
     private int lastSignal;
     private boolean syncDirty;
 
@@ -112,43 +114,5 @@ public class FuelPumpBlockEntity extends SmartBlockEntity implements IHaveGoggle
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
         containedFluidTooltip(tooltip, isPlayerSneaking, fillOnly);
         return true;
-    }
-
-    /** Pipes and machines: fuels in, nothing out. */
-    private class FillOnly implements IFluidHandler {
-        @Override
-        public int getTanks() {
-            return 1;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int t) {
-            return tank.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int t) {
-            return tank.getCapacity();
-        }
-
-        @Override
-        public boolean isFluidValid(int t, FluidStack stack) {
-            return tank.isFluidValid(stack);
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return tank.fill(resource, action);
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
     }
 }

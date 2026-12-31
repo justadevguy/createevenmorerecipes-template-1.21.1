@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:minecart_station"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.minecart_station.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.minecart_station.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "minecart_station": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:minecart_station"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "minecart_station"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

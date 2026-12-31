@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "createevenmorerecipes:block/supercompressed/blazesteel/framed_oilworks_units_compressed_top",
+    "bottom": "createevenmorerecipes:block/supercompressed/blazesteel/framed_oilworks_units_compressed_top",
+    "side": "createevenmorerecipes:block/supercompressed/blazesteel/framed_oilworks_units_compressed_amine_treater_side",
+    "particle": "createevenmorerecipes:block/supercompressed/blazesteel/framed_oilworks_units_compressed_amine_treater_side"
+  }
+}

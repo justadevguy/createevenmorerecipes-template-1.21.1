@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:circuit_board"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.components.circuit_board.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.components.circuit_board.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "circuit_board": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:circuit_board"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "circuit_board"
+    ]
+  ],
+  "parent": "createevenmorerecipes:components/precision_assembler"
+}

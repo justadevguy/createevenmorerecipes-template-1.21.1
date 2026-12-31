@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "GG",
+    "GG"
+  ],
+  "key": {
+    "G": {
+      "item": "createevenmorerecipes:glued_veneer"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:plywood_sheet",
+    "count": 3
+  }
+}

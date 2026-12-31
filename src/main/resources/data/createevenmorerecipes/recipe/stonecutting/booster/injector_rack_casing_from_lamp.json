@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:injector_rack_lamp"
+  },
+  "result": {
+    "id": "createevenmorerecipes:injector_rack_casing",
+    "count": 1
+  }
+}

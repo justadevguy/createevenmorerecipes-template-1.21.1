@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C C",
+    "PTP",
+    "CWC"
+  ],
+  "key": {
+    "C": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "W": {
+      "item": "createevenmorerecipes:slag_wool"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:heat_jacket"
+  }
+}

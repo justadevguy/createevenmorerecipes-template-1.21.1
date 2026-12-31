@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/frontier2/cyan_curtain"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/frontier2/cyan_curtain",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/frontier2/cyan_curtain",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/frontier2/cyan_curtain",
+      "y": 270
+    }
+  }
+}

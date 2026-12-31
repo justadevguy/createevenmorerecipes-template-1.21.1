@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["II", " S", " S"],
+  "key": {"I": {"tag": "createevenmorerecipes:gated/ingots/calloy"}, "S": {"item": "minecraft:stick"}},
+  "result": {"count": 1, "id": "createevenmorerecipes:calloy_hoe"}
+}

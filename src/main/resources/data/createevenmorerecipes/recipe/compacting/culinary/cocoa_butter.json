@@ -1,0 +1,21 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cocoa_mass"
+    },
+    {
+      "item": "createevenmorerecipes:cocoa_mass"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cocoa_butter",
+      "count": 2
+    },
+    {
+      "id": "createevenmorerecipes:cocoa_powder",
+      "count": 2
+    }
+  ]
+}

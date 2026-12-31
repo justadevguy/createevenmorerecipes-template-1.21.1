@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:plate_bending",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/galvanized_iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/galvanized_iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:galvanized_curved_plate"
+    }
+  ]
+}

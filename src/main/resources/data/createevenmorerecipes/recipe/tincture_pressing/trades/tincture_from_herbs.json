@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:tincture_pressing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dried_herbs"
+    },
+    {
+      "item": "createevenmorerecipes:dried_herbs"
+    },
+    {
+      "item": "createevenmorerecipes:dried_herbs"
+    },
+    {
+      "item": "createevenmorerecipes:dried_herbs"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:herbal_tincture",
+      "count": 2
+    }
+  ],
+  "processing_time": 100
+}

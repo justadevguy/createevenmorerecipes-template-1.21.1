@@ -1,0 +1,72 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:basil_cuttings"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.herb_garden.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.herb_garden.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "basil_bush": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:basil_bush"
+          }
+        ]
+      }
+    },
+    "mint_bush": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:mint_bush"
+          }
+        ]
+      }
+    },
+    "rosemary_bush": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:rosemary_bush"
+          }
+        ]
+      }
+    },
+    "thyme_bush": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:thyme_bush"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "basil_bush",
+      "mint_bush",
+      "rosemary_bush",
+      "thyme_bush"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/root"
+}

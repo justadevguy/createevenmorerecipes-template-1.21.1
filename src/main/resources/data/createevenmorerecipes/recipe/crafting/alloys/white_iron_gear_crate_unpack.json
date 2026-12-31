@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:white_iron_gear_crate"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:white_iron_gear",
+    "count": 9
+  }
+}

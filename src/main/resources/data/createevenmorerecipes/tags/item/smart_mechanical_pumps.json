@@ -17,6 +17,12 @@
     "createevenmorerecipes:compressed_steel_smart_mechanical_pump",
     "createevenmorerecipes:compressed_blazesteel_smart_mechanical_pump",
     "createevenmorerecipes:titanium_smart_mechanical_pump",
-    "createevenmorerecipes:compressed_titanium_smart_mechanical_pump"
+    "createevenmorerecipes:compressed_titanium_smart_mechanical_pump",
+    "createevenmorerecipes:ptfe_smart_mechanical_pump",
+    "createevenmorerecipes:compressed_ptfe_smart_mechanical_pump",
+    "createevenmorerecipes:carbon_steel_smart_mechanical_pump",
+    "createevenmorerecipes:compressed_carbon_steel_smart_mechanical_pump",
+    "createevenmorerecipes:cryosteel_smart_mechanical_pump",
+    "createevenmorerecipes:compressed_cryosteel_smart_mechanical_pump"
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:wax_pressing",
+  "ingredients": [
+    {
+      "item": "minecraft:honeycomb"
+    },
+    {
+      "item": "minecraft:honeycomb"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:beeswax",
+      "count": 3
+    }
+  ],
+  "processing_time": 80
+}

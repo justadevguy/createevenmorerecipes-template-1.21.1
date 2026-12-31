@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:mochi_mortar"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.mochi_mortar.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.mochi_mortar.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "mochi_mortar": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:mochi_mortar"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "mochi_mortar"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/waffle_iron"
+}

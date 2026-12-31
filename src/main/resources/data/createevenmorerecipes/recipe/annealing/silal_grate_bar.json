@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:annealing",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/silal"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:silal_grate_bar",
+      "count": 2
+    }
+  ],
+  "processing_time": 80
+}

@@ -149,7 +149,8 @@ public final class Molding {
 
     /** The types whose block has a shaft on top (not the lanes). */
     public static List<BlockEntityType<? extends KettleBlockEntity>> shaftTypes() {
-        return List.of(MOLDER_BE.get(), COMPRESSED_MOLDER_BE.get(), PARALLEL.masterType().get(), ROUTED.masterType().get());
+        return List.of(MOLDER_BE.get(), COMPRESSED_MOLDER_BE.get(), com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.INJECTION_MOLDER.type().get(),
+            PARALLEL.masterType().get(), ROUTED.masterType().get());
     }
 
     public static List<ItemStack> tabItems() {

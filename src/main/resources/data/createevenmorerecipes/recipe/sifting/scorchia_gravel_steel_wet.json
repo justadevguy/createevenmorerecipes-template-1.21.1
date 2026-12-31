@@ -18,6 +18,10 @@
       "id": "minecraft:gold_nugget",
       "count": 2,
       "chance": 0.48
+    },
+    {
+      "id": "createevenmorerecipes:gravel_tailings",
+      "chance": 0.2
     }
   ],
   "tag_results": [

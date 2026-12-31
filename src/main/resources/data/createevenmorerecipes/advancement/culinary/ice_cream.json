@@ -1,0 +1,79 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:vanilla_ice_cream"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.ice_cream.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.ice_cream.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "vanilla_ice_cream": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:vanilla_ice_cream"
+          }
+        ]
+      }
+    },
+    "chocolate_ice_cream": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chocolate_ice_cream"
+          }
+        ]
+      }
+    },
+    "berry_ice_cream": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:berry_ice_cream"
+          }
+        ]
+      }
+    },
+    "caramel_ice_cream": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:caramel_ice_cream"
+          }
+        ]
+      }
+    },
+    "honey_ice_cream": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:honey_ice_cream"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "vanilla_ice_cream",
+      "chocolate_ice_cream",
+      "berry_ice_cream",
+      "caramel_ice_cream",
+      "honey_ice_cream"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/ice_cream_churn"
+}

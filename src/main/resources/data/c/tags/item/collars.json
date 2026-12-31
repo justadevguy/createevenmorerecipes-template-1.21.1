@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#c:collars/iron",
+    "#c:collars/brass",
+    "#c:collars/bronze",
+    "#c:collars/cast_iron",
+    "#c:collars/steel",
+    "#c:collars/stainless_steel",
+    "#c:collars/titanium",
+    "#c:collars/carbon_steel",
+    "#c:collars/cryosteel"
+  ]
+}

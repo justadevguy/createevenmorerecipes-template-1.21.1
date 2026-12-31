@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PXP",
+    "TMT",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "X": {
+      "item": "createevenmorerecipes:gas_turbine"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "M": {
+      "item": "createevenmorerecipes:ice_mechanism"
+    },
+    "C": {
+      "item": "createevenmorerecipes:cold_plate"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:boil_off_turbine"
+  }
+}

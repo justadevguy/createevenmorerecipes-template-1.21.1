@@ -26,16 +26,26 @@ public class CompressedCrushingWheelControllerBlockEntity extends CrushingWheelC
     }
 
     /** Create registers the item handler for its own block entity type only. */
-    public static void registerCapabilities(RegisterCapabilitiesEvent event,
-                                            BlockEntityType<CompressedCrushingWheelControllerBlockEntity> type) {
-        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type, (be, context) -> be.inventory);
+    public static <T extends CompressedCrushingWheelControllerBlockEntity> void registerCapabilities(
+        RegisterCapabilitiesEvent event, BlockEntityType<T> type) {
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type, (be, context) -> ((CrushingWheelControllerBlockEntity) be).inventory);
+    }
+
+    /** Crushing speed compared to Create's controller. */
+    protected float speedMultiplier() {
+        return SPEED_MULTIPLIER;
+    }
+
+    /** The share of the way from a bonus output's chance to 100% that this tier closes (1/2: 75% becomes 87.5%). */
+    protected float chanceShare() {
+        return 0.5f;
     }
 
     @Override
     public void tick() {
         // crushingspeed drives both the processing time and how fast entities are pulled through.
         float speed = crushingspeed;
-        crushingspeed = speed * SPEED_MULTIPLIER;
+        crushingspeed = speed * speedMultiplier();
         try {
             super.tick();
         } finally {
@@ -43,12 +53,13 @@ public class CompressedCrushingWheelControllerBlockEntity extends CrushingWheelC
         }
     }
 
-    /** The recipe's outputs with every chance below 1 moved halfway to 1 (75% becomes 87.5%). */
-    public static List<ProcessingOutput> boostChances(List<ProcessingOutput> outputs) {
+    /** The recipe's outputs with every chance below 1 moved {@link #chanceShare()} of the way to 1. */
+    public List<ProcessingOutput> boostChances(List<ProcessingOutput> outputs) {
+        float share = chanceShare();
         List<ProcessingOutput> boosted = new ArrayList<>(outputs.size());
         for (ProcessingOutput output : outputs) {
             float chance = output.getChance();
-            boosted.add(chance >= 1 ? output : new ProcessingOutput(output.getStack(), chance + (1 - chance) / 2));
+            boosted.add(chance >= 1 ? output : new ProcessingOutput(output.getStack(), chance + (1 - chance) * share));
         }
         return boosted;
     }

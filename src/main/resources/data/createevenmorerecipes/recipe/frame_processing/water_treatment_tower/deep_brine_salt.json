@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "water_treatment_tower",
+  "processing_time": 400,
+  "min_weight": 2,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:deep_brine",
+      "amount": 2000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:salt",
+      "count": 3
+    },
+    {
+      "id": "createevenmorerecipes:mineral_concentrate",
+      "amount": 300
+    }
+  ]
+}

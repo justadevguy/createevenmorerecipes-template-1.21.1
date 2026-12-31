@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:baking",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:laminated_dough"
+    },
+    {
+      "item": "createevenmorerecipes:cheese"
+    },
+    {
+      "item": "createevenmorerecipes:cured_ham"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ham_and_cheese_croissant",
+      "count": 2
+    }
+  ]
+}

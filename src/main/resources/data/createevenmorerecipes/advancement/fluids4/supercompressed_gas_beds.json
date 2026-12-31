@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:supercompressed_air_prepurifier"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids4.supercompressed_gas_beds.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids4.supercompressed_gas_beds.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "supercompressed_air_prepurifier": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_air_prepurifier"
+          }
+        ]
+      }
+    },
+    "supercompressed_noble_gas_adsorber": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_noble_gas_adsorber"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "supercompressed_air_prepurifier",
+      "supercompressed_noble_gas_adsorber"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids4/compressed_gas_beds"
+}

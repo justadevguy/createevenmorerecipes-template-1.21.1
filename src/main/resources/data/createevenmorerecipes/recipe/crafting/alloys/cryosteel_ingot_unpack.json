@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/cryosteel"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:cryosteel_nugget",
+    "count": 9
+  }
+}

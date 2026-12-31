@@ -1,0 +1,32 @@
+{
+  "parent": "createevenmorerecipes:deepfreeze/ice_mechanism",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:superconducting_magnet"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.superconducting_magnet.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.superconducting_magnet.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:superconducting_magnet"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

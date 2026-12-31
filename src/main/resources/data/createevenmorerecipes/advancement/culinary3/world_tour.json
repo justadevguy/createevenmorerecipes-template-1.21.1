@@ -1,0 +1,145 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:lamb_tagine"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary3.world_tour.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary3.world_tour.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:culinary3/spit_and_skewer",
+  "criteria": {
+    "ceviche": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:ceviche"
+            ]
+          }
+        ]
+      }
+    },
+    "doner_kebab": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:doner_kebab"
+            ]
+          }
+        ]
+      }
+    },
+    "satay": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:satay"
+            ]
+          }
+        ]
+      }
+    },
+    "hummus": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:hummus"
+            ]
+          }
+        ]
+      }
+    },
+    "schnitzel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:schnitzel"
+            ]
+          }
+        ]
+      }
+    },
+    "pierogi": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:pierogi"
+            ]
+          }
+        ]
+      }
+    },
+    "risotto": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:risotto"
+            ]
+          }
+        ]
+      }
+    },
+    "lamb_tagine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:lamb_tagine"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ceviche"
+    ],
+    [
+      "doner_kebab"
+    ],
+    [
+      "satay"
+    ],
+    [
+      "hummus"
+    ],
+    [
+      "schnitzel"
+    ],
+    [
+      "pierogi"
+    ],
+    [
+      "risotto"
+    ],
+    [
+      "lamb_tagine"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

@@ -57,7 +57,7 @@ def read_png(path):
 
 
 def run(ctx):
-    pngs = {p.relative_to(TEX).with_suffix("").as_posix(): p for p in TEX.rglob("*.png")}
+    pngs = {p.relative_to(TEX).with_suffix("").as_posix(): p for p in ctx.files(TEX, ".png")}
     sizes = {}
     for name, p in sorted(pngs.items()):
         try:
@@ -66,7 +66,7 @@ def run(ctx):
             ctx.error("tex-png", "invalid PNG: %s" % e, file=p)
 
     animated = set()
-    for meta in sorted(TEX.rglob("*.mcmeta")):
+    for meta in ctx.files(TEX, ".mcmeta"):
         name = meta.relative_to(TEX).as_posix()[:-len(".png.mcmeta")]
         png = pngs.get(name)
         if png is None:
@@ -98,7 +98,7 @@ def run(ctx):
     for f in ctx.json_files():
         if not str(f).startswith(str(ASSETS)):
             continue
-        text = f.read_text(encoding="utf-8", errors="replace")
+        text = ctx.json_text(f)
         refs.update(re.findall(r'"(?:createevenmorerecipes:)?([a-z0-9_/]+)"', text))
     literals = ctx.java_literals()
     pieces = [l for l in literals if re.fullmatch(r"[a-z0-9_]+", l) and (l.endswith("_") or l.startswith("_")) and len(l) >= 4]
@@ -109,6 +109,12 @@ def run(ctx):
         if any(stem.startswith(f) if f.endswith("_") else stem.endswith(f) for f in pieces):
             continue
         if name.startswith(("trims/", "gui/")):
+            continue
+        armor = re.fullmatch(r"models/armor/(.+)_layer_[12]", name)  # ArmorMaterial.Layer names only the material
+        if armor and armor.group(1) in literals:
+            continue
+        sheet = re.fullmatch(r"(.+)_(?:medium|large)", name)  # TierVaultCT builds the connected sheets from the small one
+        if sheet and sheet.group(1) + "_small" in refs:
             continue
         ctx.warn("tex-orphan", "%s is named by no model, JSON file or Java string" % name, file=p)
 

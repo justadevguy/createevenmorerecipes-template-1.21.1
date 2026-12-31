@@ -1,0 +1,14 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:carbon_tow"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:carbon_fibre",
+      "count": 2
+    }
+  ]
+}

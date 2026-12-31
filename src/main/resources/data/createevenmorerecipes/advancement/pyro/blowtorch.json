@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:blowtorch"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.blowtorch.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.blowtorch.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "blowtorch": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:blowtorch"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "blowtorch"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/fire_mechanism"
+}

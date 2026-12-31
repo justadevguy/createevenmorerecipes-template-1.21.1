@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:electrical_steel_plating"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:electrical_steel_plating_stairs"
+  }
+}

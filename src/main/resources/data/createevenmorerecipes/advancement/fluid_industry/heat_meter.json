@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:heat_meter"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluid_industry.heat_meter.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluid_industry.heat_meter.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fluid_industry/heat_loop",
+  "criteria": {
+    "heat_meter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:heat_meter"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "heat_meter"
+    ]
+  ]
+}

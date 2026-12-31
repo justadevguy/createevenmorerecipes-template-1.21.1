@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ptfe_resin"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ptfe_sheet"
+    }
+  ]
+}

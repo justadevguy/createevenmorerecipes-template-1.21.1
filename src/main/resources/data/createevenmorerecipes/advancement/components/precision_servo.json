@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:precision_servo"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.components.precision_servo.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.components.precision_servo.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "precision_servo": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:precision_servo"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "precision_servo"
+    ]
+  ],
+  "parent": "createevenmorerecipes:components/photonics_bench"
+}

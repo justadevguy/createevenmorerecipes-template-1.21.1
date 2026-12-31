@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "on=false": {
+      "model": "createevenmorerecipes:block/hollow_candle"
+    },
+    "on=true": {
+      "model": "createevenmorerecipes:block/hollow_candle_on"
+    }
+  }
+}

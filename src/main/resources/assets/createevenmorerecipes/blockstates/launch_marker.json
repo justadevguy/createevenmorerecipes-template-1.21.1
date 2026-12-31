@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "createevenmorerecipes:block/launch_marker"
+    },
+    "powered=true": {
+      "model": "createevenmorerecipes:block/launch_marker_on"
+    }
+  }
+}

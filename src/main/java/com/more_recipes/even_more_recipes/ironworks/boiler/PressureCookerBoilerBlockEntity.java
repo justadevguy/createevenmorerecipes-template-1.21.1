@@ -95,7 +95,7 @@ public class PressureCookerBoilerBlockEntity extends SmartBlockEntity implements
         progress++;
         if (progress >= CYCLE_TICKS) {
             progress = 0;
-            Fluid steam = BuiltInRegistries.FLUID.get(STEAM_ID);
+            Fluid steam = BuiltInRegistries.FLUID.get(STEAM_ID); // perf-ok: once per CYCLE_TICKS, behind the early returns
             if (!steam.isSame(Fluids.EMPTY)) {
                 inputTank.drain(WATER_PER_CYCLE, IFluidHandler.FluidAction.EXECUTE);
                 outputTank.fill(new FluidStack(steam, STEAM_PER_CYCLE), IFluidHandler.FluidAction.EXECUTE);

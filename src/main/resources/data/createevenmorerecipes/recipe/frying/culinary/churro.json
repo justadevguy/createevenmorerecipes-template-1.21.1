@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:frying",
+  "heat_requirement": "heated",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:sweet_dough"
+    },
+    {
+      "item": "createevenmorerecipes:cinnamon_stick"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:plant_oil",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:churro",
+      "count": 4
+    }
+  ]
+}

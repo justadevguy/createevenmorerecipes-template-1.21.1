@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "createevenmorerecipes:block/multiblocks/greenhouse_frame_glass",
+    "front": "createevenmorerecipes:block/multiblocks/greenhouse_dome_controller_formed",
+    "side": "createevenmorerecipes:block/multiblocks/greenhouse_frame_glass"
+  }
+}

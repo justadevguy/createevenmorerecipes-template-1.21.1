@@ -64,7 +64,7 @@ public class SalvageBenchBlockEntity extends SmartBlockEntity {
             progress = 0;
             return;
         }
-        Item offcuts = BuiltInRegistries.ITEM.get(OFFCUTS_ID);
+        Item offcuts = BuiltInRegistries.ITEM.get(OFFCUTS_ID); // perf-ok: one hash lookup, only while a salvageable item is in the slot
         if (offcuts == Items.AIR) {
             return;
         }

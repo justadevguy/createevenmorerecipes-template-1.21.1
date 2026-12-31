@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:ion_exchange",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ion_exchange_resin"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:brackish_water",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:spent_resin"
+    },
+    {
+      "id": "minecraft:water",
+      "amount": 900
+    }
+  ]
+}

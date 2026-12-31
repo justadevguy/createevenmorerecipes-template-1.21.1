@@ -1,0 +1,126 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:hard_candy"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.candy_store.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.candy_store.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hard_candy": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hard_candy"
+          }
+        ]
+      }
+    },
+    "lollipop": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:lollipop"
+          }
+        ]
+      }
+    },
+    "toffee": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:toffee"
+          }
+        ]
+      }
+    },
+    "caramel_apple": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:caramel_apple"
+          }
+        ]
+      }
+    },
+    "fudge": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fudge"
+          }
+        ]
+      }
+    },
+    "chocolate_truffle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chocolate_truffle"
+          }
+        ]
+      }
+    },
+    "marshmallow": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:marshmallow"
+          }
+        ]
+      }
+    },
+    "gummy_bears": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:gummy_bears"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hard_candy"
+    ],
+    [
+      "lollipop"
+    ],
+    [
+      "toffee"
+    ],
+    [
+      "caramel_apple"
+    ],
+    [
+      "fudge"
+    ],
+    [
+      "chocolate_truffle"
+    ],
+    [
+      "marshmallow"
+    ],
+    [
+      "gummy_bears"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/chocolate_bar"
+}

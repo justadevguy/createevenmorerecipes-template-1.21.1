@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "biorefinery_complex",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:glucose_solution",
+      "amount": 4000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:lactic_acid",
+      "amount": 2400
+    },
+    {
+      "id": "createevenmorerecipes:stillage",
+      "amount": 1000
+    }
+  ],
+  "processing_time": 400,
+  "heat_requirement": "none"
+}

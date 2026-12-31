@@ -1,0 +1,42 @@
+{
+  "type": "createevenmorerecipes:plating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/hex_nuts/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/hex_nuts/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/hex_nuts/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/hex_nuts/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/hex_nuts/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/hex_nuts/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/hex_nuts/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/hex_nuts/steel"
+    },
+    {
+      "tag": "c:nuggets/zinc"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:steel_hex_nut",
+      "count": 8,
+      "components": {
+        "createevenmorerecipes:plated": true
+      }
+    }
+  ]
+}

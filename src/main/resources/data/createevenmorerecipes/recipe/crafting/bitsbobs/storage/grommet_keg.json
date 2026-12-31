@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "c:grommets"
+    },
+    {
+      "tag": "c:grommets"
+    },
+    {
+      "tag": "c:grommets"
+    },
+    {
+      "tag": "c:grommets"
+    },
+    {
+      "tag": "c:grommets"
+    },
+    {
+      "tag": "c:grommets"
+    },
+    {
+      "tag": "c:grommets"
+    },
+    {
+      "tag": "c:grommets"
+    },
+    {
+      "tag": "c:grommets"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:grommet_keg",
+    "count": 1
+  }
+}

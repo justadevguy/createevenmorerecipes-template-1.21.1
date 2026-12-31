@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#c:shims/iron",
+    "#c:shims/brass",
+    "#c:shims/bronze",
+    "#c:shims/cast_iron",
+    "#c:shims/steel",
+    "#c:shims/stainless_steel",
+    "#c:shims/titanium",
+    "#c:shims/carbon_steel",
+    "#c:shims/cryosteel"
+  ]
+}

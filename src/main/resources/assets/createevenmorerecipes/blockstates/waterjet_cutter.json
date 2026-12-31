@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/waterjet_cutter/block"
+    }
+  }
+}

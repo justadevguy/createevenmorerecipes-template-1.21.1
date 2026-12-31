@@ -1,0 +1,9 @@
+{
+  "parent": "createevenmorerecipes:block/composter_drum/block",
+  "textures": {
+    "casing": "createevenmorerecipes:block/supercompressed/titanium/compressed_composter_drum_casing",
+    "vessel": "createevenmorerecipes:block/supercompressed/titanium/compressed_composter_drum_vessel",
+    "compost": "minecraft:block/composter_ready",
+    "particle": "createevenmorerecipes:block/supercompressed/titanium/compressed_composter_drum_vessel"
+  }
+}

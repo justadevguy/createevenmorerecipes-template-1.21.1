@@ -48,6 +48,10 @@
     {
       "id": "minecraft:short_grass",
       "chance": 0.07
+    },
+    {
+      "id": "createevenmorerecipes:gravel_tailings",
+      "chance": 0.2
     }
   ],
   "processing_time": 80

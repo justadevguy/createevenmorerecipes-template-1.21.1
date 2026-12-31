@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
+
 import org.jetbrains.annotations.Nullable;
 
 import com.simibubi.create.content.kinetics.base.DirectionalKineticBlock;
@@ -50,7 +52,7 @@ public class BilgePumpBlockEntity extends KineticBlockEntity {
             setChanged();
         }
     };
-    private final IFluidHandler drainOnly = new DrainOnly();
+    private final IFluidHandler drainOnly = OneTankFluidHandler.drainOnly(tank, CAPACITY);
     private boolean tankDirty;
     private int timer;
     private @Nullable List<BlockPos> candidates;
@@ -157,43 +159,5 @@ public class BilgePumpBlockEntity extends KineticBlockEntity {
             tooltip.add(Component.literal("    ").append(Component.translatable(key + "full").withStyle(ChatFormatting.GOLD)));
         super.addToGoggleTooltip(tooltip, isPlayerSneaking);
         return true;
-    }
-
-    /** A water tank that pipes can drain and nothing can fill. */
-    private final class DrainOnly implements IFluidHandler {
-        @Override
-        public int getTanks() {
-            return 1;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int index) {
-            return tank.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int index) {
-            return CAPACITY;
-        }
-
-        @Override
-        public boolean isFluidValid(int index, FluidStack stack) {
-            return false;
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return 0;
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            return tank.drain(resource, action);
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            return tank.drain(maxDrain, action);
-        }
     }
 }

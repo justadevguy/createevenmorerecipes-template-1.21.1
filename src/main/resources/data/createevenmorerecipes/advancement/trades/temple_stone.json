@@ -1,0 +1,61 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:stone_column"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.temple_stone.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.temple_stone.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "stone_column": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:stone_column"
+          }
+        ]
+      }
+    },
+    "stone_baluster": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:stone_baluster"
+          }
+        ]
+      }
+    },
+    "carved_relief": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:carved_relief"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "stone_column"
+    ],
+    [
+      "stone_baluster"
+    ],
+    [
+      "carved_relief"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/gargoyle"
+}

@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:napalm_pit"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.napalm_pit.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.napalm_pit.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "napalm_pit": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:napalm_pit"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "napalm_pit"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/combustion_mechanism"
+}

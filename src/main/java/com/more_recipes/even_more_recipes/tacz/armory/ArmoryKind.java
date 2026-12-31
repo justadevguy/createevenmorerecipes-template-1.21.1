@@ -14,9 +14,9 @@ public enum ArmoryKind {
     /** Presses wood and polymer furniture; takes Varnish or Latex. */
     FURNITURE_PRESS("furniture_press", "furniture_pressing", 3, 4, 1000, 6, null, false, MapColor.WOOD),
     /** Grinds lenses (Molten Glass) and assembles scopes. */
-    OPTICS_BENCH("optics_bench", "optics_grinding", 3, 4, 1000, 5, null, false, MapColor.COLOR_LIGHT_BLUE),
+    OPTICS_BENCH("optics_bench", "optics_grinding", 4, 4, 1000, 5, null, false, MapColor.COLOR_LIGHT_BLUE),
     /** Fills shells and casings with a fluid. */
-    FILLING_STATION("ordnance_filling_station", "ordnance_filling", 2, 4, 4000, 4, null, false, MapColor.COLOR_ORANGE),
+    FILLING_STATION("ordnance_filling_station", "ordnance_filling", 3, 4, 4000, 4, null, false, MapColor.COLOR_ORANGE),
     /** Folds and forges blades; needs a Heated block below. */
     FORGE_FOLD_ANVIL("forge_fold_anvil", "forge_folding", 3, 4, 0, 14, null, true, MapColor.COLOR_BLACK);
 

@@ -34,7 +34,7 @@ public final class BrewingClient {
 
     /** Every block entity type whose block has a shaft on top. */
     private static java.util.List<BlockEntityType<? extends KettleBlockEntity>> types() {
-        return java.util.List.of(Brewing.KETTLE_BE.get(), Brewing.COMPRESSED_KETTLE_BE.get(),
+        return java.util.List.of(Brewing.KETTLE_BE.get(), Brewing.COMPRESSED_KETTLE_BE.get(), com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.BREWING_KETTLE.type().get(),
             BrewingTiers.PARALLEL.masterType().get(), BrewingTiers.ROUTED.masterType().get());
     }
 

@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/hooks_and_eyes/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/hooks_and_eyes/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/hooks_and_eyes/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/hooks_and_eyes/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/hooks_and_eyes/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/hooks_and_eyes/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/hooks_and_eyes/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/hooks_and_eyes/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/hooks_and_eyes/steel"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:steel_hook_and_eye_keg",
+    "count": 1
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:andesite_casing"
+    },
+    {
+      "item": "createevenmorerecipes:andesite_mechanism"
+    },
+    {
+      "item": "minecraft:clock"
+    },
+    {
+      "item": "minecraft:daylight_detector"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:day_moon_dial"
+  }
+}

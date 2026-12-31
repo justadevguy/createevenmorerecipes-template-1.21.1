@@ -1,0 +1,63 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:rift_step_relic"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.dread.relic.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.dread.relic.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:dread/rift_heart",
+  "criteria": {
+    "rift_step_relic": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:rift_step_relic"
+            ]
+          }
+        ]
+      }
+    },
+    "warding_relic": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:warding_relic"
+            ]
+          }
+        ]
+      }
+    },
+    "soul_relic": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:soul_relic"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "rift_step_relic",
+      "warding_relic",
+      "soul_relic"
+    ]
+  ]
+}

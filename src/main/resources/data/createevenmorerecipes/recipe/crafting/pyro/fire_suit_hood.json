@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LLL",
+    "LGL"
+  ],
+  "key": {
+    "L": {
+      "item": "createevenmorerecipes:hardened_leather"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:fire_suit_hood"
+  }
+}

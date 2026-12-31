@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "front": "createevenmorerecipes:block/factory_ledger/front",
+    "top": "createevenmorerecipes:block/factory_ledger/top",
+    "side": "create:block/brass_casing",
+    "bottom": "create:block/brass_casing"
+  }
+}

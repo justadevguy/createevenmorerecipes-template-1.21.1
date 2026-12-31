@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "R R"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/weathering_steel"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/weathering_steel"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:weathering_belt_canopy"
+  }
+}

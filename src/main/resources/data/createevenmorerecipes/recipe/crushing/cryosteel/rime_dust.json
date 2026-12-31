@@ -1,0 +1,19 @@
+{
+  "type": "create:crushing",
+  "processing_time": 250,
+  "ingredients": [
+    {
+      "item": "minecraft:blue_ice"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rime_dust",
+      "count": 2
+    },
+    {
+      "id": "createevenmorerecipes:rime_dust",
+      "chance": 0.5
+    }
+  ]
+}

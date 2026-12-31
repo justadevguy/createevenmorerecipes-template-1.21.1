@@ -1,0 +1,42 @@
+{
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "candle": "createevenmorerecipes:item/culinary/number_candle_2",
+    "particle": "createevenmorerecipes:item/culinary/number_candle_2"
+  },
+  "elements": [
+    {
+      "name": "candle",
+      "from": [
+        5,
+        8,
+        7.5
+      ],
+      "to": [
+        11,
+        16,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#candle"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#candle"
+        }
+      }
+    }
+  ]
+}

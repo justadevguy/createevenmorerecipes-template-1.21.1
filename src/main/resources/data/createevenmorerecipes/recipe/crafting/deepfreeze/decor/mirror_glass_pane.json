@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:mirror_glass"
+    }
+  },
+  "result": {
+    "count": 16,
+    "id": "createevenmorerecipes:mirror_glass_pane"
+  }
+}

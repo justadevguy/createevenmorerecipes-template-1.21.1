@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:enrober"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.enrober.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.enrober.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "enrober": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:enrober"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "enrober"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/bean_to_bar"
+}

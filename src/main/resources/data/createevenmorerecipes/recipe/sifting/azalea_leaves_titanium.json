@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "minecraft:azalea_leaves"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:titanium_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:stick",
+      "chance": 0.91
+    },
+    {
+      "id": "minecraft:azalea",
+      "chance": 0.18
+    }
+  ],
+  "processing_time": 10
+}

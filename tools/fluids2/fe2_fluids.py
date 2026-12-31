@@ -120,7 +120,7 @@ FLUIDS = [
     ('neon', 'GAS', 'FF7048', '', 0, -1, 'Neon', 'Noble Gas Column (Argon bleed, cold: cryogenic)', 'Neon Tubes'),
     ('krypton', 'GAS', 'C0F0E0', '', 0, -1, 'Krypton', 'Noble Gas Column', 'Neon Tubes, Krypton Glass'),
     ('xenon', 'GAS', 'A8B8FF', '', 0, -1, 'Xenon', 'Noble Gas Column', 'Xenon Floodlight, Neon Tubes'),
-    ('liquid_helium', 'CRYO', 'F0F8FF', 'P', 4, -1, 'Liquid Helium', 'Gas Compressor (Helium, cold: cryogenic)', 'Dewar, Cold Plate (CRYOGENIC alt, half drain)'),
+    ('liquid_helium', 'CRYO', 'F0F8FF', 'P', 4, -1, 'Liquid Helium', 'Gas Compressor (Helium, cold: cryogenic)', 'Dewar, Cold Plate (ABSOLUTE cold), Cryosteel line'),
     ('soul_oil', 'OILY', '48C0D0', 'P,V2,F', 0, -1, 'Soul Oil', 'Soul Still (Soul Sand / Soul Soil)', 'Burner fuel (blue flame), Lanterns, Mixer'),
     ('nether_brine', 'WATERY', 'A83828', 'P,C1', 0, -1, 'Nether Brine', 'Mixer (Netherrack dust + Lye + water)', 'Salt Crust, Quartz'),
     ('crimson_sap', 'WATERY', 'B03050', '', 0, -1, 'Crimson Sap', 'Tree Tap (Crimson Stem)', 'Evaporation Pan (Crimson Syrup), Mixer'),

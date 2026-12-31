@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:digesting",
+  "heat_requirement": "heated",
+  "processing_time": 1200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:stillage",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:biogas",
+      "amount": 350
+    },
+    {
+      "id": "createevenmorerecipes:digestate",
+      "amount": 400
+    }
+  ]
+}

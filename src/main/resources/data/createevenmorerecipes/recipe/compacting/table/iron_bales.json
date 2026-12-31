@@ -1,0 +1,24 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:iron_scrap_bale"
+    },
+    {
+      "item": "createevenmorerecipes:iron_scrap_bale"
+    },
+    {
+      "item": "createevenmorerecipes:iron_scrap_bale"
+    },
+    {
+      "item": "createevenmorerecipes:iron_scrap_bale"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:iron_ingot",
+      "count": 3
+    }
+  ]
+}

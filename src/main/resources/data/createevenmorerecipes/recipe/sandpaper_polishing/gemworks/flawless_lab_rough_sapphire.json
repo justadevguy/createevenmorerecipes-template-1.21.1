@@ -1,0 +1,14 @@
+{
+  "type": "create:sandpaper_polishing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:flawless_lab_rough_sapphire"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:sapphire",
+      "count": 2
+    }
+  ]
+}

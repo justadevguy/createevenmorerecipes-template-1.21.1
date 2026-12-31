@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:catalyst_regenerator"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.oil_expansion.clean_burn_off.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.oil_expansion.clean_burn_off.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:oil_expansion/crumbs",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:catalyst_regenerator"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

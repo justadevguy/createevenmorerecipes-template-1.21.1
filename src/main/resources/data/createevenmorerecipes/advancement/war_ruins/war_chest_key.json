@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:war_chest_key"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.war_chest_key.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.war_chest_key.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:war_chest_key"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "parent": "createevenmorerecipes:war_ruins/root"
+}

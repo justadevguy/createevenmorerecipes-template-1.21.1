@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "SXS",
+    " S "
+  ],
+  "key": {
+    "C": {
+      "item": "createevenmorerecipes:compressed_press_brake"
+    },
+    "S": {
+      "item": "createevenmorerecipes:blazesteel_sheet_block"
+    },
+    "X": {
+      "item": "createevenmorerecipes:routed_press_brake"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_parallel_press_brake"
+  }
+}

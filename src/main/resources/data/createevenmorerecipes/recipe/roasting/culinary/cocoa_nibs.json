@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:roasting",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "minecraft:cocoa_beans"
+    },
+    {
+      "item": "minecraft:cocoa_beans"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cocoa_nibs",
+      "count": 2
+    }
+  ]
+}

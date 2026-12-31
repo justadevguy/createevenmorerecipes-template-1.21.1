@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PSP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "createevenmorerecipes:blazesteel_fluid_pipe"
+    },
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/cryosteel"
+    }
+  },
+  "result": {
+    "count": 8,
+    "id": "createevenmorerecipes:cryosteel_fluid_pipe"
+  }
+}

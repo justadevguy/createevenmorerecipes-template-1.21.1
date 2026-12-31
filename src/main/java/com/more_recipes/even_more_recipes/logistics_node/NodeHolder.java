@@ -11,4 +11,7 @@ import net.minecraft.core.BlockPos;
 public interface NodeHolder {
 
     Map<BlockPos, AddressFilter> createevenmorerecipes$nodes();
+
+    /** Last seen open/closed state of each Switch Node's link (runtime only; see LogisticsNodes#tickSwitches). */
+    Map<BlockPos, Boolean> createevenmorerecipes$switchStates();
 }

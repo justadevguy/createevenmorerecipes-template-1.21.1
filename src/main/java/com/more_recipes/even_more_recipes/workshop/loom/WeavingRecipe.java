@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.simibubi.create.content.processing.recipe.ProcessingRecipeParams;
 import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
+import com.simibubi.create.foundation.recipe.IRecipeTypeInfo;
 
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
@@ -17,6 +18,11 @@ public class WeavingRecipe extends StandardProcessingRecipe<SingleRecipeInput> {
 
     public WeavingRecipe(ProcessingRecipeParams params) {
         super(Looms.WEAVING, params);
+    }
+
+    /** For the Mesh Loom's recipes, which share this shape. */
+    protected WeavingRecipe(IRecipeTypeInfo type, ProcessingRecipeParams params) {
+        super(type, params);
     }
 
     /** The loom matches by its own inventories, not through a recipe input. */

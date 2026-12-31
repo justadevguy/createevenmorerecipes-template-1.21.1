@@ -1,0 +1,41 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compressed_booster_injector"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.booster.compressed_injector.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.booster.compressed_injector.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "placed": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:any_of",
+            "terms": [
+              {
+                "condition": "minecraft:block_state_property",
+                "block": "createevenmorerecipes:compressed_booster_injector"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "placed"
+    ]
+  ],
+  "parent": "createevenmorerecipes:booster/injector"
+}

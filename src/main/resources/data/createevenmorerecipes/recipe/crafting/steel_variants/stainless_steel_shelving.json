@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP",
+    "B B",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/stainless_steel"
+    },
+    "B": {
+      "tag": "createevenmorerecipes:gated/bolts/stainless_steel"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:stainless_steel_shelving"
+  }
+}

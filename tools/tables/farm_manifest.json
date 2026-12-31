@@ -1,0 +1,52 @@
+{
+ "omen_collector": {
+  "hash": "067837b6f41b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/omen_collector_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/omen_collector_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/omen_collector/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/omen_collector.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/omen_collector.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/omen_collector.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_omen_collector_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_omen_collector_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_omen_collector/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_omen_collector.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_omen_collector.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_omen_collector.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/omen_collector.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_omen_collector.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_omen_collector/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_omen_collector.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_omen_collector.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_omen_collector.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_omen_collector.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/titanium/machines_compressed_omen_collector_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/titanium/machines_compressed_omen_collector_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:omen_collector"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_omen_collector"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_omen_collector"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.omen_collector",
+   "block.createevenmorerecipes.compressed_omen_collector",
+   "block.createevenmorerecipes.omen_collector.tooltip.summary",
+   "block.createevenmorerecipes.compressed_omen_collector.tooltip.summary",
+   "createevenmorerecipes.info.item.omen_collector",
+   "block.createevenmorerecipes.supercompressed_omen_collector",
+   "block.createevenmorerecipes.supercompressed_omen_collector.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_omen_collector"
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:stamp_milling",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:sulfur"
+    },
+    {
+      "item": "minecraft:charcoal"
+    },
+    {
+      "item": "minecraft:bone_meal"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:black_powder",
+      "count": 3
+    }
+  ],
+  "processing_time": 100
+}

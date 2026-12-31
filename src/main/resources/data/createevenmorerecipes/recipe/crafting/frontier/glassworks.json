@@ -4,7 +4,7 @@
   "pattern": [
     "SPS",
     "BFB",
-    "SCS"
+    "LCL"
   ],
   "key": {
     "S": {
@@ -21,6 +21,9 @@
     },
     "C": {
       "item": "create:brass_casing"
+    },
+    "L": {
+      "item": "createevenmorerecipes:calloy_mechanism"
     }
   },
   "result": {

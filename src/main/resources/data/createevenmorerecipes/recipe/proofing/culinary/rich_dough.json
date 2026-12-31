@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:proofing",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "create:dough"
+    },
+    {
+      "item": "minecraft:egg"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rich_dough"
+    }
+  ]
+}

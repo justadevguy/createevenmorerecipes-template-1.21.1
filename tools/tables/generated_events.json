@@ -1,0 +1,275 @@
+{
+ "rift_tear": {
+  "hash": "686a92f5f208",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/rift_tear.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/rift_tear.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rift_tear.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/rift_tear.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/event/rift_tear.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:rift_tear"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.rift_tear",
+   "createevenmorerecipes.event.rift_tear.start.say0",
+   "createevenmorerecipes.event.rift_tear.win.say0",
+   "block.createevenmorerecipes.rift_tear.tooltip.summary",
+   "createevenmorerecipes.info.item.rift_tear"
+  ]
+ },
+ "dread_beacon": {
+  "hash": "0603f24c69a0",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/dread_beacon.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/dread_beacon.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_beacon.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/events/dread_beacon.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dread_beacon.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/event/dread_beacon.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:dread_beacon"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.dread_beacon",
+   "createevenmorerecipes.event.dread_beacon.start.say0",
+   "createevenmorerecipes.event.dread_beacon.win.say0",
+   "createevenmorerecipes.event.dread_beacon.lose.say0",
+   "block.createevenmorerecipes.dread_beacon.tooltip.summary",
+   "createevenmorerecipes.info.item.dread_beacon"
+  ]
+ },
+ "hamlet_banner": {
+  "hash": "fa4013200a02",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/hamlet_banner.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/hamlet_banner.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/hamlet_banner.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hamlet_banner.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/event/hamlet_banner.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:hamlet_banner"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.hamlet_banner",
+   "block.createevenmorerecipes.hamlet_banner.tooltip.summary",
+   "createevenmorerecipes.info.item.hamlet_banner"
+  ]
+ },
+ "supply_caravan": {
+  "hash": "b07855c7fa03",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/supply_caravan.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supply_caravan.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supply_caravan.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/events/supply_caravan.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supply_caravan.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/event/supply_caravan.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supply_caravan"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.supply_caravan",
+   "block.createevenmorerecipes.supply_caravan.tooltip.summary",
+   "createevenmorerecipes.info.item.supply_caravan"
+  ]
+ },
+ "baggage_train": {
+  "hash": "d9eea8009f72",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/baggage_train.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/baggage_train.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/baggage_train.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/events/baggage_train.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/baggage_train.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/event/baggage_train.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:baggage_train"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.baggage_train",
+   "block.createevenmorerecipes.baggage_train.tooltip.summary",
+   "createevenmorerecipes.info.item.baggage_train"
+  ]
+ },
+ "overheat_boiler": {
+  "hash": "25676525cefe",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/overheat_boiler.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/overheat_boiler.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/overheat_boiler.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/overheat_boiler.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/event/overheat_boiler.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:overheat_boiler"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.overheat_boiler",
+   "createevenmorerecipes.event.overheat_boiler.start.say0",
+   "createevenmorerecipes.event.overheat_boiler.wave.say0",
+   "createevenmorerecipes.event.overheat_boiler.win.say0",
+   "block.createevenmorerecipes.overheat_boiler.tooltip.summary",
+   "createevenmorerecipes.info.item.overheat_boiler"
+  ]
+ },
+ "pit_gate": {
+  "hash": "751ec459e74a",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/pit_gate.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/pit_gate.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/pit_gate.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/pit_gate.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/event/pit_gate.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:pit_gate"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.pit_gate",
+   "block.createevenmorerecipes.pit_gate.tooltip.summary",
+   "createevenmorerecipes.info.item.pit_gate"
+  ]
+ },
+ "counter_siege_post": {
+  "hash": "aeee5dcf352a",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/counter_siege_post.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/counter_siege_post.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/counter_siege_post.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/events/counter_siege_post.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/counter_siege_post.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/event/counter_siege_post_milestone.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/event/counter_siege_post.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:counter_siege_post"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.counter_siege_post",
+   "block.createevenmorerecipes.counter_siege_post.tooltip.summary",
+   "createevenmorerecipes.info.item.counter_siege_post"
+  ]
+ },
+ "usurpers_banner": {
+  "hash": "77ad64a29b6c",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/usurpers_banner.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/usurpers_banner.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/usurpers_banner.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/usurpers_banner.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/event/usurpers_banner.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:usurpers_banner"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.usurpers_banner",
+   "createevenmorerecipes.event.usurpers_banner.start.say0",
+   "createevenmorerecipes.event.usurpers_banner.win.say0",
+   "block.createevenmorerecipes.usurpers_banner.tooltip.summary",
+   "createevenmorerecipes.info.item.usurpers_banner"
+  ]
+ },
+ "bastion_siege": {
+  "hash": "5c376fc8ce68",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/bastion_siege.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/bastion_siege.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/bastion_siege.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/bastion_siege.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/event/bastion_siege_milestone.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/event/bastion_siege.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:bastion_siege"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.bastion_siege",
+   "block.createevenmorerecipes.bastion_siege.tooltip.summary",
+   "createevenmorerecipes.info.item.bastion_siege"
+  ]
+ },
+ "air_raid_post": {
+  "hash": "d86a5f50dd14",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/air_raid_post.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/air_raid_post.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/air_raid_post.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/events/air_raid_post.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/air_raid_post.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/event/air_raid_post.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:air_raid_post"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.air_raid_post",
+   "createevenmorerecipes.event.air_raid_post.start.say0",
+   "block.createevenmorerecipes.air_raid_post.tooltip.summary",
+   "createevenmorerecipes.info.item.air_raid_post"
+  ]
+ },
+ "radio_mast": {
+  "hash": "2c60e7b6eab5",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/radio_mast.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/radio_mast.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/radio_mast.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/radio_mast.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/event/radio_mast.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:radio_mast"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.radio_mast",
+   "createevenmorerecipes.event.radio_mast.pact0.say0",
+   "createevenmorerecipes.event.radio_mast.pact1.say0",
+   "createevenmorerecipes.event.radio_mast.start.say0",
+   "block.createevenmorerecipes.radio_mast.tooltip.summary",
+   "createevenmorerecipes.info.item.radio_mast"
+  ]
+ }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:belt_grinding",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "create:rose_quartz"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:polished_rose_quartz"
+    }
+  ]
+}

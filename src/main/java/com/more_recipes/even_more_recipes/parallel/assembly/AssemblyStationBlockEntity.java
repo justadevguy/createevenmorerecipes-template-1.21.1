@@ -31,6 +31,8 @@ import com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipe.
 import com.simibubi.create.content.processing.sequenced.SequencedRecipe;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.CenteredSideValueBoxTransform;
+import com.simibubi.create.content.logistics.filter.FilterItem;
+import com.simibubi.create.content.logistics.filter.FilterItemStack;
 import com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour;
 import com.simibubi.create.foundation.item.ItemHelper;
 
@@ -237,7 +239,7 @@ public class AssemblyStationBlockEntity extends KineticBlockEntity implements Co
     }
 
     /**
-     * The sequenced assembly recipe whose main result is the lane's result item, or null. Cached by filter stack
+     * The sequenced assembly recipe whose main result is the lane's result item (or is accepted by the lane's filter item), or null. Cached by filter stack
      * rather than by Create's filter callback, which only fires on the server: the client gets its filter through
      * {@code read}. The client never caches, because its recipe manager is the same object across {@code /reload}.
      */
@@ -256,9 +258,13 @@ public class AssemblyStationBlockEntity extends KineticBlockEntity implements Co
             if (!filter.isEmpty()) {
                 List<RecipeHolder<SequencedAssemblyRecipe>> all = manager.getAllRecipesFor(
                     (RecipeType<SequencedAssemblyRecipe>) (RecipeType) AllRecipeTypes.SEQUENCED_ASSEMBLY.getType());
+                // A Create filter item (List, Attribute, Package) is a matcher, not a result: it picks the first recipe
+                // whose main result it accepts. Any other item must be the main result itself.
+                FilterItemStack matcher = filter.getItem() instanceof FilterItem ? FilterItemStack.of(filter) : null;
                 recipes[lane] = all.stream()
                     .filter(r -> !r.value().resultPool.isEmpty()
-                        && ItemStack.isSameItem(r.value().resultPool.getFirst().getStack(), filter))
+                        && (matcher != null ? matcher.test(level, r.value().resultPool.getFirst().getStack())
+                            : ItemStack.isSameItem(r.value().resultPool.getFirst().getStack(), filter)))
                     .min(Comparator.comparing(r -> r.id().toString()))
                     .orElse(null);
             }

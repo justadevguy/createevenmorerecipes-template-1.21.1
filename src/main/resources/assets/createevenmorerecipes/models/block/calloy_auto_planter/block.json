@@ -1,0 +1,144 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "createevenmorerecipes:block/calloy_casing"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        10,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            6,
+            15,
+            16
+          ],
+          "texture": "createevenmorerecipes:block/calloy_casing"
+        },
+        "east": {
+          "uv": [
+            1,
+            6,
+            15,
+            16
+          ],
+          "texture": "createevenmorerecipes:block/calloy_casing"
+        },
+        "south": {
+          "uv": [
+            1,
+            6,
+            15,
+            16
+          ],
+          "texture": "createevenmorerecipes:block/calloy_casing"
+        },
+        "west": {
+          "uv": [
+            1,
+            6,
+            15,
+            16
+          ],
+          "texture": "createevenmorerecipes:block/calloy_casing"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "createevenmorerecipes:block/calloy_casing"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "createevenmorerecipes:block/calloy_casing"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        10,
+        3
+      ],
+      "to": [
+        13,
+        15,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            1,
+            13,
+            6
+          ],
+          "texture": "createevenmorerecipes:block/calloy_sheet_block"
+        },
+        "east": {
+          "uv": [
+            3,
+            1,
+            13,
+            6
+          ],
+          "texture": "createevenmorerecipes:block/calloy_sheet_block"
+        },
+        "south": {
+          "uv": [
+            3,
+            1,
+            13,
+            6
+          ],
+          "texture": "createevenmorerecipes:block/calloy_sheet_block"
+        },
+        "west": {
+          "uv": [
+            3,
+            1,
+            13,
+            6
+          ],
+          "texture": "createevenmorerecipes:block/calloy_sheet_block"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "createevenmorerecipes:block/calloy_sheet_block"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "createevenmorerecipes:block/calloy_sheet_block"
+        }
+      }
+    }
+  ]
+}

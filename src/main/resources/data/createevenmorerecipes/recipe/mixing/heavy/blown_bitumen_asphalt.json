@@ -1,0 +1,29 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "tag": "c:gravels"
+    },
+    {
+      "tag": "c:gravels"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:blown_bitumen",
+      "amount": 125
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:asphalt",
+      "count": 6
+    }
+  ]
+}

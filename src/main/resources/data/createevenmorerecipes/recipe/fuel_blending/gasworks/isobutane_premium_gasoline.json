@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:fuel_blending",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:gasoline",
+      "amount": 750
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:isobutane",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:premium_gasoline",
+      "amount": 1000
+    }
+  ],
+  "processing_time": 100
+}

@@ -1,0 +1,39 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:court_shard"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.court.herald.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.court.herald.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:court/root",
+  "criteria": {
+    "court_herald": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:court_herald"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "court_herald"
+    ]
+  ]
+}

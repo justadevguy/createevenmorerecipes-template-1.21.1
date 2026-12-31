@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B B",
+    " K ",
+    "BPB"
+  ],
+  "key": {
+    "B": {
+      "tag": "createevenmorerecipes:gated/bushings/fortified_steel"
+    },
+    "K": {
+      "item": "createevenmorerecipes:steel_bearing_kit"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/fortified_steel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:fortified_steel_bearing_kit"
+  }
+}

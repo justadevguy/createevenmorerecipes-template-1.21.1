@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:tanning",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:scraped_hide"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:tannin",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:leather"
+    }
+  ],
+  "processing_time": 80
+}

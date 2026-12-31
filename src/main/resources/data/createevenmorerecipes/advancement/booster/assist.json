@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:hydraulic_fluid_bucket"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.booster.assist.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.booster.assist.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "got_it": {
+      "trigger": "createevenmorerecipes:booster_assist",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ],
+  "parent": "createevenmorerecipes:booster/injector"
+}

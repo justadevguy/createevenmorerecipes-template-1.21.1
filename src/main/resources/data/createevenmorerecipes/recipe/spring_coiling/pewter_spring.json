@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:spring_coiling",
+  "processing_time": 40,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/rods/pewter"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pewter_spring"
+    }
+  ]
+}

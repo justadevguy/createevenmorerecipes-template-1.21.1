@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:bbq_smoking",
+  "heat_requirement": "heated",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:beef_strips"
+    },
+    {
+      "item": "createevenmorerecipes:beef_strips"
+    },
+    {
+      "item": "minecraft:charcoal"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:beef_jerky",
+      "count": 2
+    }
+  ]
+}

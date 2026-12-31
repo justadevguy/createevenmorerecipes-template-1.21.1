@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:stone_carving",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ashlar"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:stone_baluster",
+      "count": 4
+    }
+  ],
+  "processing_time": 60
+}

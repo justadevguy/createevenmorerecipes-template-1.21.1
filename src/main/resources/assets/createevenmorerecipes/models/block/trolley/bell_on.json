@@ -1,0 +1,215 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "#bell",
+    "plate": "createevenmorerecipes:block/trolley/bell_plate",
+    "bell": "createevenmorerecipes:block/trolley/bell_on"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        2,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            14,
+            13,
+            16
+          ],
+          "texture": "#plate"
+        },
+        "east": {
+          "uv": [
+            3,
+            14,
+            13,
+            16
+          ],
+          "texture": "#plate"
+        },
+        "south": {
+          "uv": [
+            3,
+            14,
+            13,
+            16
+          ],
+          "texture": "#plate"
+        },
+        "west": {
+          "uv": [
+            3,
+            14,
+            13,
+            16
+          ],
+          "texture": "#plate"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#plate"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#plate"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        2,
+        5
+      ],
+      "to": [
+        11,
+        9,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            7,
+            11,
+            14
+          ],
+          "texture": "#bell"
+        },
+        "east": {
+          "uv": [
+            5,
+            7,
+            11,
+            14
+          ],
+          "texture": "#bell"
+        },
+        "south": {
+          "uv": [
+            5,
+            7,
+            11,
+            14
+          ],
+          "texture": "#bell"
+        },
+        "west": {
+          "uv": [
+            5,
+            7,
+            11,
+            14
+          ],
+          "texture": "#bell"
+        },
+        "up": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#bell"
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#bell"
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        1.5,
+        7
+      ],
+      "to": [
+        8.5,
+        3,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            13,
+            9.5,
+            14.5
+          ],
+          "texture": "#plate"
+        },
+        "east": {
+          "uv": [
+            7,
+            13,
+            9,
+            14.5
+          ],
+          "texture": "#plate"
+        },
+        "south": {
+          "uv": [
+            6.5,
+            13,
+            8.5,
+            14.5
+          ],
+          "texture": "#plate"
+        },
+        "west": {
+          "uv": [
+            7,
+            13,
+            9,
+            14.5
+          ],
+          "texture": "#plate"
+        },
+        "up": {
+          "uv": [
+            6.5,
+            7,
+            8.5,
+            9
+          ],
+          "texture": "#plate"
+        },
+        "down": {
+          "uv": [
+            6.5,
+            7,
+            8.5,
+            9
+          ],
+          "texture": "#plate"
+        }
+      }
+    }
+  ]
+}

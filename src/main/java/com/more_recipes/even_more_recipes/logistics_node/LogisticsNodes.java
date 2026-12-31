@@ -1,11 +1,15 @@
 package com.more_recipes.even_more_recipes.logistics_node;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
+import java.util.WeakHashMap;
 
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
+import com.more_recipes.even_more_recipes.network.crate.CargoCrates;
 import com.more_recipes.even_more_recipes.parallel.routing.RouteMark;
 import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorBlockEntity;
 import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorRoutingTable;
@@ -68,6 +72,14 @@ public final class LogisticsNodes {
     public static final DeferredItem<LogisticsNodeItem> SMART_ITEM = CreateEvenMoreRecipes.ITEMS.registerItem(
         "smart_logistics_node", LogisticsNodeItem::new, new Item.Properties().stacksTo(16));
 
+    /** Logistics II: a node whose link only carries packages while the conveyors at its ends are (or are not) powered. */
+    public static final DeferredItem<LogisticsNodeItem> SWITCH_ITEM = CreateEvenMoreRecipes.ITEMS.registerItem(
+        "switch_logistics_node", LogisticsNodeItem::new, new Item.Properties().stacksTo(16));
+
+    /** Logistics II: a node that spreads packages over the balancer links of its conveyor. */
+    public static final DeferredItem<LogisticsNodeItem> BALANCER_ITEM = CreateEvenMoreRecipes.ITEMS.registerItem(
+        "balancer_node", LogisticsNodeItem::new, new Item.Properties().stacksTo(16));
+
     public static final DeferredItem<LogisticsFilterItem> FILTER = CreateEvenMoreRecipes.ITEMS.registerItem(
         "logistics_filter", LogisticsFilterItem::new, new Item.Properties());
 
@@ -88,7 +100,7 @@ public final class LogisticsNodes {
 
     /** A Logistics Node or Smart Logistics Node item. */
     public static boolean isNode(ItemStack stack) {
-        return stack.is(ITEM.get()) || stack.is(SMART_ITEM.get());
+        return stack.is(ITEM.get()) || stack.is(SMART_ITEM.get()) || stack.is(SWITCH_ITEM.get()) || stack.is(BALANCER_ITEM.get());
     }
 
     public static Map<BlockPos, AddressFilter> nodes(ChainConveyorBlockEntity be) {
@@ -130,6 +142,15 @@ public final class LogisticsNodes {
      * routes over a link whose node doesn't let this package through.
      */
     public static BlockPos exitFor(ChainConveyorBlockEntity be, ChainConveyorRoutingTable table, ItemStack box) {
+        BlockPos exit = firstExit(be, table, box);
+        if (exit.equals(BlockPos.ZERO))
+            return exit;
+        AddressFilter node = get(be, exit);
+        return node != null && node.isBalancer() ? balance(be, box, exit) : exit;
+    }
+
+    /** The nearest route that matches the package over a link that lets it through (open Switch, allowed address). */
+    private static BlockPos firstExit(ChainConveyorBlockEntity be, ChainConveyorRoutingTable table, ItemStack box) {
         Map<BlockPos, AddressFilter> nodes = nodes(be);
         if (nodes.isEmpty())
             return table.getExitFor(box);
@@ -138,11 +159,93 @@ public final class LogisticsNodes {
             if (!PackageItem.matchAddress(address, entry.port()))
                 continue;
             AddressFilter node = entry.nextConnection() == null ? null : nodes.get(entry.nextConnection());
-            if (node != null && !node.allowsPackage(box, be.getLevel()))
+            if (node != null && (!node.allowsPackage(box, be.getLevel()) || !linkOpen(be, entry.nextConnection(), node)))
                 continue;
             return entry.nextConnection();
         }
         return BlockPos.ZERO;
+    }
+
+    // Switch Node
+
+    /** Whether the link carries packages: always, except a Switch Node, which follows redstone at either end. */
+    public static boolean linkOpen(ChainConveyorBlockEntity be, BlockPos connection, AddressFilter node) {
+        if (!node.isSwitch())
+            return true;
+        Level level = be.getLevel();
+        if (level == null)
+            return true;
+        boolean powered = level.hasNeighborSignal(be.getBlockPos());
+        if (!powered) {
+            ChainConveyorBlockEntity other = other(be, connection);
+            powered = other != null && level.hasNeighborSignal(other.getBlockPos());
+        }
+        return powered != node.invert();
+    }
+
+    /** Once in a while: a Switch that changed state makes its conveyor advertise again, so routes appear or vanish at once. */
+    public static void tickSwitches(ChainConveyorBlockEntity be) {
+        Level level = be.getLevel();
+        if (level == null || level.isClientSide() || (level.getGameTime() + be.getBlockPos().hashCode()) % 2 != 0)
+            return;
+        Map<BlockPos, AddressFilter> nodes = nodes(be);
+        if (nodes.isEmpty())
+            return;
+        Map<BlockPos, Boolean> states = ((NodeHolder) be).createevenmorerecipes$switchStates();
+        states.keySet().removeIf(connection -> {
+            AddressFilter node = nodes.get(connection);
+            return node == null || !node.isSwitch();
+        });
+        for (Map.Entry<BlockPos, AddressFilter> entry : nodes.entrySet()) {
+            if (!entry.getValue().isSwitch())
+                continue;
+            boolean open = linkOpen(be, entry.getKey(), entry.getValue());
+            Boolean before = states.put(entry.getKey(), open);
+            if (before != null && before != open)
+                be.routingTable.changed = true;
+        }
+    }
+
+    // Balancer Node
+
+    /** Each package's turn among the balancer links of a conveyor, so a looping package keeps its link. */
+    private static final Map<ItemStack, Integer> TURNS = new WeakHashMap<>();
+    private static final Map<ChainConveyorBlockEntity, Integer> NEXT_TURN = new WeakHashMap<>();
+
+    /**
+     * The package's best route leaves over a Balancer link: share the packages out over every balancer link of this
+     * conveyor whose far conveyor can send them on (never back), in turns. Create's routing keeps one route per port, so
+     * the alternatives are the parallel links themselves.
+     */
+    private static BlockPos balance(ChainConveyorBlockEntity be, ItemStack box, BlockPos best) {
+        if (CargoCrates.isCrate(box))
+            return best;
+        List<BlockPos> candidates = new ArrayList<>();
+        for (Map.Entry<BlockPos, AddressFilter> entry : nodes(be).entrySet()) {
+            AddressFilter node = entry.getValue();
+            if (!node.isBalancer() || !node.allowsPackage(box, be.getLevel()))
+                continue;
+            if (entry.getKey().equals(best) || canSendOn(be, entry.getKey(), box))
+                candidates.add(entry.getKey());
+        }
+        if (candidates.size() < 2)
+            return best;
+        candidates.sort(null);
+        Integer turn = TURNS.get(box);
+        if (turn == null) {
+            turn = NEXT_TURN.merge(be, 1, Integer::sum);
+            TURNS.put(box, turn);
+        }
+        return candidates.get(Math.floorMod(turn, candidates.size()));
+    }
+
+    /** Whether the conveyor across {@code connection} has a route for the package that doesn't lead back here. */
+    private static boolean canSendOn(ChainConveyorBlockEntity be, BlockPos connection, ItemStack box) {
+        ChainConveyorBlockEntity far = other(be, connection);
+        if (far == null)
+            return false;
+        BlockPos exit = firstExit(far, far.routingTable, box);
+        return !exit.equals(BlockPos.ZERO) && !exit.equals(connection.multiply(-1));
     }
 
     /** The routes this conveyor tells its neighbour across {@code connection}: all of them, minus what a node blocks. */
@@ -151,6 +254,8 @@ public final class LogisticsNodes {
         AddressFilter node = get(be, connection);
         if (node == null)
             return table;
+        if (!linkOpen(be, connection, node))
+            return new ChainConveyorRoutingTable();
         int cost = node.routeCost();
         ChainConveyorRoutingTable filtered = new ChainConveyorRoutingTable();
         for (RoutingTableEntry entry : table.entriesByDistance)
@@ -203,7 +308,11 @@ public final class LogisticsNodes {
 
     /** The node as an item, keeping its settings so placing it again restores them. */
     public static ItemStack toItem(AddressFilter node) {
-        ItemStack stack = new ItemStack(node.smart() ? SMART_ITEM.get() : ITEM.get());
+        ItemStack stack = new ItemStack(switch (node.role()) {
+            case SWITCH -> SWITCH_ITEM.get();
+            case BALANCER -> BALANCER_ITEM.get();
+            default -> node.smart() ? SMART_ITEM.get() : ITEM.get();
+        });
         node.applyTo(stack);
         return stack;
     }

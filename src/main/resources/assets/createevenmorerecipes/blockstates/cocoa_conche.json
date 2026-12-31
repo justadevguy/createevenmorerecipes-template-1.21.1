@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/cocoa_conche/block"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/cocoa_conche/block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/cocoa_conche/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/cocoa_conche/block",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:noodle_pressing",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "create:dough"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:raw_ramen",
+      "count": 3
+    }
+  ]
+}

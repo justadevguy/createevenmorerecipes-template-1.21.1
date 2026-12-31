@@ -1,0 +1,20 @@
+{
+  "level": 4,
+  "vouchers": 48,
+  "reputation": 90,
+  "freight": true,
+  "items": [
+    {
+      "item": "minecraft:wheat",
+      "count": 768
+    },
+    {
+      "item": "minecraft:potato",
+      "count": 256
+    },
+    {
+      "item": "minecraft:carrot",
+      "count": 256
+    }
+  ]
+}

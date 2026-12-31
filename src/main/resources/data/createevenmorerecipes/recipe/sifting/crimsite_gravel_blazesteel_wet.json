@@ -22,6 +22,10 @@
       "id": "minecraft:iron_nugget",
       "count": 2,
       "chance": 0.312
+    },
+    {
+      "id": "createevenmorerecipes:gravel_tailings",
+      "chance": 0.2
     }
   ],
   "processing_time": 24

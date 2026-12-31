@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:dovecote"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.dovecote.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.dovecote.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "dovecote": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:dovecote"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "dovecote"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

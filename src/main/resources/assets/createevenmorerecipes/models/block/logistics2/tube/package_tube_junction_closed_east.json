@@ -1,0 +1,73 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "#closed",
+    "glass": "createevenmorerecipes:block/logistics2/tube/package_tube_glass",
+    "band": "createevenmorerecipes:block/logistics2/tube/package_tube_band",
+    "hub": "createevenmorerecipes:block/logistics2/tube/hub",
+    "mark": "createevenmorerecipes:block/millworks/pneumatic_tube_junction_output",
+    "closed": "createevenmorerecipes:block/logistics2/tube/junction_closed"
+  },
+  "elements": [
+    {
+      "from": [
+        13,
+        5,
+        5
+      ],
+      "to": [
+        13.5,
+        11,
+        11
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#closed"
+        },
+        "south": {
+          "uv": [
+            13,
+            5,
+            13.5,
+            11
+          ],
+          "texture": "#closed"
+        },
+        "north": {
+          "uv": [
+            2.5,
+            5,
+            3,
+            11
+          ],
+          "texture": "#closed"
+        },
+        "up": {
+          "uv": [
+            13,
+            5,
+            13.5,
+            11
+          ],
+          "texture": "#closed"
+        },
+        "down": {
+          "uv": [
+            13,
+            5,
+            13.5,
+            11
+          ],
+          "texture": "#closed"
+        }
+      }
+    }
+  ]
+}

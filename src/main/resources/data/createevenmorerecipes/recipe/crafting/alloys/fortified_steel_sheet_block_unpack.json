@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/storage_blocks/fortified_steel"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:fortified_steel_ingot",
+    "count": 9
+  }
+}

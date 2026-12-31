@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/sorting_table"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/sorting_table",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/sorting_table",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/sorting_table",
+      "y": 270
+    }
+  }
+}

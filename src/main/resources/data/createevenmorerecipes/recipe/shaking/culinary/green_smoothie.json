@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:shaking",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:lettuce"
+    },
+    {
+      "item": "createevenmorerecipes:cucumber"
+    },
+    {
+      "item": "minecraft:ice"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:apple_juice",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:green_smoothie",
+      "amount": 250
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:sawdust"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:cryosteel_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:stick",
+      "count": 2,
+      "chance": 0.56
+    },
+    {
+      "id": "createevenmorerecipes:bark",
+      "chance": 0.32
+    },
+    {
+      "id": "minecraft:oak_sapling",
+      "chance": 0.05
+    },
+    {
+      "id": "createevenmorerecipes:earthworm",
+      "chance": 0.1
+    }
+  ],
+  "processing_time": 9
+}

@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:structural_mechanism"
+    },
+    "title": {
+      "translate": "advancement.createevenmorerecipes.casing_expansion.steel_mechanism.title"
+    },
+    "description": {
+      "translate": "advancement.createevenmorerecipes.casing_expansion.steel_mechanism.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:structural_mechanism"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:casing_expansion/root"
+}

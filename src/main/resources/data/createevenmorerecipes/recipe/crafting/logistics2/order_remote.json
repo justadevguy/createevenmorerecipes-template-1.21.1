@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:portable_stock_ticker"
+    },
+    {
+      "item": "createevenmorerecipes:logistics_mechanism"
+    },
+    {
+      "item": "create:clipboard"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:order_remote"
+  }
+}

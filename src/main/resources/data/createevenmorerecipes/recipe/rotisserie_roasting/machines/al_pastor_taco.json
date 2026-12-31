@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:rotisserie_roasting",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:marinated_pork"
+    },
+    {
+      "item": "createevenmorerecipes:chili_pepper"
+    },
+    {
+      "item": "createevenmorerecipes:corn_tortilla"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:al_pastor_taco",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "type": "createevenmorerecipes:kitting",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "tag": "c:o_rings"
+    },
+    {
+      "tag": "c:o_rings"
+    },
+    {
+      "tag": "c:o_rings"
+    },
+    {
+      "tag": "c:o_rings"
+    },
+    {
+      "tag": "c:grommets"
+    },
+    {
+      "tag": "c:grommets"
+    },
+    {
+      "tag": "c:grommets"
+    },
+    {
+      "tag": "c:grommets"
+    },
+    {
+      "tag": "c:piston_rings/iron"
+    },
+    {
+      "tag": "c:piston_rings/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:seal_pack",
+      "count": 1
+    }
+  ]
+}

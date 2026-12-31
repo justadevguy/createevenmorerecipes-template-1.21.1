@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:spinning",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:retted_hemp"
+    },
+    {
+      "item": "createevenmorerecipes:retted_hemp"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:hemp_twine",
+      "count": 3
+    }
+  ],
+  "processing_time": 80
+}

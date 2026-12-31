@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:gas_engine"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.gas_engine.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.gas_engine.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "gas_engine": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:gas_engine"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "gas_engine"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/combustion_mechanism"
+}

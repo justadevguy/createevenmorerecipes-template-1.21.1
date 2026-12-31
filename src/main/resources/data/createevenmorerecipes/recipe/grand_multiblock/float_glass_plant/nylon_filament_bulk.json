@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "float_glass_plant",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:nylon_melt",
+      "amount": 4000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:nylon_filament",
+      "count": 40
+    }
+  ],
+  "processing_time": 400,
+  "heat_requirement": "heated"
+}

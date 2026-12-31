@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:butchers_block"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.butchers_block.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.butchers_block.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "butchers_block": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:butchers_block"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "butchers_block"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/root"
+}

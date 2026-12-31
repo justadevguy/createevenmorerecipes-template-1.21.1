@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,powered=false,waterlogged=false": {
+      "model": "createevenmorerecipes:block/mooring_stage/block"
+    },
+    "facing=north,powered=false,waterlogged=true": {
+      "model": "createevenmorerecipes:block/mooring_stage/block"
+    },
+    "facing=north,powered=true,waterlogged=false": {
+      "model": "createevenmorerecipes:block/mooring_stage/block"
+    },
+    "facing=north,powered=true,waterlogged=true": {
+      "model": "createevenmorerecipes:block/mooring_stage/block"
+    },
+    "facing=east,powered=false,waterlogged=false": {
+      "model": "createevenmorerecipes:block/mooring_stage/block",
+      "y": 90
+    },
+    "facing=east,powered=false,waterlogged=true": {
+      "model": "createevenmorerecipes:block/mooring_stage/block",
+      "y": 90
+    },
+    "facing=east,powered=true,waterlogged=false": {
+      "model": "createevenmorerecipes:block/mooring_stage/block",
+      "y": 90
+    },
+    "facing=east,powered=true,waterlogged=true": {
+      "model": "createevenmorerecipes:block/mooring_stage/block",
+      "y": 90
+    },
+    "facing=south,powered=false,waterlogged=false": {
+      "model": "createevenmorerecipes:block/mooring_stage/block",
+      "y": 180
+    },
+    "facing=south,powered=false,waterlogged=true": {
+      "model": "createevenmorerecipes:block/mooring_stage/block",
+      "y": 180
+    },
+    "facing=south,powered=true,waterlogged=false": {
+      "model": "createevenmorerecipes:block/mooring_stage/block",
+      "y": 180
+    },
+    "facing=south,powered=true,waterlogged=true": {
+      "model": "createevenmorerecipes:block/mooring_stage/block",
+      "y": 180
+    },
+    "facing=west,powered=false,waterlogged=false": {
+      "model": "createevenmorerecipes:block/mooring_stage/block",
+      "y": 270
+    },
+    "facing=west,powered=false,waterlogged=true": {
+      "model": "createevenmorerecipes:block/mooring_stage/block",
+      "y": 270
+    },
+    "facing=west,powered=true,waterlogged=false": {
+      "model": "createevenmorerecipes:block/mooring_stage/block",
+      "y": 270
+    },
+    "facing=west,powered=true,waterlogged=true": {
+      "model": "createevenmorerecipes:block/mooring_stage/block",
+      "y": 270
+    }
+  }
+}

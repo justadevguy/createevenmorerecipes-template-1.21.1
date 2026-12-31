@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/thatch_slab"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/thatch"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/thatch_slab_top"
+    }
+  }
+}

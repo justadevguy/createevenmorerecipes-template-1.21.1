@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "createevenmorerecipes:block/decor/palisade_timber_end",
+    "side": "createevenmorerecipes:block/decor/palisade_timber_side"
+  }
+}

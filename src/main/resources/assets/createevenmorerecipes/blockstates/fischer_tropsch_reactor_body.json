@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/fischer_tropsch_reactor_body"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/frontier2/ashlar_bricks",
+    "top": "createevenmorerecipes:block/frontier2/ashlar_bricks",
+    "side": "createevenmorerecipes:block/frontier2/ashlar_bricks"
+  }
+}

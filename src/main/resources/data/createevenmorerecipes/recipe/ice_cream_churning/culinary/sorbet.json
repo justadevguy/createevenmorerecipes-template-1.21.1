@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:ice_cream_churning",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:sorbet",
+      "count": 2
+    }
+  ]
+}

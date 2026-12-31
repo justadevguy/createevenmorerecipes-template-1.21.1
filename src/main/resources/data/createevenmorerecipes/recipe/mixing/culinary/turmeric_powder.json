@@ -1,0 +1,23 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ginger_powder"
+    },
+    {
+      "item": "createevenmorerecipes:ginger_powder"
+    },
+    {
+      "item": "createevenmorerecipes:black_pepper"
+    },
+    {
+      "item": "minecraft:dandelion"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:turmeric_powder",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:toolwrighting",
+  "ingredients": [
+    {
+      "tag": "c:ingots/copper"
+    },
+    {
+      "tag": "c:ingots/copper"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "createevenmorerecipes:leather_strap"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:billhook"
+    }
+  ],
+  "processing_time": 100
+}

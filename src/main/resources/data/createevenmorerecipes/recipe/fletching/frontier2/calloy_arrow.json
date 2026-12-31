@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:fletching",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/nuggets/calloy"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/nuggets/calloy"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:feather"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:calloy_arrow",
+      "count": 4
+    }
+  ],
+  "processing_time": 100
+}

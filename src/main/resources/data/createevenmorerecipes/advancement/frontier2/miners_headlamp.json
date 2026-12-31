@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:miners_headlamp"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.miners_headlamp.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.miners_headlamp.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "miners_headlamp": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:miners_headlamp"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "miners_headlamp"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/hardened_armor"
+}

@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:culturing",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rice"
+    },
+    {
+      "item": "createevenmorerecipes:rice"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rice_vinegar",
+      "count": 2
+    }
+  ]
+}

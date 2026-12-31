@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "IHI",
+    " M "
+  ],
+  "key": {
+    "I": {
+      "item": "createevenmorerecipes:legion_insignia"
+    },
+    "H": {
+      "item": "createevenmorerecipes:war_horn"
+    },
+    "M": {
+      "item": "createevenmorerecipes:fire_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:siege_horn"
+  }
+}

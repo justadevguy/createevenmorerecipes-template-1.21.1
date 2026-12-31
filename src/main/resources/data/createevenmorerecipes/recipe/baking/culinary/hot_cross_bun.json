@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:baking",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:sweet_dough"
+    },
+    {
+      "item": "createevenmorerecipes:raisins"
+    },
+    {
+      "item": "createevenmorerecipes:cinnamon_sugar"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:hot_cross_bun",
+      "count": 4
+    }
+  ]
+}

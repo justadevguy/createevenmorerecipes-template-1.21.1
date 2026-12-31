@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#c:cotter_pins/iron",
+    "#c:cotter_pins/brass",
+    "#c:cotter_pins/bronze",
+    "#c:cotter_pins/cast_iron",
+    "#c:cotter_pins/steel",
+    "#c:cotter_pins/stainless_steel",
+    "#c:cotter_pins/titanium",
+    "#c:cotter_pins/carbon_steel",
+    "#c:cotter_pins/cryosteel"
+  ]
+}

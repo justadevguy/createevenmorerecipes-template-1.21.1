@@ -1,0 +1,8 @@
+{
+  "values": [
+    "createevenmorerecipes:industrial_resistor",
+    "createevenmorerecipes:industrial_capacitor",
+    "createevenmorerecipes:industrial_inductor",
+    "createevenmorerecipes:industrial_servo"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "level": 2,
+  "vouchers": 18,
+  "reputation": 26,
+  "items": [
+    {
+      "item": "createevenmorerecipes:onsen_egg",
+      "count": 8
+    },
+    {
+      "item": "createevenmorerecipes:french_onion_soup",
+      "count": 4
+    }
+  ]
+}

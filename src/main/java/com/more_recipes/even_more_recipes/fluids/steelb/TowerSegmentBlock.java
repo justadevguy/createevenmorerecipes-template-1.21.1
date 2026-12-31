@@ -1,7 +1,7 @@
 package com.more_recipes.even_more_recipes.fluids.steelb;
 
 import java.util.Locale;
-import java.util.function.Supplier;
+import java.util.function.Predicate;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -50,9 +50,10 @@ public class TowerSegmentBlock extends Block {
     private static final VoxelShape[] SHAPES = {
         Shapes.or(CORE, CAP_TOP, CAP_BOTTOM), Shapes.or(CORE, CAP_BOTTOM), CORE, Shapes.or(CORE, CAP_TOP)};
 
-    private final Supplier<? extends Block> base;
+    private final Predicate<BlockState> base;
 
-    public TowerSegmentBlock(Properties properties, Supplier<? extends Block> base) {
+    /** {@code base}: the tower bases this segment stands on (called only once blocks are registered). */
+    public TowerSegmentBlock(Properties properties, Predicate<BlockState> base) {
         super(properties);
         this.base = base;
         registerDefaultState(defaultBlockState().setValue(SHAPE, Shape.SINGLE));
@@ -65,7 +66,7 @@ public class TowerSegmentBlock extends Block {
     }
 
     private boolean joinsBelow(BlockState below) {
-        return below.is(this) || below.is(base.get());
+        return below.is(this) || base.test(below);
     }
 
     private boolean joinsAbove(BlockState above) {

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "food",
+  "pattern": [
+    "FFF"
+  ],
+  "key": {
+    "F": {
+      "item": "createevenmorerecipes:white_flour"
+    }
+  },
+  "result": {
+    "id": "minecraft:bread",
+    "count": 2
+  }
+}

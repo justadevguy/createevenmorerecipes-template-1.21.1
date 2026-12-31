@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cryosteel_wire_spool"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:cryosteel_wire",
+    "count": 9
+  }
+}

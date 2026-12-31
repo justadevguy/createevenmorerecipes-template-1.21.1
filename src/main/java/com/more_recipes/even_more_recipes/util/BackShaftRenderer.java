@@ -13,6 +13,7 @@ import net.createmod.catnip.render.SuperByteBuffer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
+import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
 
 /**
  * Draws the spinning half-shaft sticking out of the back (the face opposite FACING) of a
@@ -40,6 +41,7 @@ public class BackShaftRenderer<T extends KineticBlockEntity> extends KineticBloc
     }
 
     private static Direction shaftSide(BlockState state) {
-        return state.getValue(DirectionalKineticBlock.FACING).getOpposite();
+        return (state.hasProperty(DirectionalKineticBlock.FACING) ? state.getValue(DirectionalKineticBlock.FACING)
+            : state.getValue(HorizontalKineticBlock.HORIZONTAL_FACING)).getOpposite();
     }
 }

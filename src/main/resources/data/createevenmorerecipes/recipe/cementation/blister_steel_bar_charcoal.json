@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:cementation",
+  "heat_requirement": "superheated",
+  "processing_time": 600,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:degassed_steel_billet"
+    },
+    {
+      "item": "minecraft:charcoal"
+    },
+    {
+      "item": "minecraft:charcoal"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:blister_steel_bar"
+    }
+  ]
+}

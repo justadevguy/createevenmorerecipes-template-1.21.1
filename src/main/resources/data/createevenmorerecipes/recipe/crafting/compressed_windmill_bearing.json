@@ -2,13 +2,19 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    " S ",
+    "GMG",
     "SXS",
     " S "
   ],
   "key": {
+    "G": {
+      "item": "createevenmorerecipes:bronze_gear"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
     "S": {
-      "item": "createevenmorerecipes:iron_sheet_block"
+      "item": "createevenmorerecipes:bronze_sheet_block"
     },
     "X": {
       "item": "create:windmill_bearing"

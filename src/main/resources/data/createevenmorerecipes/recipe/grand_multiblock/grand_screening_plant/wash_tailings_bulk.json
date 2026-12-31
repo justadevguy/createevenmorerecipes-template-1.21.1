@@ -1,0 +1,49 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "grand_screening_plant",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:gravel_tailings"
+    },
+    {
+      "item": "createevenmorerecipes:gravel_tailings"
+    },
+    {
+      "item": "createevenmorerecipes:gravel_tailings"
+    },
+    {
+      "item": "createevenmorerecipes:gravel_tailings"
+    },
+    {
+      "item": "createevenmorerecipes:gravel_tailings"
+    },
+    {
+      "item": "createevenmorerecipes:gravel_tailings"
+    },
+    {
+      "item": "createevenmorerecipes:gravel_tailings"
+    },
+    {
+      "item": "createevenmorerecipes:gravel_tailings"
+    },
+    {
+      "item": "createevenmorerecipes:gravel_tailings"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:river_silt",
+      "count": 2
+    },
+    {
+      "id": "minecraft:sand"
+    }
+  ],
+  "processing_time": 160,
+  "heat_requirement": "none"
+}

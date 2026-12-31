@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:sourdough",
+  "processing_time": 400,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:sourdough_starter"
+    },
+    {
+      "item": "create:wheat_flour"
+    },
+    {
+      "item": "create:wheat_flour"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:sourdough_dough",
+      "count": 2
+    }
+  ]
+}

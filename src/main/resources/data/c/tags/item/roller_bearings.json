@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#c:roller_bearings/iron",
+    "#c:roller_bearings/brass",
+    "#c:roller_bearings/bronze",
+    "#c:roller_bearings/cast_iron",
+    "#c:roller_bearings/steel",
+    "#c:roller_bearings/stainless_steel",
+    "#c:roller_bearings/titanium",
+    "#c:roller_bearings/carbon_steel",
+    "#c:roller_bearings/cryosteel"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:supercritical_extraction",
+  "heat_requirement": "heated",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:cornflower"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:carbon_dioxide",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:blue_dye",
+      "count": 4
+    },
+    {
+      "id": "createevenmorerecipes:carbon_dioxide",
+      "amount": 200
+    }
+  ]
+}

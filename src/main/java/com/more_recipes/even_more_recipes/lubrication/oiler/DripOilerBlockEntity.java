@@ -7,7 +7,9 @@ import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.lubrication.Lubricant;
 import com.more_recipes.even_more_recipes.lubrication.LubricationFluids;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.lubrication.Lubrications;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 
 import net.minecraft.ChatFormatting;
@@ -31,19 +33,23 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * The tanks and brain of the Drip Oiler (one target: the machine it is stuck on) and the Compressed Drip Oiler (all six
  * neighbours). Every {@link Lubrications#CHECK_INTERVAL} ticks (staggered by position) each target that needs oil gets
  * {@link Lubrications#GRANT_TICKS} more, costing {@link Lubrications#topUpCost} mB, and the oiler adds
- * {@link Lubrications#SPENT_OIL_FRACTION} of that as Spent Oil. A full Spent Oil tank stops it.
+ * {@link Lubrications#SPENT_OIL_FRACTION} of that as Spent Oil. A full Spent Oil tank stops it. The Supercompressed one has
+ * 4x the Compressed tanks and checks every {@value #SUPER_CHECK_INTERVAL} ticks (1.5x as often).
  */
 public class DripOilerBlockEntity extends BlockEntity implements IHaveGoggleInformation {
 
     public static final int OIL_CAPACITY = 1000;
     public static final int SPENT_CAPACITY = 2000;
     public static final int COMPRESSED_FACTOR = 8;
+    /** Ticks between checks of a Supercompressed oiler ({@link Lubrications#CHECK_INTERVAL} / 1.5, rounded). */
+    public static final int SUPER_CHECK_INTERVAL = 13;
     /** Fewest ticks between two client updates. */
     private static final int SEND_INTERVAL = 10;
 
     private static final String KEY = "createevenmorerecipes.drip_oiler.goggles.";
 
     private final boolean compressed;
+    private final CompressionTier tier;
     private final FluidTank lubricantTank;
     private final FluidTank spentTank;
     private final IFluidHandler handler = new Handler();
@@ -55,7 +61,8 @@ public class DripOilerBlockEntity extends BlockEntity implements IHaveGoggleInfo
     public DripOilerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
         super(type, pos, state);
         this.compressed = compressed;
-        int factor = compressed ? COMPRESSED_FACTOR : 1;
+        this.tier = WorkshopMachines.tierOf(compressed, state);
+        int factor = compressed ? tier.tanks(COMPRESSED_FACTOR) : 1;
         lubricantTank = new FluidTank(OIL_CAPACITY * factor, Lubricant::isLubricant) {
             @Override
             protected void onContentsChanged() {
@@ -85,6 +92,10 @@ public class DripOilerBlockEntity extends BlockEntity implements IHaveGoggleInfo
 
     public boolean isCompressed() {
         return compressed;
+    }
+
+    public CompressionTier tier() {
+        return tier;
     }
 
     public FluidTank lubricantTank() {
@@ -133,7 +144,8 @@ public class DripOilerBlockEntity extends BlockEntity implements IHaveGoggleInfo
 
     public void serverTick() {
         long now = level.getGameTime();
-        if (Math.floorMod(now + worldPosition.hashCode(), Lubrications.CHECK_INTERVAL) == 0)
+        if (Math.floorMod(now + worldPosition.hashCode(),
+            tier == CompressionTier.SUPER ? SUPER_CHECK_INTERVAL : Lubrications.CHECK_INTERVAL) == 0)
             oil();
         if (dirty && now - lastSent >= SEND_INTERVAL) {
             dirty = false;
@@ -200,6 +212,7 @@ public class DripOilerBlockEntity extends BlockEntity implements IHaveGoggleInfo
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    ").append(Component.translatable(KEY + "header")));
+        tier.addGoggleLine(tooltip);
         FluidStack oil = lubricantTank.getFluid();
         tooltip.add(Component.literal("    ").append(Component.translatable(KEY + "oil", lubricantTank.getFluidAmount(),
             lubricantTank.getCapacity(), oil.isEmpty() ? Component.translatable(KEY + "empty") : oil.getHoverName()))

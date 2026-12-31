@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PBP",
+    "FCF",
+    "PMP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/silal"
+    },
+    "B": {
+      "item": "createevenmorerecipes:silal_grate_bar"
+    },
+    "F": {
+      "item": "createevenmorerecipes:firebricks"
+    },
+    "C": {
+      "item": "createevenmorerecipes:silal_casing"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:forge_hearth"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "parent": "createevenmorerecipes:multiblocks/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:deep_core_rig_controller"
+    },
+    "title": {
+      "translate": "advancement.createevenmorerecipes.multiblocks.blazesteel"
+    },
+    "description": {
+      "translate": "advancement.createevenmorerecipes.multiblocks.blazesteel.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_any": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:rotary_fusion_kiln_controller",
+              "createevenmorerecipes:steam_turbine_hall_controller",
+              "createevenmorerecipes:deep_core_rig_controller",
+              "createevenmorerecipes:solar_salt_tower_controller",
+              "createevenmorerecipes:cryo_forge_controller"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

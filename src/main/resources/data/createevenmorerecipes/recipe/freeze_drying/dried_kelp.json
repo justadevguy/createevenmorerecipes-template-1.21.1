@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:freeze_drying",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "minecraft:kelp"
+    },
+    {
+      "item": "minecraft:kelp"
+    },
+    {
+      "item": "minecraft:kelp"
+    },
+    {
+      "item": "minecraft:kelp"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:dried_kelp",
+      "count": 4
+    }
+  ]
+}

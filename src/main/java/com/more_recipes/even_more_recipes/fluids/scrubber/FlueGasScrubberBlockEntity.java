@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.more_recipes.even_more_recipes.fluids.ExpansionFluids;
 import com.more_recipes.even_more_recipes.fluids.ExpansionItems;
+import com.more_recipes.even_more_recipes.util.OutputOnlyItemHandler;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -77,7 +78,7 @@ public class FlueGasScrubberBlockEntity extends SmartBlockEntity implements IHav
                 setChanged();
             }
         };
-        itemHandler = new BufferExtract();
+        itemHandler = new OutputOnlyItemHandler(outputInv);
         setLazyTickRate(LAZY);
     }
 
@@ -258,39 +259,6 @@ public class FlueGasScrubberBlockEntity extends SmartBlockEntity implements IHav
         public FluidStack drain(int maxDrain, FluidAction action) {
             FluidStack drained = co2Tank.drain(maxDrain, action);
             return drained.isEmpty() ? so2Tank.drain(maxDrain, action) : drained;
-        }
-    }
-
-    /** The Gypsum buffer: take only. */
-    private class BufferExtract implements IItemHandler {
-        @Override
-        public int getSlots() {
-            return outputInv.getSlots();
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return outputInv.getStackInSlot(slot);
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return stack;
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return outputInv.extractItem(slot, amount, simulate);
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return outputInv.getSlotLimit(slot);
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return false;
         }
     }
 }

@@ -27,6 +27,8 @@
     "createevenmorerecipes:rocket_kerosene",
     "createevenmorerecipes:flowing_rocket_kerosene",
     "createevenmorerecipes:algae_oil",
-    "createevenmorerecipes:flowing_algae_oil"
+    "createevenmorerecipes:flowing_algae_oil",
+    "createevenmorerecipes:flowing_heavy_marine_diesel",
+    "createevenmorerecipes:heavy_marine_diesel"
   ]
 }

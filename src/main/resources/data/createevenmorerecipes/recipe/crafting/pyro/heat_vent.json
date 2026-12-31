@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IGI",
+    "CMC",
+    " D "
+  ],
+  "key": {
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "G": {
+      "item": "minecraft:iron_bars"
+    },
+    "C": {
+      "tag": "c:plates/copper"
+    },
+    "M": {
+      "item": "createevenmorerecipes:fire_mechanism"
+    },
+    "D": {
+      "item": "createevenmorerecipes:heat_conduit"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:heat_vent"
+  }
+}

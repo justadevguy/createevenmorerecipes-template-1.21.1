@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:star_roller"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.star_roller.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.star_roller.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "star_roller": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:star_roller"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "star_roller"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/fire_mechanism"
+}

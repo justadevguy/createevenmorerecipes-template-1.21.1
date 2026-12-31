@@ -13,17 +13,17 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class FrameSegmentBlock extends Block {
 
-    public enum Role { BODY, SPECIAL, RELIEF }
+    public enum Role { BODY, SPECIAL, RELIEF, /** Zero weight: only joins the structure so it can be wrapped (Insulated Casing, Glass Roof). */ CASING }
 
     private final @Nullable FrameMachine machine;
     private final Role role;
-    private final boolean compressed;
+    private final FrameTier tier;
 
-    public FrameSegmentBlock(Properties properties, @Nullable FrameMachine machine, Role role, boolean compressed) {
+    public FrameSegmentBlock(Properties properties, @Nullable FrameMachine machine, Role role, FrameTier tier) {
         super(properties);
         this.machine = machine;
         this.role = role;
-        this.compressed = compressed;
+        this.tier = tier;
     }
 
     /** The machine this segment belongs to; null for the Relief Hatch, which joins any structure. */
@@ -35,8 +35,8 @@ public class FrameSegmentBlock extends Block {
         return role;
     }
 
-    public boolean isCompressed() {
-        return compressed;
+    public FrameTier tier() {
+        return tier;
     }
 
     @Override

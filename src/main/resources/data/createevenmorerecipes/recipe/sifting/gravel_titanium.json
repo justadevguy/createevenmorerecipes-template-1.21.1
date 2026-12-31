@@ -1,0 +1,103 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "minecraft:gravel"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:titanium_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:flint",
+      "count": 2,
+      "chance": 0.85
+    },
+    {
+      "id": "minecraft:sand",
+      "chance": 0.85
+    },
+    {
+      "id": "minecraft:wheat_seeds",
+      "chance": 0.12
+    },
+    {
+      "id": "minecraft:beetroot_seeds",
+      "chance": 0.12
+    },
+    {
+      "id": "minecraft:melon_seeds",
+      "chance": 0.12
+    },
+    {
+      "id": "minecraft:pumpkin_seeds",
+      "chance": 0.12
+    },
+    {
+      "id": "createevenmorerecipes:brimstone",
+      "chance": 0.1
+    },
+    {
+      "id": "minecraft:string",
+      "chance": 0.12
+    },
+    {
+      "id": "minecraft:stick",
+      "chance": 0.2
+    },
+    {
+      "id": "minecraft:short_grass",
+      "chance": 0.18
+    },
+    {
+      "id": "createevenmorerecipes:crusted_relic",
+      "chance": 0.015
+    },
+    {
+      "id": "minecraft:angler_pottery_sherd",
+      "chance": 0.004
+    },
+    {
+      "id": "minecraft:shelter_pottery_sherd",
+      "chance": 0.004
+    },
+    {
+      "id": "minecraft:snort_pottery_sherd",
+      "chance": 0.004
+    },
+    {
+      "id": "minecraft:blade_pottery_sherd",
+      "chance": 0.004
+    },
+    {
+      "id": "minecraft:explorer_pottery_sherd",
+      "chance": 0.004
+    },
+    {
+      "id": "minecraft:mourner_pottery_sherd",
+      "chance": 0.004
+    },
+    {
+      "id": "minecraft:plenty_pottery_sherd",
+      "chance": 0.004
+    },
+    {
+      "id": "minecraft:iron_nugget",
+      "chance": 0.2
+    },
+    {
+      "id": "create:copper_nugget",
+      "chance": 0.075
+    },
+    {
+      "id": "create:zinc_nugget",
+      "chance": 0.075
+    },
+    {
+      "id": "createevenmorerecipes:gravel_tailings",
+      "chance": 0.2
+    }
+  ],
+  "processing_time": 25
+}

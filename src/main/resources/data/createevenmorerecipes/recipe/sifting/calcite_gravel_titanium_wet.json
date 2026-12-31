@@ -1,0 +1,45 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:calcite_gravel"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:titanium_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:bone_meal",
+      "chance": 0.24
+    },
+    {
+      "id": "createevenmorerecipes:silver_coin",
+      "chance": 0.004
+    },
+    {
+      "id": "create:zinc_nugget",
+      "chance": 0.25
+    },
+    {
+      "id": "create:copper_nugget",
+      "chance": 0.094
+    },
+    {
+      "id": "createevenmorerecipes:gravel_tailings",
+      "chance": 0.2
+    }
+  ],
+  "tag_results": [
+    {
+      "tag": "c:nuggets/aluminum",
+      "chance": 0.125
+    }
+  ],
+  "processing_time": 25
+}

@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:steaming",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:fish_fillet"
+    },
+    {
+      "item": "createevenmorerecipes:fish_fillet"
+    },
+    {
+      "item": "createevenmorerecipes:ginger"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:steamed_fish",
+      "count": 2
+    }
+  ]
+}

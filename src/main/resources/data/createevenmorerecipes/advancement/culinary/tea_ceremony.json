@@ -1,0 +1,100 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:matcha_mousse"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.tea_ceremony.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.tea_ceremony.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "matcha_mousse": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:matcha_mousse"
+          }
+        ]
+      }
+    },
+    "matcha_macaron": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:matcha_macaron"
+          }
+        ]
+      }
+    },
+    "matcha_waffle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:matcha_waffle"
+          }
+        ]
+      }
+    },
+    "matcha_crepe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:matcha_crepe"
+          }
+        ]
+      }
+    },
+    "matcha_tiramisu": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:matcha_tiramisu"
+          }
+        ]
+      }
+    },
+    "matcha_mochi": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:matcha_mochi"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "matcha_mousse"
+    ],
+    [
+      "matcha_macaron"
+    ],
+    [
+      "matcha_waffle"
+    ],
+    [
+      "matcha_crepe"
+    ],
+    [
+      "matcha_tiramisu"
+    ],
+    [
+      "matcha_mochi"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/bubble_tea"
+}

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:hot_spring_water_bucket"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids3.hot_spring.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids3.hot_spring.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hot_spring_water_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hot_spring_water_bucket"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hot_spring_water_bucket"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids3/root"
+}

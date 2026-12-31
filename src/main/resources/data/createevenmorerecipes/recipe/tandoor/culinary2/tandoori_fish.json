@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:tandoor",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:fish_fillet"
+    },
+    {
+      "item": "createevenmorerecipes:fish_fillet"
+    },
+    {
+      "item": "createevenmorerecipes:curry_powder"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:tandoori_fish",
+      "count": 2
+    }
+  ]
+}

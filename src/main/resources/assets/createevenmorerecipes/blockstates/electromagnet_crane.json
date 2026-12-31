@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/electromagnet_crane/block"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/electromagnet_crane/block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/electromagnet_crane/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/electromagnet_crane/block",
+      "y": 270
+    }
+  }
+}

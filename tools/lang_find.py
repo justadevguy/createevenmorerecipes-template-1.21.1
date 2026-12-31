@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Search lang/en_us.json (1.7 MB, never Read it) by key or value; prints `key = value` lines, values clipped.
+"""Search lang/en_us.json (3.8 MB, never Read it) by key or value; prints `key = value` lines, values clipped.
 
 Usage (repo root, standard library only):
     python3 tools/lang_find.py PATTERN [PATTERN ...] [options]

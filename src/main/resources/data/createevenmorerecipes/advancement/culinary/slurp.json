@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:pasta"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.slurp.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.slurp.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "pasta": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pasta"
+          }
+        ]
+      }
+    },
+    "ramen_noodles": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ramen_noodles"
+          }
+        ]
+      }
+    },
+    "rice_noodles": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:rice_noodles"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pasta",
+      "ramen_noodles",
+      "rice_noodles"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/noodle_press"
+}

@@ -1,0 +1,42 @@
+{
+  "type": "createevenmorerecipes:plating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/screws/cast_iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/screws/cast_iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/screws/cast_iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/screws/cast_iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/screws/cast_iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/screws/cast_iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/screws/cast_iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/screws/cast_iron"
+    },
+    {
+      "tag": "c:nuggets/zinc"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cast_iron_screw",
+      "count": 8,
+      "components": {
+        "createevenmorerecipes:plated": true
+      }
+    }
+  ]
+}

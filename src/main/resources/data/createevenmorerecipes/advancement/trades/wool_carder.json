@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:wool_carder"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.wool_carder.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.wool_carder.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "wool_carder": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:wool_carder"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "wool_carder"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

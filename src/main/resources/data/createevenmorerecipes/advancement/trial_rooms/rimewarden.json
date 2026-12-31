@@ -1,0 +1,42 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:rimewarden_core"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trial_rooms.rimewarden.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trial_rooms.rimewarden.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:trial_rooms/rime_key",
+  "criteria": {
+    "rimewarden": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:rimewarden"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "rimewarden"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

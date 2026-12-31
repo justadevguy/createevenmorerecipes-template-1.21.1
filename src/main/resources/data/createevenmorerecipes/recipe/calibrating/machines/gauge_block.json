@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:calibrating",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ground_steel_plate"
+    },
+    {
+      "item": "create:precision_mechanism"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:gauge_block",
+      "count": 2
+    }
+  ]
+}

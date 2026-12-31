@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "createevenmorerecipes:block/cart_dock_front_unload",
+    "side": "createevenmorerecipes:block/cart_dock_side",
+    "top": "createevenmorerecipes:block/cart_dock_top",
+    "particle": "createevenmorerecipes:block/cart_dock_side"
+  }
+}

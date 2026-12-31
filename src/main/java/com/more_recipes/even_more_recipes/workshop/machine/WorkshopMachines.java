@@ -1,10 +1,13 @@
 package com.more_recipes.even_more_recipes.workshop.machine;
 
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.simibubi.create.api.registry.CreateRegistries;
 import com.simibubi.create.api.stress.BlockStressValues;
 import com.simibubi.create.content.kinetics.mechanicalArm.AllArmInteractionPointTypes;
@@ -73,9 +76,94 @@ public final class WorkshopMachines {
         return new Machine<>(blockHolder, item, type[0]);
     }
 
+    // Supercompressed blocks (registered by registerSuper): the marker the block entity reads for its tier, and the block
+    // entity type the block's getBlockEntityType() must answer (its Compressed class would answer the Compressed type).
+    private static final Map<Block, Supplier<BlockEntityType<?>>> SUPER = new ConcurrentHashMap<>();
+
+    /**
+     * Like {@link #register}, for a Supercompressed machine: pass the same block and block entity lambdas as the
+     * Compressed machine (they build the Compressed class with its {@code compressed} flag or tier). The block entity
+     * reads {@link #isSuper} and becomes Supercompressed, and the block's {@link #typeOf} answers this machine's type.
+     */
+    public static <B extends Block, BE extends BlockEntity> Machine<B, BE> registerSuper(String id,
+            Function<BlockBehaviour.Properties, B> block, BlockEntityFactory<BE> blockEntity, BlockBehaviour.Properties properties) {
+        @SuppressWarnings("unchecked")
+        Machine<B, BE>[] machine = new Machine[1];
+        machine[0] = register(id, props -> {
+            B created = block.apply(props);
+            SUPER.put(created, () -> machine[0].type().get());
+            return created;
+        }, blockEntity, properties);
+        return machine[0];
+    }
+
+    // Tier twins (registerTwin): the tier of each block, and its own block entity type. A twin is built from the PLAIN
+    // machine's block and block entity lambdas; the block entity base reads the tier from the block and grows its layout.
+    private static final Map<Block, CompressionTier> TWIN_TIER = new ConcurrentHashMap<>();
+    private static final Map<Block, Supplier<BlockEntityType<?>>> TWIN_TYPE = new ConcurrentHashMap<>();
+
+    /**
+     * Registers {@code id} as the Calloy, Compressed or Supercompressed twin of a plain machine (frontier2/tiers). Pass the
+     * plain machine's own block and block entity lambdas (with its {@code compressed} flag false): the block entity reads
+     * {@link #twinTier} and becomes the twin ({@link MachineLayout#calloy()}, {@link MachineLayout#compressed()} or both
+     * Compressed steps, and {@link CompressionTier#speedFactor()}), and the block's {@link #typeOf} answers this
+     * machine's type. The plain block class must use {@code typeOf} in {@code getBlockEntityType()}.
+     */
+    public static <B extends Block, BE extends BlockEntity> Machine<B, BE> registerTwin(CompressionTier tier, String id,
+            Function<BlockBehaviour.Properties, B> block, BlockEntityFactory<BE> blockEntity, BlockBehaviour.Properties properties) {
+        @SuppressWarnings("unchecked")
+        Machine<B, BE>[] machine = new Machine[1];
+        machine[0] = register(id, props -> {
+            B created = block.apply(props);
+            TWIN_TIER.put(created, tier);
+            TWIN_TYPE.put(created, () -> machine[0].type().get());
+            return created;
+        }, blockEntity, properties);
+        return machine[0];
+    }
+
+    /** The tier a block was registered with by {@link #registerTwin} (NONE for any other block). */
+    public static CompressionTier twinTier(Block block) {
+        return TWIN_TIER.getOrDefault(block, CompressionTier.NONE);
+    }
+
+    /** The tier of a machine block entity built with the given Compressed flag at {@code state}'s block. */
+    public static CompressionTier tierOf(boolean compressed, net.minecraft.world.level.block.state.BlockState state) {
+        return !compressed ? twinTier(state.getBlock()) : isSuper(state.getBlock()) ? CompressionTier.SUPER : CompressionTier.COMPRESSED;
+    }
+
+    /** True for a block registered by {@link #registerSuper} (or as a Supercompressed twin). */
+    public static boolean isSuper(Block block) {
+        return SUPER.containsKey(block) || TWIN_TIER.get(block) == CompressionTier.SUPER;
+    }
+
+    /**
+     * For a machine block's {@code getBlockEntityType()}: the type of a Supercompressed block, else {@code own} (what the
+     * block would answer anyway).
+     */
+    @SuppressWarnings("unchecked")
+    public static <T extends BlockEntityType<?>> T typeOf(Block block, T own) {
+        Supplier<BlockEntityType<?>> type = SUPER.get(block);
+        if (type == null)
+            type = TWIN_TYPE.get(block);
+        return type == null ? own : (T) type.get();
+    }
+
     /** Usual machine block properties: metal, Centrifuge-like strength, {@code noOcclusion} (models with gaps). */
     public static BlockBehaviour.Properties properties(MapColor colour) {
         return BlockBehaviour.Properties.of().mapColor(colour).strength(3.5f, 6f).sound(SoundType.METAL).noOcclusion();
+    }
+
+    /** Supercompressed machine: the stress impact per RPM of the base machine times {@link CompressionTier#stressFactor()} (32). */
+    public static void stressSuper(Supplier<? extends Block> block, double impactPerRpm) {
+        double impact = impactPerRpm * CompressionTier.SUPER.stressFactor();
+        BlockStressValues.IMPACTS.register(block.get(), () -> impact);
+    }
+
+    /** Stress of a twin registered by {@link #registerTwin}: the plain machine's impact per RPM times the tier's factor (2, 8, 32). */
+    public static void stressTwin(Supplier<? extends Block> block, double impactPerRpm, CompressionTier tier) {
+        double impact = impactPerRpm * tier.stressFactor();
+        BlockStressValues.IMPACTS.register(block.get(), () -> impact);
     }
 
     /**

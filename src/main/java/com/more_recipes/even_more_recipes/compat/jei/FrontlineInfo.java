@@ -26,7 +26,7 @@ final class FrontlineInfo {
             java.util.Arrays.stream(FrontlineMeleeItem.Kind.values()).map(k -> new ItemStack(Frontline.melee(k))).toList(),
             Component.translatable(KEY + "melee"));
         registration.addItemStackInfo(
-            java.util.Arrays.stream(GrenadeKind.values()).filter(k -> k.ordinal() >= GrenadeKind.MOLOTOV.ordinal())
+            java.util.Arrays.stream(GrenadeKind.values()).filter(k -> k.ordinal() >= GrenadeKind.MOLOTOV.ordinal() && k.ordinal() <= GrenadeKind.CALTROPS.ordinal())
                 .map(k -> new ItemStack(Frontline.grenade(k))).toList(),
             Component.translatable(KEY + "throwables"));
     }

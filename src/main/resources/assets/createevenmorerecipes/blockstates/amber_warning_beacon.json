@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "createevenmorerecipes:block/industry5/amber_warning_beacon_off"
+    },
+    "lit=true": {
+      "model": "createevenmorerecipes:block/industry5/amber_warning_beacon_on"
+    }
+  }
+}

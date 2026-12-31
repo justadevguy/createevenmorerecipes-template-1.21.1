@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:glaze_milling",
+  "ingredients": [
+    {
+      "item": "minecraft:glass"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:glass_frit",
+      "count": 2
+    }
+  ],
+  "processing_time": 60
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/culinary/decor/prep_counter"
+    }
+  }
+}

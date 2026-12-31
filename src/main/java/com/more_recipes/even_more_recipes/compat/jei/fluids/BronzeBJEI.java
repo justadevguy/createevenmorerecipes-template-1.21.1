@@ -177,6 +177,7 @@ public final class BronzeBJEI {
                 .addTypedRecipes(Dips.DIPPING)
                 .catalyst(Dips.TANK.block()::get)
                 .catalyst(Dips.COMPRESSED_TANK.block()::get)
+                .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines.DIP_TANK.block()::get)
                 .itemIcon(Dips.TANK.block().get())
                 .emptyBackground(178, 70)
                 .build(id("dipping"), DippingCategory::new);

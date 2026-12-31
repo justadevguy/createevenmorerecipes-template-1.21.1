@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:dishwashing",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dirty_plate"
+    },
+    {
+      "item": "createevenmorerecipes:dirty_plate"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:dinner_plate",
+      "count": 2
+    }
+  ]
+}

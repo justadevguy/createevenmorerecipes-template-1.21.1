@@ -1,0 +1,19 @@
+{
+  "slot": "createevenmorerecipes:attachment/slot/cryosteel_dot_sight",
+  "model": "tacz:attachment/sight_deltapoint_pistol_geo",
+  "texture": "createevenmorerecipes:attachment/uv/cryosteel_dot_sight",
+  "lod": {
+    "model": "tacz:attachment/lod/sight_deltapoint_pistol",
+    "texture": "tacz:attachment/lod/sight_deltapoint_pistol"
+  },
+  "zoom": [
+    1.25
+  ],
+  "scope": false,
+  "sight": true,
+  "fov": 45.0,
+  "sounds": {
+    "install": "tacz:attachments/scope_general_c",
+    "uninstall": "tacz:attachments/scope_general_c"
+  }
+}

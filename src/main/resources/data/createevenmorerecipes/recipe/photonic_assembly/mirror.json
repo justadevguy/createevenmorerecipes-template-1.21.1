@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:photonic_assembly",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "minecraft:glass_pane"
+    },
+    {
+      "item": "minecraft:glass_pane"
+    },
+    {
+      "item": "create:iron_sheet"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:mirror",
+      "count": 2
+    }
+  ]
+}

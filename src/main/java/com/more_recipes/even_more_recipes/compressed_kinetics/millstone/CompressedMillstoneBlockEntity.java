@@ -4,11 +4,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.kinetics.millstone.MillingRecipe;
 import com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -23,7 +26,7 @@ import net.neoforged.neoforge.items.wrapper.RecipeWrapper;
  * Create's millstone, {@value #SPEED_MULTIPLIER}x faster, grinding up to {@value #ITEMS_PER_CYCLE} items per cycle
  * instead of one (as long as the results fit in the output slots).
  */
-public class CompressedMillstoneBlockEntity extends MillstoneBlockEntity {
+public class CompressedMillstoneBlockEntity extends MillstoneBlockEntity implements CompressedMachine {
 
     public static final int SPEED_MULTIPLIER = 4;
     public static final int ITEMS_PER_CYCLE = 64;
@@ -33,13 +36,36 @@ public class CompressedMillstoneBlockEntity extends MillstoneBlockEntity {
     }
 
     /** Create registers the item handler for its own block entity type only. */
-    public static void registerCapabilities(RegisterCapabilitiesEvent event, BlockEntityType<CompressedMillstoneBlockEntity> type) {
+    public static <T extends CompressedMillstoneBlockEntity> void registerCapabilities(RegisterCapabilitiesEvent event,
+                                                                                         BlockEntityType<T> type) {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type, (be, context) -> be.capability);
     }
 
     @Override
+    public boolean isCompressed() {
+        return true;
+    }
+
+    @Override
+    public CompressionTier compressionTier() {
+        return CompressionTier.COMPRESSED;
+    }
+
+    /** Working speed compared to Create's millstone, at the same RPM. */
+    protected int speedMultiplier() {
+        return SPEED_MULTIPLIER;
+    }
+
+    @Override
     public int getProcessingSpeed() {
-        return super.getProcessingSpeed() * SPEED_MULTIPLIER;
+        return super.getProcessingSpeed() * speedMultiplier();
+    }
+
+    @Override
+    public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
+        super.addToGoggleTooltip(tooltip, isPlayerSneaking);
+        compressionTier().addGoggleLine(tooltip);
+        return true;
     }
 
     @Override

@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:simmering",
+  "heat_requirement": "heated",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "createevenmorerecipes:miso"
+    },
+    {
+      "item": "createevenmorerecipes:tofu"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:miso_soup"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/frontier2/plywood",
+    "top": "createevenmorerecipes:block/frontier2/plywood",
+    "side": "createevenmorerecipes:block/frontier2/plywood"
+  }
+}

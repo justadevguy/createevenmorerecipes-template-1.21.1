@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:nitrous_injector"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.nitrous_injector.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.nitrous_injector.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "nitrous_injector": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:nitrous_injector"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "nitrous_injector"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/turbocharger"
+}

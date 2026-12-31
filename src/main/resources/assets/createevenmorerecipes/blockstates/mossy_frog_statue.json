@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/mossy_frog_statue"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/mossy_frog_statue",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/mossy_frog_statue",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/mossy_frog_statue",
+      "y": 270
+    }
+  }
+}

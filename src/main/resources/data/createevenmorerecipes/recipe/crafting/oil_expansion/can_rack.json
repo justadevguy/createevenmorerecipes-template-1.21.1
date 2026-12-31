@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    "SCS"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "C": {
+      "item": "createevenmorerecipes:plastic_can"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:can_rack"
+  }
+}

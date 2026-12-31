@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:dynamite_roller"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.dynamite_roller.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.dynamite_roller.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "dynamite_roller": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:dynamite_roller"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "dynamite_roller"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/fire_mechanism"
+}

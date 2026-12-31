@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:baking",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:laminated_dough"
+    },
+    {
+      "item": "createevenmorerecipes:cinnamon_sugar"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cinnamon_twist",
+      "count": 2
+    }
+  ]
+}

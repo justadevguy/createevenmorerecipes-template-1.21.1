@@ -1,0 +1,32 @@
+{
+  "type": "createevenmorerecipes:mesh_weaving",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:iron_nails"
+    },
+    {
+      "item": "createevenmorerecipes:iron_nails"
+    },
+    {
+      "item": "createevenmorerecipes:iron_nails"
+    },
+    {
+      "item": "createevenmorerecipes:iron_nails"
+    },
+    {
+      "item": "createevenmorerecipes:iron_rod"
+    },
+    {
+      "item": "createevenmorerecipes:iron_rod"
+    },
+    {
+      "item": "createevenmorerecipes:iron_rod"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:iron_mesh"
+    }
+  ]
+}

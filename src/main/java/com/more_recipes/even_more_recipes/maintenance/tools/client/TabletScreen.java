@@ -86,7 +86,8 @@ public class TabletScreen extends Screen {
             cx = chip(g, cx, y + 12, Component.translatable(KEY + "lube"), e.lube(), ChatFormatting.GOLD);
         for (BuffChannel channel : BuffChannel.VALUES) {
             int ticks = channel.ordinal() < e.channels().length ? e.channels()[channel.ordinal()] : -1;
-            if (ticks < 0 || channel == BuffChannel.COOLDOWN && ticks == 0 || channel == BuffChannel.GOVERNOR && ticks == 0)
+            if (ticks < 0 || ticks == 0 && (channel == BuffChannel.COOLDOWN || channel == BuffChannel.GOVERNOR
+                || channel == BuffChannel.HYPER))
                 continue;
             cx = chip(g, cx, y + 12, Component.translatable(KEY + "short." + channel.name().toLowerCase(java.util.Locale.ROOT)),
                 ticks, channel.color());

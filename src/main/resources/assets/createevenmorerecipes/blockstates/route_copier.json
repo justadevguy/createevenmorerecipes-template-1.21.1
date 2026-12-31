@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "filled=false": {
+      "model": "createevenmorerecipes:block/trolley/copier_empty"
+    },
+    "filled=true": {
+      "model": "createevenmorerecipes:block/trolley/copier_filled"
+    }
+  }
+}

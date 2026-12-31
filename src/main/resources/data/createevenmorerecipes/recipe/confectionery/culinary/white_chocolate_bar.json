@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:confectionery",
+  "heat_requirement": "heated",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:butter"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "createevenmorerecipes:vanilla_extract"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:white_chocolate_bar",
+      "count": 2
+    }
+  ]
+}

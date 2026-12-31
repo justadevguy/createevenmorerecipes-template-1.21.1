@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:birthday_cake"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.birthday_cake.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.birthday_cake.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "birthday_cake": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:birthday_cake"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "birthday_cake"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/first_cake"
+}

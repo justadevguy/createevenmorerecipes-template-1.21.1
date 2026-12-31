@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:tempering",
+  "processing_time": 140,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/steel"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "type": "fluid_stack",
+      "fluid": "createevenmorerecipes:ammonia",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fortified_steel_ingot"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "createevenmorerecipes:block/indlog/cross_dock_gate_side",
+    "north": "createevenmorerecipes:block/indlog/cross_dock_gate_front",
+    "south": "createevenmorerecipes:block/indlog/cross_dock_gate_back",
+    "east": "createevenmorerecipes:block/indlog/cross_dock_gate_side",
+    "west": "createevenmorerecipes:block/indlog/cross_dock_gate_side",
+    "up": "createevenmorerecipes:block/indlog/cross_dock_gate_top",
+    "down": "createevenmorerecipes:block/indlog/cross_dock_gate_bottom"
+  }
+}

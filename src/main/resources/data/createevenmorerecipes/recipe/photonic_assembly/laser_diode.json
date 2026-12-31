@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:photonic_assembly",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:led"
+    },
+    {
+      "item": "createevenmorerecipes:mirror"
+    },
+    {
+      "item": "createevenmorerecipes:mirror"
+    },
+    {
+      "item": "createevenmorerecipes:optic_lens"
+    },
+    {
+      "item": "createevenmorerecipes:gold_wire"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:laser_diode",
+      "count": 2
+    }
+  ]
+}

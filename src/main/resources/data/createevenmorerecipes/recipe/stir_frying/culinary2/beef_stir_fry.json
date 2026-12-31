@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:stir_frying",
+  "heat_requirement": "heated",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:beef_strips"
+    },
+    {
+      "item": "createevenmorerecipes:bell_pepper"
+    },
+    {
+      "item": "createevenmorerecipes:stir_fry_sauce"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sesame_oil",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:beef_stir_fry"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:hay_baling",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:fodder"
+    },
+    {
+      "item": "createevenmorerecipes:fodder"
+    },
+    {
+      "item": "createevenmorerecipes:fodder"
+    },
+    {
+      "item": "createevenmorerecipes:fodder"
+    },
+    {
+      "item": "createevenmorerecipes:hemp_twine"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:feed_sack"
+    }
+  ],
+  "processing_time": 100
+}

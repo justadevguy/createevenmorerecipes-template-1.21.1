@@ -1,0 +1,72 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:ptfe_fluid_pipe"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids3.ptfe_plumbing.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids3.ptfe_plumbing.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "ptfe_fluid_pipe": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:ptfe_fluid_pipe"
+          }
+        ]
+      }
+    },
+    "ptfe_fluid_tank": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:ptfe_fluid_tank"
+          }
+        ]
+      }
+    },
+    "compressed_ptfe_fluid_pipe": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_ptfe_fluid_pipe"
+          }
+        ]
+      }
+    },
+    "compressed_ptfe_fluid_tank": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_ptfe_fluid_tank"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ptfe_fluid_pipe",
+      "ptfe_fluid_tank",
+      "compressed_ptfe_fluid_pipe",
+      "compressed_ptfe_fluid_tank"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids3/ptfe_sheet"
+}

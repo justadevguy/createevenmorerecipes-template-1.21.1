@@ -1,0 +1,19 @@
+{
+  "level": 3,
+  "vouchers": 28,
+  "reputation": 44,
+  "items": [
+    {
+      "item": "createevenmorerecipes:sous_vide_steak",
+      "count": 4
+    },
+    {
+      "item": "createevenmorerecipes:potato_gratin",
+      "count": 4
+    },
+    {
+      "item": "createevenmorerecipes:chicken_confit",
+      "count": 4
+    }
+  ]
+}

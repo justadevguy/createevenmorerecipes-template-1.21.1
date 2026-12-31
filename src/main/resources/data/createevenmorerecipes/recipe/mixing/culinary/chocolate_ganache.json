@@ -1,0 +1,23 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:chocolate_bar"
+    },
+    {
+      "item": "createevenmorerecipes:chocolate_bar"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:cream",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:chocolate_ganache",
+      "amount": 500
+    }
+  ]
+}

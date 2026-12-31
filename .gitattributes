@@ -3,3 +3,15 @@
 # are changed when only line endings change.
 src/generated/**/.cache/* text eol=lf
 src/generated/**/*.json text eol=lf
+# One line per chat, appended by parallel branches: keep both sides (token_audit.py drops duplicates)
+tools/token_history.jsonl text eol=lf merge=union
+# Every chat adds keys and ids to these: merge them by key instead of by line (tools/merge_json.py; needs the git config that
+# tools/cloud_setup.sh and tools/cloud_finish.sh --sync set, else git merges by line as usual)
+src/main/resources/assets/createevenmorerecipes/lang/en_us.json merge=cemr-json
+src/main/resources/data/**/tags/**/*.json merge=cemr-json
+# What the generators wrote: merged without conflicts, then tools/regen_merged.py reruns them (cloud_finish.sh --sync does)
+tools/tables/generated_*.json merge=cemr-manifest
+tools/**/*_manifest.json merge=cemr-manifest
+tools/decor/manifest.json merge=cemr-manifest
+tools/fluids2/fe2_recipes_manifest.txt merge=union
+src/main/java/**/Generated*.java merge=cemr-java

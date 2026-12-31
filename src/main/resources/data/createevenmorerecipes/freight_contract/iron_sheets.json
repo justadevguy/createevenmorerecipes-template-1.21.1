@@ -1,0 +1,11 @@
+{
+  "level": 2,
+  "vouchers": 10,
+  "reputation": 18,
+  "items": [
+    {
+      "item": "create:iron_sheet",
+      "count": 48
+    }
+  ]
+}

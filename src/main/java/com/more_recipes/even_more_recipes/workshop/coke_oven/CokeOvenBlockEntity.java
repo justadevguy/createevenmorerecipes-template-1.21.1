@@ -5,10 +5,12 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.growing.FanAdvancements;
 import com.more_recipes.even_more_recipes.infrastructure.smokestack.SmokestackDraft;
 import com.more_recipes.even_more_recipes.workshop.WorkshopFluids;
 import com.more_recipes.even_more_recipes.workshop.bellows.BellowsTarget;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.kinetics.belt.behaviour.DirectBeltInputBehaviour;
 import com.simibubi.create.content.processing.recipe.ProcessingOutput;
@@ -67,6 +69,8 @@ public class CokeOvenBlockEntity extends SmartBlockEntity implements IHaveGoggle
 
     // Assigned after super(): Create's constructor runs addBehaviours first.
     public final boolean compressed;
+    /** NONE, COMPRESSED, or SUPER (a Supercompressed controller on the same 5x5x5 shell of Compressed bricks and valves). */
+    public final CompressionTier tier;
     public final ItemStackHandler inputInv;
     public final ItemStackHandler outputInv;
     public final FluidTank oilTank;
@@ -97,6 +101,7 @@ public class CokeOvenBlockEntity extends SmartBlockEntity implements IHaveGoggle
     public CokeOvenBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
         super(type, pos, state);
         this.compressed = compressed;
+        this.tier = WorkshopMachines.tierOf(compressed, state);
         formed = state.getValue(CokeOvenControllerBlock.FORMED);
         inputInv = new ItemStackHandler(1) {
             @Override
@@ -105,25 +110,25 @@ public class CokeOvenBlockEntity extends SmartBlockEntity implements IHaveGoggle
                 markDirty();
             }
         };
-        outputInv = new ItemStackHandler(compressed ? 18 : 9) {
+        outputInv = new ItemStackHandler(compressed ? tier.slots(18) : 9) {
             @Override
             protected void onContentsChanged(int slot) {
                 markDirty();
             }
         };
-        oilTank = new FluidTank(compressed ? COMPRESSED_OIL_CAPACITY : OIL_CAPACITY, CokeOvenBlockEntity::isPlantOil) {
+        oilTank = new FluidTank(compressed ? tier.tanks(COMPRESSED_OIL_CAPACITY) : OIL_CAPACITY, CokeOvenBlockEntity::isPlantOil) {
             @Override
             protected void onContentsChanged() {
                 markDirty();
             }
         };
-        creosoteTank = new FluidTank(compressed ? COMPRESSED_CREOSOTE_CAPACITY : CREOSOTE_CAPACITY) {
+        creosoteTank = new FluidTank(compressed ? tier.tanks(COMPRESSED_CREOSOTE_CAPACITY) : CREOSOTE_CAPACITY) {
             @Override
             protected void onContentsChanged() {
                 markDirty();
             }
         };
-        gasTank = new FluidTank(compressed ? COMPRESSED_GAS_CAPACITY : GAS_CAPACITY) {
+        gasTank = new FluidTank(compressed ? tier.tanks(COMPRESSED_GAS_CAPACITY) : GAS_CAPACITY) {
             @Override
             protected void onContentsChanged() {
                 markDirty();
@@ -150,7 +155,7 @@ public class CokeOvenBlockEntity extends SmartBlockEntity implements IHaveGoggle
     }
 
     public int batch() {
-        return compressed ? COMPRESSED_BATCH : BATCH;
+        return compressed ? tier.batch(COMPRESSED_BATCH) : BATCH;
     }
 
     public IItemHandler itemHandler() {
@@ -210,6 +215,8 @@ public class CokeOvenBlockEntity extends SmartBlockEntity implements IHaveGoggle
             speed *= 2;
         if (level != null && level.getGameTime() - bellowsTime <= 2)
             speed *= 1 + bellowsStrength;
+        if (tier == CompressionTier.SUPER)
+            speed *= (float) CompressionTier.SUPER_SPEED_FACTOR; // Supercompressed: 1.5x the Compressed oven
         return speed * draft.heat(); // I8 Smokestacks: draft speed
     }
 
@@ -527,6 +534,7 @@ public class CokeOvenBlockEntity extends SmartBlockEntity implements IHaveGoggle
             default -> Component.translatable(key + "stalled").withStyle(ChatFormatting.RED);
         };
         tooltip.add(Component.literal("    ").append(status));
+        tier.addGoggleLine(tooltip);
         tooltip.add(Component.literal("    ").append(Component.translatable(key + "batch", batch())).withStyle(ChatFormatting.DARK_GRAY));
         float speed = speed();
         tooltip.add(Component.literal("    ").append(Component.translatable(key + "speed", String.format("%.1f", speed)))

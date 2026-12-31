@@ -34,7 +34,7 @@ public class DispatchCoreDisplaySource extends ValueListDisplaySource {
             if (goal.isEmpty())
                 continue;
             DispatchCoreBlockEntity.GoalStatus status = core.status(i);
-            MutableComponent line = goal.stack().getHoverName().copy().append(" / " + goal.target() + " - ")
+            MutableComponent line = goal.label().append(" / " + goal.target() + " - ")
                 .append(DispatchCoreBlockEntity.statusText(status));
             entries.add(IntAttached.with(status.stock(), line));
         }

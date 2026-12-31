@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "municipal_waterworks",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sewage",
+      "amount": 4000
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:flocculant",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:greywater",
+      "amount": 2800
+    },
+    {
+      "id": "minecraft:bone_meal",
+      "chance": 0.5
+    }
+  ],
+  "processing_time": 200,
+  "heat_requirement": "none"
+}

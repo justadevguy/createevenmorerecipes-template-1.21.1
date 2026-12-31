@@ -1,0 +1,42 @@
+{
+  "type": "createevenmorerecipes:plating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/collars/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/collars/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/collars/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/collars/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/collars/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/collars/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/collars/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/collars/steel"
+    },
+    {
+      "tag": "c:nuggets/zinc"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:steel_collar",
+      "count": 8,
+      "components": {
+        "createevenmorerecipes:plated": true
+      }
+    }
+  ]
+}

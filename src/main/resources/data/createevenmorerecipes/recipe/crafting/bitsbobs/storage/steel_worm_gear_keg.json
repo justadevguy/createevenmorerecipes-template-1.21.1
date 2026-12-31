@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/worm_gears/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/worm_gears/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/worm_gears/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/worm_gears/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/worm_gears/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/worm_gears/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/worm_gears/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/worm_gears/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/worm_gears/steel"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:steel_worm_gear_keg",
+    "count": 1
+  }
+}

@@ -35,6 +35,8 @@ public final class Fabrication {
         DieCasters.init();
         com.more_recipes.even_more_recipes.fabrication.extruder.Extruders.init();
         com.more_recipes.even_more_recipes.fabrication.sand_caster.SandCasters.init();
+        com.more_recipes.even_more_recipes.bitsbobs.BitsBobs.init(); // Bits & Bobs
+        com.more_recipes.even_more_recipes.components.Components.init(); // Small Items
         FabricationDisplaySources.init();
     }
 
@@ -43,6 +45,7 @@ public final class Fabrication {
         DISPLAY_SOURCES.register(modEventBus);
         // stage hooks: one line per machine
         com.more_recipes.even_more_recipes.fabrication.stamping.StampingPresses.register(modEventBus);
+        com.more_recipes.even_more_recipes.bitsbobs.BitsBobs.register(modEventBus); // Bits & Bobs (component, menus)
     }
 
     /** Common setup, inside {@code enqueueWork}: stress values, Display Sources, arm points. */
@@ -53,6 +56,8 @@ public final class Fabrication {
         DieCasters.commonSetup();
         com.more_recipes.even_more_recipes.fabrication.extruder.Extruders.commonSetup();
         com.more_recipes.even_more_recipes.fabrication.sand_caster.SandCasters.commonSetup();
+        com.more_recipes.even_more_recipes.bitsbobs.BitsBobs.commonSetup(); // Bits & Bobs (needs the Display Source above registered)
+        com.more_recipes.even_more_recipes.components.Components.commonSetup(); // Small Items (same)
         FabricationDisplaySources.commonSetup();
     }
 
@@ -63,6 +68,8 @@ public final class Fabrication {
         DieCasters.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fabrication.extruder.Extruders.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fabrication.sand_caster.SandCasters.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.bitsbobs.BitsBobs.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.components.Components.registerCapabilities(event);
     }
 
     /** Creative tab entries (Create's base tab), in order, after the Industry's. */
@@ -74,6 +81,8 @@ public final class Fabrication {
         items.addAll(DieCasters.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fabrication.extruder.Extruders.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fabrication.sand_caster.SandCasters.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.bitsbobs.BitsBobs.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.components.Components.tabItems());
         return items;
     }
 }

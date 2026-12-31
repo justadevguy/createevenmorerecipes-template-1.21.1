@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "E",
+    "X",
+    "M"
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:ender_pearl"
+    },
+    "X": {
+      "item": "createevenmorerecipes:compressed_frogport"
+    },
+    "M": {
+      "item": "createevenmorerecipes:logistics_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:relay_frogport"
+  }
+}

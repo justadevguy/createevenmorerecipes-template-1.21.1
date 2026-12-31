@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=z": {
+      "model": "createevenmorerecipes:block/supercompressed_glassworks/block"
+    },
+    "axis=x": {
+      "model": "createevenmorerecipes:block/supercompressed_glassworks/block",
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cryosteel_blend"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.cryosteel.blend.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.cryosteel.blend.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:cryosteel_blend"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:cryosteel/cryo_core"
+}

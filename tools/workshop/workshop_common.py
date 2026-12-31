@@ -12,6 +12,7 @@ textures/<path>.png. Ramps shared by the whole update are defined here so every 
 Needs Pillow for textures (models need only the standard library).
 """
 
+import sys
 import functools
 import json
 import zipfile
@@ -129,8 +130,50 @@ def recolour(img, ramp):
     return out
 
 
+def save_png(path, img, **options):
+    """Saves `img` unless the file already holds the same pixels: Pillow versions encode differently, which would show as a change."""
+    from PIL import Image
+    path = Path(path)
+    if path.exists():
+        with Image.open(path) as old:
+            if old.size == img.size and old.convert("RGBA").tobytes() == img.convert("RGBA").tobytes():
+                return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(path, **options)
+
+
+def food_art_owns(path):
+    """Whether textures/<path>.png is written by tools/culinary/gen_food_art.py (icons of the food art table and the block
+    faces of foodblocks.py), so no other generator may write it."""
+    culinary = str(Path(__file__).resolve().parent.parent / "culinary")
+    if culinary not in sys.path:
+        sys.path.append(culinary)
+    from food_art_table import ART
+    if path.startswith("item/culinary/"):
+        return path[len("item/culinary/"):] in ART
+    if path.startswith("item/"):
+        return path in ART
+    import foodblocks
+    return path in foodblocks.paths()
+
+
+def food_art_file(file):
+    """food_art_owns for a PNG's file path, for generators that call img.save themselves."""
+    return food_art_owns(Path(file).resolve().relative_to(TEXTURES.resolve()).with_suffix("").as_posix())
+
+
+def icon_table_owns(path):
+    """Whether textures/<path>.png is drawn by tools/tables/gen_icons.py (icons_table.py), which then is its one writer."""
+    tables = str(Path(__file__).resolve().parent.parent / "tables")
+    if tables not in sys.path:
+        sys.path.append(tables)
+    from icons_table import ICONS
+    return path in ICONS
+
+
 def save_texture(path, img):
-    """Writes textures/<path>.png (e.g. "block/compressed_seed_oil_press/casing")."""
-    out = TEXTURES / (path + ".png")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    img.save(out)
+    """Writes textures/<path>.png (e.g. "block/compressed_seed_oil_press/casing"). A food texture that the food art kit
+    draws is left alone: tools/culinary/gen_food_art.py is its one writer."""
+    if food_art_owns(path) or icon_table_owns(path):
+        return
+    save_png(TEXTURES / (path + ".png"), img)

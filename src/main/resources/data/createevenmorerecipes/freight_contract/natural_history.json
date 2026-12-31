@@ -1,0 +1,19 @@
+{
+  "level": 2,
+  "vouchers": 10,
+  "reputation": 5,
+  "items": [
+    {
+      "item": "createevenmorerecipes:ammonite_fossil",
+      "count": 1
+    },
+    {
+      "item": "createevenmorerecipes:trilobite_fossil",
+      "count": 1
+    },
+    {
+      "item": "createevenmorerecipes:fern_fossil",
+      "count": 2
+    }
+  ]
+}

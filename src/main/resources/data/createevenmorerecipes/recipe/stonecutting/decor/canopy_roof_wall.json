@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:canopy_roof"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:canopy_roof_wall"
+  }
+}

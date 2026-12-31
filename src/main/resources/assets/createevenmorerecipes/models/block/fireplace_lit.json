@@ -1,0 +1,771 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "hearth": "minecraft:block/stone_bricks",
+    "brick": "minecraft:block/bricks",
+    "soot": "minecraft:block/blackstone",
+    "ash": "createevenmorerecipes:block/pyro/ash_pan_ash",
+    "log": "minecraft:block/campfire_log_lit",
+    "flame": "minecraft:block/campfire_fire",
+    "particle": "minecraft:block/bricks"
+  },
+  "elements": [
+    {
+      "name": "hearth",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        2,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            14,
+            16,
+            16
+          ],
+          "texture": "#hearth"
+        },
+        "east": {
+          "uv": [
+            0,
+            14,
+            16,
+            16
+          ],
+          "texture": "#hearth"
+        },
+        "south": {
+          "uv": [
+            0,
+            14,
+            16,
+            16
+          ],
+          "texture": "#hearth"
+        },
+        "west": {
+          "uv": [
+            0,
+            14,
+            16,
+            16
+          ],
+          "texture": "#hearth"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#hearth"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#hearth"
+        }
+      }
+    },
+    {
+      "name": "wall_w",
+      "from": [
+        0,
+        2,
+        0
+      ],
+      "to": [
+        3,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            0,
+            16,
+            14
+          ],
+          "texture": "#brick"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            14
+          ],
+          "texture": "#brick"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            3,
+            14
+          ],
+          "texture": "#brick"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            14
+          ],
+          "texture": "#brick"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            3,
+            16
+          ],
+          "texture": "#brick"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            3,
+            16
+          ],
+          "texture": "#brick"
+        }
+      }
+    },
+    {
+      "name": "wall_e",
+      "from": [
+        13,
+        2,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            3,
+            14
+          ],
+          "texture": "#brick"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            14
+          ],
+          "texture": "#brick"
+        },
+        "south": {
+          "uv": [
+            13,
+            0,
+            16,
+            14
+          ],
+          "texture": "#brick"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            14
+          ],
+          "texture": "#brick"
+        },
+        "up": {
+          "uv": [
+            13,
+            0,
+            16,
+            16
+          ],
+          "texture": "#brick"
+        },
+        "down": {
+          "uv": [
+            13,
+            0,
+            16,
+            16
+          ],
+          "texture": "#brick"
+        }
+      }
+    },
+    {
+      "name": "lintel",
+      "from": [
+        3,
+        12,
+        0
+      ],
+      "to": [
+        13,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            0,
+            13,
+            4
+          ],
+          "texture": "#brick"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#brick"
+        },
+        "south": {
+          "uv": [
+            3,
+            0,
+            13,
+            4
+          ],
+          "texture": "#brick"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#brick"
+        },
+        "up": {
+          "uv": [
+            3,
+            0,
+            13,
+            16
+          ],
+          "texture": "#brick"
+        },
+        "down": {
+          "uv": [
+            3,
+            0,
+            13,
+            16
+          ],
+          "texture": "#brick"
+        }
+      }
+    },
+    {
+      "name": "back",
+      "from": [
+        3,
+        2,
+        13
+      ],
+      "to": [
+        13,
+        12,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            4,
+            13,
+            14
+          ],
+          "texture": "#brick"
+        },
+        "east": {
+          "uv": [
+            0,
+            4,
+            3,
+            14
+          ],
+          "texture": "#brick"
+        },
+        "south": {
+          "uv": [
+            3,
+            4,
+            13,
+            14
+          ],
+          "texture": "#brick"
+        },
+        "west": {
+          "uv": [
+            13,
+            4,
+            16,
+            14
+          ],
+          "texture": "#brick"
+        },
+        "up": {
+          "uv": [
+            3,
+            13,
+            13,
+            16
+          ],
+          "texture": "#brick"
+        },
+        "down": {
+          "uv": [
+            3,
+            0,
+            13,
+            3
+          ],
+          "texture": "#brick"
+        }
+      }
+    },
+    {
+      "name": "back_soot",
+      "from": [
+        3,
+        2,
+        12
+      ],
+      "to": [
+        13,
+        12,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            4,
+            13,
+            14
+          ],
+          "texture": "#soot"
+        },
+        "east": {
+          "uv": [
+            3,
+            4,
+            4,
+            14
+          ],
+          "texture": "#soot"
+        },
+        "south": {
+          "uv": [
+            3,
+            4,
+            13,
+            14
+          ],
+          "texture": "#soot"
+        },
+        "west": {
+          "uv": [
+            12,
+            4,
+            13,
+            14
+          ],
+          "texture": "#soot"
+        },
+        "up": {
+          "uv": [
+            3,
+            12,
+            13,
+            13
+          ],
+          "texture": "#soot"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            4
+          ],
+          "texture": "#soot"
+        }
+      }
+    },
+    {
+      "name": "ash",
+      "from": [
+        3,
+        2,
+        2
+      ],
+      "to": [
+        13,
+        3,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            13,
+            13,
+            14
+          ],
+          "texture": "#ash"
+        },
+        "east": {
+          "uv": [
+            4,
+            13,
+            14,
+            14
+          ],
+          "texture": "#ash"
+        },
+        "south": {
+          "uv": [
+            3,
+            13,
+            13,
+            14
+          ],
+          "texture": "#ash"
+        },
+        "west": {
+          "uv": [
+            2,
+            13,
+            12,
+            14
+          ],
+          "texture": "#ash"
+        },
+        "up": {
+          "uv": [
+            3,
+            2,
+            13,
+            12
+          ],
+          "texture": "#ash"
+        },
+        "down": {
+          "uv": [
+            3,
+            4,
+            13,
+            14
+          ],
+          "texture": "#ash"
+        }
+      }
+    },
+    {
+      "name": "log_a",
+      "from": [
+        4,
+        3,
+        4
+      ],
+      "to": [
+        12,
+        5,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            11,
+            12,
+            13
+          ],
+          "texture": "#log"
+        },
+        "east": {
+          "uv": [
+            10,
+            11,
+            12,
+            13
+          ],
+          "texture": "#log"
+        },
+        "south": {
+          "uv": [
+            4,
+            11,
+            12,
+            13
+          ],
+          "texture": "#log"
+        },
+        "west": {
+          "uv": [
+            4,
+            11,
+            6,
+            13
+          ],
+          "texture": "#log"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            12,
+            6
+          ],
+          "texture": "#log"
+        },
+        "down": {
+          "uv": [
+            4,
+            10,
+            12,
+            12
+          ],
+          "texture": "#log"
+        }
+      }
+    },
+    {
+      "name": "log_b",
+      "from": [
+        4,
+        3,
+        8
+      ],
+      "to": [
+        12,
+        5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            11,
+            12,
+            13
+          ],
+          "texture": "#log"
+        },
+        "east": {
+          "uv": [
+            6,
+            11,
+            8,
+            13
+          ],
+          "texture": "#log"
+        },
+        "south": {
+          "uv": [
+            4,
+            11,
+            12,
+            13
+          ],
+          "texture": "#log"
+        },
+        "west": {
+          "uv": [
+            8,
+            11,
+            10,
+            13
+          ],
+          "texture": "#log"
+        },
+        "up": {
+          "uv": [
+            4,
+            8,
+            12,
+            10
+          ],
+          "texture": "#log"
+        },
+        "down": {
+          "uv": [
+            4,
+            6,
+            12,
+            8
+          ],
+          "texture": "#log"
+        }
+      }
+    },
+    {
+      "name": "log_c",
+      "from": [
+        5,
+        5,
+        5
+      ],
+      "to": [
+        7,
+        7,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            9,
+            11,
+            11
+          ],
+          "texture": "#log"
+        },
+        "east": {
+          "uv": [
+            5,
+            9,
+            11,
+            11
+          ],
+          "texture": "#log"
+        },
+        "south": {
+          "uv": [
+            5,
+            9,
+            7,
+            11
+          ],
+          "texture": "#log"
+        },
+        "west": {
+          "uv": [
+            5,
+            9,
+            11,
+            11
+          ],
+          "texture": "#log"
+        },
+        "up": {
+          "uv": [
+            5,
+            5,
+            7,
+            11
+          ],
+          "texture": "#log"
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            7,
+            11
+          ],
+          "texture": "#log"
+        }
+      }
+    },
+    {
+      "name": "flame_x",
+      "from": [
+        3,
+        3,
+        8
+      ],
+      "to": [
+        13,
+        11,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#flame"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#flame"
+        }
+      }
+    },
+    {
+      "name": "flame_z",
+      "from": [
+        8,
+        3,
+        3
+      ],
+      "to": [
+        8,
+        11,
+        13
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#flame"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#flame"
+        }
+      }
+    }
+  ]
+}

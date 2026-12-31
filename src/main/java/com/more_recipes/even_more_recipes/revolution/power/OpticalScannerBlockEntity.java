@@ -7,6 +7,8 @@ import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 import com.simibubi.create.foundation.blockEntity.behaviour.CenteredSideValueBoxTransform;
 import com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour;
 
+import com.more_recipes.even_more_recipes.revolution.ManualMachine;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -22,7 +24,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 /**
  * Optical Quality Scanner BE: inspects the slotted item against Create's FilteringBehaviour and emits redstone 15 on match.
  */
-public class OpticalScannerBlockEntity extends SmartBlockEntity {
+public class OpticalScannerBlockEntity extends SmartBlockEntity implements ManualMachine {
 
     private FilteringBehaviour filtering;
     private final ItemStackHandler buffer = new ItemStackHandler(1) {

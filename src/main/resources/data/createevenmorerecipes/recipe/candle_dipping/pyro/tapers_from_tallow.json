@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:candle_dipping",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:tallow"
+    },
+    {
+      "item": "minecraft:string"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:taper",
+      "count": 3
+    }
+  ],
+  "processing_time": 80
+}

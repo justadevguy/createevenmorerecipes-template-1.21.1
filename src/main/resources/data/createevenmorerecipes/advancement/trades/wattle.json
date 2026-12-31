@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:wattle_and_daub"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.wattle.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.wattle.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "wattle_and_daub": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:wattle_and_daub"
+          }
+        ]
+      }
+    },
+    "cob": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cob"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "wattle_and_daub",
+      "cob"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/cob_mixer"
+}

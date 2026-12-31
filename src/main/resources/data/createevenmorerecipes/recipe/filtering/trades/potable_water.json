@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:filtering",
+  "ingredients": [
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:gravel"
+    },
+    {
+      "item": "minecraft:charcoal"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:potable_water",
+      "amount": 1000
+    }
+  ],
+  "processing_time": 200
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:silal_catwalk"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:silal_catwalk_stairs"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "PGP",
+    " P "
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:dread_splinter"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "G": {
+      "item": "minecraft:gunpowder"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:banishing_bomb"
+  }
+}

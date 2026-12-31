@@ -1,0 +1,156 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compressed_fuel_briquette_press"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.compressed_pyro.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.compressed_pyro.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "compressed_fuel_briquette_press": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_fuel_briquette_press"
+          }
+        ]
+      }
+    },
+    "compressed_star_roller": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_star_roller"
+          }
+        ]
+      }
+    },
+    "compressed_rocket_roller": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_rocket_roller"
+          }
+        ]
+      }
+    },
+    "compressed_dynamite_roller": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_dynamite_roller"
+          }
+        ]
+      }
+    },
+    "compressed_stirling_engine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_stirling_engine"
+          }
+        ]
+      }
+    },
+    "compressed_two_stroke_engine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_two_stroke_engine"
+          }
+        ]
+      }
+    },
+    "compressed_gas_engine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_gas_engine"
+          }
+        ]
+      }
+    },
+    "compressed_rotary_engine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_rotary_engine"
+          }
+        ]
+      }
+    },
+    "compressed_cogeneration_unit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_cogeneration_unit"
+          }
+        ]
+      }
+    },
+    "compressed_pellet_burner": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_pellet_burner"
+          }
+        ]
+      }
+    },
+    "compressed_gas_burner": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_gas_burner"
+          }
+        ]
+      }
+    },
+    "compressed_oil_burner": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_oil_burner"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "compressed_fuel_briquette_press",
+      "compressed_star_roller",
+      "compressed_rocket_roller",
+      "compressed_dynamite_roller",
+      "compressed_stirling_engine",
+      "compressed_two_stroke_engine",
+      "compressed_gas_engine",
+      "compressed_rotary_engine",
+      "compressed_cogeneration_unit",
+      "compressed_pellet_burner",
+      "compressed_gas_burner",
+      "compressed_oil_burner"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/combustion_mechanism"
+}

@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:dumpling_folding",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "create:dough"
+    },
+    {
+      "item": "minecraft:potato"
+    },
+    {
+      "item": "createevenmorerecipes:cheese"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:raw_pierogi",
+      "count": 2
+    }
+  ]
+}

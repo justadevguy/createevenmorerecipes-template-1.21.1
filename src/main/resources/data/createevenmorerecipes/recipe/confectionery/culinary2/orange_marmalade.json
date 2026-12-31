@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:confectionery",
+  "heat_requirement": "heated",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:orange"
+    },
+    {
+      "item": "createevenmorerecipes:orange"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:orange_marmalade"
+    }
+  ]
+}

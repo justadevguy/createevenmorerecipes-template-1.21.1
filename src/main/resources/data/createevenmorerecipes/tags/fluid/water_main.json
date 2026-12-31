@@ -1,0 +1,19 @@
+{
+  "values": [
+    "minecraft:water",
+    "createevenmorerecipes:rain_water",
+    "createevenmorerecipes:atmospheric_water",
+    "createevenmorerecipes:artesian_water",
+    "createevenmorerecipes:hard_water",
+    "createevenmorerecipes:soft_water",
+    "createevenmorerecipes:boiler_feedwater",
+    "createevenmorerecipes:potable_water",
+    "createevenmorerecipes:warm_water",
+    "createevenmorerecipes:chilled_water",
+    "createevenmorerecipes:condensate",
+    "createevenmorerecipes:hot_spring_water",
+    "createevenmorerecipes:distilled_water",
+    "createevenmorerecipes:mineral_water",
+    "createevenmorerecipes:sparkling_water"
+  ]
+}

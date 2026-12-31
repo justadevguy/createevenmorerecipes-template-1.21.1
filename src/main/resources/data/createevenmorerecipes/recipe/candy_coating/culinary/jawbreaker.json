@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:candy_coating",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:purple_dye"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:jawbreaker",
+      "count": 2
+    }
+  ]
+}

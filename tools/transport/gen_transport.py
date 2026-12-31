@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Transportation and Storage update: textures, models, blockstates, item models, loot tables and recipes of the tiered
-chutes, funnels (and belt funnels) and tunnels (Bronze, Cast Iron, Steel, Titanium, Blazesteel). The Steel Chute itself is
+chutes, funnels (and belt funnels) and tunnels (Bronze, Cast Iron, Steel, Titanium, Blazesteel, Cryosteel). The Steel Chute itself is
 written by tools/millworks/gen_conveyance.py; the other tiers are written here.
 
     python3 tools/transport/gen_transport.py
@@ -25,9 +25,14 @@ STEEL = [(0.0, (32, 34, 38)), (0.25, (53, 57, 63)), (0.5, (69, 74, 82)), (0.75, 
 TITANIUM = [(0.0, (58, 61, 77)), (0.35, (105, 111, 136)), (0.65, (158, 166, 194)), (1.0, (205, 212, 234))]
 BLAZE = [(0.0, (36, 22, 26)), (0.25, (73, 39, 34)), (0.5, (107, 50, 36)), (0.75, (244, 143, 50)), (1.0, (255, 208, 112))]
 
+CRYO = [(0.0, (22, 38, 52)), (0.25, (46, 84, 116)), (0.5, (86, 150, 186)), (0.75, (168, 222, 244)), (1.0, (236, 250, 255))]
+
+STAINLESS = [(0.0, (78, 84, 90)), (0.35, (130, 138, 146)), (0.65, (180, 188, 196)), (1.0, (232, 238, 242))]
+
 LOCKED = [(0.0, (28, 20, 24)), (0.35, (66, 40, 44)), (0.7, (110, 62, 62)), (1.0, (168, 98, 88))]
 
-TIERS = {"bronze": BRONZE, "cast_iron": CAST, "steel": STEEL, "titanium": TITANIUM, "blazesteel": BLAZE}
+TIERS = {"bronze": BRONZE, "cast_iron": CAST, "steel": STEEL, "titanium": TITANIUM, "blazesteel": BLAZE, "cryosteel": CRYO,
+         "stainless_steel": STAINLESS}
 
 
 def tex(name):
@@ -220,15 +225,18 @@ def make_depots():
 
 
 def plate_model(front, body, depth):
-    """A flat plate against the north face; the blockstate turns it to the block's facing."""
-    return {"parent": "minecraft:block/block", "textures": {"front": front, "body": body, "particle": body},
+    """A flat plate against the north face; the blockstate turns it to the block's facing. The holes of a see-through front show a
+    dark backing half a pixel behind it."""
+    return {"parent": "minecraft:block/block", "render_type": "minecraft:cutout", "textures": {"front": front, "body": body, "particle": body},
             "elements": [{"from": [0, 0, 0], "to": [16, 16, depth],
                           "faces": {"north": {"uv": [0, 0, 16, 16], "texture": "#front"},
                                     "south": {"uv": [0, 0, 16, 16], "texture": "#body"},
                                     "east": {"uv": [0, 0, 16, depth], "texture": "#body", "rotation": 0},
                                     "west": {"uv": [0, 0, 16, depth], "texture": "#body", "rotation": 0},
                                     "up": {"uv": [0, 0, 16, depth], "texture": "#body"},
-                                    "down": {"uv": [0, 0, 16, depth], "texture": "#body"}}}]}
+                                    "down": {"uv": [0, 0, 16, depth], "texture": "#body"}}},
+                         {"from": [0, 0, 0.5], "to": [16, 16, 0.5],
+                          "faces": {"north": {"uv": [0, 0, 16, 16], "texture": "#body"}}}]}
 
 
 FACING_ROT = {"north": {}, "south": {"y": 180}, "east": {"y": 90}, "west": {"y": 270}, "down": {"x": 90}, "up": {"x": 270}}
@@ -247,18 +255,91 @@ def make_vault_blocks():
         write_json(ASSETS / ("blockstates/%s.json" % name), {"variants": variants})
 
 
-ROUTERS = {  # id: (front, body, depth)
-    "chute_splitter": ("bronze_chute_large", "bronze_chute_large", 16, False),
-    "belt_splitter": ("steel_funnel_push", "steel_tunnel_top", 16, True),
-    "belt_merger": ("steel_funnel_push", "steel_tunnel", 16, True),
-    "item_buffer_tunnel": ("steel_tunnel_top_window", "steel_tunnel", 16, True),
-    "overflow_funnel": ("steel_funnel_push", "steel_funnel_frame", 16, True),
+CAVITY = 4  # how deep an open face's recess goes, in 1/16 blocks
+
+
+def cavity(side):
+    """The five flat walls of a recess behind an open face (the 12x12 hole of the frame texture), seen from inside."""
+    d = CAVITY
+    def wall(lo, hi, face):
+        return {"from": lo, "to": hi, "faces": {face: {"uv": [0, 0, 12, 12], "texture": "#inner"}}}
+    if side == "north":
+        return [wall([2, 2, d], [14, 14, d], "north"), wall([2, 2, 0], [2, 14, d], "east"), wall([14, 2, 0], [14, 14, d], "west"),
+                wall([2, 2, 0], [14, 2, d], "up"), wall([2, 14, 0], [14, 14, d], "down")]
+    if side == "south":
+        return [wall([2, 2, 16 - d], [14, 14, 16 - d], "south"), wall([2, 2, 16 - d], [2, 14, 16], "east"),
+                wall([14, 2, 16 - d], [14, 14, 16], "west"), wall([2, 2, 16 - d], [14, 2, 16], "up"),
+                wall([2, 14, 16 - d], [14, 14, 16], "down")]
+    if side == "east":
+        return [wall([16 - d, 2, 2], [16 - d, 14, 14], "east"), wall([16 - d, 2, 2], [16, 14, 2], "south"),
+                wall([16 - d, 2, 14], [16, 14, 14], "north"), wall([16 - d, 2, 2], [16, 2, 14], "up"),
+                wall([16 - d, 14, 2], [16, 14, 14], "down")]
+    if side == "west":
+        return [wall([d, 2, 2], [d, 14, 14], "west"), wall([0, 2, 2], [d, 14, 2], "south"),
+                wall([0, 2, 14], [d, 14, 14], "north"), wall([0, 2, 2], [d, 2, 14], "up"), wall([0, 14, 2], [d, 14, 14], "down")]
+    if side == "down":
+        return [wall([2, d, 2], [14, d, 14], "down"), wall([2, 0, 2], [2, d, 14], "east"), wall([14, 0, 2], [14, d, 14], "west"),
+                wall([2, 0, 2], [14, d, 2], "south"), wall([2, 0, 14], [14, d, 14], "north")]
+    raise ValueError(side)
+
+
+def router_model(open_sides, faces, frame, inner):
+    """A full cube whose open faces use the funnel-frame texture (a cut-out hole) with a recess behind it. `faces` maps
+    each closed side to its texture name. In the model's own frame the output is NORTH; the blockstate turns it."""
+    textures = {"frame": tex(frame), "inner": tex(inner), "particle": tex(inner)}
+    cube = {}
+    for side in ("north", "east", "south", "west", "up", "down"):
+        if side in open_sides:
+            cube[side] = {"uv": [0, 0, 16, 16], "texture": "#frame"}
+        else:
+            textures["t_" + side] = tex(faces[side])
+            cube[side] = {"uv": [0, 0, 16, 16], "texture": "#t_" + side}
+    elements = [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": cube}]
+    for side in open_sides:
+        elements += cavity(side)
+    return {"parent": "minecraft:block/block", "textures": textures, "elements": elements}
+
+
+def _closed(body, **over):
+    d = {s: body for s in ("north", "east", "south", "west", "up", "down")}
+    d.update(over)
+    return d
+
+
+# id: (open sides, closed-face textures, frame texture, recess texture, directional)
+ROUTERS = {
+    "chute_splitter": (("north", "east", "south", "west", "down"), _closed("bronze_tunnel_top"),
+                       "bronze_funnel_frame", "bronze_vault_side_small", False),
+    "belt_splitter": (("north", "east", "west"), _closed("steel_tunnel_top", south="steel_andesite_casing"),
+                      "steel_funnel_frame", "steel_vault_side_small", True),
+    "belt_merger": (("north",), _closed("steel_tunnel_top", south="steel_andesite_casing", east="steel_andesite_casing",
+                                        west="steel_andesite_casing"),
+                    "steel_funnel_frame", "steel_vault_side_small", True),
+    "item_buffer_tunnel": (("north",), _closed("steel_vault_side_small", up="steel_vault_top_small",
+                                               down="steel_vault_bottom_small"),
+                           "steel_funnel_frame", "steel_vault_front_small", True),
+    "overflow_funnel": (("north",), _closed("steel_tunnel_top", south="steel_depot_top"),
+                        "steel_funnel_frame", "steel_vault_side_small", True),
 }
+
+# One flap strip segment (a copy of Create's belt tunnel flap) lifted so it hangs in the 12x12 hole of a router face:
+# Create's hangs from y=10 down; ours from y=14 (the hole's top edge).
+ROUTER_FLAP_SHIFT = 4
+
+
+def make_router_flap():
+    flap = jar_json("assets/create/models/block/belt_tunnel/flap.json")
+    for el in flap["elements"]:
+        el["from"][1] += ROUTER_FLAP_SHIFT
+        el["to"][1] += ROUTER_FLAP_SHIFT
+        el["rotation"]["origin"][1] += ROUTER_FLAP_SHIFT
+    write_model("block/transport/router_flap", flap)
 
 
 def make_routers():
-    for name, (front, body, depth, directional) in ROUTERS.items():
-        write_model("block/transport/" + name, plate_model(tex(front), tex(body), depth))
+    make_router_flap()
+    for name, (open_sides, faces, frame, inner, directional) in ROUTERS.items():
+        write_model("block/transport/" + name, router_model(open_sides, faces, frame, inner))
         write_model("item/" + name, {"parent": "%s:block/transport/%s" % (MOD, name)})
         variants = {}
         for facing, rot in FACING_ROT.items():

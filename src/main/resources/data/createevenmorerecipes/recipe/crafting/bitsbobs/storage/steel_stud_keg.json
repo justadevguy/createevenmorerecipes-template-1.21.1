@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/studs/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/studs/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/studs/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/studs/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/studs/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/studs/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/studs/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/studs/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/studs/steel"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:steel_stud_keg",
+    "count": 1
+  }
+}

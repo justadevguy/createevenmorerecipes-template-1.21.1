@@ -1,0 +1,101 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:iced_sugar_cookie"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.iced_treats.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.iced_treats.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "iced_sugar_cookie": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:iced_sugar_cookie"
+          }
+        ]
+      }
+    },
+    "iced_gingerbread_cookie": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:iced_gingerbread_cookie"
+          }
+        ]
+      }
+    },
+    "chocolate_biscotti": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chocolate_biscotti"
+          }
+        ]
+      }
+    },
+    "fudge_brownie": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fudge_brownie"
+          }
+        ]
+      }
+    },
+    "caramel_shortbread": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:caramel_shortbread"
+          }
+        ]
+      }
+    },
+    "petit_four": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:petit_four"
+          }
+        ]
+      }
+    },
+    "ganache_bonbon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ganache_bonbon"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "iced_sugar_cookie",
+      "iced_gingerbread_cookie",
+      "chocolate_biscotti",
+      "fudge_brownie",
+      "caramel_shortbread",
+      "petit_four",
+      "ganache_bonbon"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/cooling_rack"
+}

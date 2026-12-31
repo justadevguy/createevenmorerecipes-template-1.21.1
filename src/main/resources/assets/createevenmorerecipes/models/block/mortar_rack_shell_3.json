@@ -1,0 +1,80 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "iron": "createevenmorerecipes:block/pyro/mortar_iron",
+    "bore": "createevenmorerecipes:block/pyro/mortar_bore",
+    "shell": "minecraft:block/orange_concrete",
+    "particle": "createevenmorerecipes:block/pyro/mortar_iron"
+  },
+  "elements": [
+    {
+      "name": "shell",
+      "from": [
+        10,
+        13,
+        10
+      ],
+      "to": [
+        14,
+        15,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            1,
+            6,
+            3
+          ],
+          "texture": "#shell"
+        },
+        "east": {
+          "uv": [
+            2,
+            1,
+            6,
+            3
+          ],
+          "texture": "#shell"
+        },
+        "south": {
+          "uv": [
+            10,
+            1,
+            14,
+            3
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            10,
+            1,
+            14,
+            3
+          ],
+          "texture": "#shell"
+        },
+        "up": {
+          "uv": [
+            10,
+            10,
+            14,
+            14
+          ],
+          "texture": "#shell"
+        },
+        "down": {
+          "uv": [
+            10,
+            2,
+            14,
+            6
+          ],
+          "texture": "#shell"
+        }
+      }
+    }
+  ]
+}

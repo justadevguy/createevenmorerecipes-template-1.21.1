@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:dreadstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:hollow_stone"
+  }
+}

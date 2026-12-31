@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:cake_decorating",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:vanilla_sponge"
+    },
+    {
+      "item": "createevenmorerecipes:vanilla_sponge"
+    },
+    {
+      "item": "createevenmorerecipes:fondant_flower"
+    },
+    {
+      "item": "createevenmorerecipes:fondant_flower"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:fondant",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:wedding_cake"
+    }
+  ]
+}

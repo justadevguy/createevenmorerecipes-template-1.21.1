@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/storage_blocks/calloy"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "createevenmorerecipes:calloy_ingot"
+  }
+}

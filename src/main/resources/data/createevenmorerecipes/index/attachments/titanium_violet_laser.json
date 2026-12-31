@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.titanium_violet_laser.name",
+  "display": "createevenmorerecipes:titanium_violet_laser_display",
+  "data": "createevenmorerecipes:titanium_violet_laser_data",
+  "tooltip": "createevenmorerecipes.attachment.titanium_violet_laser.desc",
+  "type": "laser",
+  "sort": 250
+}

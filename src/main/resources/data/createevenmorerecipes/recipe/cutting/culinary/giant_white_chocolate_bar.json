@@ -1,0 +1,15 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:giant_white_chocolate_bar"
+    }
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "id": "createevenmorerecipes:white_chocolate_bar",
+      "count": 7
+    }
+  ]
+}

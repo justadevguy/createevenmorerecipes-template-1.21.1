@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "create:clutch"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:shaft",
+      "chance": 0.3333
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:carbon_steel_fluid_tank"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids.carbon_steel_fluid_set.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids.carbon_steel_fluid_set.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fluids/titanium_fluid_set",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:carbon_steel_fluid_tank"
+          },
+          {
+            "items": "createevenmorerecipes:carbon_steel_mechanical_pump"
+          },
+          {
+            "items": "createevenmorerecipes:carbon_steel_steam_engine"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

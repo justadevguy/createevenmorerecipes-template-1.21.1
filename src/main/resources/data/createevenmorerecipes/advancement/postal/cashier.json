@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:till"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.postal.cashier.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.postal.cashier.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:postal/open_for_business",
+  "criteria": {
+    "till": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:till"
+          }
+        ]
+      }
+    },
+    "receipt": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:receipt"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "till",
+      "receipt"
+    ]
+  ]
+}

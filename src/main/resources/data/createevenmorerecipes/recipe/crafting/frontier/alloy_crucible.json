@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S S",
+    "SCS",
+    "ABA"
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/galvanized_iron"
+    },
+    "C": {
+      "item": "createevenmorerecipes:galvanized_casing"
+    },
+    "A": {
+      "item": "createevenmorerecipes:andesite_mechanism"
+    },
+    "B": {
+      "item": "minecraft:bricks"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:alloy_crucible"
+  }
+}

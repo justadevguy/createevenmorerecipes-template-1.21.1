@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SZS",
+    "AAA"
+  ],
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "Z": {
+      "item": "minecraft:white_wool"
+    }
+  },
+  "result": {
+    "count": 3,
+    "id": "createevenmorerecipes:platform_canopy"
+  }
+}

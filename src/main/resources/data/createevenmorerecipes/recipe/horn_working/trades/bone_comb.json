@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:horn_working",
+  "ingredients": [
+    {
+      "item": "minecraft:bone"
+    },
+    {
+      "item": "minecraft:bone"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bone_comb"
+    }
+  ],
+  "processing_time": 60
+}

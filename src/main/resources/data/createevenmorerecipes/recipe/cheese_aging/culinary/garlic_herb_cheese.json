@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:cheese_aging",
+  "processing_time": 600,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cheese"
+    },
+    {
+      "item": "createevenmorerecipes:garlic_powder"
+    },
+    {
+      "item": "createevenmorerecipes:black_pepper"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:garlic_herb_cheese"
+    }
+  ]
+}

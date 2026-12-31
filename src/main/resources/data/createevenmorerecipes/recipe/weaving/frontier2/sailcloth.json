@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:weaving",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:hemp_cloth"
+    },
+    {
+      "item": "createevenmorerecipes:hemp_cloth"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:linseed_oil",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:sailcloth"
+    }
+  ],
+  "processing_time": 80
+}

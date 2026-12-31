@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "RR",
+    "RI"
+  ],
+  "key": {
+    "R": {
+      "item": "createevenmorerecipes:rime_bricks"
+    },
+    "I": {
+      "item": "minecraft:blue_ice"
+    }
+  },
+  "result": {
+    "count": 3,
+    "id": "createevenmorerecipes:glacial_bricks"
+  }
+}

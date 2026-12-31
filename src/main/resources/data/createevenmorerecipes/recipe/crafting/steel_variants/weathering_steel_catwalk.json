@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "createevenmorerecipes:gated/plates/weathering_steel"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:weathering_steel_catwalk"
+  }
+}

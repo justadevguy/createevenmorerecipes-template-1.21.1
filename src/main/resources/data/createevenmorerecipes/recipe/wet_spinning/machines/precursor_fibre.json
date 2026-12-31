@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:wet_spinning",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:acrylic_monomer",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:precursor_fibre",
+      "count": 4
+    }
+  ]
+}

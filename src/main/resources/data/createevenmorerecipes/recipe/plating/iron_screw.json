@@ -1,0 +1,42 @@
+{
+  "type": "createevenmorerecipes:plating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "c:screws/iron"
+    },
+    {
+      "tag": "c:screws/iron"
+    },
+    {
+      "tag": "c:screws/iron"
+    },
+    {
+      "tag": "c:screws/iron"
+    },
+    {
+      "tag": "c:screws/iron"
+    },
+    {
+      "tag": "c:screws/iron"
+    },
+    {
+      "tag": "c:screws/iron"
+    },
+    {
+      "tag": "c:screws/iron"
+    },
+    {
+      "tag": "c:nuggets/zinc"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:iron_screw",
+      "count": 8,
+      "components": {
+        "createevenmorerecipes:plated": true
+      }
+    }
+  ]
+}

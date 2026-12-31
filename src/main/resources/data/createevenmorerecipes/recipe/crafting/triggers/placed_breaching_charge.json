@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    " R "
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:breaching_charge"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:placed_breaching_charge"
+  }
+}

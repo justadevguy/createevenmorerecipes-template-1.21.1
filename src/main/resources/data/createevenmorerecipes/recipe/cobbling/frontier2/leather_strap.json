@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:cobbling",
+  "ingredients": [
+    {
+      "item": "minecraft:leather"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:leather_strap",
+      "count": 4
+    }
+  ],
+  "processing_time": 60
+}

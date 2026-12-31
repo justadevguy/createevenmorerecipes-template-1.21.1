@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:fire_mechanism"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.fire_mechanism.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.fire_mechanism.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fire_mechanism": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fire_mechanism"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fire_mechanism"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/root"
+}

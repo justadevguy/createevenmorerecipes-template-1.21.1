@@ -1,0 +1,15 @@
+{
+  "level": 4,
+  "vouchers": 48,
+  "reputation": 80,
+  "items": [
+    {
+      "item": "createevenmorerecipes:mixed_grill_platter",
+      "count": 8
+    },
+    {
+      "item": "createevenmorerecipes:bistro_platter",
+      "count": 8
+    }
+  ]
+}

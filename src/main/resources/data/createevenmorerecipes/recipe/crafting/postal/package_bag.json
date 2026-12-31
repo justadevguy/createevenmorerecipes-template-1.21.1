@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "CLC",
+    "CCC"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "C": {
+      "item": "create:cardboard"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:package_bag"
+  }
+}

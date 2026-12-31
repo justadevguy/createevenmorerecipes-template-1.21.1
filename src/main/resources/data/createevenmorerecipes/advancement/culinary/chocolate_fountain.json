@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:chocolate_fountain"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.chocolate_fountain.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.chocolate_fountain.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "chocolate_fountain": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:chocolate_fountain"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "chocolate_fountain"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/decorating_station"
+}

@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:bbq_smoking",
+  "heat_requirement": "heated",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:pork_belly"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "item": "minecraft:charcoal"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bacon",
+      "count": 2
+    }
+  ]
+}

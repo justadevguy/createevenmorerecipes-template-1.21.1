@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:smoke_screen_generator"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.smoke_screen_generator.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.smoke_screen_generator.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "smoke_screen_generator": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:smoke_screen_generator"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "smoke_screen_generator"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/fire_mechanism"
+}

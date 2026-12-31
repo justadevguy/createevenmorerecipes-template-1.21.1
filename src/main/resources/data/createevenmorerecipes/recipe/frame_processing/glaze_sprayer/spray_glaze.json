@@ -1,0 +1,42 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "glaze_sprayer",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:bisque_tile"
+    },
+    {
+      "item": "createevenmorerecipes:bisque_tile"
+    },
+    {
+      "item": "createevenmorerecipes:bisque_tile"
+    },
+    {
+      "item": "createevenmorerecipes:bisque_tile"
+    },
+    {
+      "item": "createevenmorerecipes:bisque_tile"
+    },
+    {
+      "item": "createevenmorerecipes:bisque_tile"
+    },
+    {
+      "item": "createevenmorerecipes:bisque_tile"
+    },
+    {
+      "item": "createevenmorerecipes:bisque_tile"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:glaze_slip",
+      "amount": 400
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:glazed_bisque",
+      "count": 8
+    }
+  ]
+}

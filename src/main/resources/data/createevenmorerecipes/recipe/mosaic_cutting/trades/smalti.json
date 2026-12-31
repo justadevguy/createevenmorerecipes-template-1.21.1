@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:mosaic_cutting",
+  "ingredients": [
+    {
+      "item": "minecraft:glass"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:smalti",
+      "count": 4
+    }
+  ],
+  "processing_time": 60
+}

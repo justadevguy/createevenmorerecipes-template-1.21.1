@@ -3,6 +3,8 @@ package com.more_recipes.even_more_recipes.fluids.reactor;
 import com.simibubi.create.content.kinetics.base.KineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 
+import com.more_recipes.even_more_recipes.util.ItemStackLists;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
@@ -17,7 +19,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
  * The Chemical Reactor: powered by a shaft from the top, because the burner that heats it sits below. A click with a
@@ -54,9 +55,9 @@ public class ReactorBlock extends KineticBlock implements IBE<ReactorBlockEntity
             if (level.isClientSide)
                 return ItemInteractionResult.SUCCESS;
             withBlockEntityDo(level, pos, reactor -> {
-                if (!takeAll(reactor.outputInv, player)) {
-                    takeAll(reactor.catalystInv, player);
-                    takeAll(reactor.inputInv, player);
+                if (!ItemStackLists.takeAll(reactor.outputInv, player)) {
+                    ItemStackLists.takeAll(reactor.catalystInv, player);
+                    ItemStackLists.takeAll(reactor.inputInv, player);
                 }
                 reactor.notifyUpdate();
             });
@@ -71,19 +72,6 @@ public class ReactorBlock extends KineticBlock implements IBE<ReactorBlockEntity
         if (remainder.getCount() != stack.getCount() && !player.getAbilities().instabuild)
             player.setItemInHand(hand, remainder);
         return ItemInteractionResult.SUCCESS;
-    }
-
-    private static boolean takeAll(ItemStackHandler inv, Player player) {
-        boolean any = false;
-        for (int slot = 0; slot < inv.getSlots(); slot++) {
-            ItemStack inSlot = inv.getStackInSlot(slot);
-            if (inSlot.isEmpty())
-                continue;
-            any = true;
-            player.getInventory().placeItemBackInInventory(inSlot.copy());
-            inv.setStackInSlot(slot, ItemStack.EMPTY);
-        }
-        return any;
     }
 
     /** The burner below may have changed its heat: look again on the next tick. */
@@ -101,7 +89,7 @@ public class ReactorBlock extends KineticBlock implements IBE<ReactorBlockEntity
 
     @Override
     public BlockEntityType<? extends ReactorBlockEntity> getBlockEntityType() {
-        return compressed ? Reactors.COMPRESSED_REACTOR_BE.get() : Reactors.REACTOR_BE.get();
+        return com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines.typeOf(this, compressed ? Reactors.COMPRESSED_REACTOR_BE.get() : Reactors.REACTOR_BE.get());
     }
 
     @Override

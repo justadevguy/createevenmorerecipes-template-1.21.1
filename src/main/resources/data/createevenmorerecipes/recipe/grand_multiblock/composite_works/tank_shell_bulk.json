@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "composite_works",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:wet_tank_winding"
+    },
+    {
+      "item": "createevenmorerecipes:wet_tank_winding"
+    },
+    {
+      "item": "createevenmorerecipes:wet_tank_winding"
+    },
+    {
+      "item": "createevenmorerecipes:wet_tank_winding"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:composite_tank_shell",
+      "count": 4
+    }
+  ],
+  "processing_time": 300,
+  "heat_requirement": "heated"
+}

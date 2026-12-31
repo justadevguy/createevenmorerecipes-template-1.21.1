@@ -1,0 +1,40 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/plates/dreadite"
+      },
+      "count": 8
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/gears/dreadite"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/rods/dreadite"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "item": "minecraft:diamond"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "tag": "minecraft:planks"
+      },
+      "count": 4
+    }
+  ],
+  "result": {
+    "type": "gun",
+    "group": "sniper",
+    "id": "createevenmorerecipes:dread_longrifle"
+  }
+}

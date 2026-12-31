@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IHI",
+    "M M",
+    "I I"
+  ],
+  "key": {
+    "I": {
+      "tag": "createevenmorerecipes:gated/ingots/dreadite"
+    },
+    "H": {
+      "item": "createevenmorerecipes:rift_heart"
+    },
+    "M": {
+      "item": "minecraft:phantom_membrane"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:dreadite_wings"
+  }
+}

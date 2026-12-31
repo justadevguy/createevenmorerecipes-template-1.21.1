@@ -1,0 +1,74 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:vanilla_soft_serve"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.soft_serve.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.soft_serve.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "vanilla_soft_serve": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:vanilla_soft_serve"
+          }
+        ]
+      }
+    },
+    "chocolate_soft_serve": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chocolate_soft_serve"
+          }
+        ]
+      }
+    },
+    "swirl_soft_serve": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:swirl_soft_serve"
+          }
+        ]
+      }
+    },
+    "matcha_soft_serve": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:matcha_soft_serve"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "vanilla_soft_serve"
+    ],
+    [
+      "chocolate_soft_serve"
+    ],
+    [
+      "swirl_soft_serve"
+    ],
+    [
+      "matcha_soft_serve"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/soft_serve_machine"
+}

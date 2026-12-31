@@ -1,0 +1,188 @@
+{
+ "floating_roof_tank": {
+  "hash": "6b77530817f7",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/floating_roof_tank_side_single.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/floating_roof_tank_side_bottom.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/floating_roof_tank_side_middle.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/floating_roof_tank_side_top.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/floating_roof_tank_top.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/floating_roof_tank/single.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/floating_roof_tank/bottom.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/floating_roof_tank/middle.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/floating_roof_tank/top.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/floating_roof_tank.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/floating_roof_tank.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/floating_roof_tank.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/towers/floating_roof_tank.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:floating_roof_tank"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.floating_roof_tank",
+   "block.createevenmorerecipes.floating_roof_tank.tooltip.summary",
+   "block.createevenmorerecipes.floating_roof_tank.tooltip.condition1",
+   "block.createevenmorerecipes.floating_roof_tank.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.floating_roof_tank"
+  ]
+ },
+ "armoured_vault": {
+  "hash": "cda7230c511b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/armoured_vault_side_single.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/armoured_vault_side_bottom.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/armoured_vault_side_middle.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/armoured_vault_side_top.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/armoured_vault_top.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/armoured_vault/single.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/armoured_vault/bottom.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/armoured_vault/middle.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/armoured_vault/top.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/armoured_vault.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/armoured_vault.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/armoured_vault.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/towers/armoured_vault.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:armoured_vault"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.armoured_vault",
+   "block.createevenmorerecipes.armoured_vault.tooltip.summary",
+   "block.createevenmorerecipes.armoured_vault.tooltip.condition1",
+   "block.createevenmorerecipes.armoured_vault.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.armoured_vault"
+  ]
+ },
+ "cistern": {
+  "hash": "7410ad927d9e",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/cistern_side_single.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/cistern_side_bottom.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/cistern_side_middle.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/cistern_side_top.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/cistern_top.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/cistern/single.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/cistern/bottom.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/cistern/middle.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/cistern/top.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/cistern.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/cistern.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cistern.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/towers/cistern.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:cistern"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.cistern",
+   "block.createevenmorerecipes.cistern.tooltip.summary",
+   "block.createevenmorerecipes.cistern.tooltip.condition1",
+   "block.createevenmorerecipes.cistern.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.cistern"
+  ]
+ },
+ "brine_tank": {
+  "hash": "227571eb4f84",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/brine_tank_side_single.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/brine_tank_side_bottom.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/brine_tank_side_middle.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/brine_tank_side_top.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/brine_tank_top.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/brine_tank/single.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/brine_tank/bottom.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/brine_tank/middle.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/brine_tank/top.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/brine_tank.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/brine_tank.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/brine_tank.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/towers/brine_tank.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:brine_tank"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.brine_tank",
+   "block.createevenmorerecipes.brine_tank.tooltip.summary",
+   "block.createevenmorerecipes.brine_tank.tooltip.condition1",
+   "block.createevenmorerecipes.brine_tank.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.brine_tank"
+  ]
+ },
+ "gas_holder": {
+  "hash": "27137db8d927",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/gas_holder_side_single.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/gas_holder_side_bottom.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/gas_holder_side_middle.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/gas_holder_side_top.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/gas_holder_top.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/gas_holder/single.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/gas_holder/bottom.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/gas_holder/middle.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/gas_holder/top.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/gas_holder.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/gas_holder.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/gas_holder.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/towers/gas_holder.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:gas_holder"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.gas_holder",
+   "block.createevenmorerecipes.gas_holder.tooltip.summary",
+   "block.createevenmorerecipes.gas_holder.tooltip.condition1",
+   "block.createevenmorerecipes.gas_holder.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.gas_holder"
+  ]
+ },
+ "composite_tank": {
+  "hash": "8ad571d92f9e",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/composite_tank_side_single.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/composite_tank_side_bottom.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/composite_tank_side_middle.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/composite_tank_side_top.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/composite_tank_top.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/composite_tank/single.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/composite_tank/bottom.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/composite_tank/middle.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/composite_tank/top.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/composite_tank.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/composite_tank.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/composite_tank.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/towers/composite_tank.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:composite_tank"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.composite_tank",
+   "block.createevenmorerecipes.composite_tank.tooltip.summary",
+   "block.createevenmorerecipes.composite_tank.tooltip.condition1",
+   "block.createevenmorerecipes.composite_tank.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.composite_tank"
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "createevenmorerecipes:block/pyro/smoke_screen_top",
+    "side": "createevenmorerecipes:block/pyro/smoke_screen_side",
+    "bottom": "createevenmorerecipes:block/pyro/smoke_screen_side"
+  }
+}

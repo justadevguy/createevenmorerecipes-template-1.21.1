@@ -20,7 +20,7 @@ Press), PVC Pipe / Hose (Extruder) in `tools/fabrication/gen_fabrication_recipes
 
 Checks (exit 1): no recipe of this generator outputs metal (a new metal source); only Bulk Fluxing consumes Blazesteel
 Blend / Crystal; Dry Hydrogen is only made by `reacting/hydrogen_drying`, Liquid Oxygen only by the `liquid_air`
-distilling recipe (any recipe in the repo); no loop between different expansion fluids. Warning only: every expansion
+distilling recipe and recipes that consume Liquid Air (any recipe in the repo); no loop between different expansion fluids. Warning only: every expansion
 fluid should have a producer and a consumer in the recipe JSON of the repo (the lists below allow the ones a Java
 machine makes or uses).
 """
@@ -311,10 +311,12 @@ def other_machines():
     # Spout
     processing("create:filling", "rubberised_canvas", it(m("waterproof_canvas")) + [fl(m("latex"), 100)],
                [ir(m("rubberised_canvas"))], None, None, "fluids")
-    # Wood Ash (it feeds the Lye Leacher): a Millstone grinds Charcoal, a Campfire burns logs down
-    put("milling", "wood_ash_from_charcoal", {"type": "create:milling", "ingredients": [{"item": "minecraft:charcoal"}],
-                                              "processing_time": 100,
-                                              "results": [ir(m("wood_ash"), 2), ir(m("wood_ash"), 1, 0.25)]}, "fluids")
+    # Wood Ash (it feeds the Lye Leacher): Crushing Wheels crush Charcoal, a Campfire burns logs down. NOT a Millstone: Create's own
+    # create:milling/charcoal (Black Dye) already takes Charcoal there, and two recipes on one input make the machine pick one at random
+    # (tools/check_recipe_conflicts.py).
+    put("crushing", "wood_ash_from_charcoal", {"type": "create:crushing", "ingredients": [{"item": "minecraft:charcoal"}],
+                                               "processing_time": 150,
+                                               "results": [ir(m("wood_ash"), 2), ir(m("wood_ash"), 1, 0.25)]}, "fluids")
     put("campfire_cooking", "wood_ash_from_logs", {"type": "minecraft:campfire_cooking", "category": "food",
                                                    "ingredient": {"tag": "minecraft:logs_that_burn"},
                                                    "result": {"id": m("wood_ash")}, "cookingtime": 600,
@@ -497,6 +499,8 @@ def build():
 def owned(path):
     """True if the generator owns this file (so a stale one may be deleted)."""
     rel = path.relative_to(RECIPES).parts
+    if rel in (("fermenting", "cheese.json"), ("fermenting", "wood_mash.json")):  # tools/nature/gen_nature_{foundation,timber}.py
+        return False
     if rel[0] in SUBDIR_TYPES:
         return len(rel) >= 2 and rel[1] == "fluids"
     return rel[0] in TOP_TYPES and len(rel) == 2
@@ -583,7 +587,8 @@ def expansion_fluids():
 JAVA_PRODUCED = {"crude_oil", "sour_crude", "seawater", "compressed_air", "nitrogen", "spent_coolant", "carbon_dioxide",
                  "liquid_nitrogen", "brine", "lye", "chlorine", "crude_hydrogen", "oxygen", "chilled_brine", "ammonia",
                  "diesel", "gasoline", "lpg", "petroleum_gas", "cider", "mead", "molten_glass", "molten_slag",
-                 "wood_gas", "coal_gas", "sulfur_dioxide", "drilling_mud", "liquid_concrete"}
+                 "wood_gas", "coal_gas", "sulfur_dioxide", "drilling_mud", "liquid_concrete",
+                 "spent_mud"}
 JAVA_CONSUMED = {"crude_oil", "diesel", "gasoline", "lpg", "petroleum_gas", "drilling_mud", "chilled_brine", "spent_coolant",
                  "liquid_nitrogen", "argon", "dry_hydrogen", "liquid_oxygen", "oxygen", "molten_salt", "molten_sulfur", "molten_glass",
                  "molten_slag", "wood_gas", "coal_gas", "methanol", "fish_oil", "benzene", "mead", "cider", "maple_syrup",
@@ -620,8 +625,8 @@ def main():
         for rid, _ in res:
             if rid == m("dry_hydrogen") and rel != "reacting/hydrogen_drying.json":
                 errors.append("Dry Hydrogen made by %s (only reacting/hydrogen_drying may)" % rel)
-            if rid == m("liquid_oxygen") and rel != "distilling/fluids/liquid_air.json":
-                errors.append("Liquid Oxygen made by %s (only the liquid_air distilling recipe may)" % rel)
+            if rid == m("liquid_oxygen") and rel != "distilling/fluids/liquid_air.json" and m("liquid_air") not in fluids:
+                errors.append("Liquid Oxygen made by %s (only recipes that consume Liquid Air may)" % rel)
         # Loop graph: only main flows count (at least 200 mB in and out), not reagents, catalysts or byproducts.
         big_in = {i["fluid"] for i in data.get("ingredients", []) if isinstance(i, dict) and i.get("fluid")
                   and i.get("amount", 0) >= 200}
@@ -638,7 +643,9 @@ def main():
         # The Cryo Chiller / Spout style fluid inputs of a tag are not tracked.
     # LOOPS_OK: closed solvent cycles that lose fluid on every pass and need an outside feed (Oil Works: the Amine
     # Treater sweetens Sour Gas with Lean Amine -> Rich Amine, and regenerating gives back 96%).
-    LOOPS_OK = [{"lean_amine", "rich_amine"}]
+    # Siemens line (Fluid Expansion IV chat 3): Trichlorosilane is made from Hydrochloric Acid + Silicon Lump and deposits polysilicon, giving
+    # back 50-60% of the acid: a recycle that loses fluid on every pass and eats silicon.
+    LOOPS_OK = [{"lean_amine", "rich_amine"}, {"hydrochloric_acid", "trichlorosilane"}]
     # 4. Loops between different fluids (Tarjan-free DFS on the small graph).
     exp = {m(f) for f in expansion_fluids()}
     seen_cycles = set()

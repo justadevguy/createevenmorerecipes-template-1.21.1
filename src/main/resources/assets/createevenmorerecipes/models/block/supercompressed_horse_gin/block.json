@@ -1,0 +1,7 @@
+{
+  "parent": "createevenmorerecipes:block/horse_gin/block",
+  "textures": {
+    "casing": "createevenmorerecipes:block/titanium_sheet_block",
+    "particle": "createevenmorerecipes:block/titanium_sheet_block"
+  }
+}

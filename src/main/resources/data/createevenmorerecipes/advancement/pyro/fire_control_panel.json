@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:fire_control_panel"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.fire_control_panel.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.fire_control_panel.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fire_control_panel": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:fire_control_panel"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fire_control_panel"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/combustion_mechanism"
+}

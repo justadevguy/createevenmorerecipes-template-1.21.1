@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:tortilla_pressing",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "create:wheat_flour"
+    },
+    {
+      "item": "create:wheat_flour"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:flour_tortilla",
+      "count": 4
+    }
+  ]
+}

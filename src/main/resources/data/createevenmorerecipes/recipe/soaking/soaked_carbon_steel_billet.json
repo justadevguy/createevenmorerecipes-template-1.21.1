@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:soaking",
+  "heat_requirement": "superheated",
+  "processing_time": 400,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/carbon_steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:soaked_carbon_steel_billet"
+    }
+  ]
+}

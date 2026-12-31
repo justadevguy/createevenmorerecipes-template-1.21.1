@@ -1,0 +1,50 @@
+{
+  "parent": "createevenmorerecipes:deepfreeze/ice_mechanism",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:superconducting_bearing_kit"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.cryo_upgrades.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.deepfreeze.cryo_upgrades.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_superconducting_bearing_kit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:superconducting_bearing_kit"
+            ]
+          }
+        ]
+      }
+    },
+    "has_cryo_cutting_blade": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:cryo_cutting_blade"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_superconducting_bearing_kit",
+      "has_cryo_cutting_blade"
+    ]
+  ]
+}

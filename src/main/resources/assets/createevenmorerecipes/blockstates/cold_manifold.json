@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "cold=none": {
+      "model": "createevenmorerecipes:block/cold_manifold/none"
+    },
+    "cold=chilled": {
+      "model": "createevenmorerecipes:block/cold_manifold/chilled"
+    },
+    "cold=frozen": {
+      "model": "createevenmorerecipes:block/cold_manifold/frozen"
+    },
+    "cold=cryogenic": {
+      "model": "createevenmorerecipes:block/cold_manifold/cryogenic"
+    },
+    "cold=absolute": {
+      "model": "createevenmorerecipes:block/cold_manifold/absolute"
+    }
+  }
+}

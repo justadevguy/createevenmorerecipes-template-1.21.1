@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#c:worm_gears/iron",
+    "#c:worm_gears/brass",
+    "#c:worm_gears/bronze",
+    "#c:worm_gears/cast_iron",
+    "#c:worm_gears/steel",
+    "#c:worm_gears/stainless_steel",
+    "#c:worm_gears/titanium",
+    "#c:worm_gears/carbon_steel",
+    "#c:worm_gears/cryosteel"
+  ]
+}

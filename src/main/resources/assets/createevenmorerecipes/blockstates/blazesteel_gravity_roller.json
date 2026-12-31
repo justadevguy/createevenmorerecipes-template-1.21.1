@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/indlog/blazesteel_gravity_roller"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/indlog/blazesteel_gravity_roller",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/indlog/blazesteel_gravity_roller",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/indlog/blazesteel_gravity_roller",
+      "y": 270
+    }
+  }
+}

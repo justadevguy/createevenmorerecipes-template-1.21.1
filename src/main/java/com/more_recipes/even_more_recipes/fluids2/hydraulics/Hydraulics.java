@@ -75,17 +75,22 @@ public final class Hydraulics {
     /** Pressing speed multipliers of the two presses. */
     public static final int PRESS_MULTIPLIER = 3;
     public static final int COMPRESSED_PRESS_MULTIPLIER = 6;
+    /** Supercompressed Hydrostatic Press: 1.5x the Compressed one (supercompressed/). */
+    public static final int SUPER_PRESS_MULTIPLIER = 9;
 
     public static final DeferredBlock<HydrostaticPressBlock> PRESS = BLOCKS.registerBlock("hydrostatic_press",
         p -> new HydrostaticPressBlock(p, PRESS_MULTIPLIER), metal(MapColor.METAL));
     public static final DeferredBlock<HydrostaticPressBlock> COMPRESSED_PRESS = BLOCKS.registerBlock("compressed_hydrostatic_press",
         p -> new HydrostaticPressBlock(p, COMPRESSED_PRESS_MULTIPLIER), metal(MapColor.METAL));
+    public static final DeferredBlock<HydrostaticPressBlock> SUPER_PRESS = BLOCKS.registerBlock("supercompressed_hydrostatic_press",
+        p -> new HydrostaticPressBlock(p, SUPER_PRESS_MULTIPLIER), metal(MapColor.METAL));
+    public static final DeferredItem<BlockItem> SUPER_PRESS_ITEM = ITEMS.registerSimpleBlockItem(SUPER_PRESS);
     public static final DeferredItem<BlockItem> PRESS_ITEM = ITEMS.registerSimpleBlockItem(PRESS);
     public static final DeferredItem<BlockItem> COMPRESSED_PRESS_ITEM = ITEMS.registerSimpleBlockItem(COMPRESSED_PRESS);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HydrostaticPressBlockEntity>> PRESS_BE =
         BLOCK_ENTITY_TYPES.register("hydrostatic_press", () -> BlockEntityType.Builder.of(
             (pos, state) -> new HydrostaticPressBlockEntity(Hydraulics.PRESS_BE.get(), pos, state),
-            PRESS.get(), COMPRESSED_PRESS.get()).build(null));
+            PRESS.get(), COMPRESSED_PRESS.get(), SUPER_PRESS.get()).build(null));
 
     private Hydraulics() {}
 

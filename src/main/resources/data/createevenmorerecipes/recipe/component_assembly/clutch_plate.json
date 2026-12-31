@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:component_assembly",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "create:brass_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:rubber"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:clutch_plate",
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/fortified_steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fortified_steel_sheet"
+    }
+  ]
+}

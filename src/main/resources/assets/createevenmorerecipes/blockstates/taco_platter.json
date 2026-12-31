@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "servings=1": {
+      "model": "createevenmorerecipes:block/taco_platter/servings1"
+    },
+    "servings=2": {
+      "model": "createevenmorerecipes:block/taco_platter/servings2"
+    },
+    "servings=3": {
+      "model": "createevenmorerecipes:block/taco_platter/servings3"
+    },
+    "servings=4": {
+      "model": "createevenmorerecipes:block/taco_platter/servings4"
+    },
+    "servings=5": {
+      "model": "createevenmorerecipes:block/taco_platter/servings5"
+    },
+    "servings=6": {
+      "model": "createevenmorerecipes:block/taco_platter/servings6"
+    }
+  }
+}

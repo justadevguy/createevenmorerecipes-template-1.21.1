@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:bronze_riveting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:riveted_plate"
+    },
+    {
+      "item": "createevenmorerecipes:riveted_plate"
+    },
+    {
+      "item": "createevenmorerecipes:riveted_plate"
+    },
+    {
+      "item": "createevenmorerecipes:riveted_plate"
+    },
+    {
+      "item": "minecraft:coal"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:boiler_plate",
+      "count": 4
+    }
+  ],
+  "processing_time": 80
+}

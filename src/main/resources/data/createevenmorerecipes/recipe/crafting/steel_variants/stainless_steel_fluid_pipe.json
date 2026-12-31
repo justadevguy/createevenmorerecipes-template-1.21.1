@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PSP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "createevenmorerecipes:steel_fluid_pipe"
+    },
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/stainless_steel"
+    }
+  },
+  "result": {
+    "count": 8,
+    "id": "createevenmorerecipes:stainless_steel_fluid_pipe"
+  }
+}

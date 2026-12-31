@@ -77,8 +77,14 @@ public class PneumaticEndpointBlockEntity extends PneumaticNodeBlockEntity imple
 
     // ---- Receiving ----------------------------------------------------------------------------------------------
 
+    @Override
+    protected boolean isTerminal() {
+        return true;
+    }
+
     /** How many of {@code stack} this endpoint would take now (0 unless it is an insert endpoint whose filter matches). */
-    int acceptedCount(ItemStack stack) {
+    @Override
+    protected int acceptedCount(ItemStack stack) {
         if (mode() != EndpointMode.INSERT || (filtering != null && !filtering.test(stack)))
             return 0;
         IItemHandler inventory = inventory();
@@ -98,7 +104,7 @@ public class PneumaticEndpointBlockEntity extends PneumaticNodeBlockEntity imple
         if (left.isEmpty()) {
             PneumaticNetwork network = networkIfValid();
             if (network != null)
-                network.inFlight = Math.max(0, network.inFlight - 1);
+                network.addFlight(-1);
         } else {
             pending.add(left);
         }
@@ -118,7 +124,7 @@ public class PneumaticEndpointBlockEntity extends PneumaticNodeBlockEntity imple
                 pending.remove(i);
                 PneumaticNetwork network = networkIfValid();
                 if (network != null)
-                    network.inFlight = Math.max(0, network.inFlight - 1);
+                    network.addFlight(-1);
             } else {
                 pending.set(i, left);
             }
@@ -127,7 +133,7 @@ public class PneumaticEndpointBlockEntity extends PneumaticNodeBlockEntity imple
     }
 
     @Override
-    int heldCount() {
+    protected int heldCount() {
         return items.size() + pending.size();
     }
 
@@ -157,7 +163,7 @@ public class PneumaticEndpointBlockEntity extends PneumaticNodeBlockEntity imple
                 continue;
             if (network == null) {
                 network = network();
-                if (network.inFlight >= MAX_IN_FLIGHT || network.speed(level) <= 0)
+                if (!network.hasRoom() || network.speed(level) <= 0)
                     return;
             }
             tried++;
@@ -170,7 +176,7 @@ public class PneumaticEndpointBlockEntity extends PneumaticNodeBlockEntity imple
             TubeItem flight = new TubeItem(level.getRandom().nextLong(), taken, plan.route(), worldPosition,
                 network.speed(level), 0f);
             launch(flight);
-            network.inFlight++;
+            network.addFlight(1);
             PneumaticPackets.sendStart((ServerLevel) level, flight);
             return;
         }
@@ -179,7 +185,7 @@ public class PneumaticEndpointBlockEntity extends PneumaticNodeBlockEntity imple
     private void syncStats() {
         PneumaticNetwork network = network();
         float speed = network.speed(level);
-        int flight = network.inFlight;
+        int flight = network.inFlight();
         if (speed != netSpeed || flight != netFlight) {
             netSpeed = speed;
             netFlight = flight;

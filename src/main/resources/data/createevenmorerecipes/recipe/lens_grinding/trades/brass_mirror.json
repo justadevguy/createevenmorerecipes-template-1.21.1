@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:lens_grinding",
+  "ingredients": [
+    {
+      "item": "minecraft:glass_pane"
+    },
+    {
+      "item": "create:brass_sheet"
+    },
+    {
+      "item": "create:brass_sheet"
+    },
+    {
+      "item": "create:brass_nugget"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:brass_mirror"
+    }
+  ],
+  "processing_time": 100
+}

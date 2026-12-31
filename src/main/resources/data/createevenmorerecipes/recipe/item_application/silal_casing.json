@@ -1,0 +1,16 @@
+{
+  "type": "create:item_application",
+  "ingredients": [
+    {
+      "item": "create:andesite_casing"
+    },
+    {
+      "item": "createevenmorerecipes:silal_grate_bar"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:silal_casing"
+    }
+  ]
+}

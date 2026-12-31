@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "on=false": {
+      "model": "createevenmorerecipes:block/cracked_prop"
+    },
+    "on=true": {
+      "model": "createevenmorerecipes:block/cracked_prop"
+    }
+  }
+}

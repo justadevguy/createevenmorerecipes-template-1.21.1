@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "plate": "createevenmorerecipes:block/steel_sheet_block",
+    "casing": "createevenmorerecipes:block/steel_sheet_block",
+    "axis": "create:block/axis",
+    "axis_top": "create:block/axis_top",
+    "particle": "createevenmorerecipes:block/steel_sheet_block"
+  },
+  "elements": []
+}

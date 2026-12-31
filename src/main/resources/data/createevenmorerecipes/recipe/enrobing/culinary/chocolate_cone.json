@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:enrobing",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:waffle_cone"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:tempered_dark_chocolate",
+      "amount": 125
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:chocolate_cone"
+    }
+  ]
+}

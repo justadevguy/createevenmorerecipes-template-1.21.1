@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:lamp_oil_bucket"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.lamp_oil.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.lamp_oil.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "lamp_oil_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:lamp_oil_bucket"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "lamp_oil_bucket"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/linseed_oil"
+}

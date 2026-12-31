@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:shaking",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:light_roast_beans"
+    },
+    {
+      "item": "createevenmorerecipes:light_roast_beans"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:whiskey",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:irish_coffee",
+      "amount": 250
+    }
+  ]
+}

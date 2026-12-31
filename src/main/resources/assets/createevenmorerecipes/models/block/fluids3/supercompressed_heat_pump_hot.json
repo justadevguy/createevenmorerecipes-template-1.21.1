@@ -1,0 +1,78 @@
+{
+  "textures": {
+    "side": "createevenmorerecipes:block/supercompressed/blazesteel/fluids3_compressed_heat_pump_side_hot",
+    "top": "createevenmorerecipes:block/supercompressed/blazesteel/fluids3_compressed_heat_pump_top",
+    "end": "createevenmorerecipes:block/supercompressed/blazesteel/fluids3_compressed_heat_pump_end_hot",
+    "particle": "createevenmorerecipes:block/supercompressed/blazesteel/fluids3_compressed_heat_pump_side_hot"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        2
+      ],
+      "to": [
+        16,
+        16,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#end"
+        },
+        "east": {
+          "uv": [
+            2,
+            0,
+            14,
+            16
+          ],
+          "texture": "#side"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#end"
+        },
+        "west": {
+          "uv": [
+            2,
+            0,
+            14,
+            16
+          ],
+          "texture": "#side"
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            16,
+            14
+          ],
+          "texture": "#top"
+        },
+        "down": {
+          "uv": [
+            0,
+            2,
+            16,
+            14
+          ],
+          "texture": "#top"
+        }
+      }
+    }
+  ]
+}

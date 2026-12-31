@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "createevenmorerecipes:block/indlog/cylinder_rack_side",
+    "north": "createevenmorerecipes:block/indlog/cylinder_rack_side",
+    "south": "createevenmorerecipes:block/indlog/cylinder_rack_side",
+    "east": "createevenmorerecipes:block/indlog/cylinder_rack_side",
+    "west": "createevenmorerecipes:block/indlog/cylinder_rack_side",
+    "up": "createevenmorerecipes:block/indlog/cylinder_rack_top_unloading",
+    "down": "createevenmorerecipes:block/indlog/cylinder_rack_side"
+  }
+}

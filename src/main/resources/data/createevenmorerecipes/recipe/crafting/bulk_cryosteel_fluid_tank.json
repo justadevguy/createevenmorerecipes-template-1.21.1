@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cryo_mechanism"
+    },
+    {
+      "item": "createevenmorerecipes:blazesteel_fluid_tank"
+    },
+    {
+      "item": "createevenmorerecipes:blazesteel_fluid_tank"
+    },
+    {
+      "item": "createevenmorerecipes:blazesteel_fluid_tank"
+    },
+    {
+      "item": "createevenmorerecipes:blazesteel_fluid_tank"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/cryosteel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/cryosteel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/cryosteel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/cryosteel"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:cryosteel_fluid_tank"
+  }
+}

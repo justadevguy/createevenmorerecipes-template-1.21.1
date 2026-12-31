@@ -6,6 +6,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.more_recipes.even_more_recipes.network.crate.CrateCarrier;
+import com.more_recipes.even_more_recipes.network.crate.FreightCarrier;
 import com.more_recipes.even_more_recipes.network.postbox.CargoPostboxes;
 import com.simibubi.create.content.logistics.packagePort.PackagePortBlockEntity;
 import com.simibubi.create.content.trains.station.GlobalPackagePort;
@@ -22,7 +23,9 @@ public abstract class StationBlockEntityMixin {
         if (station == null)
             return;
         GlobalPackagePort global = station.connectedPorts.get(port.getBlockPos());
-        if (global != null)
+        if (global != null) {
             CargoPostboxes.setCargo(global, port instanceof CrateCarrier);
+            CargoPostboxes.setFreight(global, port instanceof FreightCarrier);
+        }
     }
 }

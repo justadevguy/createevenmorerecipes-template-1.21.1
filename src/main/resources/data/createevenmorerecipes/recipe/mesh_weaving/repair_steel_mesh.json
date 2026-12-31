@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:mesh_weaving",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:steel_mesh"
+    },
+    {
+      "item": "createevenmorerecipes:steel_wire"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:steel_mesh"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:water_treating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:produced_water",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:injection_water",
+      "amount": 1000
+    },
+    {
+      "id": "createevenmorerecipes:crude_oil",
+      "amount": 25
+    }
+  ]
+}

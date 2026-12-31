@@ -1,0 +1,31 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "food_factory",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:sweet_dough"
+    },
+    {
+      "item": "createevenmorerecipes:sweet_dough"
+    },
+    {
+      "item": "createevenmorerecipes:sweet_dough"
+    },
+    {
+      "item": "createevenmorerecipes:sweet_dough"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:plant_oil",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:doughnut",
+      "count": 12
+    }
+  ],
+  "processing_time": 100,
+  "heat_requirement": "heated"
+}

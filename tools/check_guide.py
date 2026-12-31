@@ -26,7 +26,7 @@ from _check_common import ROOT, TOOLS, cli, rel
 NAME = "check_guide"
 PREFIXES = ("guide-",)  # finding ids this check emits (stale-allowlist detection)
 GUIDE = ROOT / "guide"
-DOCS = [ROOT / "CLAUDE.md"] + sorted(GUIDE.rglob("*.md"))
+DOCS = [ROOT / "CLAUDE.md"] + sorted(p for p in GUIDE.rglob("*.md") if "plans" not in p.relative_to(GUIDE).parts)  # plans name files not built yet
 # Notes written for another mod and screenshots: not ours to check.
 SKIP_DOCS = {"guide/refrences.md", "guide/create_recipe_guide.md"}
 TICKS = re.compile(r"`([^`\n]+)`")

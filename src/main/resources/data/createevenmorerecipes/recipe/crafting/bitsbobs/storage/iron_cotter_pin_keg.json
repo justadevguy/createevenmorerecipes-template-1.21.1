@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "c:cotter_pins/iron"
+    },
+    {
+      "tag": "c:cotter_pins/iron"
+    },
+    {
+      "tag": "c:cotter_pins/iron"
+    },
+    {
+      "tag": "c:cotter_pins/iron"
+    },
+    {
+      "tag": "c:cotter_pins/iron"
+    },
+    {
+      "tag": "c:cotter_pins/iron"
+    },
+    {
+      "tag": "c:cotter_pins/iron"
+    },
+    {
+      "tag": "c:cotter_pins/iron"
+    },
+    {
+      "tag": "c:cotter_pins/iron"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:iron_cotter_pin_keg",
+    "count": 1
+  }
+}

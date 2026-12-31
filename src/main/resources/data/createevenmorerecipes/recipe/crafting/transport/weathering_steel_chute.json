@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P",
+    "P"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/weathering_steel"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:weathering_steel_chute"
+  }
+}

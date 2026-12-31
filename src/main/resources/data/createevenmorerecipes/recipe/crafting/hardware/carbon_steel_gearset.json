@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "BHB",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "item": "createevenmorerecipes:case_hardened_gear"
+    },
+    "B": {
+      "tag": "createevenmorerecipes:gated/bolts/carbon_steel"
+    },
+    "H": {
+      "item": "createevenmorerecipes:titanium_gearset"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:carbon_steel_gearset"
+  }
+}

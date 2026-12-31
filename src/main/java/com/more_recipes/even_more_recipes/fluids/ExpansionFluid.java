@@ -28,7 +28,7 @@ public record ExpansionFluid(String id, int tint, Kind kind, Set<Flag> flags, in
     /** Physical family: sets density, viscosity, temperature and the textures. */
     public enum Kind { WATERY, OILY, GAS, MOLTEN, CRYO }
 
-    public enum Flag { PLACEABLE, FLAMMABLE, CORROSIVE_1, CORROSIVE_2, TOXIC, HOT }
+    public enum Flag { PLACEABLE, FLAMMABLE, CORROSIVE_1, CORROSIVE_2, TOXIC, HOT, CORROSIVE_3 }
 
     public boolean has(Flag flag) {
         return flags.contains(flag);

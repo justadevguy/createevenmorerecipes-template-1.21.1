@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "part=single": {
+      "model": "createevenmorerecipes:block/cistern/single"
+    },
+    "part=bottom": {
+      "model": "createevenmorerecipes:block/cistern/bottom"
+    },
+    "part=middle": {
+      "model": "createevenmorerecipes:block/cistern/middle"
+    },
+    "part=top": {
+      "model": "createevenmorerecipes:block/cistern/top"
+    }
+  }
+}

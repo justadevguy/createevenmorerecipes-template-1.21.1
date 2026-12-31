@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:taffy_pulling",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:caramel"
+    },
+    {
+      "item": "createevenmorerecipes:butter"
+    },
+    {
+      "item": "createevenmorerecipes:cocoa_powder"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:chocolate_taffy",
+      "count": 3
+    }
+  ]
+}

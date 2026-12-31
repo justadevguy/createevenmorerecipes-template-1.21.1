@@ -1,0 +1,18 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:tallow"
+    },
+    {
+      "item": "createevenmorerecipes:tallow"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:molten_tallow",
+      "amount": 200
+    }
+  ],
+  "heat_requirement": "heated"
+}

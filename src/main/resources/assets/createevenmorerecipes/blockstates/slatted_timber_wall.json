@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/multiblocks/slatted_timber_wall"
+    }
+  }
+}

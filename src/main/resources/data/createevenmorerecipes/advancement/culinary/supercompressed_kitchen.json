@@ -1,0 +1,101 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:supercompressed_brick_oven"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.supercompressed_kitchen.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.supercompressed_kitchen.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "supercompressed_brick_oven": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_brick_oven"
+          }
+        ]
+      }
+    },
+    "supercompressed_deep_fryer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_deep_fryer"
+          }
+        ]
+      }
+    },
+    "supercompressed_noodle_press": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_noodle_press"
+          }
+        ]
+      }
+    },
+    "supercompressed_confectionery_kettle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_confectionery_kettle"
+          }
+        ]
+      }
+    },
+    "supercompressed_ice_cream_churn": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_ice_cream_churn"
+          }
+        ]
+      }
+    },
+    "supercompressed_tea_press": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_tea_press"
+          }
+        ]
+      }
+    },
+    "supercompressed_coffee_roaster": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_coffee_roaster"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "supercompressed_brick_oven",
+      "supercompressed_deep_fryer",
+      "supercompressed_noodle_press",
+      "supercompressed_confectionery_kettle",
+      "supercompressed_ice_cream_churn",
+      "supercompressed_tea_press",
+      "supercompressed_coffee_roaster"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/compressed_twin"
+}

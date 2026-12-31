@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:bakery_cooling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:shortbread"
+    },
+    {
+      "item": "createevenmorerecipes:shortbread"
+    },
+    {
+      "item": "createevenmorerecipes:shortbread"
+    },
+    {
+      "item": "createevenmorerecipes:shortbread"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:caramel_sauce",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:caramel_shortbread",
+      "count": 4
+    }
+  ]
+}

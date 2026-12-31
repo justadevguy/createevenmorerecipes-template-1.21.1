@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:timber_frame"
+    },
+    {
+      "item": "createevenmorerecipes:veneer"
+    },
+    {
+      "item": "createevenmorerecipes:veneer"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:timber_frame_cross"
+  }
+}

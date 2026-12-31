@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "all": "createevenmorerecipes:block/weathering_steel_decor/weathering_steel_grating"
+  }
+}

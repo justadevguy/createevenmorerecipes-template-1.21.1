@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createevenmorerecipes:block/transformer/block"
+    },
+    "axis=y": {
+      "model": "createevenmorerecipes:block/transformer/block"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/transformer/block"
+    }
+  }
+}

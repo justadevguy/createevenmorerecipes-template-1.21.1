@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:bbq_smoking",
+  "heat_requirement": "heated",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:fish_fillet"
+    },
+    {
+      "item": "createevenmorerecipes:fish_fillet"
+    },
+    {
+      "item": "minecraft:charcoal"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:smoked_fillet",
+      "count": 2
+    }
+  ]
+}

@@ -42,6 +42,11 @@ public final class CorrosionData extends SavedData {
     private static final Factory<CorrosionData> FACTORY = new Factory<>(CorrosionData::new, CorrosionData::load, null);
 
     private final Long2ByteOpenHashMap stages = new Long2ByteOpenHashMap();
+    /** Blocks armoured with a plated Ferrule or Collar (Bits & Bobs): they never advance a stage. */
+    private final it.unimi.dsi.fastutil.longs.LongOpenHashSet plated = new it.unimi.dsi.fastutil.longs.LongOpenHashSet();
+
+    /** Blocks with a Tar Coating: mild corrosion does not touch them until they break. */
+    private final it.unimi.dsi.fastutil.longs.LongOpenHashSet coated = new it.unimi.dsi.fastutil.longs.LongOpenHashSet();
 
     public static CorrosionData get(ServerLevel level) {
         return level.getDataStorage().computeIfAbsent(FACTORY, NAME);
@@ -90,8 +95,37 @@ public final class CorrosionData extends SavedData {
     }
 
     public void clear(BlockPos pos) {
+        boolean changed = stages.remove(pos.asLong()) != 0;
+        changed |= plated.remove(pos.asLong());
+        changed |= coated.remove(pos.asLong());
+        if (changed)
+            setDirty();
+    }
+
+    /** Armours the block (and clears its corrosion): a plated clamp resists every corrosive fluid until the block breaks. */
+    public void plate(BlockPos pos) {
+        stages.remove(pos.asLong());
+        plated.add(pos.asLong());
+        setDirty();
+    }
+
+    public boolean isPlated(BlockPos pos) {
+        return !plated.isEmpty() && plated.contains(pos.asLong());
+    }
+
+    /** Stops a leak and scrapes the rust off (Oakum); a plating or coating stays. */
+    public void seal(BlockPos pos) {
         if (stages.remove(pos.asLong()) != 0)
             setDirty();
+    }
+
+    public void coat(BlockPos pos) {
+        coated.add(pos.asLong());
+        setDirty();
+    }
+
+    public boolean isCoated(BlockPos pos) {
+        return coated.contains(pos.asLong());
     }
 
     /** Particle sweep, and cleanup of entries whose block is no longer a watched fluid block. */
@@ -152,6 +186,8 @@ public final class CorrosionData extends SavedData {
             list.add(e);
         }
         tag.put("Stages", list);
+        tag.putLongArray("Plated", plated.toLongArray());
+        tag.putLongArray("Coated", coated.toLongArray());
         return tag;
     }
 
@@ -163,6 +199,10 @@ public final class CorrosionData extends SavedData {
             if (stage > 0 && stage < BURST)
                 data.stages.put(e.getLong("Pos"), stage);
         }
+        for (long pos : tag.getLongArray("Plated"))
+            data.plated.add(pos);
+        for (long pos : tag.getLongArray("Coated"))
+            data.coated.add(pos);
         return data;
     }
 }

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:smart_fluid_pipe"
+    },
+    {
+      "item": "createevenmorerecipes:ptfe_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:ptfe_sheet"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:ptfe_smart_fluid_pipe"
+  }
+}

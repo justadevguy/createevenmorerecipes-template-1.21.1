@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:wax_pressing",
+  "ingredients": [
+    {
+      "item": "minecraft:oxidized_copper"
+    },
+    {
+      "item": "minecraft:oxidized_copper"
+    },
+    {
+      "item": "minecraft:oxidized_copper"
+    },
+    {
+      "item": "minecraft:oxidized_copper"
+    },
+    {
+      "item": "createevenmorerecipes:beeswax"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:waxed_oxidized_copper",
+      "count": 4
+    }
+  ],
+  "processing_time": 60
+}

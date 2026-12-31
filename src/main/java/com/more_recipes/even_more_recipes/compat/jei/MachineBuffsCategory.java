@@ -53,7 +53,9 @@ public class MachineBuffsCategory extends CreateRecipeCategory<MachineBuffsCateg
     static final List<String> CATALYST_IDS = List.of("drip_oiler", "compressed_drip_oiler", "central_lubricator",
         "oil_can", "steel_oil_can", "coolant_jacket", "compressed_coolant_jacket", "cutting_fluid_nozzle",
         "compressed_cutting_fluid_nozzle", "oxygen_lance", "compressed_oxygen_lance", "overdrive_coil", "service_bay", "compressed_service_bay", "maintenance_kit",
-        "service_gauge", "maintenance_tablet");
+        "service_gauge", "maintenance_tablet", "supercompressed_drip_oiler", "supercompressed_coolant_jacket",
+        "supercompressed_cutting_fluid_nozzle", "supercompressed_oxygen_lance", "supercompressed_service_bay",
+        "booster_injector", "compressed_booster_injector", "afterburner", "booster_cell", "booster_bay");
 
     private static final String KEY = "createevenmorerecipes.maintenance.jei.";
 
@@ -142,7 +144,9 @@ public class MachineBuffsCategory extends CreateRecipeCategory<MachineBuffsCateg
         graphics.drawString(font, Component.translatable(grade.channel().langKey()).withStyle(grade.channel().color()),
             26, 14, 0xFFFFFF, true);
         graphics.drawString(font, MachineBuffs.effect(null, grade), 4, 26, 0x404040, false);
-        Component last = grade.isFluid()
+        Component last = BuffGrades.isBurst(grade)
+            ? Component.translatable(KEY + "burst", BuffGrades.burstCost(grade), MachineBuffs.time(grade.ticks()))
+            : grade.isFluid()
             ? Component.translatable("createevenmorerecipes.lubricants.fluid_rate", Lubrications.formatFactor(grade.ticksPerMb() / 20f))
             : Component.translatable(KEY + "lasts", MachineBuffs.time(grade.ticks()));
         graphics.drawString(font, last, 4, 36, 0x808080, false);
@@ -151,6 +155,10 @@ public class MachineBuffsCategory extends CreateRecipeCategory<MachineBuffsCateg
                 MachineBuffs.time(BuffGrades.OVERDRIVE_COOLDOWN));
             case DAMPING -> Component.translatable(KEY + "generator", Lubrications.formatFactor(2 - grade.value()));
             case CUTTING -> Component.translatable(KEY + "cutting", Lubrications.formatFactor(MachineBuffs.CUTTING_SPEED));
+            case ASSIST -> Component.translatable(KEY + "assist");
+            case CATALYSIS -> Component.translatable(KEY + "catalysis");
+            case FERTILE -> grade == BuffGrades.LIQUID_EXPERIENCE ? Component.translatable(KEY + "animals")
+                : grade == BuffGrades.LIQUID_LIGHT ? Component.translatable(KEY + "crops") : null;
             default -> grade.capBonus() > 0 ? Component.translatable("createevenmorerecipes.maintenance.cap_tooltip",
                 Lubrications.formatFactor(grade.capBonus())) : null;
         };

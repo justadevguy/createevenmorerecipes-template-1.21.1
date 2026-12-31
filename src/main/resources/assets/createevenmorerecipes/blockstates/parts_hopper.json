@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "createevenmorerecipes:block/bitsbobs/parts_hopper"
+    },
+    "facing=north": {
+      "model": "createevenmorerecipes:block/bitsbobs/parts_hopper_side"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/bitsbobs/parts_hopper_side",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/bitsbobs/parts_hopper_side",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/bitsbobs/parts_hopper_side",
+      "y": 270
+    }
+  }
+}

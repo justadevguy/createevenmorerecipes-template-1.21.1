@@ -1,0 +1,154 @@
+{
+  "variants": {
+    "facing=north,lit=false,blaze=none": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit"
+    },
+    "facing=north,lit=false,blaze=smouldering": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit"
+    },
+    "facing=north,lit=false,blaze=fading": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit"
+    },
+    "facing=north,lit=false,blaze=kindled": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit"
+    },
+    "facing=north,lit=false,blaze=seething": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit"
+    },
+    "facing=north,lit=true,blaze=none": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit_lit"
+    },
+    "facing=north,lit=true,blaze=smouldering": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit_lit"
+    },
+    "facing=north,lit=true,blaze=fading": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit_lit"
+    },
+    "facing=north,lit=true,blaze=kindled": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit_lit"
+    },
+    "facing=north,lit=true,blaze=seething": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit_lit"
+    },
+    "facing=east,lit=false,blaze=none": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit",
+      "y": 90
+    },
+    "facing=east,lit=false,blaze=smouldering": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit",
+      "y": 90
+    },
+    "facing=east,lit=false,blaze=fading": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit",
+      "y": 90
+    },
+    "facing=east,lit=false,blaze=kindled": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit",
+      "y": 90
+    },
+    "facing=east,lit=false,blaze=seething": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit",
+      "y": 90
+    },
+    "facing=east,lit=true,blaze=none": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit_lit",
+      "y": 90
+    },
+    "facing=east,lit=true,blaze=smouldering": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit_lit",
+      "y": 90
+    },
+    "facing=east,lit=true,blaze=fading": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit_lit",
+      "y": 90
+    },
+    "facing=east,lit=true,blaze=kindled": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit_lit",
+      "y": 90
+    },
+    "facing=east,lit=true,blaze=seething": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit_lit",
+      "y": 90
+    },
+    "facing=south,lit=false,blaze=none": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit",
+      "y": 180
+    },
+    "facing=south,lit=false,blaze=smouldering": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit",
+      "y": 180
+    },
+    "facing=south,lit=false,blaze=fading": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit",
+      "y": 180
+    },
+    "facing=south,lit=false,blaze=kindled": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit",
+      "y": 180
+    },
+    "facing=south,lit=false,blaze=seething": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit",
+      "y": 180
+    },
+    "facing=south,lit=true,blaze=none": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit_lit",
+      "y": 180
+    },
+    "facing=south,lit=true,blaze=smouldering": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit_lit",
+      "y": 180
+    },
+    "facing=south,lit=true,blaze=fading": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit_lit",
+      "y": 180
+    },
+    "facing=south,lit=true,blaze=kindled": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit_lit",
+      "y": 180
+    },
+    "facing=south,lit=true,blaze=seething": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit_lit",
+      "y": 180
+    },
+    "facing=west,lit=false,blaze=none": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit",
+      "y": 270
+    },
+    "facing=west,lit=false,blaze=smouldering": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit",
+      "y": 270
+    },
+    "facing=west,lit=false,blaze=fading": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit",
+      "y": 270
+    },
+    "facing=west,lit=false,blaze=kindled": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit",
+      "y": 270
+    },
+    "facing=west,lit=false,blaze=seething": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit",
+      "y": 270
+    },
+    "facing=west,lit=true,blaze=none": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit_lit",
+      "y": 270
+    },
+    "facing=west,lit=true,blaze=smouldering": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit_lit",
+      "y": 270
+    },
+    "facing=west,lit=true,blaze=fading": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit_lit",
+      "y": 270
+    },
+    "facing=west,lit=true,blaze=kindled": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit_lit",
+      "y": 270
+    },
+    "facing=west,lit=true,blaze=seething": {
+      "model": "createevenmorerecipes:block/compressed_cogeneration_unit_lit",
+      "y": 270
+    }
+  }
+}

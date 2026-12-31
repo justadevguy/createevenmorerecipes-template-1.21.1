@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.homestead.decor;
 
+import com.more_recipes.even_more_recipes.util.Rotations;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
@@ -15,6 +16,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
@@ -143,6 +146,16 @@ public final class HomesteadDecor {
         @Override
         protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
             builder.add(FACING);
+        }
+
+        @Override
+        public BlockState rotate(BlockState state, Rotation rotation) {
+            return Rotations.facing(state, FACING, rotation);
+        }
+
+        @Override
+        public BlockState mirror(BlockState state, Mirror mirror) {
+            return Rotations.facing(state, FACING, mirror);
         }
 
         @Override

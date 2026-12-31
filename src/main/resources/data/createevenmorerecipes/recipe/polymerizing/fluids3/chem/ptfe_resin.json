@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:polymerizing",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:tetrafluoroethylene",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:distilled_water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ptfe_resin",
+      "count": 2
+    }
+  ]
+}

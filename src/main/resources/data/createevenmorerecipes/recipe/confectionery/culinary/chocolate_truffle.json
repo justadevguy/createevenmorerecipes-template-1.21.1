@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:confectionery",
+  "heat_requirement": "heated",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:chocolate_bar"
+    },
+    {
+      "item": "createevenmorerecipes:caramel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:chocolate_truffle",
+      "count": 3
+    }
+  ]
+}

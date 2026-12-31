@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:fluid_station"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_fluid_stations.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_fluid_stations.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/rail_tiers",
+  "criteria": {
+    "fluid_station": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fluid_station"
+          }
+        ]
+      }
+    },
+    "addressed_fluid_station": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:addressed_fluid_station"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fluid_station",
+      "addressed_fluid_station"
+    ]
+  ]
+}

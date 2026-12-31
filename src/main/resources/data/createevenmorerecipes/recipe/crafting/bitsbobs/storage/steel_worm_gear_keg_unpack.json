@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:steel_worm_gear_keg"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:steel_worm_gear",
+    "count": 9
+  }
+}

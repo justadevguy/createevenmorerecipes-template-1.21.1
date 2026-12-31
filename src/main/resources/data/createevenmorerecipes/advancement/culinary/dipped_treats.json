@@ -1,0 +1,87 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:chocolate_strawberry"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.dipped_treats.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.dipped_treats.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "chocolate_strawberry": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chocolate_strawberry"
+          }
+        ]
+      }
+    },
+    "chocolate_pretzel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chocolate_pretzel"
+          }
+        ]
+      }
+    },
+    "caramel_pretzel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:caramel_pretzel"
+          }
+        ]
+      }
+    },
+    "chocolate_marshmallow": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chocolate_marshmallow"
+          }
+        ]
+      }
+    },
+    "chocolate_apple_slice": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chocolate_apple_slice"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "chocolate_strawberry"
+    ],
+    [
+      "chocolate_pretzel"
+    ],
+    [
+      "caramel_pretzel"
+    ],
+    [
+      "chocolate_marshmallow"
+    ],
+    [
+      "chocolate_apple_slice"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/chocolate_fountain"
+}

@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:bookbinding",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:parchment"
+    },
+    {
+      "item": "createevenmorerecipes:parchment"
+    },
+    {
+      "item": "createevenmorerecipes:parchment"
+    },
+    {
+      "item": "createevenmorerecipes:leather_strap"
+    },
+    {
+      "item": "minecraft:string"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:book"
+    }
+  ],
+  "processing_time": 60
+}

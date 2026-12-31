@@ -1,0 +1,82 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:court_chestplate"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.court.robes.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.court.robes.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:court/sweep",
+  "criteria": {
+    "court_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:court_helmet"
+            ]
+          }
+        ]
+      }
+    },
+    "court_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:court_chestplate"
+            ]
+          }
+        ]
+      }
+    },
+    "court_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:court_leggings"
+            ]
+          }
+        ]
+      }
+    },
+    "court_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:court_boots"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "court_helmet"
+    ],
+    [
+      "court_chestplate"
+    ],
+    [
+      "court_leggings"
+    ],
+    [
+      "court_boots"
+    ]
+  ]
+}

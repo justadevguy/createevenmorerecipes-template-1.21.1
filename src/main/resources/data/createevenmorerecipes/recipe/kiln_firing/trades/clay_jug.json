@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:kiln_firing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:unfired_jug"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:clay_jug"
+    }
+  ],
+  "processing_time": 100
+}

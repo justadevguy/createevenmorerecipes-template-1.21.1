@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SZ",
+    "GS"
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "Z": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:vacuum_vessel_casing",
+    "count": 4
+  }
+}

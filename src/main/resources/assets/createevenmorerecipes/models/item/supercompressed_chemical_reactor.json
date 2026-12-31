@@ -1,0 +1,7 @@
+{
+  "parent": "createevenmorerecipes:block/supercompressed_fluids/supercompressed_chemical_reactor",
+  "textures": {
+    "band": "createevenmorerecipes:block/blazesteel_sheet_block",
+    "particle": "createevenmorerecipes:block/blazesteel_sheet_block"
+  }
+}

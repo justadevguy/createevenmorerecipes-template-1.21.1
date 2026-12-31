@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:vacuum_sealing",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rubberised_canvas"
+    },
+    {
+      "item": "createevenmorerecipes:rubber"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:diaphragm",
+      "count": 4
+    }
+  ]
+}

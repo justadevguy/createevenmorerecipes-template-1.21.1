@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:spring_coiling",
+  "processing_time": 40,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/rods/babbitt_metal"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:babbitt_metal_spring"
+    }
+  ]
+}

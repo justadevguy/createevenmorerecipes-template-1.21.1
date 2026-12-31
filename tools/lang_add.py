@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Add, replace or remove keys in lang/en_us.json without reading the 1.7 MB file (stdlib only).
+"""Add, replace or remove keys in lang/en_us.json without reading the 3.8 MB file (stdlib only).
 
 Usage (repo root):
     python3 tools/lang_add.py KEY=VALUE [KEY=VALUE ...]          set keys (value may contain '=' and \\n escapes are NOT interpreted)

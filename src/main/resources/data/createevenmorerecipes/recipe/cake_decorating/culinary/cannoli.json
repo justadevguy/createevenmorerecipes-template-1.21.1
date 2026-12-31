@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:cake_decorating",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cannoli_shell"
+    },
+    {
+      "item": "createevenmorerecipes:cannoli_shell"
+    },
+    {
+      "item": "createevenmorerecipes:chocolate_shavings"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:cream_cheese_frosting",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cannoli",
+      "count": 2
+    }
+  ]
+}

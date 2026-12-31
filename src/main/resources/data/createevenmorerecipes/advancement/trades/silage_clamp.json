@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:silage_clamp"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.silage_clamp.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.silage_clamp.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "silage_clamp": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:silage_clamp"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "silage_clamp"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

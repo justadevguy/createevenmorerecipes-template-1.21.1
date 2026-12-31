@@ -1,15 +1,10 @@
 package com.more_recipes.even_more_recipes.millworks.conveyance;
 
-import java.util.IdentityHashMap;
 import java.util.List;
-import java.util.Map;
 
-import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.util.ItemWatcher;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
-import com.simibubi.create.content.kinetics.belt.behaviour.TransportedItemStackHandlerBehaviour;
-import com.simibubi.create.content.kinetics.belt.behaviour.TransportedItemStackHandlerBehaviour.TransportedResult;
-import com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.CenteredSideValueBoxTransform;
@@ -24,24 +19,15 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.IItemHandler;
 
 /**
  * Counts the items going INTO whatever the counter faces and emits a {@link ItemCounterBlock#PULSE_TICKS}-tick redstone pulse
- * every N items (a value box, {@link #MIN_THRESHOLD} to {@link #MAX_THRESHOLD}).
- *
- * Belts and depots (anything with a {@link TransportedItemStackHandlerBehaviour}): every {@link #BELT_INTERVAL} ticks it
- * remembers the stacks on the faced segment and counts the stacks that are gone at the next look. Everything else (chutes,
- * chests, tanks of items...): it sums the item handler of the faced block and counts increases only; a one-slot handler (a
- * chute) is read every tick, a bigger one every {@link #INVENTORY_INTERVAL} ticks. No world scans.
+ * every N items (a value box, {@link #MIN_THRESHOLD} to {@link #MAX_THRESHOLD}). What counts as an item going in is
+ * {@link ItemWatcher}'s job.
  */
 public class ItemCounterBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
 
     public static final int MIN_THRESHOLD = 1, MAX_THRESHOLD = 1024, DEFAULT_THRESHOLD = 16;
-    public static final int BELT_INTERVAL = 2;
-    public static final int INVENTORY_INTERVAL = 4;
     /** Seconds of the rolling window of items per minute. */
     public static final int WINDOW_SECONDS = 60;
 
@@ -53,12 +39,7 @@ public class ItemCounterBlockEntity extends SmartBlockEntity implements IHaveGog
     private final int[] perSecond = new int[WINDOW_SECONDS];
     private long ringSecond = Long.MIN_VALUE;
 
-    private final Map<TransportedItemStack, Integer> beltStacks = new IdentityHashMap<>();
-    private final Map<TransportedItemStack, Integer> nextBeltStacks = new IdentityHashMap<>();
-    private boolean beltPrimed;
-    private int lastInventoryTotal = -1;
-    private @Nullable BlockCapabilityCache<IItemHandler, Direction> cache;
-    private @Nullable Direction cacheFacing;
+    private final ItemWatcher watcher = new ItemWatcher(false);
     /** Client copy for the goggles. */
     private int syncedPerMinute;
     private boolean syncDirty;
@@ -144,58 +125,12 @@ public class ItemCounterBlockEntity extends SmartBlockEntity implements IHaveGog
             return;
         Direction facing = getBlockState().getValue(ItemCounterBlock.FACING);
         BlockPos target = worldPosition.relative(facing);
-        long time = level.getGameTime();
-        if (syncDirty && time % 20 == 0) {
+        if (syncDirty && level.getGameTime() % 20 == 0) {
             syncDirty = false;
             sendData();
         }
 
-        TransportedItemStackHandlerBehaviour belt = BlockEntityBehaviour.get(level, target, TransportedItemStackHandlerBehaviour.TYPE);
-        if (belt != null) {
-            lastInventoryTotal = -1;
-            if (time % BELT_INTERVAL == 0)
-                sampleBelt(belt);
-            return;
-        }
-        beltPrimed = false;
-        beltStacks.clear();
-
-        if (cache == null || cacheFacing != facing) {
-            cache = BlockCapabilityCache.create(Capabilities.ItemHandler.BLOCK, serverLevel, target, facing.getOpposite());
-            cacheFacing = facing;
-            lastInventoryTotal = -1;
-        }
-        IItemHandler inv = cache.getCapability();
-        if (inv == null) {
-            lastInventoryTotal = -1;
-            return;
-        }
-        if (inv.getSlots() > 1 && time % INVENTORY_INTERVAL != 0)
-            return;
-        int sum = 0;
-        for (int slot = 0; slot < inv.getSlots(); slot++)
-            sum += inv.getStackInSlot(slot).getCount();
-        if (lastInventoryTotal >= 0 && sum > lastInventoryTotal)
-            count(sum - lastInventoryTotal);
-        lastInventoryTotal = sum;
-    }
-
-    private void sampleBelt(TransportedItemStackHandlerBehaviour belt) {
-        nextBeltStacks.clear();
-        belt.handleProcessingOnAllItems(stack -> {
-            nextBeltStacks.put(stack, stack.stack.getCount());
-            return TransportedResult.doNothing();
-        });
-        if (beltPrimed) {
-            int left = 0;
-            for (Map.Entry<TransportedItemStack, Integer> entry : beltStacks.entrySet())
-                if (!nextBeltStacks.containsKey(entry.getKey()))
-                    left += entry.getValue();
-            count(left);
-        }
-        beltStacks.clear();
-        beltStacks.putAll(nextBeltStacks);
-        beltPrimed = true;
+        watcher.tick(serverLevel, target, facing.getOpposite(), (stack, items) -> count(items));
     }
 
     // ---- persistence / goggles ----------------------------------------------------------------------------------------

@@ -1,0 +1,204 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:pink_cotton_candy"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.sweet_shop.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.sweet_shop.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "pink_cotton_candy": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pink_cotton_candy"
+          }
+        ]
+      }
+    },
+    "blue_cotton_candy": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:blue_cotton_candy"
+          }
+        ]
+      }
+    },
+    "golden_cotton_candy": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:golden_cotton_candy"
+          }
+        ]
+      }
+    },
+    "vanilla_taffy": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:vanilla_taffy"
+          }
+        ]
+      }
+    },
+    "berry_taffy": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:berry_taffy"
+          }
+        ]
+      }
+    },
+    "chocolate_taffy": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chocolate_taffy"
+          }
+        ]
+      }
+    },
+    "candy_cane": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:candy_cane"
+          }
+        ]
+      }
+    },
+    "clear_rock_candy": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:clear_rock_candy"
+          }
+        ]
+      }
+    },
+    "berry_rock_candy": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:berry_rock_candy"
+          }
+        ]
+      }
+    },
+    "amber_rock_candy": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:amber_rock_candy"
+          }
+        ]
+      }
+    },
+    "jawbreaker": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:jawbreaker"
+          }
+        ]
+      }
+    },
+    "gummy_worms": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:gummy_worms"
+          }
+        ]
+      }
+    },
+    "apple_jelly": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:apple_jelly"
+          }
+        ]
+      }
+    },
+    "grape_gumdrop": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:grape_gumdrop"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pink_cotton_candy"
+    ],
+    [
+      "blue_cotton_candy"
+    ],
+    [
+      "golden_cotton_candy"
+    ],
+    [
+      "vanilla_taffy"
+    ],
+    [
+      "berry_taffy"
+    ],
+    [
+      "chocolate_taffy"
+    ],
+    [
+      "candy_cane"
+    ],
+    [
+      "clear_rock_candy"
+    ],
+    [
+      "berry_rock_candy"
+    ],
+    [
+      "amber_rock_candy"
+    ],
+    [
+      "jawbreaker"
+    ],
+    [
+      "gummy_worms"
+    ],
+    [
+      "apple_jelly"
+    ],
+    [
+      "grape_gumdrop"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/cotton_candy_spinner"
+}

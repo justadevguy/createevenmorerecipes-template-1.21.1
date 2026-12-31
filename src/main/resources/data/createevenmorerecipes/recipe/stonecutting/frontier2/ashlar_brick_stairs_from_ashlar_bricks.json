@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:ashlar_bricks"
+  },
+  "result": {
+    "id": "createevenmorerecipes:ashlar_brick_stairs"
+  }
+}

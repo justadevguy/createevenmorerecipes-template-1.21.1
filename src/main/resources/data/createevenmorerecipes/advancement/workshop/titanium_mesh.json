@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:titanium_mesh"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.workshop.titanium_mesh.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.workshop.titanium_mesh.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:workshop/steel_mesh",
+  "criteria": {
+    "titanium_mesh": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:titanium_mesh"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "titanium_mesh"
+    ]
+  ]
+}

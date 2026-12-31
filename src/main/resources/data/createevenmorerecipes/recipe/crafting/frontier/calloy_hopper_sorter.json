@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P P",
+    "PHP",
+    " M "
+  ],
+  "key": {
+    "P": {"tag": "createevenmorerecipes:gated/plates/calloy"},
+    "H": {"item": "minecraft:hopper"},
+    "M": {"item": "createevenmorerecipes:calloy_mechanism"}
+  },
+  "result": {"count": 1, "id": "createevenmorerecipes:calloy_hopper_sorter"}
+}

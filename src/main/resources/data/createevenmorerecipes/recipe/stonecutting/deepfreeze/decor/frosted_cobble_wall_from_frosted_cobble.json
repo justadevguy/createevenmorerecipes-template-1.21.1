@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:frosted_cobble"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:frosted_cobble_wall"
+  }
+}

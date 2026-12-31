@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:barrel_drilling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/rods/carbon_steel"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:soluble_oil",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:smoothbore_barrel"
+    }
+  ]
+}

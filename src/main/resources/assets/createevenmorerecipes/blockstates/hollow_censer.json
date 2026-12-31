@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "on=false": {
+      "model": "createevenmorerecipes:block/hollow_censer"
+    },
+    "on=true": {
+      "model": "createevenmorerecipes:block/hollow_censer"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:cementation",
+  "heat_requirement": "superheated",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:degassed_steel_billet"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_black"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:blister_steel_bar"
+    }
+  ]
+}

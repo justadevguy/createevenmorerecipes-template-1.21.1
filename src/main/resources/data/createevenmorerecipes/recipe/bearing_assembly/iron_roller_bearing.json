@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:bearing_assembly",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "tag": "c:ingots/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:iron_roller_bearing",
+      "count": 7
+    }
+  ]
+}

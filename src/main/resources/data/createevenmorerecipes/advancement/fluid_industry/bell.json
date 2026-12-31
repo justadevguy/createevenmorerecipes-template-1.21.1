@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:tuned_alarm_bell"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluid_industry.bell.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluid_industry.bell.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fluid_industry/foundry",
+  "criteria": {
+    "tuned_alarm_bell": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:tuned_alarm_bell"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tuned_alarm_bell"
+    ]
+  ]
+}

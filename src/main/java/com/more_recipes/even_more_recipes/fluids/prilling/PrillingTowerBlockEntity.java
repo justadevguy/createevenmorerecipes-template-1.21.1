@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.fluids.prilling;
 
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
@@ -20,17 +21,32 @@ import net.minecraft.world.level.block.state.BlockState;
  * The Prilling Tower base (S6): two fill-only input tanks (4000 mB), 9 output slots, non-kinetic. It counts the Prilling
  * Tower Segments stacked on top of it (1 to {@value #MAX_SEGMENTS}); a run gives {@code 2 + segments} times the recipe's
  * item result and needs at least one segment. The scan runs on lazy ticks (10), neighbour changes and when a segment
- * is placed or changes; the count is cached.
+ * is placed or changes; the count is cached. The
+ * Compressed base works twice as fast, with 8x the tanks and 18 output slots, under the same segments.
  */
-public class PrillingTowerBlockEntity extends ChemMachineBlockEntity implements TowerBase {
+public class PrillingTowerBlockEntity extends ChemMachineBlockEntity implements TowerBase, CompressedMachine {
 
     public static final int MAX_SEGMENTS = 5;
     public static final ChemCore.Layout LAYOUT = new ChemCore.Layout(0, 9, false, ChemCore.TANK);
+    public static final ChemCore.Layout COMPRESSED_LAYOUT = new ChemCore.Layout(0, 18, false, ChemCore.TANK * 8);
 
+    private final boolean compressed;
     private int segments;
 
-    public PrillingTowerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state, ChemRecipe.Kind.PRILLING, LAYOUT, false);
+    public PrillingTowerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
+        super(type, pos, state, ChemRecipe.Kind.PRILLING,
+            ChemCore.layout(compressed, state, LAYOUT, COMPRESSED_LAYOUT), false);
+        this.compressed = compressed;
+    }
+
+    @Override
+    protected float rate() {
+        return compressionTier().speedFactor();
+    }
+
+    @Override
+    public boolean isCompressed() {
+        return compressed;
     }
 
     @Override

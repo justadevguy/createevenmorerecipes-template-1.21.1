@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:rice_cooking",
+  "heat_requirement": "heated",
+  "processing_time": 240,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rice"
+    },
+    {
+      "item": "createevenmorerecipes:tomato"
+    },
+    {
+      "item": "createevenmorerecipes:onion"
+    },
+    {
+      "item": "createevenmorerecipes:chili_pepper"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:jollof_rice",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:compressed_contact_sulfuric_line_body"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_sheet_block"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:cast_iron_contact_sulfuric_line_body",
+    "count": 1
+  }
+}

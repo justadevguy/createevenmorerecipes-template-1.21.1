@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:dumpling_folding",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dumpling_wrapper"
+    },
+    {
+      "item": "createevenmorerecipes:ground_pork"
+    },
+    {
+      "item": "createevenmorerecipes:ginger_powder"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:raw_wonton",
+      "count": 2
+    }
+  ]
+}

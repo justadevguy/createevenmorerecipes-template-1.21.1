@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:station_tile"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:station_tile_stairs"
+  }
+}

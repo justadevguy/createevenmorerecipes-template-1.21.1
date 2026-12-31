@@ -1,0 +1,15 @@
+{
+  "level": 5,
+  "vouchers": 55,
+  "reputation": 110,
+  "items": [
+    {
+      "item": "createevenmorerecipes:logistics_mechanism",
+      "count": 8
+    },
+    {
+      "item": "create:precision_mechanism",
+      "count": 16
+    }
+  ]
+}

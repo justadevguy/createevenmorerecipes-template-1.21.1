@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/casing_expansion/titanium_micro_assembler"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/casing_expansion/titanium_micro_assembler",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/casing_expansion/titanium_micro_assembler",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/casing_expansion/titanium_micro_assembler",
+      "y": 270
+    }
+  }
+}

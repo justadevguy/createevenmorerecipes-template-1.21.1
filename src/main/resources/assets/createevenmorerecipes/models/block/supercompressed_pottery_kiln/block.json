@@ -1,0 +1,10 @@
+{
+  "parent": "createevenmorerecipes:block/pottery_kiln/block",
+  "textures": {
+    "bricks": "createevenmorerecipes:block/supercompressed/titanium/compressed_pottery_kiln_bricks",
+    "casing": "createevenmorerecipes:block/supercompressed/titanium/compressed_pottery_kiln_casing",
+    "trim": "createevenmorerecipes:block/supercompressed/titanium/compressed_pottery_kiln_trim",
+    "front": "createevenmorerecipes:block/supercompressed/titanium/compressed_pottery_kiln_front",
+    "particle": "createevenmorerecipes:block/supercompressed/titanium/compressed_pottery_kiln_bricks"
+  }
+}

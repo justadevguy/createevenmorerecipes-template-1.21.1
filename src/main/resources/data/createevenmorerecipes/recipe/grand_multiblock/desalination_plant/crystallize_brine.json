@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "desalination_plant",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:brine",
+      "amount": 2000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:salt",
+      "count": 12
+    },
+    {
+      "id": "createevenmorerecipes:halite_crystal",
+      "count": 1
+    }
+  ],
+  "processing_time": 400,
+  "heat_requirement": "heated"
+}

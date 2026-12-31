@@ -1,0 +1,214 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "plate": "createevenmorerecipes:block/travel/mooring",
+    "arrow": "createevenmorerecipes:block/travel/buoy_light",
+    "particle": "createevenmorerecipes:block/travel/mooring"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        4,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#plate"
+        },
+        "east": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#plate"
+        },
+        "south": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#plate"
+        },
+        "west": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#plate"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#plate"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#plate"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        4,
+        1
+      ],
+      "to": [
+        10,
+        5,
+        7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            11,
+            10,
+            12
+          ],
+          "texture": "#arrow"
+        },
+        "east": {
+          "uv": [
+            9,
+            11,
+            15,
+            12
+          ],
+          "texture": "#arrow"
+        },
+        "south": {
+          "uv": [
+            6,
+            11,
+            10,
+            12
+          ],
+          "texture": "#arrow"
+        },
+        "west": {
+          "uv": [
+            1,
+            11,
+            7,
+            12
+          ],
+          "texture": "#arrow"
+        },
+        "up": {
+          "uv": [
+            6,
+            1,
+            10,
+            7
+          ],
+          "texture": "#arrow"
+        },
+        "down": {
+          "uv": [
+            6,
+            9,
+            10,
+            15
+          ],
+          "texture": "#arrow"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        4,
+        3
+      ],
+      "to": [
+        12,
+        5,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            11,
+            12,
+            12
+          ],
+          "texture": "#arrow"
+        },
+        "east": {
+          "uv": [
+            11,
+            11,
+            13,
+            12
+          ],
+          "texture": "#arrow"
+        },
+        "south": {
+          "uv": [
+            4,
+            11,
+            12,
+            12
+          ],
+          "texture": "#arrow"
+        },
+        "west": {
+          "uv": [
+            3,
+            11,
+            5,
+            12
+          ],
+          "texture": "#arrow"
+        },
+        "up": {
+          "uv": [
+            4,
+            3,
+            12,
+            5
+          ],
+          "texture": "#arrow"
+        },
+        "down": {
+          "uv": [
+            4,
+            11,
+            12,
+            13
+          ],
+          "texture": "#arrow"
+        }
+      }
+    }
+  ]
+}

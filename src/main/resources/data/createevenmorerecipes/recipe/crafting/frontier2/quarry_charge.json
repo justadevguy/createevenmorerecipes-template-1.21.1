@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PBP",
+    "BKB",
+    "PBP"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "B": {
+      "item": "createevenmorerecipes:black_powder"
+    },
+    "K": {
+      "item": "createevenmorerecipes:blasting_keg"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:quarry_charge"
+  }
+}

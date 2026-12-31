@@ -1,0 +1,23 @@
+{
+  "type": "create:compacting",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:custard"
+    },
+    {
+      "item": "createevenmorerecipes:ladyfinger"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "item": "createevenmorerecipes:cream_dollop"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:trifle"
+    }
+  ]
+}

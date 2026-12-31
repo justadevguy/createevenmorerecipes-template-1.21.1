@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:maple_sugar"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.maple_sugar.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.maple_sugar.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "maple_sugar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:maple_sugar"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "maple_sugar"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/sap_boiler"
+}

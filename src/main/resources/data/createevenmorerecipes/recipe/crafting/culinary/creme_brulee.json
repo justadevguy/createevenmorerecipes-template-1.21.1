@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:untorched_creme_brulee"
+    },
+    {
+      "item": "createevenmorerecipes:kitchen_torch"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:creme_brulee"
+  }
+}

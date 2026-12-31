@@ -5,6 +5,7 @@ import java.util.List;
 import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
 import com.more_recipes.even_more_recipes.fluids.sprayer.SprayerModes;
 
+import com.more_recipes.even_more_recipes.millworks.water.fountain.FountainSable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -112,9 +113,11 @@ public final class AgroSprayer {
             return false;
         Vec3 centre = Vec3.atCenterOf(target);
         AABB box = new AABB(target).inflate(2, 1, 2);
-        List<LivingEntity> pests = server.getEntitiesOfClass(LivingEntity.class, box, e -> e.isAlive()
-            && e.getType().is(EntityTypeTags.ARTHROPOD) && !(beeSafe && e.getType() == EntityType.BEE)
-            && SableCompat.distanceSqr(server, e.position(), centre) <= 12.25);
+        // the box is in the block's frame (a Sable sub-level's plot): FountainSable queries the global box and filters in that frame
+        List<LivingEntity> pests = FountainSable.entitiesIn(server, target, box, LivingEntity.class).stream()
+            .filter(e -> e.isAlive() && e.getType().is(EntityTypeTags.ARTHROPOD) && !(beeSafe && e.getType() == EntityType.BEE)
+                && SableCompat.distanceSqr(server, e.position(), centre) <= 12.25)
+            .toList();
         for (LivingEntity pest : pests)
             pest.hurt(server.damageSources().magic(), PESTICIDE_DAMAGE);
         return !pests.isEmpty();

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CC",
+    "CC"
+  ],
+  "key": {
+    "C": {
+      "item": "createevenmorerecipes:rose_salt_crystal"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:rose_salt_block"
+  }
+}

@@ -34,6 +34,7 @@ public final class HydraulicsJEI {
         for (String page : new String[] {"pressing", "packing"}) {
             catalyst(registration, page, Hydraulics.PRESS_ITEM.get());
             catalyst(registration, page, Hydraulics.COMPRESSED_PRESS_ITEM.get());
+            catalyst(registration, page, Hydraulics.SUPER_PRESS_ITEM.get());
         }
     }
 

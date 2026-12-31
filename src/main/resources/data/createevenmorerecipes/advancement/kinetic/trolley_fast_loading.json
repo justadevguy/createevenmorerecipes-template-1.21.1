@@ -1,0 +1,68 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:titanium_loading_station"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_fast_loading.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.trolley_fast_loading.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/rail_tiers",
+  "criteria": {
+    "bronze_loading_station": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bronze_loading_station"
+          }
+        ]
+      }
+    },
+    "steel_loading_station": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:steel_loading_station"
+          }
+        ]
+      }
+    },
+    "titanium_loading_station": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:titanium_loading_station"
+          }
+        ]
+      }
+    },
+    "trolley_hangar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:trolley_hangar"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bronze_loading_station",
+      "steel_loading_station",
+      "titanium_loading_station",
+      "trolley_hangar"
+    ]
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:basalt_gravel"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:cryosteel_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:iron_nugget",
+      "chance": 0.192
+    },
+    {
+      "id": "createevenmorerecipes:gravel_tailings",
+      "chance": 0.2
+    }
+  ],
+  "tag_results": [
+    {
+      "tag": "c:nuggets/nickel",
+      "chance": 0.128
+    },
+    {
+      "tag": "c:nuggets/lead",
+      "chance": 0.096
+    },
+    {
+      "tag": "c:nuggets/osmium",
+      "chance": 0.064
+    }
+  ],
+  "processing_time": 18
+}

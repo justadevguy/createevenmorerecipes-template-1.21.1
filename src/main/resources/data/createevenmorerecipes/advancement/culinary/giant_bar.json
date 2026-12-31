@@ -1,0 +1,68 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:giant_dark_chocolate_bar"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.giant_bar.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.giant_bar.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "giant_dark_chocolate_bar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:giant_dark_chocolate_bar"
+          }
+        ]
+      }
+    },
+    "giant_milk_chocolate_bar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:giant_milk_chocolate_bar"
+          }
+        ]
+      }
+    },
+    "giant_white_chocolate_bar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:giant_white_chocolate_bar"
+          }
+        ]
+      }
+    },
+    "giant_ruby_chocolate_bar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:giant_ruby_chocolate_bar"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "giant_dark_chocolate_bar",
+      "giant_milk_chocolate_bar",
+      "giant_white_chocolate_bar",
+      "giant_ruby_chocolate_bar"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/bean_to_bar"
+}

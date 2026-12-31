@@ -15,12 +15,24 @@
       "chance": 0.91
     },
     {
+      "id": "createevenmorerecipes:trilobite_fossil",
+      "chance": 0.006
+    },
+    {
+      "id": "createevenmorerecipes:rune_tablet",
+      "chance": 0.001
+    },
+    {
       "id": "minecraft:iron_nugget",
       "chance": 0.3
     },
     {
       "id": "minecraft:gold_nugget",
       "chance": 0.12
+    },
+    {
+      "id": "createevenmorerecipes:gravel_tailings",
+      "chance": 0.2
     }
   ],
   "tag_results": [

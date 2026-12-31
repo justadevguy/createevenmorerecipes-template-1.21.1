@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:quarry_charge"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.quarry_charge.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.quarry_charge.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "quarry_charge": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:quarry_charge"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "quarry_charge"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/black_powder"
+}

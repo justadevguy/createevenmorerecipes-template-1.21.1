@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:soot"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.pyro.soot.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.pyro.soot.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "soot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:soot"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "soot"
+    ]
+  ],
+  "parent": "createevenmorerecipes:pyro/ash_pan"
+}

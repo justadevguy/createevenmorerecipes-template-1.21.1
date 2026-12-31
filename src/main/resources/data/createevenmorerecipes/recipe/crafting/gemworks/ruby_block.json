@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ruby"
+    },
+    {
+      "item": "createevenmorerecipes:ruby"
+    },
+    {
+      "item": "createevenmorerecipes:ruby"
+    },
+    {
+      "item": "createevenmorerecipes:ruby"
+    },
+    {
+      "item": "createevenmorerecipes:ruby"
+    },
+    {
+      "item": "createevenmorerecipes:ruby"
+    },
+    {
+      "item": "createevenmorerecipes:ruby"
+    },
+    {
+      "item": "createevenmorerecipes:ruby"
+    },
+    {
+      "item": "createevenmorerecipes:ruby"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:ruby_block"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:feed_sack"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.outbuildings.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.outbuildings.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "feed_sack": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:feed_sack"
+          }
+        ]
+      }
+    },
+    "tool_rack": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:tool_rack"
+          }
+        ]
+      }
+    },
+    "hide_rack": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hide_rack"
+          }
+        ]
+      }
+    },
+    "weir_stakes": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:weir_stakes"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "feed_sack"
+    ],
+    [
+      "tool_rack"
+    ],
+    [
+      "hide_rack"
+    ],
+    [
+      "weir_stakes"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/fodder"
+}

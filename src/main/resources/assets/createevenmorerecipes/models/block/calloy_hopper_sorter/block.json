@@ -1,0 +1,280 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "createevenmorerecipes:block/calloy_casing"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        10,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            6
+          ],
+          "texture": "createevenmorerecipes:block/calloy_casing"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            6
+          ],
+          "texture": "createevenmorerecipes:block/calloy_casing"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            6
+          ],
+          "texture": "createevenmorerecipes:block/calloy_casing"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            6
+          ],
+          "texture": "createevenmorerecipes:block/calloy_casing"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "createevenmorerecipes:block/calloy_casing"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "createevenmorerecipes:block/calloy_casing"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        4,
+        4
+      ],
+      "to": [
+        12,
+        10,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            6,
+            12,
+            12
+          ],
+          "texture": "createevenmorerecipes:block/calloy_sheet_block"
+        },
+        "east": {
+          "uv": [
+            4,
+            6,
+            12,
+            12
+          ],
+          "texture": "createevenmorerecipes:block/calloy_sheet_block"
+        },
+        "south": {
+          "uv": [
+            4,
+            6,
+            12,
+            12
+          ],
+          "texture": "createevenmorerecipes:block/calloy_sheet_block"
+        },
+        "west": {
+          "uv": [
+            4,
+            6,
+            12,
+            12
+          ],
+          "texture": "createevenmorerecipes:block/calloy_sheet_block"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "createevenmorerecipes:block/calloy_sheet_block"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "createevenmorerecipes:block/calloy_sheet_block"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        0,
+        5
+      ],
+      "to": [
+        11,
+        4,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            12,
+            11,
+            16
+          ],
+          "texture": "createevenmorerecipes:block/calloy_block"
+        },
+        "east": {
+          "uv": [
+            5,
+            12,
+            11,
+            16
+          ],
+          "texture": "createevenmorerecipes:block/calloy_block"
+        },
+        "south": {
+          "uv": [
+            5,
+            12,
+            11,
+            16
+          ],
+          "texture": "createevenmorerecipes:block/calloy_block"
+        },
+        "west": {
+          "uv": [
+            5,
+            12,
+            11,
+            16
+          ],
+          "texture": "createevenmorerecipes:block/calloy_block"
+        },
+        "up": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "createevenmorerecipes:block/calloy_block"
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "createevenmorerecipes:block/calloy_block"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        5,
+        0
+      ],
+      "to": [
+        11,
+        10,
+        4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            6,
+            11,
+            11
+          ],
+          "texture": "createevenmorerecipes:block/calloy_sheet_block"
+        },
+        "east": {
+          "uv": [
+            12,
+            6,
+            16,
+            11
+          ],
+          "texture": "createevenmorerecipes:block/calloy_sheet_block"
+        },
+        "south": {
+          "uv": [
+            5,
+            6,
+            11,
+            11
+          ],
+          "texture": "createevenmorerecipes:block/calloy_sheet_block"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            4,
+            11
+          ],
+          "texture": "createevenmorerecipes:block/calloy_sheet_block"
+        },
+        "up": {
+          "uv": [
+            5,
+            0,
+            11,
+            4
+          ],
+          "texture": "createevenmorerecipes:block/calloy_sheet_block"
+        },
+        "down": {
+          "uv": [
+            5,
+            12,
+            11,
+            16
+          ],
+          "texture": "createevenmorerecipes:block/calloy_sheet_block"
+        }
+      }
+    }
+  ]
+}

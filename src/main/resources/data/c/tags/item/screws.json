@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#c:screws/iron",
+    "#c:screws/brass",
+    "#c:screws/bronze",
+    "#c:screws/cast_iron",
+    "#c:screws/steel",
+    "#c:screws/stainless_steel",
+    "#c:screws/titanium",
+    "#c:screws/carbon_steel",
+    "#c:screws/cryosteel"
+  ]
+}

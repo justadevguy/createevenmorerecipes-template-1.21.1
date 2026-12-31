@@ -1,0 +1,39 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:warband_horn"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.village_siege.captain.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.village_siege.captain.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:village_siege/root",
+  "criteria": {
+    "warband_captain": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:warband_captain"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "warband_captain"
+    ]
+  ]
+}

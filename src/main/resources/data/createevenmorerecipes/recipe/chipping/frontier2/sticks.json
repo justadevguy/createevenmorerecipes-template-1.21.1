@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:chipping",
+  "ingredients": [
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:wood_chips"
+    }
+  ],
+  "processing_time": 40
+}

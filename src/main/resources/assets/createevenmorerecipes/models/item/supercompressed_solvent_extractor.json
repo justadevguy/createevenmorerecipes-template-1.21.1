@@ -1,0 +1,7 @@
+{
+  "parent": "createevenmorerecipes:block/fluid_expansion/uses/supercompressed_solvent_extractor",
+  "textures": {
+    "top": "createevenmorerecipes:block/titanium_sheet_block",
+    "bottom": "createevenmorerecipes:block/titanium_sheet_block"
+  }
+}

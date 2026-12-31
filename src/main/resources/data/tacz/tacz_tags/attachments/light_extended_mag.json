@@ -2,5 +2,8 @@
   "tacz:light_extended_mag_1",
   "tacz:light_extended_mag_2",
   "tacz:light_extended_mag_3",
-  "createevenmorerecipes:spring_steel_extended_mag"
+  "createevenmorerecipes:spring_steel_extended_mag",
+  "createevenmorerecipes:hardened_pistol_mag",
+  "createevenmorerecipes:bronze_quickdraw_mag",
+  "createevenmorerecipes:titanium_light_mag"
 ]

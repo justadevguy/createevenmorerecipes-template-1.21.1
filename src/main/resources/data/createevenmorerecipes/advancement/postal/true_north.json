@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:stock_link_compass"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.postal.true_north.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.postal.true_north.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:postal/status_report",
+  "criteria": {
+    "stock_link_compass": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:stock_link_compass"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "stock_link_compass"
+    ]
+  ]
+}

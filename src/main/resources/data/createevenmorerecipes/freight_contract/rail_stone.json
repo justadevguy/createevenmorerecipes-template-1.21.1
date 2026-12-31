@@ -1,0 +1,16 @@
+{
+  "level": 3,
+  "vouchers": 36,
+  "reputation": 60,
+  "freight": true,
+  "items": [
+    {
+      "item": "minecraft:cobblestone",
+      "count": 1024
+    },
+    {
+      "item": "minecraft:gravel",
+      "count": 512
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.dread_repeater.name",
+  "display": "createevenmorerecipes:dread_repeater_display",
+  "data": "createevenmorerecipes:dread_repeater_data",
+  "tooltip": "createevenmorerecipes.gun.dread_repeater.desc",
+  "type": "smg",
+  "item_type": "modern_kinetic",
+  "sort": 302
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "createevenmorerecipes:block/multiblocks/plasma_vitrifier_casing",
+    "front": "createevenmorerecipes:block/multiblocks/plasma_vitrifier_controller_formed",
+    "side": "createevenmorerecipes:block/multiblocks/plasma_vitrifier_casing"
+  }
+}

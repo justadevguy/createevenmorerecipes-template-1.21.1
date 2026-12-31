@@ -1,8 +1,11 @@
 package com.more_recipes.even_more_recipes.foundry.blast_furnace;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.mojang.serialization.MapCodec;
 import com.simibubi.create.foundation.block.IBE;
 import com.simibubi.create.foundation.item.ItemHelper;
+
+import com.more_recipes.even_more_recipes.util.ItemStackLists;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,7 +27,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
  * The Blast Furnace controller: the middle of the door face of the multiblock, in its second layer (see
@@ -96,24 +98,11 @@ public class BlastFurnaceControllerBlock extends HorizontalDirectionalBlock impl
         if (level.isClientSide)
             return InteractionResult.SUCCESS;
         withBlockEntityDo(level, pos, furnace -> {
-            if (!takeAll(furnace.outputInv, player) && !takeAll(furnace.inputInv, player))
-                takeAll(furnace.fuelInv, player);
+            if (!ItemStackLists.takeAll(furnace.outputInv, player) && !ItemStackLists.takeAll(furnace.inputInv, player))
+                ItemStackLists.takeAll(furnace.fuelInv, player);
             furnace.notifyUpdate();
         });
         return InteractionResult.SUCCESS;
-    }
-
-    private static boolean takeAll(ItemStackHandler inv, Player player) {
-        boolean any = false;
-        for (int slot = 0; slot < inv.getSlots(); slot++) {
-            ItemStack inSlot = inv.getStackInSlot(slot);
-            if (inSlot.isEmpty())
-                continue;
-            any = true;
-            player.getInventory().placeItemBackInInventory(inSlot.copy());
-            inv.setStackInSlot(slot, ItemStack.EMPTY);
-        }
-        return any;
     }
 
     /** Re-check the structure and the redstone signal soon after a neighbour changes. */
@@ -160,6 +149,6 @@ public class BlastFurnaceControllerBlock extends HorizontalDirectionalBlock impl
 
     @Override
     public BlockEntityType<? extends BlastFurnaceBlockEntity> getBlockEntityType() {
-        return BlastFurnaces.controller(compressed).type().get();
+        return WorkshopMachines.typeOf(this, BlastFurnaces.controller(compressed).type().get());
     }
 }

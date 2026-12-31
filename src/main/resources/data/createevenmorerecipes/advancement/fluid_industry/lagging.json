@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:slag_wool_lagging"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluid_industry.lagging.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluid_industry.lagging.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fluid_industry/heat_loop",
+  "criteria": {
+    "slag_wool_lagging": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:slag_wool_lagging"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "slag_wool_lagging"
+    ]
+  ]
+}

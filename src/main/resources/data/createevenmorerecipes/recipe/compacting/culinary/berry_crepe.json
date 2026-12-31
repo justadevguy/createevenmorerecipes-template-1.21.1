@@ -1,0 +1,20 @@
+{
+  "type": "create:compacting",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:crepe"
+    },
+    {
+      "item": "createevenmorerecipes:berry_jam"
+    },
+    {
+      "item": "createevenmorerecipes:cream_dollop"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:berry_crepe"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#c:thrust_bearings/iron",
+    "#c:thrust_bearings/brass",
+    "#c:thrust_bearings/bronze",
+    "#c:thrust_bearings/cast_iron",
+    "#c:thrust_bearings/steel",
+    "#c:thrust_bearings/stainless_steel",
+    "#c:thrust_bearings/titanium",
+    "#c:thrust_bearings/carbon_steel",
+    "#c:thrust_bearings/cryosteel"
+  ]
+}

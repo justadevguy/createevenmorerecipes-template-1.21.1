@@ -1,0 +1,42 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:mixed_spoil"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:fine_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:bone_meal",
+      "chance": 0.08
+    },
+    {
+      "id": "minecraft:wheat_seeds",
+      "chance": 0.06
+    },
+    {
+      "id": "minecraft:beetroot_seeds",
+      "chance": 0.06
+    },
+    {
+      "id": "minecraft:melon_seeds",
+      "chance": 0.06
+    },
+    {
+      "id": "minecraft:pumpkin_seeds",
+      "chance": 0.06
+    },
+    {
+      "id": "minecraft:stick",
+      "chance": 0.11
+    },
+    {
+      "id": "minecraft:string",
+      "chance": 0.06
+    }
+  ],
+  "processing_time": 84
+}

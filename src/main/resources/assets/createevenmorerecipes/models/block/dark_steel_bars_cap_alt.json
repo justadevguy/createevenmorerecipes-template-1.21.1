@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/iron_bars_cap_alt",
+  "textures": {
+    "particle": "createevenmorerecipes:block/decor/dark_steel_bars",
+    "bars": "createevenmorerecipes:block/decor/dark_steel_bars",
+    "edge": "createevenmorerecipes:block/decor/dark_steel_bars"
+  },
+  "render_type": "minecraft:cutout"
+}

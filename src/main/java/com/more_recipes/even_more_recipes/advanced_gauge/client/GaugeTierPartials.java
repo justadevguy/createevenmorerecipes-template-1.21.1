@@ -20,8 +20,11 @@ public final class GaugeTierPartials {
 
     static {
         register(GaugeTier.ADVANCED, "advanced_factory_gauge");
+        register(GaugeTier.CAST_IRON, "cast_iron_factory_gauge");
         register(GaugeTier.PARALLEL, "parallel_factory_gauge");
+        register(GaugeTier.STEEL, "steel_factory_gauge");
         register(GaugeTier.COMPRESSED_PARALLEL, "compressed_parallel_factory_gauge");
+        register(GaugeTier.TITANIUM, "titanium_factory_gauge");
     }
 
     /** Must run during client mod construction, before models load. */

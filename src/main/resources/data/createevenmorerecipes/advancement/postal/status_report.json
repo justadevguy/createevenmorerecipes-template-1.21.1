@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:gauge_status_frame"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.postal.status_report.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.postal.status_report.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:postal/recipe_for_success",
+  "criteria": {
+    "gauge_status_frame": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:gauge_status_frame"
+          }
+        ]
+      }
+    },
+    "link_lantern": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:link_lantern"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "gauge_status_frame",
+      "link_lantern"
+    ]
+  ]
+}

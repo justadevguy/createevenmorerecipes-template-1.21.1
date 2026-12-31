@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:glaze_mill"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.glaze_mill.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.glaze_mill.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "glaze_mill": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:glaze_mill"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "glaze_mill"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}

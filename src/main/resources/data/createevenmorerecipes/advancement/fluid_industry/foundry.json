@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:lost_wax_bench"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluid_industry.foundry.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluid_industry.foundry.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fluid_industry/root",
+  "criteria": {
+    "lost_wax_bench": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:lost_wax_bench"
+          }
+        ]
+      }
+    },
+    "centrifugal_caster": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:centrifugal_caster"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "lost_wax_bench",
+      "centrifugal_caster"
+    ]
+  ]
+}

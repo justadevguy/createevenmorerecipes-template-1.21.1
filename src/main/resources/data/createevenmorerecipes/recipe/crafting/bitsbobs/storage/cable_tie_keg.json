@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "c:cable_ties"
+    },
+    {
+      "tag": "c:cable_ties"
+    },
+    {
+      "tag": "c:cable_ties"
+    },
+    {
+      "tag": "c:cable_ties"
+    },
+    {
+      "tag": "c:cable_ties"
+    },
+    {
+      "tag": "c:cable_ties"
+    },
+    {
+      "tag": "c:cable_ties"
+    },
+    {
+      "tag": "c:cable_ties"
+    },
+    {
+      "tag": "c:cable_ties"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:cable_tie_keg",
+    "count": 1
+  }
+}

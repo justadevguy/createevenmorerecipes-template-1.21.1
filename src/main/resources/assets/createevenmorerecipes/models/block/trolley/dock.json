@@ -1,0 +1,218 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "#body",
+    "beam": "createevenmorerecipes:block/trolley/rail_beam",
+    "flange": "createevenmorerecipes:block/trolley/rail_flange",
+    "core": "createevenmorerecipes:block/trolley/rail_core",
+    "body": "createevenmorerecipes:block/trolley/dock_body",
+    "slot": "createevenmorerecipes:block/trolley/dock_slot"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        2,
+        2
+      ],
+      "to": [
+        14,
+        14,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        14,
+        3
+      ],
+      "to": [
+        7,
+        14.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            1.5,
+            13,
+            2
+          ],
+          "texture": "#slot"
+        },
+        "east": {
+          "uv": [
+            3,
+            1.5,
+            13,
+            2
+          ],
+          "texture": "#slot"
+        },
+        "south": {
+          "uv": [
+            3,
+            1.5,
+            7,
+            2
+          ],
+          "texture": "#slot"
+        },
+        "west": {
+          "uv": [
+            3,
+            1.5,
+            13,
+            2
+          ],
+          "texture": "#slot"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            7,
+            13
+          ],
+          "texture": "#slot"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            7,
+            13
+          ],
+          "texture": "#slot"
+        }
+      }
+    },
+    {
+      "from": [
+        9,
+        14,
+        3
+      ],
+      "to": [
+        13,
+        14.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            1.5,
+            7,
+            2
+          ],
+          "texture": "#slot"
+        },
+        "east": {
+          "uv": [
+            3,
+            1.5,
+            13,
+            2
+          ],
+          "texture": "#slot"
+        },
+        "south": {
+          "uv": [
+            9,
+            1.5,
+            13,
+            2
+          ],
+          "texture": "#slot"
+        },
+        "west": {
+          "uv": [
+            3,
+            1.5,
+            13,
+            2
+          ],
+          "texture": "#slot"
+        },
+        "up": {
+          "uv": [
+            9,
+            3,
+            13,
+            13
+          ],
+          "texture": "#slot"
+        },
+        "down": {
+          "uv": [
+            9,
+            3,
+            13,
+            13
+          ],
+          "texture": "#slot"
+        }
+      }
+    }
+  ]
+}

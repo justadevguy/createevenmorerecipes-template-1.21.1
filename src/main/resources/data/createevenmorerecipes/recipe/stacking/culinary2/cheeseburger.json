@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:stacking",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:brioche"
+    },
+    {
+      "item": "createevenmorerecipes:beef_patty"
+    },
+    {
+      "item": "createevenmorerecipes:cheese"
+    },
+    {
+      "item": "createevenmorerecipes:lettuce"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cheeseburger"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/item_flume/block"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/item_flume/block",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/item_flume/block",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/item_flume/block",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "reach": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/item_flume/water"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "reach": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/item_flume/water",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "reach": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/item_flume/water",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "reach": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/item_flume/water",
+        "y": 270
+      }
+    }
+  ]
+}

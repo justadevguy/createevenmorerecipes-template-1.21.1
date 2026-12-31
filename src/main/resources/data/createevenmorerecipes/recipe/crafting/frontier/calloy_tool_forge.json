@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    " M ",
+    "SCS"
+  ],
+  "key": {
+    "B": {"tag": "createevenmorerecipes:gated/storage_blocks/calloy"},
+    "M": {"item": "createevenmorerecipes:calloy_mechanism"},
+    "S": {"tag": "createevenmorerecipes:gated/plates/calloy"},
+    "C": {"item": "createevenmorerecipes:calloy_casing"}
+  },
+  "result": {"count": 1, "id": "createevenmorerecipes:calloy_tool_forge"}
+}

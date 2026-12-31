@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:titanium_express_rail"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.express_rails.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.express_rails.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/speed_rails",
+  "criteria": {
+    "titanium_express_rail": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:titanium_express_rail"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "titanium_express_rail"
+    ]
+  ]
+}

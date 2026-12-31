@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ICI",
+    "CTC",
+    "IMI"
+  ],
+  "key": {
+    "I": {
+      "tag": "createevenmorerecipes:gated/plates/cryosteel"
+    },
+    "C": {
+      "tag": "c:plates/copper"
+    },
+    "T": {
+      "item": "createevenmorerecipes:titanium_heat_sink"
+    },
+    "M": {
+      "item": "createevenmorerecipes:cryo_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:cryosteel_heat_sink"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "ripe=false": {
+      "model": "createevenmorerecipes:block/culinary/olive_leaves"
+    },
+    "ripe=true": {
+      "model": "createevenmorerecipes:block/culinary/olive_leaves_ripe"
+    }
+  }
+}

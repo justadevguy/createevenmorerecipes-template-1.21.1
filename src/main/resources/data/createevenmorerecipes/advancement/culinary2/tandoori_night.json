@@ -1,0 +1,74 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:naan"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.tandoori_night.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.tandoori_night.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "naan": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:naan"
+          }
+        ]
+      }
+    },
+    "chicken_tikka": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:chicken_tikka"
+          }
+        ]
+      }
+    },
+    "seekh_kebab": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:seekh_kebab"
+          }
+        ]
+      }
+    },
+    "samosa": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:samosa"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "naan"
+    ],
+    [
+      "chicken_tikka"
+    ],
+    [
+      "seekh_kebab"
+    ],
+    [
+      "samosa"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/tandoor_oven"
+}

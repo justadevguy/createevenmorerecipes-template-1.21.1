@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/wall_work_light"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/wall_work_light",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/wall_work_light",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/wall_work_light",
+      "y": 270
+    }
+  }
+}

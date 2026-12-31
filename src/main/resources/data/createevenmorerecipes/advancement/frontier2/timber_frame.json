@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:timber_frame"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier2.timber_frame.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier2.timber_frame.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "timber_frame": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:timber_frame"
+          }
+        ]
+      }
+    },
+    "timber_frame_cross": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:timber_frame_cross"
+          }
+        ]
+      }
+    },
+    "timber_frame_post": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:timber_frame_post"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "timber_frame",
+      "timber_frame_cross",
+      "timber_frame_post"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier2/plywood"
+}

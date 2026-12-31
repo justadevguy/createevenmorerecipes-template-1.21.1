@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:tortilla_press"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary2.tortilla_press.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary2.tortilla_press.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tortilla_press": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:tortilla_press"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tortilla_press"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary2/pantry_staples"
+}

@@ -2,11 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "P",
+    "Z",
     "P"
   ],
   "key": {
-    "P": { "tag": "minecraft:planks" }
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "Z": {
+      "item": "minecraft:string"
+    }
   },
   "result": {
     "id": "createevenmorerecipes:wooden_shaft",

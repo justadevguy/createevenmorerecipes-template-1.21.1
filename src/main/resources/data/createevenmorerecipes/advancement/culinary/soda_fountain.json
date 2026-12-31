@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:soda_fountain"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.soda_fountain.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.soda_fountain.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "soda_fountain": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:soda_fountain"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "soda_fountain"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/cocktail_shaker"
+}

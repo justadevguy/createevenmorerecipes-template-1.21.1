@@ -1,0 +1,9 @@
+{
+  "parent": "createevenmorerecipes:block/glassworks/block",
+  "textures": {
+    "casing": "createevenmorerecipes:block/supercompressed/titanium/compressed_glassworks_casing",
+    "rim": "createevenmorerecipes:block/supercompressed/titanium/compressed_glassworks_rim",
+    "inner": "createevenmorerecipes:block/supercompressed/titanium/compressed_glassworks_inner",
+    "particle": "createevenmorerecipes:block/supercompressed/titanium/compressed_glassworks_casing"
+  }
+}

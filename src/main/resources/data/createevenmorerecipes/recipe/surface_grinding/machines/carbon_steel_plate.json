@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:surface_grinding",
+  "processing_time": 180,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/carbon_steel"
+    },
+    {
+      "item": "createevenmorerecipes:diamond_abrasive_wheel"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ground_carbon_steel_plate"
+    },
+    {
+      "id": "createevenmorerecipes:diamond_abrasive_wheel",
+      "chance": 0.9
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:supercompressed_cvd_reactor"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.gemworks.supercompressed_lab.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.gemworks.supercompressed_lab.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:gemworks/compressed_lab",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:supercompressed_hpht_press",
+              "createevenmorerecipes:supercompressed_cvd_reactor",
+              "createevenmorerecipes:supercompressed_verneuil_furnace",
+              "createevenmorerecipes:supercompressed_lapidary_bench"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

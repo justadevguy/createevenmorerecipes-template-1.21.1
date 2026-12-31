@@ -2,5 +2,11 @@
   "tacz:bayonet_6h3",
   "createevenmorerecipes:bronze_bayonet",
   "createevenmorerecipes:steel_combat_bayonet",
-  "createevenmorerecipes:damascus_bayonet"
+  "createevenmorerecipes:damascus_bayonet",
+  "createevenmorerecipes:bronze_barbed_bayonet",
+  "createevenmorerecipes:red_alloy_shock_bayonet",
+  "createevenmorerecipes:blazesteel_searing_bayonet",
+  "createevenmorerecipes:cryosteel_rime_bayonet",
+  "createevenmorerecipes:reaver_bayonet",
+  "createevenmorerecipes:gloam_bayonet"
 ]

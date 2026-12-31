@@ -12,6 +12,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.DirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -36,10 +38,21 @@ public class FoamSprayerBlock extends Block implements IBE<FoamSprayerBlockEntit
     }
 
     @Override
+    protected BlockState rotate(BlockState state, Rotation rotation) {
+        return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+    }
+
+    @Override
+    protected BlockState mirror(BlockState state, Mirror mirror) {
+        return state.rotate(mirror.getRotation(state.getValue(FACING)));
+    }
+
+    @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
+        // Like Create's actors: the nozzle points away from the block clicked (it fills AIR), sneak flips it.
         Direction dir = context.getPlayer() != null && context.getPlayer().isShiftKeyDown()
-            ? context.getNearestLookingDirection().getOpposite()
-            : context.getNearestLookingDirection();
+            ? context.getNearestLookingDirection()
+            : context.getNearestLookingDirection().getOpposite();
         return defaultBlockState().setValue(FACING, dir);
     }
 

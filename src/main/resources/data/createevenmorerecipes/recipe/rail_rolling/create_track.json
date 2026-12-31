@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:rail_rolling",
+  "processing_time": 40,
+  "ingredients": [
+    {
+      "tag": "c:nuggets/iron"
+    },
+    {
+      "tag": "create:sleepers"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:track"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:chocolate_dipping",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:apple"
+    },
+    {
+      "item": "minecraft:apple"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:chocolate_ganache",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:chocolate_apple_slice",
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:pattern_making",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "tag": "minecraft:logs"
+    },
+    {
+      "item": "create:andesite_alloy"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:housing_pattern",
+      "count": 3
+    }
+  ]
+}

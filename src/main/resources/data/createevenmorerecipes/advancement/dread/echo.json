@@ -1,0 +1,39 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:warlord_echo"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.dread.echo.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.dread.echo.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:dread/rift_heart",
+  "criteria": {
+    "dread_warlord": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:dread_warlord"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "dread_warlord"
+    ]
+  ]
+}

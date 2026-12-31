@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GMG",
+    "SUS",
+    "GSG"
+  ],
+  "key": {
+    "G": {
+      "item": "createevenmorerecipes:steel_gear"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "S": {
+      "item": "createevenmorerecipes:steel_sheet_block"
+    },
+    "U": {
+      "item": "createevenmorerecipes:salinity_power_unit"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_salinity_power_unit"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:hose_crimping",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:braided_hose"
+    },
+    {
+      "item": "createevenmorerecipes:braided_hose"
+    },
+    {
+      "item": "createevenmorerecipes:steel_wire"
+    },
+    {
+      "item": "createevenmorerecipes:steel_wire"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:reinforced_hose",
+      "count": 3
+    }
+  ]
+}

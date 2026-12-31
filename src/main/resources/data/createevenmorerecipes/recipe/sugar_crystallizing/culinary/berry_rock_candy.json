@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:sugar_crystallizing",
+  "processing_time": 400,
+  "ingredients": [
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:berry_rock_candy",
+      "count": 2
+    }
+  ]
+}

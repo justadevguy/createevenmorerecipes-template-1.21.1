@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.red_alloy_shock_bayonet.name",
+  "display": "createevenmorerecipes:red_alloy_shock_bayonet_display",
+  "data": "createevenmorerecipes:red_alloy_shock_bayonet_data",
+  "tooltip": "createevenmorerecipes.attachment.red_alloy_shock_bayonet.desc",
+  "type": "muzzle",
+  "sort": 205
+}

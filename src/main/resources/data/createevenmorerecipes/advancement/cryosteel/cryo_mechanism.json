@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cryo_mechanism"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.cryosteel.cryo_mechanism.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.cryosteel.cryo_mechanism.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:cryo_mechanism"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:cryosteel/cryosteel"
+}

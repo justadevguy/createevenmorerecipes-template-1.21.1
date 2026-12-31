@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "c:blind_rivets/iron"
+    },
+    {
+      "tag": "c:blind_rivets/iron"
+    },
+    {
+      "tag": "c:blind_rivets/iron"
+    },
+    {
+      "tag": "c:blind_rivets/iron"
+    },
+    {
+      "tag": "c:blind_rivets/iron"
+    },
+    {
+      "tag": "c:blind_rivets/iron"
+    },
+    {
+      "tag": "c:blind_rivets/iron"
+    },
+    {
+      "tag": "c:blind_rivets/iron"
+    },
+    {
+      "tag": "c:blind_rivets/iron"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:iron_blind_rivet_keg",
+    "count": 1
+  }
+}

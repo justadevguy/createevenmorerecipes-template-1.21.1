@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:breading",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:fish_fillet"
+    },
+    {
+      "item": "create:wheat_flour"
+    },
+    {
+      "tag": "c:eggs"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:battered_fish"
+    }
+  ]
+}

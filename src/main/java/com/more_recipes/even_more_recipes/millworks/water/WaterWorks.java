@@ -29,7 +29,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  */
 public final class WaterWorks {
 
-    private static BlockBehaviour.Properties tower(MapColor colour) {
+    public static BlockBehaviour.Properties tower(MapColor colour) {
         return BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(colour).sound(SoundType.NETHERITE_BLOCK)
             .strength(4.0f, 6.0f).requiresCorrectToolForDrops().noOcclusion();
     }

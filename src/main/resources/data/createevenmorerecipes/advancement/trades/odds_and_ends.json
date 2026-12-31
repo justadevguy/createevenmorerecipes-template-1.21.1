@@ -1,0 +1,61 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:bone_inlay"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.odds_and_ends.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.odds_and_ends.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "bone_inlay": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bone_inlay"
+          }
+        ]
+      }
+    },
+    "bristle_tuft": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bristle_tuft"
+          }
+        ]
+      }
+    },
+    "fat_scrap": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fat_scrap"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bone_inlay"
+    ],
+    [
+      "bristle_tuft"
+    ],
+    [
+      "fat_scrap"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/bone_fittings"
+}

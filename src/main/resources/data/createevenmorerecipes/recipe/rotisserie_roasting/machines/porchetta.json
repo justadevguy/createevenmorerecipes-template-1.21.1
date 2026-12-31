@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:rotisserie_roasting",
+  "heat_requirement": "heated",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:pork_belly"
+    },
+    {
+      "item": "createevenmorerecipes:marinated_pork"
+    },
+    {
+      "item": "createevenmorerecipes:rosemary"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:porchetta",
+      "count": 2
+    }
+  ]
+}

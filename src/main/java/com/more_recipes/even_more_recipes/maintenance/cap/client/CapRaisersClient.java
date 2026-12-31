@@ -21,12 +21,16 @@ public final class CapRaisersClient {
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(CapRaisers.GOVERNOR_BE.get(), ShaftRenderer::new);
+        event.registerBlockEntityRenderer(CapRaisers.CRYO_GOVERNOR_BE.get(), ShaftRenderer::new);
     }
 
     private static void registerVisuals(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(CapRaisers.GOVERNOR_BE.get())
-            .factory(SingleAxisRotatingVisual::shaft)
-            .skipVanillaRender(be -> true)
-            .apply());
+        event.enqueueWork(() -> {
+            for (var type : java.util.List.of(CapRaisers.GOVERNOR_BE, CapRaisers.CRYO_GOVERNOR_BE))
+                SimpleBlockEntityVisualizer.builder(type.get())
+                    .factory(SingleAxisRotatingVisual::shaft)
+                    .skipVanillaRender(be -> true)
+                    .apply();
+        });
     }
 }

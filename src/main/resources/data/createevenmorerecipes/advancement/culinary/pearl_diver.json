@@ -1,0 +1,68 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:tapioca_pearls"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.culinary.pearl_diver.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.culinary.pearl_diver.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tapioca_pearls": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:tapioca_pearls"
+          }
+        ]
+      }
+    },
+    "berry_popping_pearls": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:berry_popping_pearls"
+          }
+        ]
+      }
+    },
+    "melon_popping_pearls": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:melon_popping_pearls"
+          }
+        ]
+      }
+    },
+    "honey_popping_pearls": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:honey_popping_pearls"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tapioca_pearls",
+      "berry_popping_pearls",
+      "melon_popping_pearls",
+      "honey_popping_pearls"
+    ]
+  ],
+  "parent": "createevenmorerecipes:culinary/tea_press"
+}

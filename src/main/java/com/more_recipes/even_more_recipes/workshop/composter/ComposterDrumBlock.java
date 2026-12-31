@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.workshop.composter;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlock;
 
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -18,6 +19,6 @@ public class ComposterDrumBlock extends WorkshopMachineBlock<ComposterDrumBlockE
 
     @Override
     public BlockEntityType<? extends ComposterDrumBlockEntity> getBlockEntityType() {
-        return isCompressed() ? ComposterDrums.COMPRESSED_DRUM.type().get() : ComposterDrums.DRUM.type().get();
+        return WorkshopMachines.typeOf(this, isCompressed() ? ComposterDrums.COMPRESSED_DRUM.type().get() : ComposterDrums.DRUM.type().get());
     }
 }

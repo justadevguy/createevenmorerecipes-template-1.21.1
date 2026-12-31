@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:sand_reclaiming",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:spent_foundry_sand"
+    },
+    {
+      "item": "createevenmorerecipes:spent_foundry_sand"
+    },
+    {
+      "item": "createevenmorerecipes:spent_foundry_sand"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:casting_sand",
+      "count": 2
+    }
+  ]
+}

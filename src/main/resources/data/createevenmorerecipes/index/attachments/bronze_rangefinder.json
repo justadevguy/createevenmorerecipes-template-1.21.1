@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.bronze_rangefinder.name",
+  "display": "createevenmorerecipes:bronze_rangefinder_display",
+  "data": "createevenmorerecipes:bronze_rangefinder_data",
+  "tooltip": "createevenmorerecipes.attachment.bronze_rangefinder.desc",
+  "type": "laser",
+  "sort": 229
+}

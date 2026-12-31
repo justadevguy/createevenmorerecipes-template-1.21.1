@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/weathering_belt_canopy/block"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/weathering_belt_canopy/block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/weathering_belt_canopy/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/weathering_belt_canopy/block",
+      "y": 270
+    }
+  }
+}

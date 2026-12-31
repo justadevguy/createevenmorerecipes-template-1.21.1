@@ -1,0 +1,9 @@
+{
+  "parent": "createevenmorerecipes:block/compressed_fluids/compressed_chemical_reactor",
+  "textures": {
+    "vessel": "createevenmorerecipes:block/fluids3/compressed_titanium_reactor_vessel",
+    "band": "createevenmorerecipes:block/fluids3/compressed_titanium_reactor_band",
+    "top": "createevenmorerecipes:block/fluids3/compressed_titanium_reactor_top",
+    "particle": "createevenmorerecipes:block/fluids3/compressed_titanium_reactor_band"
+  }
+}

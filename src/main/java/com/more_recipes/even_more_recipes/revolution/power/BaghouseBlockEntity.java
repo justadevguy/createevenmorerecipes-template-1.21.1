@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.revolution.power;
 
+import com.more_recipes.even_more_recipes.util.SyncedItemHandler;
+
 import java.util.List;
 
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
@@ -29,13 +31,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  */
 public class BaghouseBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
 
-    private final ItemStackHandler output = new ItemStackHandler(4) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-            sendData();
-        }
-    };
+    private final ItemStackHandler output = new SyncedItemHandler(4, this);
 
     private boolean active;
     private boolean scanRequested = true;

@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:weaving",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:wool_yarn"
+    },
+    {
+      "item": "createevenmorerecipes:wool_yarn"
+    },
+    {
+      "item": "createevenmorerecipes:wool_yarn"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:wool_cloth"
+    }
+  ],
+  "processing_time": 50
+}

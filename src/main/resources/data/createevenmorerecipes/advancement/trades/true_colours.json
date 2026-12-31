@@ -1,0 +1,189 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:orange_felt"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.true_colours.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.true_colours.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "orange_felt": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:orange_felt"
+          }
+        ]
+      }
+    },
+    "magenta_felt": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:magenta_felt"
+          }
+        ]
+      }
+    },
+    "light_blue_felt": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:light_blue_felt"
+          }
+        ]
+      }
+    },
+    "yellow_felt": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:yellow_felt"
+          }
+        ]
+      }
+    },
+    "lime_felt": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:lime_felt"
+          }
+        ]
+      }
+    },
+    "pink_felt": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pink_felt"
+          }
+        ]
+      }
+    },
+    "gray_felt": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:gray_felt"
+          }
+        ]
+      }
+    },
+    "light_gray_felt": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:light_gray_felt"
+          }
+        ]
+      }
+    },
+    "cyan_felt": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cyan_felt"
+          }
+        ]
+      }
+    },
+    "purple_felt": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:purple_felt"
+          }
+        ]
+      }
+    },
+    "blue_felt": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:blue_felt"
+          }
+        ]
+      }
+    },
+    "brown_felt": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:brown_felt"
+          }
+        ]
+      }
+    },
+    "green_felt": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:green_felt"
+          }
+        ]
+      }
+    },
+    "red_felt": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:red_felt"
+          }
+        ]
+      }
+    },
+    "black_felt": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:black_felt"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "orange_felt",
+      "magenta_felt",
+      "light_blue_felt",
+      "yellow_felt",
+      "lime_felt",
+      "pink_felt",
+      "gray_felt",
+      "light_gray_felt",
+      "cyan_felt",
+      "purple_felt",
+      "blue_felt",
+      "brown_felt",
+      "green_felt",
+      "red_felt",
+      "black_felt"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/dye_trough"
+}

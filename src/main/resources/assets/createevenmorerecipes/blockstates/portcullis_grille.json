@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createevenmorerecipes:block/portcullis_grille"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/portcullis_grille",
+      "y": 90
+    }
+  }
+}

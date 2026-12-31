@@ -1,0 +1,20 @@
+{
+  "slot": "createevenmorerecipes:attachment/slot/titanium_2x_scope",
+  "model": "tacz:attachment/scope_retro_2x_geo",
+  "texture": "createevenmorerecipes:attachment/uv/titanium_2x_scope",
+  "lod": {
+    "model": "tacz:attachment/lod/scope_retro_2x",
+    "texture": "tacz:attachment/lod/scope_retro_2x"
+  },
+  "zoom": [
+    3.25
+  ],
+  "show_mount": false,
+  "idle_scope_height_adjust": 0.5,
+  "scope": true,
+  "fov": 45.0,
+  "sounds": {
+    "install": "tacz:attachments/scope_general_d",
+    "uninstall": "tacz:attachments/scope_general_d"
+  }
+}

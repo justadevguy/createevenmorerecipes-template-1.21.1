@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:dumpling_folding",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "create:dough"
+    },
+    {
+      "item": "createevenmorerecipes:ground_beef"
+    },
+    {
+      "item": "createevenmorerecipes:onion"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:raw_empanada",
+      "count": 2
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.fluids.fermentation;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -55,6 +57,7 @@ public class FermentationVatBlockEntity extends SmartBlockEntity implements Comp
     public static final int COMPRESSED_FACTOR = 8;
 
     private final boolean compressed;
+    private final CompressionTier compressionTier;
     public final FluidTank[] inputs;
     public final FluidTank fluidOut;
     public final FluidTank gasOut;
@@ -91,7 +94,9 @@ public class FermentationVatBlockEntity extends SmartBlockEntity implements Comp
     public FermentationVatBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
         super(type, pos, state);
         this.compressed = compressed;
-        int factor = compressed ? COMPRESSED_FACTOR : 1;
+        this.compressionTier = WorkshopMachines.tierOf(compressed, state);
+        int factor = (compressed ? COMPRESSED_FACTOR : 1)
+            * (compressionTier == CompressionTier.SUPER ? CompressionTier.SUPER_TANK_FACTOR : 1);
         inputs = new FluidTank[] {tank(INPUT_CAPACITY * factor, true), tank(INPUT_CAPACITY * factor, true)};
         fluidOut = tank(FLUID_OUT_CAPACITY * factor, false);
         gasOut = tank(GAS_OUT_CAPACITY * factor, false);
@@ -100,6 +105,11 @@ public class FermentationVatBlockEntity extends SmartBlockEntity implements Comp
     @Override
     public boolean isCompressed() {
         return compressed;
+    }
+
+    @Override
+    public CompressionTier compressionTier() {
+        return compressionTier;
     }
 
     private FluidTank tank(int capacity, boolean isInput) {
@@ -225,7 +235,7 @@ public class FermentationVatBlockEntity extends SmartBlockEntity implements Comp
             return;
         }
         if (progress < recipeTime)
-            progress += compressed ? SPEED_MULTIPLIER : 1;
+            progress += (int) compressionTier.speedFactor();
         if (progress < recipeTime) {
             setFlags(true, false);
             return;
@@ -348,6 +358,7 @@ public class FermentationVatBlockEntity extends SmartBlockEntity implements Comp
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
+        compressionTier.addGoggleLine(tooltip);
         ChatFormatting colour = switch (state()) {
             case RUNNING -> ChatFormatting.GOLD;
             case STALLED -> ChatFormatting.RED;

@@ -1,0 +1,126 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:injector_rack_casing"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.booster.rack.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.booster.rack.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "casing": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:injector_rack_casing"
+          }
+        ]
+      }
+    },
+    "plating": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:injector_rack_plating"
+          }
+        ]
+      }
+    },
+    "panel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:injector_rack_panel"
+          }
+        ]
+      }
+    },
+    "grate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:injector_rack_grate"
+          }
+        ]
+      }
+    },
+    "vent": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:injector_rack_vent"
+          }
+        ]
+      }
+    },
+    "lamp": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:injector_rack_lamp"
+          }
+        ]
+      }
+    },
+    "pillar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:injector_rack_pillar"
+          }
+        ]
+      }
+    },
+    "cabinet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:injector_rack_cabinet"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "casing"
+    ],
+    [
+      "plating"
+    ],
+    [
+      "panel"
+    ],
+    [
+      "grate"
+    ],
+    [
+      "vent"
+    ],
+    [
+      "lamp"
+    ],
+    [
+      "pillar"
+    ],
+    [
+      "cabinet"
+    ]
+  ],
+  "parent": "createevenmorerecipes:booster/root"
+}

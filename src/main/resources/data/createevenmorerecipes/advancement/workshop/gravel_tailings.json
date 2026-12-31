@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:gravel_tailings"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.workshop.gravel_tailings.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.workshop.gravel_tailings.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:workshop/sifter",
+  "criteria": {
+    "gravel_tailings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:gravel_tailings"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "gravel_tailings"
+    ]
+  ]
+}

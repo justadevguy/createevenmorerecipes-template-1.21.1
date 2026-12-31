@@ -1,0 +1,42 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:warband_warlord_trophy"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.village_siege.warlord.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.village_siege.warlord.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:village_siege/root",
+  "criteria": {
+    "warband_warlord": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:warband_warlord"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "warband_warlord"
+    ]
+  ],
+  "rewards": {
+    "experience": 200
+  }
+}

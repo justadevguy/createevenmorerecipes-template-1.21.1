@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#c:helical_gears/iron",
+    "#c:helical_gears/brass",
+    "#c:helical_gears/bronze",
+    "#c:helical_gears/cast_iron",
+    "#c:helical_gears/steel",
+    "#c:helical_gears/stainless_steel",
+    "#c:helical_gears/titanium",
+    "#c:helical_gears/carbon_steel",
+    "#c:helical_gears/cryosteel"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:river_intake"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluid_industry.root.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluid_industry.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "minecraft:textures/block/copper_block.png"
+  },
+  "criteria": {
+    "river_intake": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:river_intake"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "river_intake"
+    ]
+  ]
+}

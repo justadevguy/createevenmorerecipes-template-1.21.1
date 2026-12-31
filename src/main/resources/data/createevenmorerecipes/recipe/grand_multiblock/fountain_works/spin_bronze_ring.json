@@ -1,0 +1,31 @@
+{
+  "type": "createevenmorerecipes:grand_multiblock",
+  "machine": "fountain_works",
+  "ingredients": [
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_bronze",
+      "amount": 360
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bronze_ring",
+      "count": 4
+    }
+  ],
+  "processing_time": 60,
+  "heat_requirement": "none"
+}

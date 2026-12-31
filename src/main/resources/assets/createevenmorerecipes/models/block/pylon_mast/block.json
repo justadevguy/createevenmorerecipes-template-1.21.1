@@ -1,0 +1,838 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "casing": "createevenmorerecipes:block/electrical_steel_casing",
+    "sheet": "createevenmorerecipes:block/electrical_steel_sheet_block",
+    "particle": "createevenmorerecipes:block/electrical_steel_sheet_block"
+  },
+  "elements": [
+    {
+      "name": "leg0",
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        5,
+        16,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            0,
+            13,
+            16
+          ],
+          "texture": "#sheet"
+        },
+        "east": {
+          "uv": [
+            11,
+            0,
+            13,
+            16
+          ],
+          "texture": "#sheet"
+        },
+        "south": {
+          "uv": [
+            3,
+            0,
+            5,
+            16
+          ],
+          "texture": "#sheet"
+        },
+        "west": {
+          "uv": [
+            3,
+            0,
+            5,
+            16
+          ],
+          "texture": "#sheet"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            5,
+            5
+          ],
+          "texture": "#sheet"
+        },
+        "down": {
+          "uv": [
+            3,
+            11,
+            5,
+            13
+          ],
+          "texture": "#sheet"
+        }
+      }
+    },
+    {
+      "name": "leg1",
+      "from": [
+        11,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        16,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            0,
+            5,
+            16
+          ],
+          "texture": "#sheet"
+        },
+        "east": {
+          "uv": [
+            11,
+            0,
+            13,
+            16
+          ],
+          "texture": "#sheet"
+        },
+        "south": {
+          "uv": [
+            11,
+            0,
+            13,
+            16
+          ],
+          "texture": "#sheet"
+        },
+        "west": {
+          "uv": [
+            3,
+            0,
+            5,
+            16
+          ],
+          "texture": "#sheet"
+        },
+        "up": {
+          "uv": [
+            11,
+            3,
+            13,
+            5
+          ],
+          "texture": "#sheet"
+        },
+        "down": {
+          "uv": [
+            11,
+            11,
+            13,
+            13
+          ],
+          "texture": "#sheet"
+        }
+      }
+    },
+    {
+      "name": "leg2",
+      "from": [
+        3,
+        0,
+        11
+      ],
+      "to": [
+        5,
+        16,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            0,
+            13,
+            16
+          ],
+          "texture": "#sheet"
+        },
+        "east": {
+          "uv": [
+            3,
+            0,
+            5,
+            16
+          ],
+          "texture": "#sheet"
+        },
+        "south": {
+          "uv": [
+            3,
+            0,
+            5,
+            16
+          ],
+          "texture": "#sheet"
+        },
+        "west": {
+          "uv": [
+            11,
+            0,
+            13,
+            16
+          ],
+          "texture": "#sheet"
+        },
+        "up": {
+          "uv": [
+            3,
+            11,
+            5,
+            13
+          ],
+          "texture": "#sheet"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            5,
+            5
+          ],
+          "texture": "#sheet"
+        }
+      }
+    },
+    {
+      "name": "leg3",
+      "from": [
+        11,
+        0,
+        11
+      ],
+      "to": [
+        13,
+        16,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            0,
+            5,
+            16
+          ],
+          "texture": "#sheet"
+        },
+        "east": {
+          "uv": [
+            3,
+            0,
+            5,
+            16
+          ],
+          "texture": "#sheet"
+        },
+        "south": {
+          "uv": [
+            11,
+            0,
+            13,
+            16
+          ],
+          "texture": "#sheet"
+        },
+        "west": {
+          "uv": [
+            11,
+            0,
+            13,
+            16
+          ],
+          "texture": "#sheet"
+        },
+        "up": {
+          "uv": [
+            11,
+            11,
+            13,
+            13
+          ],
+          "texture": "#sheet"
+        },
+        "down": {
+          "uv": [
+            11,
+            3,
+            13,
+            5
+          ],
+          "texture": "#sheet"
+        }
+      }
+    },
+    {
+      "name": "brace0_n",
+      "from": [
+        5,
+        0,
+        3.5
+      ],
+      "to": [
+        11,
+        2,
+        4.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            14,
+            11,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            11.5,
+            14,
+            12.5,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            5,
+            14,
+            11,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            3.5,
+            14,
+            4.5,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            5,
+            3.5,
+            11,
+            4.5
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            5,
+            11.5,
+            11,
+            12.5
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "brace0_s",
+      "from": [
+        5,
+        0,
+        11.5
+      ],
+      "to": [
+        11,
+        2,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            14,
+            11,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            3.5,
+            14,
+            4.5,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            5,
+            14,
+            11,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            11.5,
+            14,
+            12.5,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            5,
+            11.5,
+            11,
+            12.5
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            5,
+            3.5,
+            11,
+            4.5
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "brace0_w",
+      "from": [
+        3.5,
+        0,
+        5
+      ],
+      "to": [
+        4.5,
+        2,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.5,
+            14,
+            12.5,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            5,
+            14,
+            11,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            14,
+            4.5,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            5,
+            14,
+            11,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            5,
+            4.5,
+            11
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            3.5,
+            5,
+            4.5,
+            11
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "brace0_e",
+      "from": [
+        11.5,
+        0,
+        5
+      ],
+      "to": [
+        12.5,
+        2,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.5,
+            14,
+            4.5,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            5,
+            14,
+            11,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            11.5,
+            14,
+            12.5,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            5,
+            14,
+            11,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            11.5,
+            5,
+            12.5,
+            11
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            11.5,
+            5,
+            12.5,
+            11
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "brace7_n",
+      "from": [
+        5,
+        7,
+        3.5
+      ],
+      "to": [
+        11,
+        9,
+        4.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            7,
+            11,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            11.5,
+            7,
+            12.5,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            5,
+            7,
+            11,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            3.5,
+            7,
+            4.5,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            5,
+            3.5,
+            11,
+            4.5
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            5,
+            11.5,
+            11,
+            12.5
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "brace7_s",
+      "from": [
+        5,
+        7,
+        11.5
+      ],
+      "to": [
+        11,
+        9,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            7,
+            11,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            3.5,
+            7,
+            4.5,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            5,
+            7,
+            11,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            11.5,
+            7,
+            12.5,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            5,
+            11.5,
+            11,
+            12.5
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            5,
+            3.5,
+            11,
+            4.5
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "brace7_w",
+      "from": [
+        3.5,
+        7,
+        5
+      ],
+      "to": [
+        4.5,
+        9,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.5,
+            7,
+            12.5,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            5,
+            7,
+            11,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            7,
+            4.5,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            5,
+            7,
+            11,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            5,
+            4.5,
+            11
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            3.5,
+            5,
+            4.5,
+            11
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "brace7_e",
+      "from": [
+        11.5,
+        7,
+        5
+      ],
+      "to": [
+        12.5,
+        9,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.5,
+            7,
+            4.5,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            5,
+            7,
+            11,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            11.5,
+            7,
+            12.5,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            5,
+            7,
+            11,
+            9
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            11.5,
+            5,
+            12.5,
+            11
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            11.5,
+            5,
+            12.5,
+            11
+          ],
+          "texture": "#casing"
+        }
+      }
+    }
+  ]
+}

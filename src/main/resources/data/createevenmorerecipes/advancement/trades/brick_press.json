@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:brick_press"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trades.brick_press.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trades.brick_press.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "brick_press": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:brick_press"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "brick_press"
+    ]
+  ],
+  "parent": "createevenmorerecipes:trades/root"
+}
