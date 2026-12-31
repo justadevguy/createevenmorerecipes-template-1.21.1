@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.eventkit;
 
+import com.more_recipes.even_more_recipes.acts.Act;
+import net.minecraft.world.BossEvent;
 import java.util.List;
 
 /** Written by tools/tables/gen_events.py from events_table.py; do not edit. */
@@ -7,7 +9,28 @@ final class GeneratedEvents {
     record Entry(EventSpec spec, boolean breakable, double[] box) {
     }
 
-    static final List<Entry> EVENTS = List.of();
+    static final List<Entry> EVENTS = List.of(
+        new Entry(new EventSpec("hamlet_banner", BossEvent.BossBarColor.GREEN, 32, 9, 15, 72000L, 60, "", false,
+            List.of(List.of(new EventSpec.Squad("minecraft:pillager", 4), new EventSpec.Squad("createevenmorerecipes:warband_skirmisher", 1)), List.of(new EventSpec.Squad("createevenmorerecipes:warband_torchbearer", 2), new EventSpec.Squad("minecraft:vindicator", 2), new EventSpec.Squad("createevenmorerecipes:warband_hound", 2)), List.of(new EventSpec.Squad("createevenmorerecipes:warband_sergeant", 1), new EventSpec.Squad("createevenmorerecipes:warband_shield_bearer", 2), new EventSpec.Squad("minecraft:pillager", 3))), 0.0D, 0, 0, false,
+            List.of(), 0, new EventSpec.Champion(0, 1.0D, 1.0D), 0, "",
+            "createevenmorerecipes:event/hamlet_banner", List.of(),
+            List.of(), List.of(),
+            List.of(Act.a("advancement", "village_siege/hamlet_freed"), Act.a("sound", "minecraft:block.bell.use", 3.0D, 1.0D)), List.of(), new EventSpec.Wards("minecraft:villager", 3, 0, 3.0D)),
+            false, new double[] {3, 0, 6, 13, 16, 10}),
+        new Entry(new EventSpec("supply_caravan", BossEvent.BossBarColor.YELLOW, 32, 8, 14, 54000L, 60, "", false,
+            List.of(List.of(new EventSpec.Squad("minecraft:pillager", 3)), List.of(new EventSpec.Squad("createevenmorerecipes:warband_skirmisher", 2), new EventSpec.Squad("createevenmorerecipes:warband_hound", 2)), List.of(new EventSpec.Squad("createevenmorerecipes:warband_torchbearer", 1), new EventSpec.Squad("minecraft:vindicator", 2))), 0.0D, 0, 0, false,
+            List.of(), 0, new EventSpec.Champion(0, 1.0D, 1.0D), 0, "",
+            "createevenmorerecipes:event/supply_caravan", List.of(),
+            List.of(), List.of(),
+            List.of(Act.a("advancement", "village_siege/safe_passage")), List.of(), new EventSpec.Wards("minecraft:wandering_trader", 1, 48, 4.0D)),
+            true, new double[] {1, 0, 2, 15, 12, 14}),
+        new Entry(new EventSpec("baggage_train", BossEvent.BossBarColor.RED, 32, 7, 13, 54000L, 60, "", false,
+            List.of(List.of(new EventSpec.Squad("createevenmorerecipes:warband_skirmisher", 2), new EventSpec.Squad("minecraft:pillager", 3)), List.of(new EventSpec.Squad("createevenmorerecipes:warband_sergeant", 1), new EventSpec.Squad("createevenmorerecipes:warband_shield_bearer", 2), new EventSpec.Squad("createevenmorerecipes:warband_torchbearer", 1))), 0.0D, 0, 0, false,
+            List.of(), 0, new EventSpec.Champion(0, 1.0D, 1.0D), 0, "",
+            "createevenmorerecipes:event/baggage_train", List.of(),
+            List.of(), List.of(),
+            List.of(), List.of(), EventSpec.Wards.NONE),
+            true, new double[] {2, 0, 2, 14, 16, 14}));
 
     private GeneratedEvents() {
     }

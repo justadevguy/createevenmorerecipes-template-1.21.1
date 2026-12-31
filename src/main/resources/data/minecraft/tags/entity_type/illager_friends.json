@@ -37,7 +37,9 @@
     "createevenmorerecipes:warband_brute",
     "createevenmorerecipes:warband_captain",
     "createevenmorerecipes:warband_houndmaster",
+    "createevenmorerecipes:warband_sergeant",
     "createevenmorerecipes:warband_shield_bearer",
-    "createevenmorerecipes:warband_skirmisher"
+    "createevenmorerecipes:warband_skirmisher",
+    "createevenmorerecipes:warband_torchbearer"
   ]
 }

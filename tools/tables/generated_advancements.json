@@ -1824,5 +1824,27 @@
    "advancements.createevenmorerecipes.village_siege.protection.title",
    "advancements.createevenmorerecipes.village_siege.protection.description"
   ]
+ },
+ "village_siege_hamlet_freed": {
+  "hash": "f18100e0b9c8",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/hamlet_freed.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.hamlet_freed.title",
+   "advancements.createevenmorerecipes.village_siege.hamlet_freed.description"
+  ]
+ },
+ "village_siege_safe_passage": {
+  "hash": "a8176a568c98",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/safe_passage.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.safe_passage.title",
+   "advancements.createevenmorerecipes.village_siege.safe_passage.description"
+  ]
  }
 }

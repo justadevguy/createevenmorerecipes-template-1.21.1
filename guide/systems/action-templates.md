@@ -10,10 +10,10 @@ Events, ready-made structures, item art, trigger blocks, composed mob attacks, i
 | a new weapon or item shape, a different icon, a gun skin | "Art and shapes" |
 
 ## Events
-`tools/tables/events_table.py` + `gen_events.py` (docstring: all keys): one block per line, right-click to start. `goal`: beat the waves, `("hold", seconds)`, `("defend", health)` or `"endless"` with `milestones`; `champion`, `affixes`, `pacts` (items used on it first), `key`, `per_player`, and `start` / `wave` / `win` / `lose` action lists. `eventkit/EventBlockEntity` is a data-driven war drum. No `"craft"`: unbreakable, placed by a structure. New goals (escort, protect a mob) or new mob movement still need Java.
+`tools/tables/events_table.py` + `gen_events.py` (docstring: all keys): one block per line, right-click to start. `goal`: beat the waves, `("hold", seconds)`, `("defend", health)` or `"endless"` with `milestones`; `champion`, `affixes`, `pacts` (items used on it first), `key`, `per_player`, and `start` / `wave` / `win` / `lose` action lists. `eventkit/EventBlockEntity` is a data-driven war drum. No `"craft"`: unbreakable, placed by a structure. `("protect", mob, count)` and `("escort", mob, count, blocks)` keep mobs alive or walk them somewhere (`probe.py "event ..."` watches one). New mob movement still needs Java.
 
 ## Ready-made structures
-`PREFABS` at the bottom of `structures_table.py` (`tools/tables/prefabs.py` docstring): pieces `camp`, `tower`, `tunnel`, `arena`, `hall`. One line writes layout, loadouts, chest, vault and boss loot, worldgen and advancement; `boss` or `event` sits in the middle. Off the Field Maps unless `own_map: False`. A new piece is one function in `prefabs.py`.
+`PREFABS` at the bottom of `structures_table.py` (`tools/tables/prefabs.py` docstring): pieces `hamlet`, `camp`, `tower`, `tunnel`, `arena`, `hall`. One line writes layout, loadouts, chest, vault and boss loot, worldgen and advancement; `boss` or `event` sits in the middle. Off the Field Maps unless `own_map: False`. A new piece is one function in `prefabs.py`.
 
 ## Art and shapes
 - Weapon or tool shape: `"pieces": ["spear:dagger"]` in `weapons_table.py` (drawn as `spear`, crafts and fights like `dagger`). Shapes: `SHAPES` in `icons_table.py`.

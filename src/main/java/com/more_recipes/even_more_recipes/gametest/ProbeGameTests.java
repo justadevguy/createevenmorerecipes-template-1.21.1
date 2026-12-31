@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.gametest;
 
+import com.more_recipes.even_more_recipes.eventkit.EventBlockEntity;
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.triggerkit.TriggerBlockEntity;
 import com.mojang.authlib.GameProfile;
@@ -137,6 +138,7 @@ public class ProbeGameTests {
         try {
             switch (words[0]) {
                 case "trigger" -> trigger(helper, words);
+                case "event" -> event(helper, words);
                 case "mob" -> mob(helper, words);
                 case "hit" -> hit(helper, words);
                 case "rooms" -> rooms(helper, words);
@@ -214,6 +216,41 @@ public class ProbeGameTests {
             if (tick % 20 == 0 || tick == ticks)
                 say("t=" + tick / 20 + "s block " + level.getBlockState(centre) + "; " + player.report() + "; near "
                     + around(level, centre, player));
+        }, player::discard);
+    }
+
+    /** An events_table.py block struck by a player who then walks with its wards; wave mobs are removed every `fight` s. */
+    private static void event(GameTestHelper helper, String[] words) {
+        ServerLevel level = helper.getLevel();
+        BlockPos centre = arena(helper);
+        int ticks = (int) (Double.parseDouble(words.length > 2 ? words[2] : "30") * 20);
+        int fight = words.length > 3 ? (int) (Double.parseDouble(words[3]) * 20) : 0;
+        for (BlockPos at : BlockPos.betweenClosed(centre.offset(-6, -1, HALF), centre.offset(6, 4, 60)))
+            level.setBlock(at, (at.getY() < centre.getY() ? Blocks.STONE : Blocks.AIR).defaultBlockState(), 2);
+        for (int cz = -1; cz <= 5; cz++) // a walker leaves the test's own chunks, which alone tick entities
+            for (int cx = -1; cx <= 1; cx++)
+                level.setChunkForced((centre.getX() >> 4) + cx, (centre.getZ() >> 4) + cz, true);
+        level.setBlockAndUpdate(centre, BuiltInRegistries.BLOCK.get(ResourceLocation.parse(words[1])).defaultBlockState());
+        Dummy player = player(level, centre.offset(0, 0, -2));
+        watch(ticks, tick -> {
+            player.ready();
+            if (!(level.getBlockEntity(centre) instanceof EventBlockEntity be)) {
+                if (tick == 0)
+                    say("no event block " + words[1]);
+                return;
+            }
+            if (tick == 5)
+                be.strike(player);
+            List<Mob> wards = level.getEntitiesOfClass(Mob.class, new net.minecraft.world.phys.AABB(centre).inflate(60),
+                e -> e.hasGlowingTag() && e instanceof net.minecraft.world.entity.npc.AbstractVillager);
+            if (!wards.isEmpty())
+                player.moveTo(wards.get(0).getX() + 2, wards.get(0).getY(), wards.get(0).getZ());
+            if (fight > 0 && tick % fight == fight - 1)
+                be.alive().forEach(id -> { if (level.getEntity(id) != null) level.getEntity(id).discard(); });
+            if (tick % 20 == 0 || tick == ticks)
+                say("t=" + tick / 20 + "s wave " + be.wave() + ", " + be.alive().size() + " raiders; wards "
+                    + wards.stream().map(w -> w.blockPosition().subtract(centre).toShortString() + " hp " + (int) w.getHealth()).toList()
+                    + "; " + player.report());
         }, player::discard);
     }
 

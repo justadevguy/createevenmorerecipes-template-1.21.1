@@ -1385,5 +1385,47 @@
    "createevenmorerecipes.body.warband_warlord.0",
    "createevenmorerecipes.body.warband_warlord.1"
   ]
+ },
+ "warband_sergeant": {
+  "hash": "b561cb46b000",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/warband_sergeant.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/warband_sergeant.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warband_sergeant_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:warband_sergeant"
+   ],
+   [
+    "minecraft:entity_type/raiders",
+    "createevenmorerecipes:warband_sergeant"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.warband_sergeant",
+   "item.createevenmorerecipes.warband_sergeant_spawn_egg",
+   "createevenmorerecipes.info.item.warband_sergeant_spawn_egg"
+  ]
+ },
+ "warband_torchbearer": {
+  "hash": "854c20e7643d",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/warband_torchbearer.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/warband_torchbearer.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warband_torchbearer_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:warband_torchbearer"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.warband_torchbearer",
+   "item.createevenmorerecipes.warband_torchbearer_spawn_egg",
+   "createevenmorerecipes.info.item.warband_torchbearer_spawn_egg"
+  ]
  }
 }
