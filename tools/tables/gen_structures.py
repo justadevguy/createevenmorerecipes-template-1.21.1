@@ -408,16 +408,16 @@ def build(e):
 
 
 def check_sealed(e):
-    """Water saved in a room must not be able to run anywhere: beside and below it is water or something that holds it."""
+    """Water or lava saved in a room must not be able to run anywhere: beside and below it is more or something that holds it."""
     b = Builder(e["id"], e["size"])
     e["build"](b)
     for (x, y, z), (block, props, _) in b.cells.items():
-        if block != "minecraft:water" and ("waterlogged", "true") not in props:
+        if block not in ("minecraft:water", "minecraft:lava") and ("waterlogged", "true") not in props:
             continue
         for dx, dy, dz in ((1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1), (0, -1, 0)):
             other = b.cells.get((x + dx, y + dy, z + dz))
             if other is None or other[0] in ("minecraft:air", "minecraft:light"):
-                raise SystemExit("%s: water at %s runs out to %s" % (e["id"], (x, y, z), (x + dx, y + dy, z + dz)))
+                raise SystemExit("%s: liquid at %s runs out to %s" % (e["id"], (x, y, z), (x + dx, y + dy, z + dz)))
 
 
 def trial_room(owned, e):

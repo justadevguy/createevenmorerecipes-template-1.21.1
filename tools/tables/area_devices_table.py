@@ -72,6 +72,13 @@ DEVICES = [
     {"id": "ruin_current_jet", "area": ("beam", 7, 1), "does": [("push", 1.4)], "when": "near", "spares": "mobs", "every": 8,
      "particle": "minecraft:bubble_pop", "look": ("bronze", (70, 160, 170)), "ruin": True, "ponder": False,
      "info": "An old sluice jet that throws back whoever swims in front of it."},
+    # Trial Chambers IV chat 1: the Foundry Traps
+    {"id": "ruin_flame_jet", "area": ("beam", 6, 1), "does": [("damage", 3), ("burn", 3)], "when": "near", "spares": "mobs", "every": 30,
+     "particle": "minecraft:flame", "look": ("steel", (230, 110, 30)), "ruin": True, "ponder": False,
+     "info": "An old furnace mouth that spits flame at whoever stands before it."},
+    {"id": "ruin_slag_drop", "area": ("beam", 7, 1), "does": [("damage", 6), ("burn", 2)], "when": "near", "spares": "mobs", "every": 50,
+     "particle": "minecraft:lava", "look": ("cast_iron", (240, 90, 20)), "ruin": True, "ponder": False,
+     "info": "A tipped slag ladle that pours on whoever walks beneath."},
     {"id": "ruin_rime_vent", "area": ("beam", 6, 1), "does": [("damage", 2), ("chill", 4)], "when": "near", "spares": "mobs", "every": 30,
      "particle": "minecraft:snowflake", "look": ("steel", (170, 220, 245)), "ruin": True, "ponder": False,
      "info": "An old rime vent that breathes frost at whoever steps in front of it."},

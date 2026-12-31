@@ -221,6 +221,27 @@ our pools `drowned_vaults/galleries` (south), `/tide` (east) and `/strongroom` (
 - The boot test turns every drowned room's spawners Dread. 50 test chambers (before pump_works and sunken_archive went
   from weight 30 to 40): Abyssal Lock 4, barracks 8, pump works 3, archive 1.
 
+## Ember Foundry (chat 1): the wing and its rules
+
+The molten wing (plan: `guide/plans/trial-chambers-4-plan.md`). The **Furnace Gate** (`furnace_gate`, hallway, weight 70) leads into
+our pools `ember_foundry/galleries` (south), `/dampers` (east) and `/store` (west). Theme `ember` in `rooms.py`.
+
+| Room | What is in it |
+|---|---|
+| `slag_galleries` | a lava lake crossed on a zigzag of solid slag; Cracking Crust short cuts, a flame jet, a slag drop, a ladder out |
+| `damper_hall` | two Damper Levers drain the channel, turn the flame jets to stone and drop the Cinder Seals |
+| `sealed_melt_store` | two Cooling Valves (one past the melt) drop the seals, cool the magma floor and drain the melt |
+| `ember_alcove` | a branch that does not fit |
+| `overflow_passage`, `chain_bridge` | hallway subrooms, weight 6 |
+
+- **Lava** is sealed inside its piece like water (`check_sealed` covers both). A `("blocks", "minecraft:lava", "minecraft:light", n)`
+  action drains it, flowing lava too, up to 256 blocks; do **not** drain to air (`destroyBlock` keeps the fluid). Test
+  `theDampersDrainALavaChannel`.
+- Traps: `ruin_flame_jet`, `ruin_slag_drop` (area devices), `cracking_crust` (trigger; connected crust falls together, so keep the
+  patches apart). The **Foundry Bellows** give 20 s of Fire Resistance (30 s cooldown); it skips no lever or seal.
+- Boot test `theEmberFoundryGeneratesBehindItsGate` (first run: 60 chambers, 5 with the gate, 3 with all three branches).
+- Loot is `trial_ember*` in `structures_table.py`; chat 3 adds the gear to it.
+
 ## Not tried in a game
 The fights, the fan lift, the jumps, the puzzle by hand, and finding the rooms in a fresh world. The new rooms were only seen in top-down pictures. Frozen Vaults: walking the thin ice, the stepping stones, the
 brazier and seals, the traps' feel, the Rimewarden fight and the Thaw Puzzle were not tried by hand. Chat 3: walking on ice with cleats, drinking the flask, eating a warming food and the new vault loot were not tried by hand. Chat 4: the engine levers, the
