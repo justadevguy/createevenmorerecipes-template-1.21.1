@@ -64,6 +64,7 @@ OWN_NATURAL_SOURCES = {
     *(MOD + ":relic_" + n for n in ("medal", "seal", "standard", "charm")),  # Court relics: loot only, from the ruins and trial rooms
     MOD + ":rime_key_shard",  # Frozen Vaults: loot only
     MOD + ":tide_key_shard", MOD + ":harbourmaster_core",  # Drowned Vaults: loot only
+    MOD + ":furnace_key_shard", MOD + ":forgemaster_core",  # Ember Foundry: loot only
     MOD + ":borer_scale", MOD + ":borer_heart", MOD + ":command_map_scrap",  # War Underground: the Borer and the tunnel War Chests
     MOD + ":tide_key_shard", MOD + ":harbourmaster_core", MOD + ":brine_pearl",  # Drowned Vaults: loot only
     MOD + ":rimewarden_core",  # Frozen Vaults: dropped by the Rimewarden

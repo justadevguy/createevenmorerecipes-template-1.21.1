@@ -30,4 +30,22 @@ Example:
 """
 
 EVENTS = [
+    # Trial Chambers IV chat 2
+    {"id": "overheat_boiler", "name": "Overheating Boiler", "bar": "red", "reach": 24, "spawn": (3, 8), "goal": ("hold", 90),
+     "per_player": True,
+     "about": "Right-click to start the furnaces. Hold the hall for 90 seconds against the foundry's folk and its bursts of heat.",
+     "waves": [[("createevenmorerecipes:cinder_husk", 3)], [("createevenmorerecipes:soot_weaver", 2), ("minecraft:blaze", 1)],
+               [("createevenmorerecipes:forge_sentry", 2), ("createevenmorerecipes:ember_breeze", 1)]],
+     "reward": [("createevenmorerecipes:furnace_key_shard", 1, 2), ("minecraft:emerald", 4, 10), ("minecraft:experience_bottle", 4, 8),
+                ("minecraft:golden_apple", 1, 1, 0.5), ("createevenmorerecipes:overheat_trophy", 1, 1)],
+     "start": [("say", "The boiler starts to rattle: hold the hall"), ("sound", "minecraft:block.blastfurnace.fire_crackle", 2.0, 0.6),
+               ("blocks", "minecraft:gilded_blackstone", "minecraft:magma_block", 9)],
+     "wave": [("damage", 2), ("say", "A burst of heat!"), ("sound", "minecraft:item.firecharge.use", 1.5, 0.6),
+              ("particles", "minecraft:flame", 20)],
+     "win": [("say", "The boiler cools"), ("sound", "minecraft:block.fire.extinguish", 2.0, 0.8),
+             ("blocks", "minecraft:magma_block", "minecraft:gilded_blackstone", 9)],
+     "lose": [("blocks", "minecraft:magma_block", "minecraft:gilded_blackstone", 9)],
+     "look": {"boxes": [((2, 0, 2), (14, 4, 14), "minecraft:block/polished_blackstone_bricks"),
+                        ((4, 4, 4), (12, 12, 12), "minecraft:block/copper_block"),
+                        ((6, 12, 6), (10, 16, 10), "minecraft:block/magma")]}},
 ]

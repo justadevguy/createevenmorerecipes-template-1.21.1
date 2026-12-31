@@ -164,6 +164,30 @@ public final class GeneratedBodies {
                 new BoxSpec.Cube("flag", "", 0, 125, -10.0F, 52.0F, -20.0F, 20, 14, 1))),
             List.of(new BodySpec.Part(0.0D, 3.6D, -1.2D, 1.0F, 1.0F, 60.0F, "summon", List.of("pole", "flag"), List.of(), "createevenmorerecipes.body.warband_warlord.0"),
                 new BodySpec.Part(0.0D, 1.3D, 1.9D, 1.2F, 0.8F, 80.0F, "leap", List.of("tusk"), List.of(), "createevenmorerecipes.body.warband_warlord.1"))));
+        map.put("forgemaster", new BodySpec(1.5F, 3.0F, 0.0D, 1.0F, 0.3F,
+            new BoxSpec(256, 128, List.of(
+                new BoxSpec.Cube("leg_l", "leg_l", 0, 0, 2.0F, 0.0F, -3.0F, 7, 17, 7),
+                new BoxSpec.Cube("leg_r", "leg_r", 28, 0, -9.0F, 0.0F, -3.0F, 7, 17, 7),
+                new BoxSpec.Cube("torso", "", 56, 0, -11.0F, 16.0F, -6.0F, 22, 22, 12),
+                new BoxSpec.Cube("apron", "", 124, 0, -8.0F, 8.0F, 6.0F, 16, 24, 1),
+                new BoxSpec.Cube("belt", "", 158, 0, -12.0F, 19.0F, -7.0F, 24, 3, 14),
+                new BoxSpec.Cube("collar", "", 0, 34, -9.0F, 38.0F, -6.0F, 18, 3, 12),
+                new BoxSpec.Cube("head", "head", 60, 34, -6.0F, 41.0F, -5.0F, 12, 10, 11),
+                new BoxSpec.Cube("hood", "head", 106, 34, -7.0F, 50.0F, -6.0F, 14, 4, 13),
+                new BoxSpec.Cube("eye_l", "head", 160, 34, 2.0F, 45.0F, 6.0F, 3, 2, 1),
+                new BoxSpec.Cube("eye_r", "head", 168, 34, -5.0F, 45.0F, 6.0F, 3, 2, 1),
+                new BoxSpec.Cube("arm_l", "arm_l", 176, 34, 11.0F, 20.0F, -4.0F, 7, 18, 8),
+                new BoxSpec.Cube("arm_r", "arm_r", 206, 34, -18.0F, 20.0F, -4.0F, 7, 18, 8),
+                new BoxSpec.Cube("pauldron_l", "arm_l", 0, 60, 10.0F, 34.0F, -5.0F, 10, 6, 10),
+                new BoxSpec.Cube("pauldron_r", "arm_r", 40, 60, -20.0F, 34.0F, -5.0F, 10, 6, 10),
+                new BoxSpec.Cube("haft", "arm_r", 80, 60, -16.0F, 4.0F, 1.0F, 3, 28, 3),
+                new BoxSpec.Cube("maul", "arm_r", 92, 60, -21.0F, 0.0F, -2.0F, 13, 9, 10),
+                new BoxSpec.Cube("maul_band", "arm_r", 138, 60, -19.0F, -1.0F, -3.0F, 3, 11, 12),
+                new BoxSpec.Cube("bellows", "", 168, 60, -9.0F, 18.0F, -15.0F, 18, 18, 9),
+                new BoxSpec.Cube("nozzle", "", 222, 60, -3.0F, 36.0F, -13.0F, 6, 8, 6),
+                new BoxSpec.Cube("ember", "", 0, 91, -4.0F, 44.0F, -14.0F, 8, 3, 8))),
+            List.of(new BodySpec.Part(0.0D, 1.1D, -0.8D, 1.1F, 1.2F, 70.0F, "summon", List.of("bellows", "nozzle", "ember"), List.of(), "createevenmorerecipes.body.forgemaster.0"),
+                new BodySpec.Part(-1.0D, 0.0D, 0.2D, 0.9F, 0.9F, 90.0F, "slam", List.of("haft", "maul", "maul_band"), List.of(), "createevenmorerecipes.body.forgemaster.1"))));
     }
 
     private GeneratedBodies() {

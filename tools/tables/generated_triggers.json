@@ -799,5 +799,27 @@
    "block.createevenmorerecipes.cracking_crust.tooltip.summary",
    "createevenmorerecipes.info.item.cracking_crust"
   ]
+ },
+ "casting_ladle": {
+  "hash": "9835c69553c3",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/casting_ladle.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/casting_ladle.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/casting_ladle.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/casting_ladle.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:casting_ladle"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.casting_ladle",
+   "createevenmorerecipes.trigger.casting_ladle.say0",
+   "createevenmorerecipes.trigger.casting_ladle.say1",
+   "block.createevenmorerecipes.casting_ladle.tooltip.summary",
+   "createevenmorerecipes.info.item.casting_ladle"
+  ]
  }
 }

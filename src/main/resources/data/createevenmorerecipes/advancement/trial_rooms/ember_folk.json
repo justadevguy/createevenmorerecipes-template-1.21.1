@@ -1,0 +1,90 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cinder_husk_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trial_rooms.ember_folk.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trial_rooms.ember_folk.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:trial_rooms/ember_shard",
+  "criteria": {
+    "cinder_husk": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:cinder_husk"
+            }
+          }
+        ]
+      }
+    },
+    "forge_sentry": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:forge_sentry"
+            }
+          }
+        ]
+      }
+    },
+    "soot_weaver": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:soot_weaver"
+            }
+          }
+        ]
+      }
+    },
+    "ember_breeze": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:ember_breeze"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cinder_husk"
+    ],
+    [
+      "forge_sentry"
+    ],
+    [
+      "soot_weaver"
+    ],
+    [
+      "ember_breeze"
+    ]
+  ]
+}
