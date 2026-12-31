@@ -366,4 +366,11 @@ TRIGGERS = [
      "when": ("use",), "once": True, "reach": 8, "sound": "metal",
      "do": [("sound", "minecraft:block.iron_door.open", 1.5, 0.7), ("blocks", "createevenmorerecipes:barred_gate", "minecraft:air", 4),
             ("summon", "createevenmorerecipes:warband_hound", 1)]},
+    # War Ruins V chat 1
+    {"id": "barrage_balloon", "name": "Barrage Balloon", "about": "A tethered balloon: flyers that come within 10 blocks snag its cable, slow down and are thrown off their dive.",
+     "art": {"cloth": (128, 132, 100), "cable": (60, 62, 68)},
+     "boxes": [((2, 6, 2), (14, 16, 14), "art:cloth"), ((4, 4, 4), (12, 6, 12), "art:cloth"), ((7, 0, 7), (9, 4, 9), "art:cable")],
+     "when": ("near", 10), "who": "enemy", "reach": 10, "cooldown": 0.5,
+     "do": [("flyers", 10, [("effect", "minecraft:slowness", 3, 2), ("knock", "away", 0.8)])],
+     "craft": (["VVV", "VCV", " H "], {"V": "war_canvas", "C": "combustion_mechanism", "H": "minecraft:chain"})},
 ]

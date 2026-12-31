@@ -48,6 +48,9 @@ import net.minecraft.world.phys.Vec3;
 import java.util.Comparator;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.entity.monster.Enemy;
+import com.more_recipes.even_more_recipes.ownedkit.KitMachine;
+import com.more_recipes.even_more_recipes.skywar.SkyWar;
+import net.minecraft.world.effect.MobEffects;
 
 /**
  * Runs action lists. Entity actions work on {@code targets}; "heal", "feed", "self_effect" and "lifesteal" on {@code self};
@@ -151,6 +154,10 @@ public final class Acts {
                 if (seen != null)
                     run(new Ctx(level, seen.position(), seen.blockPosition(), self, List.of(seen)), act.acts(1));
             }
+            case "flyers" -> run(ctx.with(SkyWar.flyers(level, ctx.at(), act.d(0))), act.acts(1));
+            case "burst" -> ctx.targets().stream().findFirst().ifPresent(first ->
+                run(new Ctx(level, first.position(), first.blockPosition(), self, List.copyOf(hostiles(level, first.position(), act.d(0)))), act.acts(1)));
+            case "ground" -> ctx.targets().forEach(t -> t.addEffect(new MobEffectInstance(SkyWar.GROUNDED, act.i(0) * 20), self));
             case "siege_warning" -> siegeWarning(ctx);
             case "cooldown" -> {
             } // read by ItemHooks
@@ -260,6 +267,9 @@ public final class Acts {
 
     private static void damage(ServerLevel level, LivingEntity target, String type, float amount, @Nullable LivingEntity owner) {
         target.invulnerableTime = 0;
+        // a flyer lit by a searchlight is easier for your turrets to hit hard
+        if (owner instanceof KitMachine && target.hasEffect(MobEffects.GLOWING) && target.getType().is(SkyWar.FLYERS))
+            amount *= 1.5F;
         target.hurt(switch (type) {
             case "owner" -> level.damageSources().indirectMagic(null,
                 owner instanceof OwnableEntity owned && owned.getOwner() != null ? owned.getOwner() : owner);

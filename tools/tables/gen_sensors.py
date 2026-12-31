@@ -21,7 +21,7 @@ READS = {"vibration": "the wear of the rotor in the turbine it is placed against
          "stress": "how much stress of the network it is placed against is in use", "heat": "the heat of the burner it is placed against",
          "cold": "the cold of the Cold Plate it is placed against", "running": "whether the machine it is placed against runs",
          "light": "the light in front of it", "players": "players within %d blocks", "monsters": "monsters within %d blocks",
-         "dropped_items": "items on the ground within %d blocks", "weather": "rain and thunder",
+         "dropped_items": "items on the ground within %d blocks", "flyers": "flyers within %d blocks", "weather": "rain and thunder",
          "omen": "the strongest omen of a player within %d blocks (3 a level)",
          "raid": "the raid around it (1, then 2 a wave)",
          "time": "the time of day (0 sunrise, 4 noon, 8 sunset, 12 midnight)"}

@@ -258,4 +258,11 @@ GEAR = [
     {"id": "coal_tonic", "kind": "drink", "does": [("effect", "minecraft:haste", 60, 2), ("effect", "minecraft:speed", 30, 1)],
      "look": ("bottle", (60, 52, 48), (255, 160, 60)), "info": "A black, bitter shot for a long shift: you work and walk faster.",
      "craft": ([" C ", "SBS"], {"C": "minecraft:charcoal", "S": "minecraft:sugar", "B": "minecraft:glass_bottle"}, 2)},
+    # War Ruins V chat 1
+    {"id": "harpoon_winch", "kind": "cast", "runs": ("uses", 100), "cooldown": 100, "look": ("pistol", (86, 92, 70), (190, 190, 200)),
+     "hooks": {"use": [("aim", 40, [("damage", 4, "owner"), ("ground", 8), ("particles", "minecraft:crit", 12)]),
+                       ("sound", "minecraft:item.trident.throw", 1.0, 0.6)]},
+     "info": "Fires a barbed line at the flyer you look at (40 blocks) and winches it to the ground for 8 seconds.",
+     "craft": ([" R ", "WCH", " P "], {"R": "war_rotor", "W": "minecraft:chain", "C": "combustion_mechanism", "H": "minecraft:tripwire_hook",
+                                       "P": "#createevenmorerecipes:gated/plates/steel"}, 1)},
 ]

@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:war_salvage_bench",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:salvaged_rotor"
+    },
+    {
+      "item": "createevenmorerecipes:salvaged_rotor"
+    },
+    {
+      "tag": "c:ingots/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:war_rotor"
+    }
+  ]
+}

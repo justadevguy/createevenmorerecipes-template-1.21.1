@@ -186,7 +186,11 @@ final class GeneratedTriggers {
         new TriggerSpec("barred_gate", TriggerSpec.When.USE, "", 0.0, 8.0, 0, 20, true, 0, 0, false, 0,
             List.of(), List.of(Act.a("sound", "minecraft:block.iron_door.open", 1.5D, 0.7D), Act.a("blocks", "createevenmorerecipes:barred_gate", "minecraft:air", 4), Act.a("summon", "createevenmorerecipes:warband_hound", 1)), List.of(), List.of(),
             null, 0.0D, 0.0D, false, SoundType.METAL, 50.0F, 1200.0F, false, new double[][] {{1, 0, 1, 3, 16, 3}, {13, 0, 1, 15, 16, 3}, {7, 0, 7, 9, 16, 9}, {1, 0, 13, 3, 16, 15}, {13, 0, 13, 15, 16, 15}, {0, 3, 7, 16, 4, 9}, {0, 12, 7, 16, 13, 9}, {7, 3, 0, 9, 4, 16}, {7, 12, 0, 9, 13, 16}},
-            "player", "solid", 0.0D, false, 0));
+            "player", "solid", 0.0D, false, 0),
+        new TriggerSpec("barrage_balloon", TriggerSpec.When.NEAR, "", 10.0, 10.0, 0, 10, false, 0, 0, false, 0,
+            List.of(), List.of(Act.a("flyers", 10.0D, List.of(Act.a("effect", "minecraft:slowness", 3, 2), Act.a("knock", "away", 0.8D)))), List.of(), List.of(),
+            null, 0.0D, 0.0D, false, SoundType.STONE, 50.0F, 1200.0F, false, new double[][] {{2, 6, 2, 14, 16, 14}, {4, 4, 4, 12, 6, 12}, {7, 0, 7, 9, 4, 9}},
+            "enemy", "solid", 0.0D, false, 0));
 
     private GeneratedTriggers() {
     }
