@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "createevenmorerecipes:gladiator_pit",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 56,
+    "separation": 28,
+    "salt": 988714322,
+    "exclusion_zone": {
+      "other_set": "minecraft:trial_chambers",
+      "chunk_count": 6
+    }
+  }
+}

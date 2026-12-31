@@ -323,4 +323,11 @@ ADVANCEMENTS = [
     # Village Siege II chat 1
     ("village_siege/hamlet_freed", "hamlet_banner", "village_siege/root", "Free at Last", "Free an occupied hamlet", {"frame": "goal"}),
     ("village_siege/safe_passage", "minecraft:wandering_trader_spawn_egg", "village_siege/hamlet_freed", "Safe Passage", "Get a supply caravan through"),
+    # Village Siege II chat 2
+    ("village_siege/quartermaster", "toll_seal", "village_siege/hamlet_freed", "No More Tolls", "Defeat the Iron Quartermaster",
+     {"kill": "createevenmorerecipes:warband_quartermaster", "frame": "goal"}),
+    ("village_siege/beastmaster", "beast_seal", "village_siege/hamlet_freed", "Off the Leash", "Defeat the Beast Master",
+     {"kill": "createevenmorerecipes:warband_beastmaster", "frame": "goal"}),
+    ("village_siege/pit_cleared", "pit_seal", "village_siege/hamlet_freed", "Nobody's Sport", "Win the prisoners free in the Gladiator Pit", {"frame": "goal"}),
+    ("village_siege/writ", "usurpers_writ", "village_siege/hamlet_freed", "Three Seals", "Bind the captains' seals into the Usurper's Writ", {"frame": "challenge"}),
 ]

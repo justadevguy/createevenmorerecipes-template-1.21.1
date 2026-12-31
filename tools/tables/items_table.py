@@ -283,4 +283,13 @@ ITEMS = [
      {"name": "Deepguard Core", "tip": "The heart of each piece of _Deepguard_ armour."}),
     # Dread Trials II chat 3
     ("rift_heart", ("crystal", (130, 30, 90), (255, 130, 200)), [], {"tip": "Beats slowly. The Rift and the Dread bosses give them up.", "stack": 16, "fireproof": True}),
+    # Village Siege II chat 2: the captains' seals
+    ("toll_seal", "minecraft:item/heart_of_the_sea@#c8a048", [],
+     {"name": "Toll Seal", "tip": "Taken from the Iron Quartermaster.", "stack": 16}),
+    ("beast_seal", "minecraft:item/heart_of_the_sea@#70a050", [],
+     {"name": "Beast Seal", "tip": "Taken from the Beast Master.", "stack": 16}),
+    ("pit_seal", "minecraft:item/heart_of_the_sea@#b04838", [],
+     {"name": "Pit Seal", "tip": "Won in the Gladiator Pit.", "stack": 16}),
+    ("usurpers_writ", "minecraft:item/paper@#e8d8a8", ("shapeless", ["toll_seal", "beast_seal", "pit_seal"], 1),
+     {"name": "Usurper's Writ", "tip": "The three seals of the captains, bound as one. It names their master.", "stack": 16}),
 ]

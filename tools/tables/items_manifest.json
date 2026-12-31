@@ -2022,5 +2022,54 @@
    "item.createevenmorerecipes.rift_heart",
    "item.createevenmorerecipes.rift_heart.tooltip.summary"
   ]
+ },
+ "toll_seal": {
+  "hash": "902b4c6168ff",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/toll_seal.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/toll_seal.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.toll_seal",
+   "item.createevenmorerecipes.toll_seal.tooltip.summary"
+  ]
+ },
+ "beast_seal": {
+  "hash": "8d9a26be4423",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/beast_seal.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/beast_seal.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.beast_seal",
+   "item.createevenmorerecipes.beast_seal.tooltip.summary"
+  ]
+ },
+ "pit_seal": {
+  "hash": "f16e9bdcaa1b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/pit_seal.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/pit_seal.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.pit_seal",
+   "item.createevenmorerecipes.pit_seal.tooltip.summary"
+  ]
+ },
+ "usurpers_writ": {
+  "hash": "20e59a2d2f91",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/usurpers_writ.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/usurpers_writ.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/usurpers_writ.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.usurpers_writ",
+   "item.createevenmorerecipes.usurpers_writ.tooltip.summary"
+  ]
  }
 }

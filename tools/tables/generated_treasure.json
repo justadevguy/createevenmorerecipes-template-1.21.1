@@ -375,6 +375,87 @@
    ]
   ]
  },
+ "toll_coin": {
+  "hash": "d265a2ed71fc",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/toll_coin.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/toll_coin.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/toll_coin_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/toll_coin_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.toll_coin",
+   "item.createevenmorerecipes.toll_coin.tooltip.summary",
+   "item.createevenmorerecipes.toll_coin.tooltip.condition1",
+   "item.createevenmorerecipes.toll_coin.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.toll_coin"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/toll_coin_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/toll_coin_1"
+   ]
+  ]
+ },
+ "smugglers_ledger": {
+  "hash": "da72cb5c0533",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/smugglers_ledger.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/smugglers_ledger.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/smugglers_ledger_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/smugglers_ledger_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.smugglers_ledger",
+   "item.createevenmorerecipes.smugglers_ledger.tooltip.summary",
+   "item.createevenmorerecipes.smugglers_ledger.tooltip.condition1",
+   "item.createevenmorerecipes.smugglers_ledger.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.smugglers_ledger"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/smugglers_ledger_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/smugglers_ledger_1"
+   ]
+  ]
+ },
+ "pit_token": {
+  "hash": "a8d05d28a99a",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/pit_token.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/pit_token.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/pit_token_0.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.pit_token",
+   "item.createevenmorerecipes.pit_token.tooltip.summary",
+   "item.createevenmorerecipes.pit_token.tooltip.condition1",
+   "item.createevenmorerecipes.pit_token.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.pit_token"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/pit_token_0"
+   ]
+  ]
+ },
  "create_shaft": {
   "hash": "2249d77e6083",
   "files": [
@@ -615,6 +696,22 @@
     "entries",
     "createevenmorerecipes:find/create_brass_hand_1"
    ]
+  ]
+ },
+ "createevenmorerecipes_rally_flask": {
+  "hash": "e29170031315",
+  "files": [],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.info.other.createevenmorerecipes.rally_flask"
+  ]
+ },
+ "createevenmorerecipes_field_dressing": {
+  "hash": "b480b40ccde9",
+  "files": [],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.info.other.createevenmorerecipes.field_dressing"
   ]
  }
 }

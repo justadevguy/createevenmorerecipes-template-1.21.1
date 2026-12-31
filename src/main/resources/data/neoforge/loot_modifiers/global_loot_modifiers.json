@@ -56,6 +56,11 @@
     "createevenmorerecipes:ruin_map/outpost_spoils",
     "createevenmorerecipes:find/brine_pearl_0",
     "createevenmorerecipes:find/brine_pearl_1",
-    "createevenmorerecipes:find/village_deed_0"
+    "createevenmorerecipes:find/village_deed_0",
+    "createevenmorerecipes:find/toll_coin_0",
+    "createevenmorerecipes:find/toll_coin_1",
+    "createevenmorerecipes:find/smugglers_ledger_0",
+    "createevenmorerecipes:find/smugglers_ledger_1",
+    "createevenmorerecipes:find/pit_token_0"
   ]
 }

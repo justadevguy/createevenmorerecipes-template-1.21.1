@@ -17,7 +17,8 @@ loadouts, chest / vault / arena loot, worldgen and the advancement are all writt
   event      instead of boss: the id of an events_table.py block
   theme      a rooms.THEMES name (default "stone"; "hall" is always "trial")
   optional   total 6 / at_once 2 (spawner waves), about, icon, biomes, spacing 40, separation, weight ("hall", 20),
-             heights (tunnel, (-30, 20)), own_map (default True: off the Field Maps), group, tree
+             heights (tunnel, (-30, 20)), own_map (default True: off the Field Maps), group, tree,
+             traps [(trigger id, x, y, z)]: blocks of triggers_table.py laid over the piece (gates, wires, gongs)
 Example:
   {"id": "ash_camp", "name": "Ash Camp", "piece": "camp", "theme": "blackstone", "boss": "husk",
    "mobs": [("zombie", 3), ("husk", 2), ("skeleton", 2)], "prize": "createevenmorerecipes:war_crate",
@@ -33,7 +34,7 @@ M = "createevenmorerecipes:"
 ICONS = {"hamlet": "hay_block", "camp": "campfire", "tower": "stone_bricks", "tunnel": "lantern", "arena": "iron_sword"}
 SIZES = {"hamlet": (29, 14, 29), "camp": (29, 14, 29), "tower": (15, 26, 15), "tunnel": (45, 10, 21), "arena": (27, 10, 27), "hall": (17, 8, 17)}
 KEYS = {"id", "name", "piece", "mobs", "elites", "loot", "prize", "boss", "event", "theme", "total", "at_once", "about", "icon",
-        "biomes", "spacing", "separation", "weight", "heights", "own_map", "group", "tree"}
+        "biomes", "spacing", "separation", "weight", "heights", "own_map", "group", "tree", "traps"}
 
 
 def heart(b, p, x, y, z):
@@ -174,6 +175,8 @@ def expand(prefabs, tables):
 
         def build(b, p=p, t=t, piece=piece):
             PIECES[piece](b, p, t)
+            for block, x, y, z in p.get("traps", []):
+                b.trigger(x, y, z, block)
 
         if piece == "hall":
             tables["TRIAL_ROOMS"].append({"id": uid, "size": SIZES[piece], "weight": p.get("weight", 20), "build": build, "prefab": p})

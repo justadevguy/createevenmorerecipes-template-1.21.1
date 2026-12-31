@@ -158,6 +158,18 @@ final class GeneratedTriggers {
         new TriggerSpec("cracking_crust", TriggerSpec.When.STEP, "", 0.0, 6.0, 14, 20, true, 0, 0, false, 0,
             List.of(Act.a("sound", "minecraft:block.basalt.break", 1.0D, 0.5D), Act.a("particles", "minecraft:smoke", 10)), List.of(Act.a("blocks", "createevenmorerecipes:cracking_crust", "minecraft:air", 0)), List.of(), List.of(),
             null, 0.0D, 0.0D, false, SoundType.STONE, 1.5F, 6.0F, false, new double[][] {{0, 0, 0, 16, 16, 16}},
+            "player", "solid", 0.0D, false, 0),
+        new TriggerSpec("alarm_gong", TriggerSpec.When.NEAR, "", 6.0, 6.0, 0, 800, false, 0, 0, false, 0,
+            List.of(), List.of(Act.a("sound", "minecraft:block.bell.use", 3.0D, 0.5D), Act.a("say", "createevenmorerecipes.trigger.alarm_gong.say0")), List.of(), List.of(),
+            new TriggerSpec.Call(List.of("createevenmorerecipes:warband_skirmisher"), 2, 3, 6, 36000), 0.0D, 0.0D, false, SoundType.METAL, 1.5F, 3.0F, false, new double[][] {{2, 0, 7, 4, 15, 9}, {12, 0, 7, 14, 15, 9}, {2, 15, 7, 14, 16, 9}, {5, 4, 7, 11, 12, 9}},
+            "player", "solid", 0.0D, false, 0),
+        new TriggerSpec("trip_wire_snare", TriggerSpec.When.TOUCH, "", 0.0, 2.0, 0, 160, false, 0, 0, false, 0,
+            List.of(), List.of(Act.a("sound", "minecraft:block.tripwire.click_on", 1.5D, 0.8D), Act.a("damage", 4.0D), Act.a("effect", "minecraft:slowness", 4, 3)), List.of(), List.of(),
+            null, 0.0D, 0.0D, false, SoundType.STONE, 0.3F, 0.5F, false, new double[][] {{0, 2, 7, 16, 3, 9}, {7, 2, 0, 9, 3, 16}, {7, 0, 7, 9, 3, 9}},
+            "player", "none", 0.0D, false, 0),
+        new TriggerSpec("barred_gate", TriggerSpec.When.USE, "", 0.0, 8.0, 0, 20, true, 0, 0, false, 0,
+            List.of(), List.of(Act.a("sound", "minecraft:block.iron_door.open", 1.5D, 0.7D), Act.a("blocks", "createevenmorerecipes:barred_gate", "minecraft:air", 4), Act.a("summon", "createevenmorerecipes:warband_hound", 1)), List.of(), List.of(),
+            null, 0.0D, 0.0D, false, SoundType.METAL, 50.0F, 1200.0F, false, new double[][] {{1, 0, 1, 3, 16, 3}, {13, 0, 1, 15, 16, 3}, {7, 0, 7, 9, 16, 9}, {1, 0, 13, 3, 16, 15}, {13, 0, 13, 15, 16, 15}, {0, 3, 7, 16, 4, 9}, {0, 12, 7, 16, 13, 9}, {7, 3, 0, 9, 4, 16}, {7, 12, 0, 9, 13, 16}},
             "player", "solid", 0.0D, false, 0));
 
     private GeneratedTriggers() {
