@@ -10,7 +10,7 @@ sys.path[:0] = [str(HERE)]
 from advancements_table import ADVANCEMENTS  # noqa: E402
 from tables_common import Owned, g, names  # noqa: E402
 
-OPTIONS = {"get", "every", "place", "effect", "enter", "kill", "frame", "xp", "hidden", "background"}
+OPTIONS = {"get", "every", "place", "effect", "enter", "kill", "frame", "xp", "hidden", "background", "code"}
 
 
 def attachment(spec):
@@ -55,6 +55,9 @@ def main():
         if "place" in o:
             data["criteria"] = {"done": {"trigger": "minecraft:placed_block", "conditions": {
                 "location": [{"condition": "minecraft:block_state_property", "block": g.ref(o["place"])}]}}}
+            data["requirements"] = [["done"]]
+        if "code" in o:  # awarded by code (an event's "advancement" action, Ruins.award)
+            data["criteria"] = {"done": {"trigger": "minecraft:impossible"}}
             data["requirements"] = [["done"]]
         if "effect" in o:
             data["criteria"] = {"done": {"trigger": "minecraft:effects_changed", "conditions": {"effects": {g.ref(o["effect"]): {}}}}}

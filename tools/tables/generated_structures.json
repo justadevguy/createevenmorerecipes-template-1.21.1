@@ -138,7 +138,17 @@
    "src/main/resources/data/createevenmorerecipes/advancement/court/dread_raid.json",
    "src/main/resources/data/createevenmorerecipes/advancement/court/dread_raid_won.json",
    "src/main/resources/data/createevenmorerecipes/advancement/court/liberator.json",
-   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/liberator.json"
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/liberator.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/dread_gatehouse.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/rift_tear_site.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/dread_camp.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/dread_watch.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/vault/dread_gatehouse.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/vault/rift_tear_site.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/vault/dread_camp.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/vault/dread_watch.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/arena/dread_camp.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/arena/dread_watch.json"
   ],
   "tags": [],
   "lang": [
@@ -695,6 +705,70 @@
    "advancements.createevenmorerecipes.dread.dread_rift.description"
   ]
  },
+ "dread_gatehouse": {
+  "hash": "d5eae0f44ade",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/dread_gatehouse/main.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/dread_gatehouse/start.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure/dread_gatehouse.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure_set/dread_gatehouse.json",
+   "src/main/resources/data/createevenmorerecipes/tags/worldgen/biome/has_structure/dread_gatehouse.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/dread_gatehouse.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.dread_gatehouse.title",
+   "advancements.createevenmorerecipes.dread.dread_gatehouse.description"
+  ]
+ },
+ "rift_tear_site": {
+  "hash": "4ad87536da1a",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/rift_tear_site/main.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/rift_tear_site/start.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure/rift_tear_site.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure_set/rift_tear_site.json",
+   "src/main/resources/data/createevenmorerecipes/tags/worldgen/biome/has_structure/rift_tear_site.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/rift_tear_site.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.rift_tear_site.title",
+   "advancements.createevenmorerecipes.dread.rift_tear_site.description"
+  ]
+ },
+ "dread_camp": {
+  "hash": "bcecc9a01d8f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/dread_camp/main.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/dread_camp/start.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure/dread_camp.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure_set/dread_camp.json",
+   "src/main/resources/data/createevenmorerecipes/tags/worldgen/biome/has_structure/dread_camp.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/dread_camp.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.dread_camp.title",
+   "advancements.createevenmorerecipes.dread.dread_camp.description"
+  ]
+ },
+ "dread_watch": {
+  "hash": "7b43d4916464",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/dread_watch/main.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/dread_watch/start.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure/dread_watch.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure_set/dread_watch.json",
+   "src/main/resources/data/createevenmorerecipes/tags/worldgen/biome/has_structure/dread_watch.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/dread_watch.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.dread_watch.title",
+   "advancements.createevenmorerecipes.dread.dread_watch.description"
+  ]
+ },
  "occupied_hamlet": {
   "hash": "d09465862dea",
   "files": [
@@ -1154,7 +1228,23 @@
  "trial_chain_bridge": {
   "hash": "72a298930ee4",
   "files": [
-   "src/main/resources/data/createevenmorerecipes/structure/trial/chain_bridge.nbt"
+   "src/main/resources/data/createevenmorerecipes/structure/trial/chain_bridge.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/galleries.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/cistern.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/reliquary.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/gauntlet.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/puzzle.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/end.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/galleries.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/tide.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/strongroom.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/end.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/gauntlet.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/puzzle.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/ember_foundry/galleries.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/ember_foundry/dampers.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/ember_foundry/store.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/ember_foundry/end.json"
   ],
   "tags": [],
   "lang": []

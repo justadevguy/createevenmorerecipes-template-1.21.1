@@ -44,7 +44,10 @@ block("dread_gauntlet", {"stone": stone, "metal": metal, "rune": rune}, [
 block("dread_monitor", {"metal": metal, "screen": screen, "stone": stone}, [
     box((3, 0, 3), (13, 2, 13), "stone"), box((7, 2, 7), (9, 6, 9), "metal"), box((1, 6, 6), (15, 15, 10), "metal"),
     box((2, 7, 5), (14, 14, 6), "screen"), box((2, 7, 10), (14, 14, 11), "screen")], loot=True)
-g.tag("minecraft:block/mineable/pickaxe", ["dread_monitor", "dread_seal", "dread_gauntlet"])
+g.tag("minecraft:block/mineable/pickaxe", ["dread_monitor", "dread_seal", "dread_gauntlet", "dread_waygate"])
+block("dread_waygate", {"stone": stone, "rune": rune, "screen": screen}, [
+    box((0, 0, 5), (3, 16, 11), "stone"), box((13, 0, 5), (16, 16, 11), "stone"), box((3, 13, 5), (13, 16, 11), "rune"),
+    box((3, 0, 7), (13, 13, 9), "screen")])
 
 g.save_texture("item/spire_chart", g.recolour(g.minecraft_texture("item/filled_map"), PURPLE))
 g.flat_item("spire_chart", "%s:item/spire_chart" % M)
@@ -78,6 +81,9 @@ g.write_json(g.DATA / "loot_table/dread/gauntlet_milestone.json", {"type": "mine
 
 K = "%s." % M
 text = {
+    "block.%s.dread_waygate" % M: "Dread Waygate",
+    "block.%s.dread_waygate.tooltip.summary" % M: "Right-click to step into the nearest _Dread Sanctum_. A second gate there leads back.",
+    K + "dread.waygate.none": "The gate finds no Sanctum to open onto",
     "block.%s.dread_seal" % M: "Dread Seal",
     "block.%s.dread_gauntlet" % M: "Dread Gauntlet",
     "block.%s.dread_monitor" % M: "Dread Monitor",
@@ -101,6 +107,8 @@ text = {
 }
 text.update(g.info("dread_gauntlet", "An endless arena in the new wing of the Dread Sanctum. Use it to start: rounds grow "
                    "harder, more so under a Dread Omen. Every fifth round up to the twentieth pays you once. Its foes drop nothing."))
+text.update(g.info("dread_waygate", "Stands in a Dread Gatehouse. Right-click it to reach the nearest Dread Sanctum, old worlds "
+                   "included; the gate it sets there takes you back. The first use can take a moment."))
 text.update(g.info("dread_monitor", "Use it near a Dread Gauntlet to read the round, your best score and your pacts, or read "
                    "it with a Display Link."))
 text.update(g.info("dread_seal", "A boss of the Dread Spire waits under it: use it to call them. The Sovereign's takes a "
