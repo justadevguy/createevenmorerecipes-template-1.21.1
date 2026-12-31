@@ -819,9 +819,24 @@ public final class GeneratedDecor {
             new double[] {1, 13, 13, 15, 15, 15},
             new double[] {2, 2, 12, 14, 13, 13});
         add("dark_scorchia", Block::new, Blocks.ANDESITE);
-        add("dark_scorchia_slab", SlabBlock::new, Blocks.ANDESITE);
-        add("dark_scorchia_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
-        add("dark_scorchia_wall", WallBlock::new, Blocks.ANDESITE);
+        add("polished_cut_dark_scorchia", Block::new, Blocks.ANDESITE);
+        add("polished_cut_dark_scorchia_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("polished_cut_dark_scorchia_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("polished_cut_dark_scorchia_wall", WallBlock::new, Blocks.ANDESITE);
+        add("cut_dark_scorchia", Block::new, Blocks.ANDESITE);
+        add("cut_dark_scorchia_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("cut_dark_scorchia_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("cut_dark_scorchia_wall", WallBlock::new, Blocks.ANDESITE);
+        add("cut_dark_scorchia_bricks", Block::new, Blocks.ANDESITE);
+        add("cut_dark_scorchia_brick_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("cut_dark_scorchia_brick_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("cut_dark_scorchia_brick_wall", WallBlock::new, Blocks.ANDESITE);
+        add("small_dark_scorchia_bricks", Block::new, Blocks.ANDESITE);
+        add("small_dark_scorchia_brick_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("small_dark_scorchia_brick_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("small_dark_scorchia_brick_wall", WallBlock::new, Blocks.ANDESITE);
+        add("layered_dark_scorchia", Block::new, Blocks.ANDESITE);
+        add("dark_scorchia_pillar", RotatedPillarBlock::new, Blocks.ANDESITE);
     }
 
     private GeneratedDecor() {}

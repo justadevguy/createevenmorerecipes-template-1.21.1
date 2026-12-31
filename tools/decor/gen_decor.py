@@ -398,7 +398,7 @@ BLOCKS = [
      {"found": True, "turns": "facing", "like": "OAK_PLANKS", "tool": "axe",
       "boxes": [((7, 0, 13), (9, 16, 15), 1), ((1, 13, 13), (15, 15, 15), 1), ((2, 2, 12), (14, 13, 13), 0)]}),
     # User's Testing
-    ("dark_scorchia", "set", "create:scorchia", "create:block/palettes/stone_types/scorchia@#111111", "Dark Scorchia"),
+    ("dark_scorchia", "full", "create:scorchia", "scorchia@#111111", "Dark Scorchia"),
 ]
 
 SHAPES = {"cube": "Block::new", "pillar": "RotatedPillarBlock::new", "stairs": None, "slab": "SlabBlock::new",

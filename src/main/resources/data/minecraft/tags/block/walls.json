@@ -121,6 +121,9 @@
     "createevenmorerecipes:gun_pit_boards_wall",
     "createevenmorerecipes:hollow_stone_wall",
     "createevenmorerecipes:hollow_bricks_wall",
-    "createevenmorerecipes:dark_scorchia_wall"
+    "createevenmorerecipes:polished_cut_dark_scorchia_wall",
+    "createevenmorerecipes:cut_dark_scorchia_wall",
+    "createevenmorerecipes:cut_dark_scorchia_brick_wall",
+    "createevenmorerecipes:small_dark_scorchia_brick_wall"
   ]
 }

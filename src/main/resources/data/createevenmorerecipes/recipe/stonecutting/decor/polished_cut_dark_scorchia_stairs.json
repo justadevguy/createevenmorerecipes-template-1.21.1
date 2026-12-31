@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:polished_cut_dark_scorchia"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:polished_cut_dark_scorchia_stairs"
+  }
+}
