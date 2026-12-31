@@ -163,6 +163,10 @@ public final class GeneratedGear {
         GearKit.gear("coal_tonic", GearSpec.drink()
                 .does(GearAction.effect("minecraft:haste", 60, 1))
                 .does(GearAction.effect("minecraft:speed", 30, 0)));
+        GearKit.gear("slag_launcher", GearSpec.spray(14).fluid("minecraft:lava", 4000, 100).cooldown(30)
+                .does(GearAction.damage(8f))
+                .does(GearAction.burn(5))
+                .does(GearAction.push(1.2)));
         GearKit.gear("harpoon_winch", GearSpec.cast().uses(100).cooldown(100));
         GearKit.gear("signal_brazier", GearSpec.cast().uses(12).cooldown(2400)
                 .does(GearAction.effect("minecraft:resistance", 15, 0)));

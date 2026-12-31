@@ -223,7 +223,7 @@ our pools `drowned_vaults/galleries` (south), `/tide` (east) and `/strongroom` (
 
 ## Ember Foundry (chat 1): the wing and its rules
 
-The molten wing (plan: `guide/plans/trial-chambers-4-plan.md`). The **Furnace Gate** (`furnace_gate`, hallway, weight 70) leads into
+The molten wing (plan: `guide/plans/archive/trial-chambers-4-plan.md`). The **Furnace Gate** (`furnace_gate`, hallway, weight 70) leads into
 our pools `ember_foundry/galleries` (south), `/dampers` (east) and `/store` (west). Theme `ember` in `rooms.py`.
 
 | Room | What is in it |
@@ -269,6 +269,22 @@ our pools `ember_foundry/galleries` (south), `/dampers` (east) and `/store` (wes
 | `ember_tongs`, `quench_flask`, `quench_bomb`, `coal_tonic` | `gear_table.py` | tongs pull and burn in a line; the flask holds water (4 drinks) |
 | `forge_flatbread`, `cinder_skewer`, `furnace_toffee` | `foods_table.py` | eat hooks: fire resistance, strength, haste |
 | `ember_brick` and `foundry_plating` sets, `foundry_grate`, `furnace_lamp` | `decor/gen_decor.py` | the `ember` theme of `rooms.py` uses the bricks, plating and lamp |
+
+## Ember Foundry (chat 4): the deep works and the Crucible Engine
+
+| What | Where it is | Notes |
+|---|---|---|
+| `ore_hoist` | pool `ember_foundry/hoist`, behind the Overheating Yard | two Hoist Cranks lift the Hoist Cages |
+| `pattern_loft` | pool `ember_foundry/loft`, behind the hoist | a ladder to a loft with a chest and a vault |
+| `stokers_barracks` | hallway, weight 6 | a spawner among the bunks |
+| `crucible_antechamber` | hallway, weight 45 | two damper levers drop the seals; leads into `crucible` |
+| `crucible_hall` | pool `ember_foundry/crucible` | lever that takes a `crucible_key` |
+
+- **Crucible Key:** three `furnace_key_shard` and a `forgemaster_core`. **Crucible Engine** (`crucible_engine`, 520 health): slam and
+  molten pours (mortar), then a ring shockwave with husks, then rain with breezes. Break the furnace (stops the summons) and the
+  spout (stops the pours). Drops `crucible_heart`, used for the **Slag Launcher** (lava-fuelled, 14 block line).
+- **Vanilla chambers** (loot modifiers, no vanilla file replaced): `ember_idol`, `stoker_medal`, `forge_ember`, key shards, the
+  Chart to the Ember Foundry (`EMBER_CHART`) and `ruins/ember_ominous_bonus` in ominous vaults.
 
 ## Not tried in a game
 The fights, the fan lift, the jumps, the puzzle by hand, and finding the rooms in a fresh world. The new rooms were only seen in top-down pictures. Frozen Vaults: walking the thin ice, the stepping stones, the
