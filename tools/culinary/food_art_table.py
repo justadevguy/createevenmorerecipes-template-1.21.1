@@ -862,6 +862,20 @@ ELSEWHERE.update({
     "item/fluids2/coffee_cherries": ("berries", "redapple greenpepper", "pit:pink@3,5 pit:pink@9,5 pit:pink@6,9"),
 })
 
+# Dread Trials III chat 3: warding foods
+MEALS.update({
+    "warding_broth": ("bowl", "clear", "sprig:herb@4,3 sprig:herb@9,4 cube:carrot@4,6 bit:carrot@10,5 shin:bone@6,2"),
+})
+BREADS.update({
+    "warding_bread": ("flatbread", "dough", "sprig:herb@5,5 sprig:herb@9,7 speck:crust@4,8"),
+})
+SWEETS.update({
+    "hallow_biscuit": ("cookie", "pastry", "leaf:herb@6,5 speck:herb@10,8 speck:sugar@5,9"),
+})
+HANDHELD.update({
+    "warded_jerky": ("jerky", "char", "speck:herb@5,6 speck:herb@9,8 leaf:herb@7,4"),
+})
+
 GROUPS = [("soups", SOUPS), ("meals", MEALS), ("breads", BREADS), ("pies", PIES), ("handheld", HANDHELD),
           ("cakes", CAKES), ("pastries", PASTRIES), ("frozen", FROZEN), ("candy", CANDY), ("sweets", SWEETS), ("drinks", DRINKS), ("jars", JARS),
           ("ingredients", INGREDIENTS), ("spices", SPICES), ("produce", PRODUCE), ("kitchen", KITCHEN), ("elsewhere", ELSEWHERE)]

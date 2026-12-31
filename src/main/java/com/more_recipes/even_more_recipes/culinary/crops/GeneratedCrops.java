@@ -22,6 +22,9 @@ public final class GeneratedCrops {
         TradeKit.sells("wanderer", 1, "createevenmorerecipes:taro", 2, 1);
         wild("wild_gloomroot_plant", CulinaryCrops.crop("gloomroot", "gloomroot_seeds", "gloomroot", 0, 0f, 1, 13, null));
         TradeKit.sells("wanderer", 1, "createevenmorerecipes:gloomroot_seeds", 2, 1);
+        FarmBushes.bush("warding_herb_bush", "warding_herb_cuttings", "warding_herb", 0, 0f);
+        TradeKit.sells("wanderer", 1, "createevenmorerecipes:warding_herb_cuttings", 2, 2);
+        TradeKit.buys("minecraft:farmer", 3, "createevenmorerecipes:warding_herb", 18, 1);
         // </table>
     }
 

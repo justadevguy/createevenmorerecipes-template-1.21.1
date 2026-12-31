@@ -464,6 +464,10 @@
     "createevenmorerecipes:sea_salt_taffy",
     "createevenmorerecipes:forge_flatbread",
     "createevenmorerecipes:cinder_skewer",
-    "createevenmorerecipes:furnace_toffee"
+    "createevenmorerecipes:furnace_toffee",
+    "createevenmorerecipes:warding_bread",
+    "createevenmorerecipes:warding_broth",
+    "createevenmorerecipes:hallow_biscuit",
+    "createevenmorerecipes:warded_jerky"
   ]
 }

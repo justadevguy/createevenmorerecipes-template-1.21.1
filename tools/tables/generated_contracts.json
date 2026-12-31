@@ -408,5 +408,79 @@
   "lang": [
    "contract.createevenmorerecipes.diner_catering"
   ]
+ },
+ "bounty_splinters": {
+  "hash": "1aa28005a0fc",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/freight_contract/bounty_splinters.json"
+  ],
+  "tags": [],
+  "lang": [
+   "contract.createevenmorerecipes.bounty_splinters"
+  ]
+ },
+ "bounty_howlers": {
+  "hash": "5c3771fc3e83",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/freight_contract/bounty_howlers.json"
+  ],
+  "tags": [],
+  "lang": [
+   "contract.createevenmorerecipes.bounty_howlers"
+  ]
+ },
+ "bounty_idol": {
+  "hash": "7b712a70c2dd",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/freight_contract/bounty_idol.json"
+  ],
+  "tags": [],
+  "lang": [
+   "contract.createevenmorerecipes.bounty_idol"
+  ]
+ },
+ "standing_warding": {
+  "hash": "84d6731e23b7",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/freight_contract/standing_warding.json"
+  ],
+  "tags": [],
+  "lang": [
+   "contract.createevenmorerecipes.standing_warding"
+  ]
+ },
+ "warding_rations": {
+  "hash": "6ace9b18d84f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/freight_contract/warding_rations.json"
+  ],
+  "tags": [],
+  "lang": [
+   "contract.createevenmorerecipes.warding_rations"
+  ]
+ },
+ "exchange_ward_candles": {
+  "hash": "8d79851890cf",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/freight_exchange/ward_candles.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "exchange_ward_glass": {
+  "hash": "abde48a849b7",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/freight_exchange/ward_glass.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "exchange_ward_obsidian": {
+  "hash": "de1f9ab35e78",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/freight_exchange/ward_obsidian.json"
+  ],
+  "tags": [],
+  "lang": []
  }
 }

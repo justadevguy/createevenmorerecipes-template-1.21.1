@@ -161,6 +161,10 @@ public final class FoodTable {
     public static final DeferredItem<Item> FORGE_FLATBREAD = FOODS.dish("forge_flatbread", 6, 0.7f);
     public static final DeferredItem<Item> CINDER_SKEWER = FOODS.dish("cinder_skewer", 9, 0.8f);
     public static final DeferredItem<Item> FURNACE_TOFFEE = FOODS.dish("furnace_toffee", 3, 0.3f);
+    public static final DeferredItem<Item> WARDING_BREAD = FOODS.dish("warding_bread", 6, 0.6f);
+    public static final DeferredItem<Item> WARDING_BROTH = FOODS.dish("warding_broth", 7, 0.7f);
+    public static final DeferredItem<Item> HALLOW_BISCUIT = FOODS.dish("hallow_biscuit", 3, 0.4f);
+    public static final DeferredItem<Item> WARDED_JERKY = FOODS.dish("warded_jerky", 6, 0.8f);
     public static final DeferredBlock<Block> WHOLE_ROAST_BLOCK = Servings.feast("whole_roast", () -> ROAST_SLICE.get());
     public static final DeferredBlock<Block> TACO_PLATTER_BLOCK = Servings.feast("taco_platter", () -> TACO_PORTION.get());
     public static final DeferredBlock<Block> CHARCUTERIE_BOARD_BLOCK = Servings.feast("charcuterie_board", () -> CHARCUTERIE_PORTION.get());

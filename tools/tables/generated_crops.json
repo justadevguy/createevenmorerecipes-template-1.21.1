@@ -160,5 +160,55 @@
     "createevenmorerecipes:gloomroot"
    ]
   ]
+ },
+ "warding_herb": {
+  "hash": "c5e12f897538",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/crops/warding_herb_bush_stage0.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/crops/warding_herb_bush_stage0.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/crops/warding_herb_bush_stage1.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/crops/warding_herb_bush_stage1.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/crops/warding_herb_bush_stage2.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/crops/warding_herb_bush_stage2.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/crops/warding_herb_bush_stage3.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/crops/warding_herb_bush_stage3.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/crops/warding_herb_cuttings.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warding_herb_cuttings.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/crops/warding_herb.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warding_herb.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/warding_herb_bush.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/warding_herb_bush.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/configured_feature/wild_warding_herb.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/placed_feature/wild_warding_herb.json",
+   "src/main/resources/data/createevenmorerecipes/neoforge/biome_modifier/wild_warding_herb.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/crops",
+    "createevenmorerecipes:warding_herb_bush"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.warding_herb_bush",
+   "item.createevenmorerecipes.warding_herb_cuttings",
+   "item.createevenmorerecipes.warding_herb",
+   "item.createevenmorerecipes.warding_herb_cuttings.tooltip.summary",
+   "item.createevenmorerecipes.warding_herb_cuttings.tooltip.condition1",
+   "item.createevenmorerecipes.warding_herb_cuttings.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.warding_herb",
+   "createevenmorerecipes.info.item.warding_herb_cuttings"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/data_maps/item/compostables.json",
+    "values",
+    "createevenmorerecipes:warding_herb_cuttings"
+   ],
+   [
+    "src/main/resources/data/neoforge/data_maps/item/compostables.json",
+    "values",
+    "createevenmorerecipes:warding_herb"
+   ]
+  ]
  }
 }

@@ -230,5 +230,39 @@
    "item.createevenmorerecipes.dread_lens.tooltip.behaviour2",
    "createevenmorerecipes.info.item.dread_lens"
   ]
+ },
+ "dread_flywheel": {
+  "hash": "9ab605f13cd8",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/dread_flywheel.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_flywheel.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.dread_flywheel",
+   "item.createevenmorerecipes.dread_flywheel.tooltip.summary",
+   "item.createevenmorerecipes.dread_flywheel.tooltip.condition1",
+   "item.createevenmorerecipes.dread_flywheel.tooltip.behaviour1",
+   "item.createevenmorerecipes.dread_flywheel.tooltip.condition2",
+   "item.createevenmorerecipes.dread_flywheel.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.dread_flywheel"
+  ]
+ },
+ "dread_bearing": {
+  "hash": "5eb19e5bcd2e",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/dread_bearing.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_bearing.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.dread_bearing",
+   "item.createevenmorerecipes.dread_bearing.tooltip.summary",
+   "item.createevenmorerecipes.dread_bearing.tooltip.condition1",
+   "item.createevenmorerecipes.dread_bearing.tooltip.behaviour1",
+   "item.createevenmorerecipes.dread_bearing.tooltip.condition2",
+   "item.createevenmorerecipes.dread_bearing.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.dread_bearing"
+  ]
  }
 }

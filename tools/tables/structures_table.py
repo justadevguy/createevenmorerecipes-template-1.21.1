@@ -3363,12 +3363,12 @@ PREFABS = [
     {"id": "dread_camp", "name": "Dread Incursion Camp", "piece": "camp", "theme": "blackstone", "boss": "dread_rift_marshal",
      "mobs": [("dread_hound", 3), ("dread_sapper", 2), ("dread_howler", 1)], "elites": [("dread_priest", 1)],
      "traps": ["dread_snare", "dread_pyre"],
-     "loot": [("createevenmorerecipes:dread_splinter", 1, 4, 6), ("minecraft:emerald", 2, 8, 5), ("minecraft:golden_carrot", 2, 5, 3),
+     "loot": [("createevenmorerecipes:gatehouse_chart", 1, 1, 1), ("createevenmorerecipes:dread_splinter", 1, 4, 6), ("minecraft:emerald", 2, 8, 5), ("minecraft:golden_carrot", 2, 5, 3),
               ("minecraft:arrow", 8, 16, 3), ("createevenmorerecipes:howler_horn", 1, 1, 1)],
      "prize": "createevenmorerecipes:hollow_idol", "tree": "dread", "group": "dread", "spacing": 44, "about": "Find a Dread Incursion Camp"},
     {"id": "dread_watch", "name": "Dread Watch Tower", "piece": "tower", "theme": "blackstone", "boss": "dread_tear_caller",
      "mobs": [("dread_priest", 2), ("dread_sapper", 2), ("skeleton", 1)], "elites": [("dread_howler", 1)], "traps": ["dread_snare"],
-     "loot": [("createevenmorerecipes:dread_splinter", 1, 3, 6), ("minecraft:experience_bottle", 2, 6, 4), ("minecraft:ominous_bottle", 1, 1, 1),
+     "loot": [("createevenmorerecipes:gatehouse_chart", 1, 1, 1), ("createevenmorerecipes:dread_splinter", 1, 3, 6), ("minecraft:experience_bottle", 2, 6, 4), ("minecraft:ominous_bottle", 1, 1, 1),
               ("minecraft:diamond", 1, 2, 2)],
      "prize": "createevenmorerecipes:hollow_idol", "tree": "dread", "group": "dread", "spacing": 56, "about": "Find a Dread Watch Tower"},
     # Village Siege II chat 1
@@ -3790,4 +3790,71 @@ TRIAL_ROOMS.extend([
     {"id": "stokers_barracks", "size": (13, 7, 15), "weight": 6, "build": stokers_barracks},
     {"id": "crucible_antechamber", "size": (17, 9, 17), "weight": 45, "build": crucible_antechamber},
     {"id": "crucible_hall", "size": (23, 14, 23), "weight": 1, "pool": _EMBER_POOL + "crucible", "build": crucible_hall},
+])
+
+
+# ---- Dread Trials III chat 3: Dread breaches in the trial chambers ----
+
+_D = "createevenmorerecipes:"
+LOADOUTS.update({
+    "trial_dread": {"normal": [("dread_hound", 3), ("dread_stalker", 2), ("dread_sapper", 1)],
+                    "ominous": [("dread_hound", 2), ("dread_howler", 1), ("dread_priest", 2), ("dread_brute", 1)],
+                    "total": 4, "at_once": 2, "reward": "trial"},
+})
+CHESTS.update({
+    "trial_dread": (4, [("cooked_beef", 2, 5, 5), ("arrow", 6, 14, 4), ("emerald", 2, 5, 4), ("amethyst_shard", 2, 5, 3),
+                        ("experience_bottle", 1, 3, 2), (_D + "dread_splinter", 1, 2, 3), (_D + "warding_bread", 1, 3, 4),
+                        (_D + "warded_jerky", 1, 3, 3), (_D + "warding_herb_cuttings", 1, 2, 3)]),
+})
+VAULTS.update({
+    "trial_dread": (3, [("emerald", 4, 12, 6), ("experience_bottle", 3, 6, 4), ("golden_apple", 1, 2, 3), ("book+enchant", 1, 1, 4),
+                        (_D + "dread_splinter", 2, 4, 4), (_D + "dread_whetstone", 1, 1, 2), (_D + "dread_ram", 1, 1, 2),
+                        (_D + "dread_flywheel", 1, 1, 1), (_D + "dread_bearing", 1, 1, 1), (_D + "hallow_biscuit", 2, 4, 3)]),
+    "trial_dread_ominous": (4, [("emerald", 8, 18, 5), ("experience_bottle", 6, 12, 4), ("diamond", 1, 3, 3), ("book+enchant", 1, 2, 5),
+                                ("enchanted_golden_apple", 1, 1, 1), ("golden_apple", 1, 3, 4), (_D + "dread_flywheel", 1, 1, 3),
+                                (_D + "dread_bearing", 1, 1, 3), (_D + "dread_whetstone", 1, 1, 2), (_D + "dread_ram", 1, 1, 2)]),
+})
+
+
+def dread_breach(b):
+    """A corridor torn open: the tear still hangs over a floor of blackstone and crying obsidian."""
+    r = b.room(0, 0, 11, 17, h=8, theme="blackstone")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    b.fill((1, r.y + 1, 1), (9, r.y + 1, 15), "polished_blackstone_bricks|cracked_polished_blackstone_bricks")  # no gravel: it would fall
+    for x, z in ((2, 4), (3, 5), (7, 10), (8, 11), (5, 8), (4, 12), (6, 4)):
+        b.put(x, r.y + 1, z, "crying_obsidian")
+    for x, z, top in ((2, 8, 3), (8, 6, 2), (8, 13, 4)):
+        b.column(x, z, y, y + top, "polished_blackstone_bricks")
+        b.put(x, y + top + 1, z, "amethyst_cluster[facing=up,waterlogged=false]")
+    b.column(5, 8, r.y + r.h - 3, r.y + r.h - 2, "chain[axis=y]")
+    b.put(5, r.y + r.h - 4, 8, "soul_lantern[hanging=true,waterlogged=false]")
+    r.lights()
+    b.spawner(5, y, 11, "trial_dread")
+    b.chest(1, y, 15, "north", "trial_dread")
+
+
+def dread_reliquary(b):
+    """A sealed side chapel the Dread took over: two spawners guard a vault."""
+    r = b.room(0, 0, 17, 17, h=8, theme="blackstone")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    b.fill((1, r.y + 1, 1), (15, r.y + 1, 15), "polished_blackstone_bricks|cracked_polished_blackstone_bricks")  # no gravel: it would fall
+    b.fill((5, r.y + 1, 5), (11, r.y + 1, 11), "polished_blackstone")
+    b.put(8, r.y + 1, 8, "crying_obsidian")
+    for x, z in ((4, 4), (12, 4), (4, 12), (12, 12)):
+        b.column(x, z, y, y + 3, "polished_blackstone_bricks")
+        b.put(x, y + 4, z, "soul_lantern[hanging=false,waterlogged=false]")
+    r.lights()
+    b.spawner(3, y, 8, "trial_dread")
+    b.spawner(13, y, 8, "trial_dread")
+    b.chest(1, y, 15, "north", "trial_dread")
+    b.vault(15, y, 8, "west", "trial_dread")
+
+
+TRIAL_ROOMS.extend([
+    {"id": "dread_breach", "size": (11, 8, 17), "weight": 5, "build": dread_breach},
+    {"id": "dread_reliquary", "size": (17, 8, 17), "weight": 3, "build": dread_reliquary},
 ])

@@ -257,6 +257,23 @@ FOODS = [
     ("furnace_toffee", (3, 0.3), ("blob", (160, 90, 30), (230, 160, 60), (255, 220, 140)),
      ("shapeless", ["minecraft:sugar", "minecraft:sugar", "minecraft:magma_cream"], 3),
      {"tip": "A foundry sweet. A burst of haste.", "hooks": {"eat": [("effect", "minecraft:haste", 20, 0)]}}),
+    # Dread Trials III chat 3: warding foods
+    ("warding_bread", (6, 0.6), ("loaf", (196, 150, 92), (228, 190, 128), (170, 140, 220)),
+     ("baking", ["create:wheat_flour", "create:wheat_flour", "warding_herb"], 2, {"time": 160, "heat": "heated"}),
+     {"tip": "A warding food. Toughens the eater for a while.",
+      "hooks": {"eat": [("effect", "minecraft:resistance", 30, 0)]}}),
+    ("warding_broth", (7, 0.7), ("bowl", (130, 96, 70), (160, 180, 130), (196, 168, 240)),
+     ("shapeless", ["minecraft:bowl", "warding_herb", "warding_herb", "minecraft:bone_meal", "minecraft:carrot"], 1),
+     {"tip": "A warding food. Mends the eater and lifts Darkness.",
+      "hooks": {"eat": [("effect", "minecraft:regeneration", 8, 0), ("cure", "minecraft:darkness")]}}),
+    ("hallow_biscuit", (3, 0.4), ("square", (214, 172, 104), (236, 204, 140), (170, 140, 220)),
+     ("shapeless", ["create:wheat_flour", "minecraft:honey_bottle", "warding_herb"], 4),
+     {"tip": "A warding food. Lets the eater see in the dark and clears Blindness.",
+      "hooks": {"eat": [("effect", "minecraft:night_vision", 45, 0), ("cure", "minecraft:blindness")]}}),
+    ("warded_jerky", (6, 0.8), ("flat", (120, 66, 56), (164, 96, 72), (170, 140, 220)),
+     ("shapeless", ["minecraft:cooked_beef", "warding_herb"], 2),
+     {"tip": "A warding food. Lifts Wither. A Warded Hound is mended with it.",
+      "hooks": {"eat": [("effect", "minecraft:strength", 15, 0), ("cure", "minecraft:wither")]}}),
 ]
 
 FOOD_DISHES = [(line[0], *line[1]) for line in FOODS if line[1]]

@@ -54,6 +54,13 @@ g.flat_item("spire_chart", "%s:item/spire_chart" % M)
 g.save_texture("item/rift_chart", g.recolour(g.minecraft_texture("item/filled_map"),
                                               [(0.0, (8, 30, 34)), (0.5, (40, 120, 130)), (1.0, (200, 250, 250))]))
 g.flat_item("rift_chart", "%s:item/rift_chart" % M)
+# Dread Trials III chat 3: charts to the surface incursions
+for chart, stops in (("gatehouse_chart", [(0.0, (24, 8, 36)), (0.5, (112, 60, 150)), (1.0, (244, 214, 150))]),
+                     ("incursion_chart", [(0.0, (30, 8, 24)), (0.5, (150, 50, 90)), (1.0, (250, 214, 230))])):
+    g.save_texture("item/" + chart, g.recolour(g.minecraft_texture("item/filled_map"), stops))
+    g.flat_item(chart, "%s:item/%s" % (M, chart))
+g.write_json(g.DATA / "tags/worldgen/structure/dread_gatehouse.json", {"values": [M + ":dread_gatehouse"]})
+g.write_json(g.DATA / "tags/worldgen/structure/dread_incursion.json", {"values": [M + ":dread_camp", M + ":dread_watch"]})
 g.write_json(g.DATA / "tags/worldgen/structure/dread_rift.json", {"values": [M + ":dread_rift"]})
 g.write_json(g.DATA / "tags/worldgen/structure/dread_spire.json", {"values": [M + ":dread_spire"]})
 
@@ -88,6 +95,12 @@ text = {
     "block.%s.dread_gauntlet" % M: "Dread Gauntlet",
     "block.%s.dread_monitor" % M: "Dread Monitor",
     "block.%s.dread_monitor.tooltip.summary" % M: "Reads the nearest _Dread Gauntlet_, your best score and your pacts.",
+    "item.%s.gatehouse_chart" % M: "Gatehouse Chart",
+    K + "dread.gatehouse_chart.none": "The chart finds no Gatehouse near here",
+    K + "dread.gatehouse_chart.map": "Gatehouse Map",
+    "item.%s.incursion_chart" % M: "Incursion Chart",
+    K + "dread.incursion_chart.none": "The chart finds no incursion near here",
+    K + "dread.incursion_chart.map": "Incursion Map",
     "item.%s.rift_chart" % M: "Rift Chart",
     K + "dread.rift_chart.none": "The chart finds no Rift near here",
     K + "dread.rift_chart.map": "Rift Map",

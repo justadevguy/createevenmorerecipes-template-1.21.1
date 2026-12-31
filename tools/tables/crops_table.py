@@ -40,6 +40,11 @@ CROPS = [
     {"id": "gloomroot", "grows": "crop", "seed": "gloomroot_seeds", "gives": "gloomroot", "height": 13,
      "look": ("bulb", (62, 82, 78), (104, 62, 124), "bulb"), "wild": {"in": "#minecraft:has_structure/pillager_outpost", "one_in": 14},
      "trades": [("wanderer", 1, "sells", 2, 1)], "info": "A bitter root that grows wild around pillager outposts. Mill it into Gloom Pulp."},
+    # Dread Trials III chat 3: the warding herb
+    {"id": "warding_herb", "grows": "bush", "seed": "warding_herb_cuttings", "gives": "warding_herb",
+     "look": ("herb", (86, 128, 110), (196, 168, 240), "leaf"), "wild": {"in": "#minecraft:is_forest", "one_in": 40},
+     "trades": [("wanderer", 1, "sells", 2, 2), ("farmer", 3, "buys", 18, 1)],
+     "info": "A pale herb that the Dread's creatures shy from. Cooked into warding foods; a Warded Hound is bound with it."},
 ]
 
 # For tools/culinary/culinary_table.py: the food and seed tags are written whole

@@ -218,5 +218,21 @@
    "createevenmorerecipes.info.item.sworn_revenant",
    "entity.createevenmorerecipes.sworn_revenant"
   ]
+ },
+ "warded_hound": {
+  "hash": "d5ce9acf9c0c",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/warded_hound.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/warded_hound.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warded_hound.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/owned/warded_hound.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.warded_hound",
+   "item.createevenmorerecipes.warded_hound.tooltip.summary",
+   "createevenmorerecipes.info.item.warded_hound",
+   "entity.createevenmorerecipes.warded_hound"
+  ]
  }
 }
