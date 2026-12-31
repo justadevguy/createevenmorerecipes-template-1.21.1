@@ -95,4 +95,10 @@ ARMOR_SETS = [
      "knockback": 0.1, "repair": "borer_scale", "craft": {"P": "#createevenmorerecipes:gated/plates/steel", "C": "deepguard_core"},
      "resists": [("#minecraft:is_explosion", 0.7), ("#minecraft:is_fire", 0.3)], "blocks": ["minecraft:poison", "minecraft:nausea", "minecraft:wither"],
      "info": "Plate made for the deep: it takes the blast out of a charge and keeps the gas out."},
+    # Trial Chambers IV chat 3
+    {"id": "foundry", "name": "Foundry", "points": (3, 8, 5, 3), "durability": 30, "look": ("1C1614", "4A342C", "8A5C44", "FFA040"),
+     "tough": 1.0, "knockback": 0.05, "enchant": 10, "repair": "forge_ember",
+     "craft": {"P": "#createevenmorerecipes:gated/plates/bronze", "C": "forge_ember"},
+     "resists": [("#minecraft:is_fire", 0.8)],
+     "info": "A smelter's apron in iron: fire and lava do far less. It does nothing against a furnace's heat bursts."},
 ]

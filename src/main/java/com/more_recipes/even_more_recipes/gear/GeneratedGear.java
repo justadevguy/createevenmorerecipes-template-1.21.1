@@ -149,5 +149,19 @@ public final class GeneratedGear {
         TravelKit.glider("dreadite_wings", 2400, 1.0, 2.6, "createevenmorerecipes:dreadite_shard");
         GearKit.gear("liberators_standard", GearSpec.cast().uses(20).cooldown(1800)
                 .does(GearAction.effect("minecraft:strength", 20, 0)));
+        GearKit.gear("ember_tongs", GearSpec.spray(8).uses(300).cooldown(30)
+                .does(GearAction.pull(1.4))
+                .does(GearAction.damage(3f))
+                .does(GearAction.burn(2)));
+        GearKit.gear("quench_flask", GearSpec.drink().fluid("minecraft:water", 1000, 250).cooldown(200)
+                .does(GearAction.douse())
+                .does(GearAction.effect("minecraft:fire_resistance", 15, 0)));
+        GearKit.gear("quench_bomb", GearSpec.thrown(4).hostile()
+                .does(GearAction.douse())
+                .does(GearAction.damage(8f))
+                .does(GearAction.effect("minecraft:slowness", 5, 2)));
+        GearKit.gear("coal_tonic", GearSpec.drink()
+                .does(GearAction.effect("minecraft:haste", 60, 1))
+                .does(GearAction.effect("minecraft:speed", 30, 0)));
     }
 }
