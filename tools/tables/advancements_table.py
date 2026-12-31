@@ -328,6 +328,10 @@ ADVANCEMENTS = [
     ('dread/marshal', 'howler_horn', 'dread/key', 'Field Marshal Down', 'Kill a Dread Rift Marshal', {'kill': 'createevenmorerecipes:dread_rift_marshal'}),
     ('dread/tear_caller', 'hollow_idol', 'dread/key', 'No More Calls', 'Kill a Dread Tear Caller', {'kill': 'createevenmorerecipes:dread_tear_caller'}),
     ('dread/siege_brute', 'dread_splinter', 'dread/beacon', 'Gate Breaker Broken', 'Kill a Dread Siege Brute', {'kill': 'createevenmorerecipes:dread_siege_brute'}),
+    # Dread Trials III chat 2
+    ('dread/garrison', 'sworn_revenant', 'dread/key', 'Garrison', 'Post a Sworn Revenant, a Dread Arbalest and a Dread Pylon', {'every': True, 'get': ['createevenmorerecipes:sworn_revenant', 'createevenmorerecipes:dread_arbalest', 'createevenmorerecipes:dread_pylon']}),
+    ('dread/duskforge', 'gloam_glaive', 'dread/key', 'Dusk and Iron', 'Forge a Gloam Glaive and a Gloam Flail', {'every': True, 'get': ['createevenmorerecipes:gloam_glaive', 'createevenmorerecipes:gloam_flail'], 'frame': 'goal'}),
+    ('dread/nightveil', 'nightveil_helmet', 'dread/key', 'Unseen', 'Wear a full set of Nightveil armor', {'every': True, 'get': ['createevenmorerecipes:nightveil_%s' % p for p in ('helmet', 'chestplate', 'leggings', 'boots')], 'frame': 'goal'}),
     # Village Siege II chat 1
     ("village_siege/hamlet_freed", "hamlet_banner", "village_siege/root", "Free at Last", "Free an occupied hamlet", {"frame": "goal"}),
     ("village_siege/safe_passage", "minecraft:wandering_trader_spawn_egg", "village_siege/hamlet_freed", "Safe Passage", "Get a supply caravan through"),
@@ -369,4 +373,12 @@ ADVANCEMENTS = [
                "createevenmorerecipes:paratrooper", "createevenmorerecipes:rocket_trooper", "createevenmorerecipes:balloon_spotter"], "frame": "goal"}),
     ("war_ruins/air_marshal", "air_marshal_spawn_egg", "war_ruins/air_force", "Grounded for Good", "Defeat the Air Marshal",
      {"kill": "createevenmorerecipes:air_marshal", "frame": "challenge", "xp": 100}),
+    # Village Siege II chat 3
+    ("village_siege/militia", "militia_pikeman", "village_siege/guard", "Call Up the Militia", "Muster a Militia Pikeman and a Crossbowman",
+     {"get": ["createevenmorerecipes:militia_pikeman", "createevenmorerecipes:militia_crossbowman"]}),
+    ("village_siege/counter", "counter_siege_post", "village_siege/militia", "Hold What You Took", "Make a Counter-Siege Post",
+     {"get": ["createevenmorerecipes:counter_siege_post"]}),
+    ("village_siege/liberator_kit", "liberator_chestplate", "village_siege/militia", "Wearing the Colours", "Make the whole Liberator set",
+     {"get": ["createevenmorerecipes:liberator_helmet", "createevenmorerecipes:liberator_chestplate",
+              "createevenmorerecipes:liberator_leggings", "createevenmorerecipes:liberator_boots"], "frame": "goal"}),
 ]

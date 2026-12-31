@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "I I",
+    " S ",
+    "I I"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_nugget"
+    },
+    "S": {
+      "item": "createevenmorerecipes:dread_splinter"
+    }
+  },
+  "result": {
+    "count": 12,
+    "id": "createevenmorerecipes:dread_wire"
+  }
+}

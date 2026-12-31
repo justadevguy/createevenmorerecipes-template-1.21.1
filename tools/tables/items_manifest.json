@@ -1924,6 +1924,42 @@
    "item.createevenmorerecipes.sigil_delving.tooltip.summary"
   ]
  },
+ "sigil_ruin": {
+  "hash": "246acabc3fe6",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/sigil_ruin.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/sigil_ruin.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.sigil_ruin",
+   "item.createevenmorerecipes.sigil_ruin.tooltip.summary"
+  ]
+ },
+ "sigil_thorns": {
+  "hash": "9691ee5e2f1c",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/sigil_thorns.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/sigil_thorns.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.sigil_thorns",
+   "item.createevenmorerecipes.sigil_thorns.tooltip.summary"
+  ]
+ },
+ "sigil_lantern": {
+  "hash": "fbc9a778c8c4",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/sigil_lantern.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/sigil_lantern.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.sigil_lantern",
+   "item.createevenmorerecipes.sigil_lantern.tooltip.summary"
+  ]
+ },
  "warband_pennant": {
   "hash": "fa3d676d48d1",
   "files": [
@@ -2169,6 +2205,19 @@
   "lang": [
    "item.createevenmorerecipes.net_round",
    "item.createevenmorerecipes.net_round.tooltip.summary"
+  ]
+ },
+ "swivel_shot": {
+  "hash": "39122b158533",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/swivel_shot.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/swivel_shot.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/swivel_shot.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.swivel_shot",
+   "item.createevenmorerecipes.swivel_shot.tooltip.summary"
   ]
  }
 }

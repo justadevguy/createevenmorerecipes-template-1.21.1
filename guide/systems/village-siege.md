@@ -96,9 +96,21 @@ halt with a raider within 6, and are carried 4 blocks on after 10 s without prog
 
 The Village Siege structures use `group: "reclaim"` so they do not count for War Ruins' "every ruin" advancement.
 
+## Holding what you took (Village Siege II chat 3)
+| id | table | what |
+|---|---|---|
+| `militia_pikeman`, `militia_crossbowman` | owned (`guard`) | Posted guards; the crossbowman also shoots (`every` / `does`, 7 damage, 18 blocks) |
+| `signal_brazier` | gear | Handheld: two bound iron golems for 30 s, 2 min rest, 12 uses. A trigger block has no wielder, so `("guard", ...)` cannot run from one |
+| `swivel_gun`, `swivel_shot` | owned (`gun`), items | Hand-loaded flat gun |
+| `counter_siege_post` | events (`"endless"`, craftable) | Milestones every 3 waves; rests 45 min once a full round was beaten |
+| `liberator_*` | armor_sets | Projectile resistance, Hero of the Village |
+| `militia_halberd`, `militia_flail` | weapons | Knockback |
+| `hamlet_bunting`, `leaning_wheel`, `watch_lamp`, `hamlet_barricade` | decor | Sandbags and bunting's plain form already existed |
+
 ## Not tried by a player
 Guards holding a post in a real siege, whether besiegers attack them, the new devices' balance, the gate's look.
 Wave difficulty, mobs' path into a real village, how often villagers die, the captain's fight, camp layouts on uneven ground, the horn, banner and bell art.
 The engines in a real siege (path to the centre, catapult reaching it), the Warlord's fight and whether the beast fits between obstacles, the Great Siege's difficulty, the stronghold on uneven ground.
 The hamlet fight and caravan with a real player, ward toughness, the escort over rough ground, water and cliffs.
 The captains' fights, the pit's difficulty, the gate and snare looks and whether players can get past them.
+The militia guards, swivel gun, brazier golems and counter-siege waves in a real fight; the four decor blocks' looks.

@@ -884,5 +884,123 @@
    "item.createevenmorerecipes.harpoon_winch.tooltip.behaviour2",
    "createevenmorerecipes.info.item.harpoon_winch"
   ]
+ },
+ "signal_brazier": {
+  "hash": "969c2bce6ec0",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/signal_brazier.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/signal_brazier.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/signal_brazier.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.signal_brazier",
+   "item.createevenmorerecipes.signal_brazier.tooltip.summary",
+   "item.createevenmorerecipes.signal_brazier.tooltip.condition1",
+   "item.createevenmorerecipes.signal_brazier.tooltip.behaviour1",
+   "item.createevenmorerecipes.signal_brazier.tooltip.condition2",
+   "item.createevenmorerecipes.signal_brazier.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.signal_brazier"
+  ]
+ },
+ "dread_throwing_knife": {
+  "hash": "b82754fa40eb",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/dread_throwing_knife.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_throwing_knife.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/dread_throwing_knife.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.dread_throwing_knife",
+   "item.createevenmorerecipes.dread_throwing_knife.tooltip.summary",
+   "item.createevenmorerecipes.dread_throwing_knife.tooltip.condition1",
+   "item.createevenmorerecipes.dread_throwing_knife.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.dread_throwing_knife"
+  ]
+ },
+ "dread_death_charm": {
+  "hash": "2521c7df8af8",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/dread_death_charm.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_death_charm.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/dread_death_charm.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.dread_death_charm",
+   "item.createevenmorerecipes.dread_death_charm.tooltip.summary",
+   "item.createevenmorerecipes.dread_death_charm.tooltip.condition1",
+   "item.createevenmorerecipes.dread_death_charm.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.dread_death_charm"
+  ]
+ },
+ "banishing_horn": {
+  "hash": "90e04e608ab2",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/banishing_horn.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/banishing_horn.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/banishing_horn.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.banishing_horn",
+   "item.createevenmorerecipes.banishing_horn.tooltip.summary",
+   "item.createevenmorerecipes.banishing_horn.tooltip.condition1",
+   "item.createevenmorerecipes.banishing_horn.tooltip.behaviour1",
+   "item.createevenmorerecipes.banishing_horn.tooltip.condition2",
+   "item.createevenmorerecipes.banishing_horn.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.banishing_horn"
+  ]
+ },
+ "shadow_cloak": {
+  "hash": "b5129a4a1ee4",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/shadow_cloak.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/shadow_cloak.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/shadow_cloak.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.shadow_cloak",
+   "item.createevenmorerecipes.shadow_cloak.tooltip.summary",
+   "item.createevenmorerecipes.shadow_cloak.tooltip.condition1",
+   "item.createevenmorerecipes.shadow_cloak.tooltip.behaviour1",
+   "item.createevenmorerecipes.shadow_cloak.tooltip.condition2",
+   "item.createevenmorerecipes.shadow_cloak.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.shadow_cloak"
+  ]
+ },
+ "banishing_bomb": {
+  "hash": "0dae7ea274ff",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/banishing_bomb.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/banishing_bomb.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/banishing_bomb.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.banishing_bomb",
+   "item.createevenmorerecipes.banishing_bomb.tooltip.summary",
+   "item.createevenmorerecipes.banishing_bomb.tooltip.condition1",
+   "item.createevenmorerecipes.banishing_bomb.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.banishing_bomb"
+  ]
+ },
+ "binding_ward": {
+  "hash": "c1c1ba6cddeb",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/binding_ward.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/binding_ward.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/binding_ward.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.binding_ward",
+   "item.createevenmorerecipes.binding_ward.tooltip.summary",
+   "item.createevenmorerecipes.binding_ward.tooltip.condition1",
+   "item.createevenmorerecipes.binding_ward.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.binding_ward"
+  ]
  }
 }

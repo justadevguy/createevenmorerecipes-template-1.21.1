@@ -269,6 +269,10 @@ ITEMS = [
     ("sigil_vigor", ("disc", (132, 72, 196), (90, 200, 110)), [], {"name": "Sigil of Vigor", "tip": "Armor: regeneration while worn. Fit it with a _Sigil Anvil_.", "stack": 16}),
     ("sigil_swiftness", ("disc", (132, 72, 196), (120, 230, 220)), [], {"name": "Sigil of Swiftness", "tip": "Armor: speed while worn. Fit it with a _Sigil Anvil_.", "stack": 16}),
     ("sigil_delving", ("disc", (132, 72, 196), (200, 150, 90)), [], {"name": "Sigil of Delving", "tip": "Pickaxes, axes, shovels, hoes: haste while held. Fit it with a _Sigil Anvil_.", "stack": 16}),
+    # Dread Trials III chat 2
+    ("sigil_ruin", ("disc", (132, 72, 196), (90, 90, 90)), [], {"name": "Sigil of Ruin", "tip": "Swords and axes: hits weaken, and may wither. Fit it with a _Sigil Anvil_.", "stack": 16}),
+    ("sigil_thorns", ("disc", (132, 72, 196), (90, 140, 60)), [], {"name": "Sigil of Thorns", "tip": "Armor: when hurt, may sear the attacker. Fit it with a _Sigil Anvil_.", "stack": 16}),
+    ("sigil_lantern", ("disc", (132, 72, 196), (255, 240, 160)), [], {"name": "Sigil of the Lantern", "tip": "Pickaxes, axes, shovels, hoes: see in the dark while held. Fit it with a _Sigil Anvil_.", "stack": 16}),
     # Village Siege chat 1
     ("warband_pennant", ("sheet", (170, 48, 36)), [], {"tip": "Cut from the warband's standard. A village you held gives it to you.", "stack": 16}),
     # War Ruins IV chat 3: the campaign map and the Borer's parts
@@ -305,4 +309,7 @@ ITEMS = [
      {"tip": "Bursts in the air. For the _Flak Cannon_."}),
     ("net_round", ("can", (120, 108, 80), (220, 220, 200)), ("shapeless", ["war_canvas", "minecraft:string", "minecraft:string", "minecraft:gunpowder"], 4),
      {"tip": "Wraps flyers and drags them down. For the _Flak Cannon_."}),
+    # Village Siege II chat 3
+    ("swivel_shot", ("can", (70, 74, 82), (196, 140, 70)), ("shapeless", ["#c:nuggets/iron", "#c:nuggets/iron", "#c:nuggets/iron", "minecraft:gunpowder", "minecraft:paper"], 4),
+     {"tip": "Grape for the _Swivel Gun_."}),
 ]
