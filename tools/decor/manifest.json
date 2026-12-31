@@ -2372,6 +2372,166 @@
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/sovereign_railing.json"
     ]
   },
+  "hollow_stone": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/hollow_stone.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hollow_stone.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/hollow_stone.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/hollow_stone.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hollow_stone.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/hollow_stone.json"
+    ]
+  },
+  "hollow_stone_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/hollow_stone_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hollow_stone_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hollow_stone_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/hollow_stone_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/hollow_stone_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hollow_stone_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/hollow_stone_slab.json"
+    ]
+  },
+  "hollow_stone_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/hollow_stone_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hollow_stone_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hollow_stone_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/hollow_stone_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/hollow_stone_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hollow_stone_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/hollow_stone_stairs.json"
+    ]
+  },
+  "hollow_stone_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/hollow_stone_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hollow_stone_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hollow_stone_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hollow_stone_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/hollow_stone_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/hollow_stone_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hollow_stone_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/hollow_stone_wall.json"
+    ]
+  },
+  "hollow_bricks": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/hollow_bricks.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hollow_bricks.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/hollow_bricks.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/hollow_bricks.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hollow_bricks.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/hollow_bricks.json"
+    ]
+  },
+  "hollow_bricks_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/hollow_bricks_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hollow_bricks_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hollow_bricks_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/hollow_bricks_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/hollow_bricks_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hollow_bricks_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/hollow_bricks_slab.json"
+    ]
+  },
+  "hollow_bricks_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/hollow_bricks_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hollow_bricks_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hollow_bricks_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/hollow_bricks_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/hollow_bricks_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hollow_bricks_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/hollow_bricks_stairs.json"
+    ]
+  },
+  "hollow_bricks_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/hollow_bricks_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hollow_bricks_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hollow_bricks_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hollow_bricks_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/hollow_bricks_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/hollow_bricks_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hollow_bricks_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/hollow_bricks_wall.json"
+    ]
+  },
+  "chiseled_hollow_stone": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/chiseled_hollow_stone.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/chiseled_hollow_stone.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/chiseled_hollow_stone.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/chiseled_hollow_stone.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/chiseled_hollow_stone.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/chiseled_hollow_stone.json"
+    ]
+  },
+  "hollow_pillar": {
+    "shape": "pillar",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/hollow_pillar_side.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/hollow_pillar_end.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hollow_pillar.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hollow_pillar_horizontal.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/hollow_pillar.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/hollow_pillar.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hollow_pillar.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/hollow_pillar.json"
+    ]
+  },
+  "hollow_lamp": {
+    "shape": "lamp",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/hollow_lamp.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/hollow_lamp_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hollow_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/hollow_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/hollow_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hollow_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/hollow_lamp.json"
+    ]
+  },
+  "hollow_bars": {
+    "shape": "bars",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/hollow_bars.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hollow_bars_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hollow_bars_post_ends.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hollow_bars_cap.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hollow_bars_cap_alt.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hollow_bars_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hollow_bars_side_alt.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/hollow_bars.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/hollow_bars.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hollow_bars.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/hollow_bars.json"
+    ]
+  },
   "scorched_brick": {
     "shape": "cube",
     "tool": "pickaxe",

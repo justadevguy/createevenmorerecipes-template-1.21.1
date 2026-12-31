@@ -1088,5 +1088,28 @@
     "createevenmorerecipes:find/createevenmorerecipes_incursion_chart_1"
    ]
   ]
+ },
+ "createevenmorerecipes_bastion_chart": {
+  "hash": "619401f90141",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/createevenmorerecipes_bastion_chart_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/createevenmorerecipes_bastion_chart_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.info.other.createevenmorerecipes.bastion_chart"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/createevenmorerecipes_bastion_chart_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/createevenmorerecipes_bastion_chart_1"
+   ]
+  ]
  }
 }

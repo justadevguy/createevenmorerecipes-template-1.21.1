@@ -206,7 +206,19 @@ final class GeneratedTriggers {
         new TriggerSpec("dread_wire", TriggerSpec.When.TOUCH, "", 0.0, 1.0, 0, 20, false, 0, 0, false, 0,
             List.of(), List.of(Act.a("damage", 3.0D, "owner"), Act.a("effect", "minecraft:wither", 2, 0)), List.of(), List.of(),
             null, 0.0D, 0.0D, false, SoundType.METAL, 0.8F, 1.0F, true, new double[][] {{0, 0, 0, 16, 12, 16}},
-            "enemy", "none", 0.3D, false, 0));
+            "enemy", "none", 0.3D, false, 0),
+        new TriggerSpec("hollow_maw", TriggerSpec.When.STEP, "", 0.0, 3.0, 10, 240, false, 0, 0, false, 0,
+            List.of(Act.a("sound", "minecraft:entity.evoker_fangs.attack", 1.0D, 0.6D)), List.of(Act.a("damage", 7.0D, "magic"), Act.a("effect", "minecraft:slowness", 3, 1), Act.a("summon", "createevenmorerecipes:dread_hound", 1)), List.of(), List.of(),
+            null, 0.0D, 0.0D, false, SoundType.STONE, 50.0F, 1200.0F, false, new double[][] {{1, 0, 1, 15, 1, 15}, {4, 1, 4, 12, 2, 12}},
+            "player", "none", 0.0D, false, 0),
+        new TriggerSpec("hollow_censer", TriggerSpec.When.NEAR, "", 6.0, 6.0, 30, 160, false, 0, 0, false, 8,
+            List.of(Act.a("sound", "minecraft:block.fire.ambient", 2.0D, 0.5D), Act.a("particles", "minecraft:soul_fire_flame", 30)), List.of(Act.a("sound", "minecraft:entity.blaze.shoot", 1.0D, 0.7D)), List.of(), List.of(),
+            null, 2.5D, 9.0D, false, SoundType.STONE, 50.0F, 1200.0F, false, new double[][] {{5, 0, 5, 11, 3, 11}, {6, 3, 6, 10, 12, 10}, {5, 12, 5, 11, 15, 11}},
+            "player", "solid", 0.0D, false, 0),
+        new TriggerSpec("hollow_candle", TriggerSpec.When.USE, "", 0.0, 16.0, 0, 20, false, 0, 16, true, 9,
+            List.of(), List.of(Act.a("sound", "minecraft:item.flintandsteel.use", 1.0D, 0.7D)), List.of(Act.a("say", "createevenmorerecipes.trigger.hollow_candle.say0"), Act.a("sound", "minecraft:block.iron_door.open", 2.0D, 0.6D), Act.a("blocks", "createevenmorerecipes:hollow_bars", "minecraft:air", 16)), List.of(Act.a("say", "createevenmorerecipes.trigger.hollow_candle.say1"), Act.a("sound", "minecraft:entity.evoker.prepare_attack"), Act.a("summon", "createevenmorerecipes:dread_priest", 1), Act.a("summon", "createevenmorerecipes:dread_hound", 2)),
+            null, 0.0D, 0.0D, false, SoundType.STONE, 50.0F, 1200.0F, false, new double[][] {{4, 0, 4, 12, 3, 12}, {6, 3, 6, 10, 11, 10}},
+            "player", "solid", 0.0D, false, 0));
 
     private GeneratedTriggers() {
     }

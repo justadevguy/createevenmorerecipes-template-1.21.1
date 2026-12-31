@@ -3322,6 +3322,114 @@ STRUCTURES.append(
 
 
 # Ready-made structures (tools/tables/prefabs.py): one line each, no layout code. Keep this block last.
+# ---- Dread Trials III chat 4: the Dread Bastion, the Hollow King's surface citadel ----------------------
+_HOLLOW_THEME = {"floor": _DREAD + "hollow_stone", "wall": _DREAD + "hollow_bricks", "trim": _DREAD + "chiseled_hollow_stone",
+                 "roof": _DREAD + "hollow_bricks", "pillar": _DREAD + "hollow_pillar[axis=y]", "light": _DREAD + "hollow_lamp"}
+_BARS = _DREAD + "hollow_bars[east=true,north=true,south=true,waterlogged=false,west=true]"
+
+LOADOUTS.update({
+    "bastion_yard": {"reward": "dread", "normal": [("dread_hound", 3), ("skeleton", 2), ("dread_stalker", 1), ("dread_sapper", 1)],
+                     "ominous": [("dread_hound", 3), ("dread_stalker", 2), ("dread_howler", 1)], "total": 8, "at_once": 3},
+    "bastion_halls": {"reward": "dread", "normal": [("dread_brute", 2), ("dread_arbalist", 2), ("dread_priest", 1), ("wither_skeleton", 1)],
+                      "ominous": [("dread_brute", 2), ("dread_arbalist", 2), ("dread_priest", 2)], "total": 9, "at_once": 3},
+})
+CHESTS["bastion"] = (6, [("minecraft:emerald", 4, 12, 6), ("minecraft:experience_bottle", 4, 8, 4), ("minecraft:golden_carrot", 3, 6, 4),
+                         ("minecraft:diamond", 1, 3, 2), ("book+enchant", 1, 1, 3), (_DREAD + "dreadite_shard", 1, 2, 1),
+                         (_DREAD + "dread_ward", 1, 2, 2), (_DREAD + "dread_splinter", 2, 5, 4)])
+_HALL = (4, [("minecraft:diamond", 1, 3, 4), ("minecraft:experience_bottle", 6, 12, 3), ("book+enchant", 1, 1, 3),
+             (_DREAD + "dread_ward", 1, 2, 2), ("minecraft:golden_apple", 1, 2, 3)])
+for _keeper in ("hollow_steward", "hollow_executioner"):
+    ARENAS[_keeper] = {"block": "dread_seal", "waves": [[(_keeper, 1)]], "per_player": True, "reward": _HALL}
+ARENAS["hollow_king"] = {"block": "dread_seal", "waves": [[("hollow_king", 1)]], "per_player": True,
+                         "key": _DREAD + "hollow_key",
+                         "reward": (6, [("minecraft:diamond", 3, 6, 4), ("minecraft:enchanted_golden_apple", 1, 1, 1),
+                                        ("minecraft:echo_shard", 1, 2, 2), ("book+enchant", 1, 1, 3),
+                                        (_DREAD + "dreadite_shard", 2, 4, 2)] + _SIGILS)}
+
+
+def dread_bastion(b):
+    """Curtain walls, a gate to the south, the two keepers' halls in the yard and a three floor keep at the back."""
+    W = b.size[0]
+    c = W // 2
+    b.yard(0, 0, W, W, ground=_DREAD + "hollow_stone|" + _DREAD + "dreadstone|minecraft:blackstone", air=14)
+    b.fort(1, 1, W - 2, W - 2, height=5, tower=7, theme=_HOLLOW_THEME, gate="s")
+    for z in (27, 33, 39):  # the lamps of the way in
+        for x in (c - 3, c + 3):
+            b.column(x, z, 1, 3, _DREAD + "hollow_pillar[axis=y]")
+            b.put(x, 4, z, _DREAD + "hollow_lamp")
+    for x, z in ((c - 8, 42), (c + 8, 42)):
+        b.spawner(x, 1, z, "bastion_yard")
+    for x, z in ((c - 7, 28), (c + 7, 28)):
+        b.trigger(x, 1, z, "hollow_censer")
+    b.put(c, 1, 33, _DREAD + "bastion_siege")
+
+    # the keepers: the Steward west, the Executioner east
+    for x, door, keeper in ((3, "e", "hollow_steward"), (W - 14, "w", "hollow_executioner")):
+        r = b.room(x, 17, 11, 19, h=8, theme=_HOLLOW_THEME, doors=door)
+        r.pillars(inset=3).lights()
+        b.drum(r.cx, r.feet, r.cz, keeper)
+        r.chest("bastion", "nw").chest("bastion", "sw")
+
+    # the keep: traps below, candles above them, the throne on top
+    floors = []
+    for i, h in enumerate((7, 7, 11)):
+        r = b.room(c - 8, 4, 17, 19, h=h, theme=_HOLLOW_THEME, y=i * 7, doors="s" if i == 0 else "")
+        r.pillars(inset=4).lights()
+        floors.append(r)
+    traps, candles, throne = floors
+    for i, r in enumerate(floors[:2]):
+        x, facing = (r.x1 + 1, "east") if i % 2 == 0 else (r.x2 - 1, "west")
+        b.ladder(x, r.cz, r.feet, r.feet + 6, facing)
+
+    for dx, dz in ((-2, 6), (2, 6), (-4, 2), (0, 2), (4, 2), (-6, -1), (-5, 0), (-6, 1), (2, -3), (-2, -3)):
+        b.trigger(traps.cx + dx, traps.feet, traps.cz + dz, "hollow_maw")
+    for z in (traps.cz - 5, traps.cz + 5):
+        b.trap(traps.x1, traps.feet, z, "ruin_flame_vent", "east")
+        b.trap(traps.x2, traps.feet, z, "ruin_dart_slot", "west")
+    traps.spawner("bastion_halls", 0, -5).chest("bastion", "ne")
+
+    y = candles.feet
+    for order, dx, dz in ((2, -5, -6), (4, 5, -6), (1, 5, 6), (3, -5, 6)):
+        b.trigger(candles.cx + dx, y, candles.cz + dz, "hollow_candle", order=order)
+        for n in range(order):
+            b.put(candles.cx + dx + (n + 1 if dx < 0 else -n - 1), y, candles.cz + dz + (-1 if dz < 0 else 1), _DREAD + "hollow_lamp")
+    # bars round the second ladder (on the east wall) until the candles burn
+    x = candles.x2 - 1
+    for px, pz in ((x - 1, candles.cz), (x, candles.cz - 1), (x, candles.cz + 1), (x - 1, candles.cz - 1), (x - 1, candles.cz + 1)):
+        b.column(px, pz, y, y + 3, _BARS)
+    candles.spawner("bastion_halls", 0, 0).chest("bastion", "sw")
+
+    # the throne: a dais on the north wall, the seal before it
+    b.draw({"#": _DREAD + "chiseled_hollow_stone", "g": "gold_block", "p": _DREAD + "hollow_pillar[axis=y]", "l": _DREAD + "hollow_lamp"},
+           """
+           p#####p
+           p#####p
+           """, """
+           p.ggg.p
+           p.....p
+           """, """
+           p..g..p
+           p.....p
+           """, """
+           l..g..l
+           .......
+           """, at=(c - 3, throne.feet, throne.z1 + 1))
+    b.drum(c, throne.feet, throne.cz + 1, "hollow_king")
+    b.put(c - 6, throne.feet, throne.z1 + 1, _DREAD + "dread_vault[facing=south,ominous=true,vault_state=inactive]")
+    b.chest(c + 6, throne.feet, throne.z1 + 1, "south", "bastion")
+    edge = throne.y + throne.h - 1
+    for x in range(c - 8, c + 9, 2):  # the crown of the keep
+        for z in (4, 22):
+            b.column(x, z, edge + 1, edge + 2, _DREAD + "hollow_bricks")
+
+
+STRUCTURES.append(
+    {"id": "dread_bastion", "name": "Dread Bastion", "about": "Find the Hollow King's Dread Bastion", "icon": "gilded_blackstone",
+     "where": "surface", "depth": 1, "size": (47, 32, 47), "spacing": 80, "separation": 32, "salt": 915530271,
+     "biomes": _SURFACE + ["#minecraft:is_badlands", "minecraft:desert"], "build": dread_bastion, "tree": "dread",
+     "group": "dread", "own_map": True})
+
+
 PREFABS = [
     # War Ruins V chat 2: where one of the Legion's airships came down
     {"id": "downed_zeppelin", "name": "Downed Zeppelin", "piece": "wreck", "boss": [[("rocket_trooper", 2), ("paratrooper", 2)],
@@ -3344,12 +3452,12 @@ PREFABS = [
     {"id": "dread_camp", "name": "Dread Incursion Camp", "piece": "camp", "theme": "blackstone", "boss": "dread_rift_marshal",
      "mobs": [("dread_hound", 3), ("dread_sapper", 2), ("dread_howler", 1)], "elites": [("dread_priest", 1)],
      "traps": ["dread_snare", "dread_pyre"],
-     "loot": [("createevenmorerecipes:gatehouse_chart", 1, 1, 1), ("createevenmorerecipes:dread_splinter", 1, 4, 6), ("minecraft:emerald", 2, 8, 5), ("minecraft:golden_carrot", 2, 5, 3),
+     "loot": [("createevenmorerecipes:gatehouse_chart", 1, 1, 1), ("createevenmorerecipes:bastion_chart", 1, 1, 1), ("createevenmorerecipes:dread_splinter", 1, 4, 6), ("minecraft:emerald", 2, 8, 5), ("minecraft:golden_carrot", 2, 5, 3),
               ("minecraft:arrow", 8, 16, 3), ("createevenmorerecipes:howler_horn", 1, 1, 1)],
      "prize": "createevenmorerecipes:hollow_idol", "tree": "dread", "group": "dread", "spacing": 44, "about": "Find a Dread Incursion Camp"},
     {"id": "dread_watch", "name": "Dread Watch Tower", "piece": "tower", "theme": "blackstone", "boss": "dread_tear_caller",
      "mobs": [("dread_priest", 2), ("dread_sapper", 2), ("skeleton", 1)], "elites": [("dread_howler", 1)], "traps": ["dread_snare"],
-     "loot": [("createevenmorerecipes:gatehouse_chart", 1, 1, 1), ("createevenmorerecipes:dread_splinter", 1, 3, 6), ("minecraft:experience_bottle", 2, 6, 4), ("minecraft:ominous_bottle", 1, 1, 1),
+     "loot": [("createevenmorerecipes:gatehouse_chart", 1, 1, 1), ("createevenmorerecipes:bastion_chart", 1, 1, 1), ("createevenmorerecipes:dread_splinter", 1, 3, 6), ("minecraft:experience_bottle", 2, 6, 4), ("minecraft:ominous_bottle", 1, 1, 1),
               ("minecraft:diamond", 1, 2, 2)],
      "prize": "createevenmorerecipes:hollow_idol", "tree": "dread", "group": "dread", "spacing": 56, "about": "Find a Dread Watch Tower"},
     # Village Siege II chat 1

@@ -181,6 +181,10 @@ public final class GeneratedItems {
         add("flak_round", new Item.Properties());
         add("net_round", new Item.Properties());
         add("swivel_shot", new Item.Properties());
+        add("steward_seal", new Item.Properties().stacksTo(16));
+        add("executioner_edge", new Item.Properties().stacksTo(16));
+        add("hollow_key", new Item.Properties().stacksTo(16));
+        add("hollow_crown", new Item.Properties().stacksTo(16));
     }
 
     private GeneratedItems() {}

@@ -120,6 +120,22 @@ g.write_json(g.RECIPES / "dread/dread_codex.json", {
         "pages": [json.dumps({"translate": "%s.dread.codex.%d" % (M, i + 1)}) for i in range(len(CODEX))]}}}})
 g.shapeless("crafting/dread_chart", ["minecraft:ominous_trial_key", "minecraft:map"], "dread_chart")
 
+# Volume II: the spread of the Dread and the Hollow King
+CODEX2 = [
+    "The Dread has left the deep places. Rift Tears open on the surface, and camps and watch towers rise near gatehouses. A Gatehouse waygate leads to the nearest Sanctum.",
+    "A Dread Beacon calls an incursion to your own ground. Hold it. A Dread Siege Horn does the same to a village.",
+    "Warding Herb, Ward Braziers and a Warded Hound keep the Dread off your home.",
+    "Bastion Charts lead to the Dread Bastion. Its Steward and its Executioner each carry half of the way to their King.",
+    "Steward Seal, Executioner Edge and a Dread Key make the Hollow Key. The throne takes it. Break the King's crown and hands.",
+    "The Bastion Siege never ends on its own. Swear pacts for more reward rolls; each round marked for payment pays each defender once.",
+]
+g.write_json(g.RECIPES / "dread/dread_codex_2.json", {
+    "type": "minecraft:crafting_shapeless", "category": "misc",
+    "ingredients": [{"item": "minecraft:book"}, {"item": "%s:dread_splinter" % M}],
+    "result": {"count": 1, "id": "minecraft:written_book", "components": {"minecraft:written_book_content": {
+        "title": "Dread Codex II", "author": "The Wardens", "resolved": True,
+        "pages": [json.dumps({"translate": "%s.dread.codex2.%d" % (M, i + 1)}) for i in range(len(CODEX2))]}}}})
+
 # ---- Loot ------------------------------------------------------------------------------------------------------------
 def item(name, weight=1, count=None, functions=()):
     entry = {"type": "minecraft:item", "name": name if ":" in name else "%s:%s" % (M, name), "weight": weight}
@@ -246,6 +262,8 @@ text["item.%s.dread_ward" % M] = "Dread Ward"
 for kind, (name, _, about, _) in WARDS.items():
     text["item.%s.dread_ward_%s" % (M, kind)] = name
     text.update(g.info("dread_ward_%s" % kind, about + " One Ward is used up."))
+for i, page in enumerate(CODEX2):
+    text["%s.dread.codex2.%d" % (M, i + 1)] = page
 for i, page in enumerate(CODEX):
     text["%s.dread.codex.%d" % (M, i + 1)] = page
 text.update({"item.%s.bottle_of_dread_2" % M: "Bottle of Dread II", "item.%s.bottle_of_dread_3" % M: "Bottle of Dread III",

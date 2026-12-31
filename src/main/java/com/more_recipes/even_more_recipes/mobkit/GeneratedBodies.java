@@ -312,6 +312,54 @@ public final class GeneratedBodies {
                 new BoxSpec.Cube("ram", "arm_r", 70, 133, -28.0F, 12.0F, -6.0F, 12, 13, 12))),
             List.of(new BodySpec.Part(0.0D, 0.9D, -1.5D, 1.2F, 1.0F, 90.0F, "summon", List.of("furnace", "fire"), List.of(), "createevenmorerecipes.body.crucible_engine.0"),
                 new BodySpec.Part(0.0D, 1.4D, 1.5D, 0.9F, 0.9F, 80.0F, "mortar", List.of("spout", "pour"), List.of(), "createevenmorerecipes.body.crucible_engine.1"))));
+        map.put("hollow_steward", new BodySpec(1.0F, 2.9F, 0.0D, "", 0D, 0.8F, 0.4F,
+            new BoxSpec(256, 64, List.of(
+                new BoxSpec.Cube("skirt", "", 0, 0, -6.0F, 0.0F, -5.0F, 12, 18, 10),
+                new BoxSpec.Cube("torso", "", 44, 0, -7.0F, 18.0F, -4.0F, 14, 14, 8),
+                new BoxSpec.Cube("collar", "", 88, 0, -8.0F, 30.0F, -5.0F, 16, 3, 10),
+                new BoxSpec.Cube("head", "head", 140, 0, -4.0F, 33.0F, -4.0F, 8, 9, 8),
+                new BoxSpec.Cube("glow_eyes", "head", 172, 0, -3.0F, 37.0F, 4.0F, 6, 2, 1),
+                new BoxSpec.Cube("hood", "head", 186, 0, -5.0F, 39.0F, -5.0F, 10, 5, 9),
+                new BoxSpec.Cube("arm", "arm_l", 224, 0, 7.0F, 18.0F, -2.0F, 4, 14, 4),
+                new BoxSpec.Cube("arm", "arm_r", 240, 0, -11.0F, 18.0F, -2.0F, 4, 14, 4),
+                new BoxSpec.Cube("lantern", "bob", 0, 28, -17.0F, 20.0F, -3.0F, 6, 8, 6),
+                new BoxSpec.Cube("flame", "bob", 24, 28, -16.0F, 22.0F, -2.0F, 4, 4, 4))),
+            List.of(new BodySpec.Part(-0.9D, 1.5D, 0.0D, 0.6F, 0.6F, 45.0F, "summon", List.of("lantern", "flame"), List.of("minecraft:experience_bottle"), "createevenmorerecipes.body.hollow_steward.0"))));
+        map.put("hollow_executioner", new BodySpec(1.3F, 2.8F, 0.0D, "", 0D, 1.0F, 0.4F,
+            new BoxSpec(256, 64, List.of(
+                new BoxSpec.Cube("leg", "leg_l", 0, 0, 2.0F, 0.0F, -3.0F, 6, 16, 6),
+                new BoxSpec.Cube("leg", "leg_r", 24, 0, -8.0F, 0.0F, -3.0F, 6, 16, 6),
+                new BoxSpec.Cube("torso", "", 48, 0, -10.0F, 16.0F, -6.0F, 20, 18, 12),
+                new BoxSpec.Cube("apron", "", 112, 0, -8.0F, 8.0F, 6.0F, 16, 18, 1),
+                new BoxSpec.Cube("head", "head", 146, 0, -4.0F, 34.0F, -4.0F, 8, 8, 8),
+                new BoxSpec.Cube("glow_eyes", "head", 178, 0, -3.0F, 37.0F, 4.0F, 6, 1, 1),
+                new BoxSpec.Cube("arm", "arm_l", 192, 0, 10.0F, 14.0F, -3.0F, 6, 20, 6),
+                new BoxSpec.Cube("arm", "arm_r", 216, 0, -16.0F, 14.0F, -3.0F, 6, 20, 6),
+                new BoxSpec.Cube("haft", "arm_r", 240, 0, -14.0F, 6.0F, 3.0F, 2, 34, 2),
+                new BoxSpec.Cube("axe", "arm_r", 0, 36, -14.0F, 30.0F, 5.0F, 2, 14, 10))),
+            List.of(new BodySpec.Part(-1.0D, 2.2D, 0.4D, 0.8F, 0.8F, 60.0F, "slam", List.of("axe"), List.of("minecraft:experience_bottle"), "createevenmorerecipes.body.hollow_executioner.0"))));
+        map.put("hollow_king", new BodySpec(1.6F, 3.8F, 0.0D, "", 0D, 1.4F, 0.35F,
+            new BoxSpec(256, 128, List.of(
+                new BoxSpec.Cube("skirt", "", 0, 0, -10.0F, 0.0F, -7.0F, 20, 20, 14),
+                new BoxSpec.Cube("belt", "", 68, 0, -11.0F, 20.0F, -7.0F, 22, 4, 14),
+                new BoxSpec.Cube("torso", "", 140, 0, -11.0F, 24.0F, -6.0F, 22, 18, 12),
+                new BoxSpec.Cube("hollow", "", 208, 0, -5.0F, 27.0F, 6.0F, 10, 11, 1),
+                new BoxSpec.Cube("glow_heart", "bob", 230, 0, -2.0F, 31.0F, 7.0F, 4, 4, 2),
+                new BoxSpec.Cube("cape", "", 0, 34, -12.0F, 4.0F, -9.0F, 24, 38, 2),
+                new BoxSpec.Cube("arm", "arm_l", 52, 34, 11.0F, 22.0F, -3.0F, 6, 20, 6),
+                new BoxSpec.Cube("arm", "arm_r", 76, 34, -17.0F, 22.0F, -3.0F, 6, 20, 6),
+                new BoxSpec.Cube("hand_l", "arm_l", 100, 34, 10.0F, 12.0F, -4.0F, 8, 9, 8),
+                new BoxSpec.Cube("hand_r", "arm_r", 132, 34, -18.0F, 12.0F, -4.0F, 8, 9, 8),
+                new BoxSpec.Cube("head", "head", 164, 34, -6.0F, 42.0F, -6.0F, 12, 12, 12),
+                new BoxSpec.Cube("glow_eyes", "head", 212, 34, -4.0F, 47.0F, 6.0F, 8, 2, 1),
+                new BoxSpec.Cube("crown", "head", 0, 74, -7.0F, 53.0F, -7.0F, 14, 3, 14),
+                new BoxSpec.Cube("spike_a", "head", 56, 74, -7.0F, 56.0F, 5.0F, 3, 6, 2),
+                new BoxSpec.Cube("spike_b", "head", 66, 74, -1.0F, 56.0F, 5.0F, 3, 8, 2),
+                new BoxSpec.Cube("spike_c", "head", 76, 74, 4.0F, 56.0F, 5.0F, 3, 6, 2),
+                new BoxSpec.Cube("orb", "spin", 86, 74, -3.0F, 66.0F, -3.0F, 6, 6, 6))),
+            List.of(new BodySpec.Part(0.0D, 3.6D, 0.0D, 0.9F, 0.7F, 90.0F, "summon", List.of("crown", "spike_a", "spike_b", "spike_c", "orb"), List.of("createevenmorerecipes:dreadite_shard"), "createevenmorerecipes.body.hollow_king.0"),
+                new BodySpec.Part(-1.0D, 1.0D, 0.0D, 0.7F, 0.7F, 70.0F, "hook", List.of("hand_r"), List.of("minecraft:experience_bottle"), "createevenmorerecipes.body.hollow_king.1"),
+                new BodySpec.Part(1.0D, 1.0D, 0.0D, 0.7F, 0.7F, 70.0F, "slam", List.of("hand_l"), List.of("minecraft:experience_bottle"), "createevenmorerecipes.body.hollow_king.2"))));
     }
 
     private GeneratedBodies() {

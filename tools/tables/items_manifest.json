@@ -2244,5 +2244,59 @@
    "item.createevenmorerecipes.swivel_shot",
    "item.createevenmorerecipes.swivel_shot.tooltip.summary"
   ]
+ },
+ "steward_seal": {
+  "hash": "5e3ae4f1c93e",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/steward_seal.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/steward_seal.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.steward_seal",
+   "item.createevenmorerecipes.steward_seal.tooltip.summary"
+  ]
+ },
+ "executioner_edge": {
+  "hash": "e93ddbc7ecd9",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/executioner_edge.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/executioner_edge.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.executioner_edge",
+   "item.createevenmorerecipes.executioner_edge.tooltip.summary"
+  ]
+ },
+ "hollow_key": {
+  "hash": "b95c1c5f2f83",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/hollow_key.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/hollow_key.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/hollow_key.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.hollow_key",
+   "item.createevenmorerecipes.hollow_key.tooltip.summary"
+  ]
+ },
+ "hollow_crown": {
+  "hash": "5f51250bb599",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/hollow_crown.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/hollow_crown.json"
+  ],
+  "tags": [
+   [
+    "createevenmorerecipes:item/dread_trophies",
+    "createevenmorerecipes:hollow_crown"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.hollow_crown",
+   "item.createevenmorerecipes.hollow_crown.tooltip.summary"
+  ]
  }
 }

@@ -1052,5 +1052,68 @@
    "block.createevenmorerecipes.dread_wire.tooltip.summary",
    "createevenmorerecipes.info.item.dread_wire"
   ]
+ },
+ "hollow_maw": {
+  "hash": "e4cd2983c004",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/hollow_maw.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/hollow_maw.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/hollow_maw.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hollow_maw.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:hollow_maw"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.hollow_maw",
+   "block.createevenmorerecipes.hollow_maw.tooltip.summary",
+   "createevenmorerecipes.info.item.hollow_maw"
+  ]
+ },
+ "hollow_censer": {
+  "hash": "08db8b22eef8",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/hollow_censer.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/hollow_censer.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/hollow_censer.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hollow_censer.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:hollow_censer"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.hollow_censer",
+   "block.createevenmorerecipes.hollow_censer.tooltip.summary",
+   "createevenmorerecipes.info.item.hollow_censer"
+  ]
+ },
+ "hollow_candle": {
+  "hash": "b1ee9cdbb125",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/hollow_candle_on.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/hollow_candle.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/hollow_candle.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/hollow_candle.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hollow_candle.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:hollow_candle"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.hollow_candle",
+   "createevenmorerecipes.trigger.hollow_candle.say0",
+   "createevenmorerecipes.trigger.hollow_candle.say1",
+   "block.createevenmorerecipes.hollow_candle.tooltip.summary",
+   "createevenmorerecipes.info.item.hollow_candle"
+  ]
  }
 }

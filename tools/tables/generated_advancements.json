@@ -2341,5 +2341,60 @@
    "advancements.createevenmorerecipes.village_siege.blade.title",
    "advancements.createevenmorerecipes.village_siege.blade.description"
   ]
+ },
+ "dread_bastion_chart": {
+  "hash": "1dd5e092b10d",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/bastion_chart.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.bastion_chart.title",
+   "advancements.createevenmorerecipes.dread.bastion_chart.description"
+  ]
+ },
+ "dread_steward": {
+  "hash": "65bbe1a06c96",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/steward.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.steward.title",
+   "advancements.createevenmorerecipes.dread.steward.description"
+  ]
+ },
+ "dread_executioner": {
+  "hash": "b51c2c572b7c",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/executioner.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.executioner.title",
+   "advancements.createevenmorerecipes.dread.executioner.description"
+  ]
+ },
+ "dread_hollow_key": {
+  "hash": "85f99ca49e45",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/hollow_key.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.hollow_key.title",
+   "advancements.createevenmorerecipes.dread.hollow_key.description"
+  ]
+ },
+ "dread_hollow_king": {
+  "hash": "78b123a3354b",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/hollow_king.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.hollow_king.title",
+   "advancements.createevenmorerecipes.dread.hollow_king.description"
+  ]
  }
 }

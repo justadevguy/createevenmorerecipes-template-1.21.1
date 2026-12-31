@@ -1,6 +1,6 @@
 {
  "rift_tear": {
-  "hash": "762628e5767d",
+  "hash": "686a92f5f208",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/rift_tear.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/rift_tear.json",
@@ -23,7 +23,7 @@
   ]
  },
  "dread_beacon": {
-  "hash": "19d47091e08d",
+  "hash": "0603f24c69a0",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/dread_beacon.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/dread_beacon.json",
@@ -48,7 +48,7 @@
   ]
  },
  "hamlet_banner": {
-  "hash": "4313d367d39c",
+  "hash": "fa4013200a02",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/hamlet_banner.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/hamlet_banner.json",
@@ -69,7 +69,7 @@
   ]
  },
  "supply_caravan": {
-  "hash": "3263e665d6c1",
+  "hash": "b07855c7fa03",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/supply_caravan.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/supply_caravan.json",
@@ -91,7 +91,7 @@
   ]
  },
  "baggage_train": {
-  "hash": "09ba8b1592f2",
+  "hash": "d9eea8009f72",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/baggage_train.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/baggage_train.json",
@@ -113,7 +113,7 @@
   ]
  },
  "overheat_boiler": {
-  "hash": "16fd87db88ba",
+  "hash": "25676525cefe",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/overheat_boiler.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/overheat_boiler.json",
@@ -137,7 +137,7 @@
   ]
  },
  "pit_gate": {
-  "hash": "ba781357975b",
+  "hash": "751ec459e74a",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/pit_gate.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/pit_gate.json",
@@ -158,7 +158,7 @@
   ]
  },
  "counter_siege_post": {
-  "hash": "8c23e0088306",
+  "hash": "aeee5dcf352a",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/counter_siege_post.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/counter_siege_post.json",
@@ -181,7 +181,7 @@
   ]
  },
  "usurpers_banner": {
-  "hash": "3ab751e7c966",
+  "hash": "77ad64a29b6c",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/usurpers_banner.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/usurpers_banner.json",
@@ -201,6 +201,28 @@
    "createevenmorerecipes.event.usurpers_banner.win.say0",
    "block.createevenmorerecipes.usurpers_banner.tooltip.summary",
    "createevenmorerecipes.info.item.usurpers_banner"
+  ]
+ },
+ "bastion_siege": {
+  "hash": "5c376fc8ce68",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/bastion_siege.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/bastion_siege.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/bastion_siege.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/bastion_siege.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/event/bastion_siege_milestone.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/event/bastion_siege.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:bastion_siege"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.bastion_siege",
+   "block.createevenmorerecipes.bastion_siege.tooltip.summary",
+   "createevenmorerecipes.info.item.bastion_siege"
   ]
  }
 }

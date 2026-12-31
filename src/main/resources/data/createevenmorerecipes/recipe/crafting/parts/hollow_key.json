@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:steward_seal"
+    },
+    {
+      "item": "createevenmorerecipes:executioner_edge"
+    },
+    {
+      "item": "createevenmorerecipes:dread_key"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:hollow_key"
+  }
+}
