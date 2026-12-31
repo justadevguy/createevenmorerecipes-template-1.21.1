@@ -31,4 +31,9 @@ FITTINGS = [
      "look": ("gear", (120, 72, 168), (232, 190, 255)), "info": "A rotor out of the Dread Sanctum, light and very fast."},
     {"id": "dread_catalyst", "slot": "catalyst", "fits": ["kinetic_sifter", "rotary_screen", "shaker_table"], "uses": 1024, "yield": 1.25,
      "look": ("powder", (140, 80, 200), (232, 190, 255)), "info": "A purple crystal charge that shakes more by-products loose."},
+    # Dread Trials III chat 3: loot only (Dread rooms in the trial chambers)
+    {"id": "dread_whetstone", "slot": "whetstone", "fits": ["surface_grinder", "riveting_press", "press_brake"], "uses": 1024, "speed": 1.5,
+     "look": ("lump", (96, 56, 140), (232, 190, 255)), "info": "A stone from the Dread's forges that keeps an edge keen."},
+    {"id": "dread_ram", "slot": "ram", "fits": ["drop_press", "membrane_press", "wheel_press"], "uses": 1024, "speed": 1.4,
+     "look": ("plate", (84, 48, 122), (150, 232, 200)), "info": "A purple ram head that falls harder than it weighs."},
 ]

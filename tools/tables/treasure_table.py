@@ -149,4 +149,11 @@ SPARES = [
      "trades": [("cleric", 4, "sells", 1, 8)]},
     {"item": "createevenmorerecipes:field_dressing", "info": "Freed villagers sell dressings.", "found": [],
      "trades": [("leatherworker", 3, "sells", 2, 6)]},
+    # Dread Trials III chat 3: charts to the surface incursions
+    {"item": "createevenmorerecipes:gatehouse_chart", "info": "Use it for a map to the nearest Dread Gatehouse. Cartographers sell it, and incursion camps and watch towers keep them.",
+     "found": [("chest", "pillager_outpost", 0.2, 1), ("chest", "village/village_cartographer", 0.15, 1)],
+     "trades": [("cartographer", 3, "sells", 1, 8), ("wanderer", 2, "sells", 1, 10)]},
+    {"item": "createevenmorerecipes:incursion_chart", "info": "Use it for a map to the nearest Dread Incursion Camp or Watch Tower. Cartographers sell it, and pillager outposts hold them.",
+     "found": [("chest", "pillager_outpost", 0.2, 1), ("chest", "village/village_cartographer", 0.15, 1)],
+     "trades": [("cartographer", 2, "sells", 1, 6)]},
 ]

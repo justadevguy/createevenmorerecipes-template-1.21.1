@@ -73,6 +73,9 @@ public final class GeneratedTreasure {
         TradeKit.sells("minecraft:toolsmith", 4, "create:brass_hand", 1, 6);
         TradeKit.sells("minecraft:cleric", 4, "createevenmorerecipes:rally_flask", 1, 8);
         TradeKit.sells("minecraft:leatherworker", 3, "createevenmorerecipes:field_dressing", 2, 6);
+        TradeKit.sells("minecraft:cartographer", 3, "createevenmorerecipes:gatehouse_chart", 1, 8);
+        TradeKit.sells("wanderer", 2, "createevenmorerecipes:gatehouse_chart", 1, 10);
+        TradeKit.sells("minecraft:cartographer", 2, "createevenmorerecipes:incursion_chart", 1, 6);
         // </table>
     }
 

@@ -1516,5 +1516,49 @@
       "item.createevenmorerecipes.furnace_toffee",
       "item.createevenmorerecipes.furnace_toffee.tooltip.summary"
     ]
+  },
+  "warding_bread": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/warding_bread.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/warding_bread.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/baking/culinary/warding_bread.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.warding_bread",
+      "item.createevenmorerecipes.warding_bread.tooltip.summary"
+    ]
+  },
+  "warding_broth": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/warding_broth.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/warding_broth.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/culinary/warding_broth.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.warding_broth",
+      "item.createevenmorerecipes.warding_broth.tooltip.summary"
+    ]
+  },
+  "hallow_biscuit": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/hallow_biscuit.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/hallow_biscuit.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/culinary/hallow_biscuit.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.hallow_biscuit",
+      "item.createevenmorerecipes.hallow_biscuit.tooltip.summary"
+    ]
+  },
+  "warded_jerky": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/warded_jerky.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/warded_jerky.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/culinary/warded_jerky.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.warded_jerky",
+      "item.createevenmorerecipes.warded_jerky.tooltip.summary"
+    ]
   }
 }

@@ -142,6 +142,26 @@ public final class GeneratedOwned {
                 new BoxSpec.Cube("crest", "head", 130, 0, -1.0F, 32.0F, -4.0F, 2, 3, 8),
                 new BoxSpec.Cube("eye", "head", 150, 0, -3.0F, 28.0F, 4.0F, 2, 1, 1),
                 new BoxSpec.Cube("eye", "head", 156, 0, 1.0F, 28.0F, 4.0F, 2, 1, 1))),
+            false, 40, Map.ofEntries(), new double[][] {}, ""),
+        new OwnedSpec("warded_hound", "walker", 0.8F, 0.9F, 40.0D, 6.0D, 6.0D, 0.36D, 14.0D, 0, false, "", "createevenmorerecipes:warded_jerky", 2.6D,
+            List.of(),
+            new BoxSpec(256, 32, List.of(
+                new BoxSpec.Cube("leg_fl", "leg_l", 0, 0, 2.0F, 0.0F, 3.0F, 3, 7, 3),
+                new BoxSpec.Cube("leg_fr", "leg_r", 12, 0, -5.0F, 0.0F, 3.0F, 3, 7, 3),
+                new BoxSpec.Cube("leg_bl", "leg_r", 24, 0, 2.0F, 0.0F, -8.0F, 3, 7, 3),
+                new BoxSpec.Cube("leg_br", "leg_l", 36, 0, -5.0F, 0.0F, -8.0F, 3, 7, 3),
+                new BoxSpec.Cube("body", "", 48, 0, -5.0F, 7.0F, -9.0F, 10, 7, 13),
+                new BoxSpec.Cube("ruff", "", 94, 0, -6.0F, 7.0F, 1.0F, 12, 9, 5),
+                new BoxSpec.Cube("tail", "", 128, 0, -1.0F, 11.0F, -14.0F, 2, 2, 5),
+                new BoxSpec.Cube("collar", "", 142, 0, -4.0F, 10.0F, 6.0F, 8, 6, 1),
+                new BoxSpec.Cube("head", "head", 160, 0, -4.0F, 9.0F, 6.0F, 8, 7, 6),
+                new BoxSpec.Cube("muzzle", "head", 188, 0, -2.0F, 9.0F, 12.0F, 4, 3, 4),
+                new BoxSpec.Cube("fang", "head", 204, 0, -2.0F, 8.0F, 15.0F, 1, 1, 1),
+                new BoxSpec.Cube("fang", "head", 208, 0, 1.0F, 8.0F, 15.0F, 1, 1, 1),
+                new BoxSpec.Cube("ear", "head", 212, 0, -4.0F, 16.0F, 7.0F, 2, 3, 1),
+                new BoxSpec.Cube("ear", "head", 218, 0, 2.0F, 16.0F, 7.0F, 2, 3, 1),
+                new BoxSpec.Cube("eye", "head", 224, 0, -3.0F, 13.0F, 12.0F, 2, 1, 1),
+                new BoxSpec.Cube("eye", "head", 230, 0, 1.0F, 13.0F, 12.0F, 2, 1, 1))),
             false, 40, Map.ofEntries(), new double[][] {}, ""));
 
     private GeneratedOwned() {

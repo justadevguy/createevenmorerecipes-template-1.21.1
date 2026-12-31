@@ -144,3 +144,15 @@ Spawners and vaults on Sable sub-levels are not found by the chunk lookup.
   more sigil kinds do not mean more sigils.
 - **TaCZ**: Dreadnight Scope, Banisher's Brake, Gloam Bayonet (`gun_mods_table.py`); Gloam Line Rifle and Banisher Carbine
   skins (`guns_table.py`). All need Dreadite; none gives it back.
+
+## The home front (Dread Trials III chat 3)
+
+- **Warding Herb** (`crops_table.py` bush; wild in forests, traded) and four foods with eat hooks (`foods_table.py`): Warding
+  Bread, Warding Broth, Hallow Biscuit, Warded Jerky. None gives metal or Dreadite.
+- **Warded Hound** (`owned_table.py` walker), mended with Warded Jerky.
+- **Dread Siege Horn** (`sieges_table.py`): five waves of incursion mobs; the reward holds no Dreadite, sigils or relics.
+- **Freight Office**: splinter, howler horn, idol and warding orders plus three decoration offers (`contracts_table.py`).
+- **Charts**: Gatehouse Chart and Incursion Chart (`DreadChartItem` lines in `DreadSpire`, art and tags in `gen_spire.py`,
+  trades and loot via `SPARES`). The Bastion's chart comes with the Bastion in chat 4.
+- **Trial chambers**: `dread_breach` and `dread_reliquary` hallway rooms (end of `structures_table.py`, `TRIAL_ROOMS`).
+- **Loot only**, from the reliquary's vault: Dread Flywheel and Bearing (upgrades), Dread Whetstone and Ram (fittings).

@@ -30,6 +30,8 @@ public final class GeneratedUpgrades {
         upgrade("calibrated_gearset", MachineUpgradeItem.Kind.GEARSET, 2.6f, 0.95f, 0, false, 1f, 0f, 1f);
         upgrade("dread_gearset", MachineUpgradeItem.Kind.GEARSET, 2.2f, 0.75f, 0, false, 1f, 0f, 1f);
         upgrade("dread_lens", MachineUpgradeItem.Kind.LENS, 1f, 1f, 0, false, 1f, 0f, 1.25f);
+        upgrade("dread_flywheel", MachineUpgradeItem.Kind.FLYWHEEL, 1f, 0.85f, 0, false, 1f, 0f, 1f);
+        upgrade("dread_bearing", MachineUpgradeItem.Kind.BEARING, 1.35f, 0.8f, 0, false, 1f, 0f, 1f);
         // </table>
     }
 

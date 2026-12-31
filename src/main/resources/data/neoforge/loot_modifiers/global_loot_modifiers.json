@@ -74,6 +74,10 @@
     "createevenmorerecipes:find/salvaged_wingcloth_1",
     "createevenmorerecipes:find/salvaged_altimeter_0",
     "createevenmorerecipes:find/salvaged_altimeter_1",
-    "createevenmorerecipes:find/salvaged_altimeter_2"
+    "createevenmorerecipes:find/salvaged_altimeter_2",
+    "createevenmorerecipes:find/createevenmorerecipes_gatehouse_chart_0",
+    "createevenmorerecipes:find/createevenmorerecipes_gatehouse_chart_1",
+    "createevenmorerecipes:find/createevenmorerecipes_incursion_chart_0",
+    "createevenmorerecipes:find/createevenmorerecipes_incursion_chart_1"
   ]
 }
