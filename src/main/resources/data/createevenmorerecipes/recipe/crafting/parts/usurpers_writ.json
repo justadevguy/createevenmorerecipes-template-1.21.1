@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:toll_seal"
+    },
+    {
+      "item": "createevenmorerecipes:beast_seal"
+    },
+    {
+      "item": "createevenmorerecipes:pit_seal"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:usurpers_writ"
+  }
+}

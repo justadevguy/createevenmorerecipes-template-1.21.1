@@ -94,22 +94,6 @@
           }
         ]
       }
-    },
-    "occupied_hamlet": {
-      "trigger": "minecraft:location",
-      "conditions": {
-        "player": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "location": {
-                "structures": "createevenmorerecipes:occupied_hamlet"
-              }
-            }
-          }
-        ]
-      }
     }
   },
   "requirements": [
@@ -127,9 +111,6 @@
     ],
     [
       "siege_citadel"
-    ],
-    [
-      "occupied_hamlet"
     ]
   ],
   "parent": "createevenmorerecipes:war_ruins/root"

@@ -18,7 +18,8 @@ loadouts, chest / vault / arena loot, worldgen and the advancement are all writt
   boss       a mob id, or waves [[(mob, count)], ...]: a war drum in the middle fights it ("hall": not used)
   event      instead of boss: the id of an events_table.py block
   theme      a rooms.THEMES name (default "stone"; "hall" is always "trial")
-  optional   traps [trigger ids] set on the floor (not "tunnel" or "hall"), total 6 / at_once 2 (spawner waves), about, icon, biomes, spacing 40, separation, weight ("hall", 20),
+  optional   traps: [trigger ids] set on the floor (not "tunnel" or "hall"), or [(trigger id, x, y, z)] laid anywhere (gates,
+             wires, gongs); total 6 / at_once 2 (spawner waves), about, icon, biomes, spacing 40, separation, weight ("hall", 20),
              heights (tunnel, (-30, 20)), own_map (default True: off the Field Maps), group, tree
 Example:
   {"id": "ash_camp", "name": "Ash Camp", "piece": "camp", "theme": "blackstone", "boss": "husk",
@@ -229,8 +230,11 @@ def expand(prefabs, tables):
         def build(b, p=p, t=t, piece=piece):
             PIECES[piece](b, p, t)
             traps = p.get("traps", [])
-            for i, (x, z) in enumerate(TRAP_SPOTS.get(piece, ()) if traps else ()):
+            spots = TRAP_SPOTS.get(piece, ()) if traps and isinstance(traps[0], str) else ()
+            for i, (x, z) in enumerate(spots):
                 b.trigger(x, 2, z, traps[i % len(traps)])
+            for block, x, y, z in (() if spots else traps):
+                b.trigger(x, y, z, block)
 
         if piece == "hall":
             tables["TRIAL_ROOMS"].append({"id": uid, "size": SIZES[piece], "weight": p.get("weight", 20), "build": build, "prefab": p})

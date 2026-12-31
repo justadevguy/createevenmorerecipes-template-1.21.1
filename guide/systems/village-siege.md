@@ -84,8 +84,21 @@ Escort and protect are goals of any `events_table.py` line (`eventkit/EventBlock
 halt with a raider within 6, and are carried 4 blocks on after 10 s without progress; arriving wins. Watch one with
 `python3 tools/probe.py "event <block> <seconds> <kill raiders every N s>"`.
 
+## The captains (Village Siege II chat 2)
+| id | table | what |
+|---|---|---|
+| `captains_toll_tower` | structures (`PREFABS`, tower) | Barred gate and snares at the door; drum fights `warband_quartermaster` |
+| `smugglers_tunnel` | structures (tunnel) | Snare, alarm gong and gate before the end hall; `warband_beastmaster` |
+| `gladiator_pit` | structures (arena) + events `pit_gate` | Protect 1 of 3 prisoners; gives `pit_seal` |
+| `toll_seal`, `beast_seal`, `pit_seal` -> `usurpers_writ` | items | The writ is the key for chat 4's finale (`key` of that event) |
+| `toll_coin`, `smugglers_ledger`, `pit_token` | treasure | From the captains' men; villagers buy them, and sell rally flasks and dressings |
+| `alarm_gong`, `trip_wire_snare`, `barred_gate` | triggers | Laid over prefab pieces with the `traps` key |
+
+The Village Siege structures use `group: "reclaim"` so they do not count for War Ruins' "every ruin" advancement.
+
 ## Not tried by a player
 Guards holding a post in a real siege, whether besiegers attack them, the new devices' balance, the gate's look.
 Wave difficulty, mobs' path into a real village, how often villagers die, the captain's fight, camp layouts on uneven ground, the horn, banner and bell art.
 The engines in a real siege (path to the centre, catapult reaching it), the Warlord's fight and whether the beast fits between obstacles, the Great Siege's difficulty, the stronghold on uneven ground.
 The hamlet fight and caravan with a real player, ward toughness, the escort over rough ground, water and cliffs.
+The captains' fights, the pit's difficulty, the gate and snare looks and whether players can get past them.
