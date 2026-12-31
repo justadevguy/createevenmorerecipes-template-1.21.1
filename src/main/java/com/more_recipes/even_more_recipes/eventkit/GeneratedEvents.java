@@ -10,13 +10,27 @@ final class GeneratedEvents {
     }
 
     static final List<Entry> EVENTS = List.of(
-        new Entry(new EventSpec("overheat_boiler", BossEvent.BossBarColor.RED, 24, 3, 8, 36000L, 60, "", true,
-            List.of(List.of(new EventSpec.Squad("createevenmorerecipes:cinder_husk", 3)), List.of(new EventSpec.Squad("createevenmorerecipes:soot_weaver", 2), new EventSpec.Squad("minecraft:blaze", 1)), List.of(new EventSpec.Squad("createevenmorerecipes:forge_sentry", 2), new EventSpec.Squad("createevenmorerecipes:ember_breeze", 1))), 0.0D, 1800, 0, false,
+        new Entry(new EventSpec("hamlet_banner", BossEvent.BossBarColor.GREEN, 32, 9, 15, 72000L, 60, "", false,
+            List.of(List.of(new EventSpec.Squad("minecraft:pillager", 4), new EventSpec.Squad("createevenmorerecipes:warband_skirmisher", 1)), List.of(new EventSpec.Squad("createevenmorerecipes:warband_torchbearer", 2), new EventSpec.Squad("minecraft:vindicator", 2), new EventSpec.Squad("createevenmorerecipes:warband_hound", 2)), List.of(new EventSpec.Squad("createevenmorerecipes:warband_sergeant", 1), new EventSpec.Squad("createevenmorerecipes:warband_shield_bearer", 2), new EventSpec.Squad("minecraft:pillager", 3))), 0.0D, 0, 0, false,
             List.of(), 0, new EventSpec.Champion(0, 1.0D, 1.0D), 0, "",
-            "createevenmorerecipes:event/overheat_boiler", List.of(),
-            List.of(Act.a("say", "createevenmorerecipes.event.overheat_boiler.start.say0"), Act.a("sound", "minecraft:block.blastfurnace.fire_crackle", 2.0D, 0.6D), Act.a("blocks", "minecraft:gilded_blackstone", "minecraft:magma_block", 9)), List.of(Act.a("damage", 2.0D), Act.a("say", "createevenmorerecipes.event.overheat_boiler.wave.say0"), Act.a("sound", "minecraft:item.firecharge.use", 1.5D, 0.6D), Act.a("particles", "minecraft:flame", 20)),
-            List.of(Act.a("say", "createevenmorerecipes.event.overheat_boiler.win.say0"), Act.a("sound", "minecraft:block.fire.extinguish", 2.0D, 0.8D), Act.a("blocks", "minecraft:magma_block", "minecraft:gilded_blackstone", 9)), List.of(Act.a("blocks", "minecraft:magma_block", "minecraft:gilded_blackstone", 9))),
-            false, new double[] {2, 0, 2, 14, 16, 14}));
+            "createevenmorerecipes:event/hamlet_banner", List.of(),
+            List.of(), List.of(),
+            List.of(Act.a("advancement", "village_siege/hamlet_freed"), Act.a("sound", "minecraft:block.bell.use", 3.0D, 1.0D)), List.of(), new EventSpec.Wards("minecraft:villager", 3, 0, 3.0D)),
+            false, new double[] {3, 0, 6, 13, 16, 10}),
+        new Entry(new EventSpec("supply_caravan", BossEvent.BossBarColor.YELLOW, 32, 8, 14, 54000L, 60, "", false,
+            List.of(List.of(new EventSpec.Squad("minecraft:pillager", 3)), List.of(new EventSpec.Squad("createevenmorerecipes:warband_skirmisher", 2), new EventSpec.Squad("createevenmorerecipes:warband_hound", 2)), List.of(new EventSpec.Squad("createevenmorerecipes:warband_torchbearer", 1), new EventSpec.Squad("minecraft:vindicator", 2))), 0.0D, 0, 0, false,
+            List.of(), 0, new EventSpec.Champion(0, 1.0D, 1.0D), 0, "",
+            "createevenmorerecipes:event/supply_caravan", List.of(),
+            List.of(), List.of(),
+            List.of(Act.a("advancement", "village_siege/safe_passage")), List.of(), new EventSpec.Wards("minecraft:wandering_trader", 1, 48, 4.0D)),
+            true, new double[] {1, 0, 2, 15, 12, 14}),
+        new Entry(new EventSpec("baggage_train", BossEvent.BossBarColor.RED, 32, 7, 13, 54000L, 60, "", false,
+            List.of(List.of(new EventSpec.Squad("createevenmorerecipes:warband_skirmisher", 2), new EventSpec.Squad("minecraft:pillager", 3)), List.of(new EventSpec.Squad("createevenmorerecipes:warband_sergeant", 1), new EventSpec.Squad("createevenmorerecipes:warband_shield_bearer", 2), new EventSpec.Squad("createevenmorerecipes:warband_torchbearer", 1))), 0.0D, 0, 0, false,
+            List.of(), 0, new EventSpec.Champion(0, 1.0D, 1.0D), 0, "",
+            "createevenmorerecipes:event/baggage_train", List.of(),
+            List.of(), List.of(),
+            List.of(), List.of(), EventSpec.Wards.NONE),
+            true, new double[] {2, 0, 2, 14, 16, 14}));
 
     private GeneratedEvents() {
     }

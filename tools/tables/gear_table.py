@@ -235,4 +235,12 @@ GEAR = [
     {"id": "dreadite_wings", "name": "Dreadite Wings", "kind": ("glide", 2400, 1.0, 2.6, "createevenmorerecipes:dreadite_shard"),
      "colour": (110, 50, 160), "info": "Dreadite wings: the longest, fastest glide there is.",
      "craft": (["IHI", "M M", "I I"], {"I": "#createevenmorerecipes:gated/ingots/dreadite", "H": "rift_heart", "M": "minecraft:phantom_membrane"})},
+    # Village Siege II chat 1
+    {"id": "liberators_standard", "name": "Liberator's Standard", "kind": "cast", "does": [("effect", "minecraft:strength", 20, 1)],
+     "runs": ("uses", 20), "cooldown": 1800, "look": ("handle", (50, 130, 70), (240, 200, 90)),
+     "info": "Raise it to lift a village's heart: you hit harder and trade kindly for a while, and villagers, golems and guards near recover.",
+     "hooks": {"use": [("allies", "#createevenmorerecipes:town_folk", "minecraft:regeneration", 15, 1, 24),
+                       ("self_effect", "minecraft:hero_of_the_village", 60, 0),
+                       ("sound", "minecraft:block.bell.resonate", 3.0, 1.0)]},
+     "craft": ([" WW", " FW", "S  "], {"W": "minecraft:green_wool", "F": "fire_mechanism", "S": "minecraft:stick"}, 1)},
 ]

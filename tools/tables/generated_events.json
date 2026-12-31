@@ -1,4 +1,69 @@
 {
+ "hamlet_banner": {
+  "hash": "e9c02ead0192",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/hamlet_banner.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/hamlet_banner.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/hamlet_banner.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hamlet_banner.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/event/hamlet_banner.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:hamlet_banner"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.hamlet_banner",
+   "block.createevenmorerecipes.hamlet_banner.tooltip.summary",
+   "createevenmorerecipes.info.item.hamlet_banner"
+  ]
+ },
+ "supply_caravan": {
+  "hash": "acd383ee9b3e",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/supply_caravan.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supply_caravan.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supply_caravan.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/events/supply_caravan.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supply_caravan.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/event/supply_caravan.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supply_caravan"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.supply_caravan",
+   "block.createevenmorerecipes.supply_caravan.tooltip.summary",
+   "createevenmorerecipes.info.item.supply_caravan"
+  ]
+ },
+ "baggage_train": {
+  "hash": "13eab5aab0ff",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/baggage_train.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/baggage_train.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/baggage_train.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/events/baggage_train.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/baggage_train.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/event/baggage_train.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:baggage_train"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.baggage_train",
+   "block.createevenmorerecipes.baggage_train.tooltip.summary",
+   "createevenmorerecipes.info.item.baggage_train"
+  ]
+ },
  "overheat_boiler": {
   "hash": "a1eeae254b2e",
   "files": [

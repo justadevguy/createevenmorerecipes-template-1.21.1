@@ -6,6 +6,8 @@ Usage (repo root):  python3 tools/probe.py "COMMAND" ["COMMAND" ...]      (~1-2 
   trigger <block id> [seconds 5] [distance 3]     places a block, stands a survival player by it, sets it off (a trigger of
                                                   triggers_table.py is activated; others are only placed); each second: its
                                                   state, what the player lost and was told, and what is around
+  event <block id> [seconds 30] [fight]           a player starts an events_table.py block and walks with its wards; with
+                                                  fight, the raiders are removed every that many seconds
   mob <entity id> [seconds 20] [health 1.0] [distance 6]
                                                   the mob goes for the player: what it did each second (health 0.3 tests phases)
   hit <item id> [mob id]                          the player strikes a mob with it: "hit" and "kill" item hooks
@@ -25,7 +27,7 @@ M = "createevenmorerecipes"
 
 def full(command):
     words = command.split()
-    if len(words) > 1 and words[0] in ("trigger", "mob", "guns", "hit") and ":" not in words[1]:
+    if len(words) > 1 and words[0] in ("trigger", "mob", "guns", "hit", "event") and ":" not in words[1]:
         words[1] = "%s:%s" % (M, words[1])
     return " ".join(words)
 

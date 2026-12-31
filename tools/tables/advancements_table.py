@@ -320,6 +320,9 @@ ADVANCEMENTS = [
      {"kill": "createevenmorerecipes:warband_warlord", "frame": "challenge", "xp": 200}),
     ("village_siege/protection", "village_ward_banner", "village_siege/great", "Under Our Banner", "Raise a Banner of Protection",
      {"place": "village_ward_banner"}),
+    # Village Siege II chat 1
+    ("village_siege/hamlet_freed", "hamlet_banner", "village_siege/root", "Free at Last", "Free an occupied hamlet", {"frame": "goal"}),
+    ("village_siege/safe_passage", "minecraft:wandering_trader_spawn_egg", "village_siege/hamlet_freed", "Safe Passage", "Get a supply caravan through"),
     # Trial Chambers IV chat 2
     ("trial_rooms/ember_shard", "furnace_key_shard", "trial_rooms/root", "Still Glowing", "Find a shard of the Forgemaster's key"),
     ("trial_rooms/ember_key", "furnace_key", "trial_rooms/ember_shard", "Key of the Furnace", "Put a Furnace Key together"),
