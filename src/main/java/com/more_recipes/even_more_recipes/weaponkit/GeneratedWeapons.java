@@ -52,7 +52,13 @@ final class GeneratedWeapons {
             List.of(WeaponSpec.h("effect", "minecraft:weakness", 4, 0))),
         new WeaponSpec("gloam", "#createevenmorerecipes:gated/ingots/dreadite", 2000, 7.0F, 4.0F, 18, "diamond", true,
             List.of("glaive:sword", "flail"),
-            List.of(WeaponSpec.h("effect", "minecraft:slowness", 3, 1))));
+            List.of(WeaponSpec.h("effect", "minecraft:slowness", 3, 1))),
+        new WeaponSpec("sky", "#createevenmorerecipes:gated/plates/bronze", 1200, 5.0F, 3.0F, 14, "diamond", false,
+            List.of("lance:sword"),
+            List.of(WeaponSpec.h("bonus", "#createevenmorerecipes:flyers", 8), WeaponSpec.h("knockback", 0.6))),
+        new WeaponSpec("boarding", "#createevenmorerecipes:gated/plates/steel", 1400, 6.0F, 3.5F, 12, "diamond", false,
+            List.of("axe:cleaver"),
+            List.of(WeaponSpec.h("bonus", "#createevenmorerecipes:war_machines", 6))));
 
     private GeneratedWeapons() {
     }

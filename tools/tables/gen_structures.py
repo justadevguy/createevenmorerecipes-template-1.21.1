@@ -309,6 +309,9 @@ def shared(owned):
     # the pieced Command Map (Ruins.readDossier) draws the way to the buried complex
     write(owned, g.DATA / "tags/worldgen/structure/command_complex.json", {"values": ["%s:buried_command" % M]})
     write(owned, loot / "command_map.json", map_table("%s:command_complex" % M, "command_complex_map", 100))
+    # the pieced Flight Map draws the way to the flagship's airfield
+    write(owned, g.DATA / "tags/worldgen/structure/flagship_airfield.json", {"values": ["%s:legion_airfield" % M]})
+    write(owned, loot / "flight_map.json", map_table("%s:flagship_airfield" % M, "flight_map", 100))
     # the War Table draws the way to a war camp not yet visited
     write(owned, g.DATA / "tags/worldgen/structure/war_camps.json",
           {"values": ["%s:%s" % (M, e["id"]) for e in STRUCTURES if e.get("group") == "warcamp"]})
@@ -401,6 +404,7 @@ def shared(owned):
     owned.lang({"%s.ruins.court_map" % M: "Manor Map", "%s.ruins.no_court" % M: "The ledger only makes sense in the Overworld",
                 "%s.ruins.command_complex_map" % M: "Command Complex Map",
                 "%s.ruins.no_command" % M: "The pieced map only makes sense in the Overworld",
+                "%s.ruins.flight_map" % M: "Flight Map", "%s.ruins.no_flight" % M: "The flight map only makes sense in the Overworld",
                 "%s.ruins.field_map" % M: "Field Map", "%s.ruins.stronghold_map" % M: "Stronghold Map",
                 "%s.ruins.no_stronghold" % M: "The dossier only makes sense in the Overworld",
                 "%s.ruins.chamber_chart" % M: "Chamber Chart",

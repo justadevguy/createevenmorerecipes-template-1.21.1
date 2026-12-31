@@ -2396,5 +2396,60 @@
    "advancements.createevenmorerecipes.dread.hollow_king.title",
    "advancements.createevenmorerecipes.dread.hollow_king.description"
   ]
+ },
+ "war_ruins_raid_held": {
+  "hash": "d26022ff4d9a",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/raid_held.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.raid_held.title",
+   "advancements.createevenmorerecipes.war_ruins.raid_held.description"
+  ]
+ },
+ "war_ruins_signal_held": {
+  "hash": "3d6411a2a5fe",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/signal_held.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.signal_held.title",
+   "advancements.createevenmorerecipes.war_ruins.signal_held.description"
+  ]
+ },
+ "war_ruins_flight_map": {
+  "hash": "0f873ef07032",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/flight_map.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.flight_map.title",
+   "advancements.createevenmorerecipes.war_ruins.flight_map.description"
+  ]
+ },
+ "war_ruins_aviator": {
+  "hash": "bb37b3b029fe",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/aviator.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.aviator.title",
+   "advancements.createevenmorerecipes.war_ruins.aviator.description"
+  ]
+ },
+ "war_ruins_pikes": {
+  "hash": "695967a66449",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/pikes.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.pikes.title",
+   "advancements.createevenmorerecipes.war_ruins.pikes.description"
+  ]
  }
 }

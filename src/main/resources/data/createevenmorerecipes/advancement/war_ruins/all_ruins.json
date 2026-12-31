@@ -95,6 +95,54 @@
         ]
       }
     },
+    "legion_airfield": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "createevenmorerecipes:legion_airfield"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "flak_tower": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "createevenmorerecipes:flak_tower"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mooring_mast": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "createevenmorerecipes:mooring_mast"
+              }
+            }
+          }
+        ]
+      }
+    },
     "downed_zeppelin": {
       "trigger": "minecraft:location",
       "conditions": {
@@ -127,6 +175,15 @@
     ],
     [
       "siege_citadel"
+    ],
+    [
+      "legion_airfield"
+    ],
+    [
+      "flak_tower"
+    ],
+    [
+      "mooring_mast"
     ],
     [
       "downed_zeppelin"

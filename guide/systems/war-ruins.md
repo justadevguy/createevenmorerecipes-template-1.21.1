@@ -246,3 +246,11 @@ Unbreakable in survival terms (hardness 50, no drop); a drum placed by hand has 
 - `downed_zeppelin`: prefab piece `"wreck"` (`prefabs.py`), Air Marshal in the second drum wave.
 - `probe.py` force-loads chunks round its arena so flyers keep ticking. Fights not tried by hand.
 
+
+## War in the Air: the airfields (War Ruins V chat 3)
+
+- Structures (`PREFABS`): `legion_airfield` (new piece `airfield`: runway, two hangars, control tower; boss waves ending in the Air Marshal), `flak_tower` (piece `tower`), `mooring_mast` (new piece `mast`; its event is `radio_mast`).
+- Events: `air_raid_post` (craftable, defend 80 over four waves), `radio_mast` (hold 150 s, champions, affixes, two pacts).
+- Flight Map: 4 `flight_map_scrap` (airfield, tower, mast, zeppelin, both events) -> `flight_map`; `Ruins.MAP_READERS` rolls `ruins/flight_map`. It points at the tag `flagship_airfield` = `legion_airfield` (written in `gen_structures.py`): **chat 4 retargets it to the Leviathan airfield**.
+- Aviator set (`armor_sets_table.py`): the helmet (Flight Goggles) has a `worn` hook that makes flyers within 48 blocks glow. Armour sets now take `"hooks"` and `"names"`.
+- Weapons: Sky Lance (bonus against `#flyers`), Boarding Axe (bonus against `#war_machines`); shapes `lance`, `axe` in `icons_table.py`.

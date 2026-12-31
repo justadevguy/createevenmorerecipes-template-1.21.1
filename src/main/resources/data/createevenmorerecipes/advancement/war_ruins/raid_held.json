@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:air_raid_post"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.raid_held.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.raid_held.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:war_ruins/air_salvage",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -184,6 +184,8 @@
       "^(compressed_)?cogeneration_unit$",
       "^throttle_valve$",
       "^(gas|oil)_burner$",
+      "^aviator_(helmet|chestplate|leggings|boots)$",
+      "^(sky_lance|boarding_axe|air_raid_post)$",
       "^storage_heater$",
       "^fire_control_panel$",
       "^napalm_pit$",
