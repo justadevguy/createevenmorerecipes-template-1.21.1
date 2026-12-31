@@ -68,7 +68,7 @@ OWN_NATURAL_SOURCES = {
     MOD + ":tide_key_shard", MOD + ":harbourmaster_core",  # Drowned Vaults: loot only
     MOD + ":furnace_key_shard", MOD + ":forgemaster_core", MOD + ":forge_ember",  # Ember Foundry: loot only
     MOD + ":crucible_heart", MOD + ":ember_idol", MOD + ":stoker_medal",  # Ember Foundry: the Crucible Engine and chamber finds
-    MOD + ":borer_scale", MOD + ":borer_heart", MOD + ":command_map_scrap",  # War Underground: the Borer and the tunnel War Chests
+    MOD + ":borer_scale", MOD + ":borer_heart", MOD + ":command_map_scrap", MOD + ":flight_map_scrap",  # War Underground: the Borer and the tunnel War Chests
     MOD + ":tide_key_shard", MOD + ":harbourmaster_core", MOD + ":brine_pearl",  # Drowned Vaults: loot only
     MOD + ":rimewarden_core",  # Frozen Vaults: dropped by the Rimewarden
     MOD + ":toll_seal", MOD + ":beast_seal", MOD + ":pit_seal",  # Village Siege II: two captains drop one, the pit event gives one

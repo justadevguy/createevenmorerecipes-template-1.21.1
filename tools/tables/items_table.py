@@ -316,4 +316,8 @@ ITEMS = [
     # Village Siege II chat 3
     ("swivel_shot", ("can", (70, 74, 82), (196, 140, 70)), ("shapeless", ["#c:nuggets/iron", "#c:nuggets/iron", "#c:nuggets/iron", "minecraft:gunpowder", "minecraft:paper"], 4),
      {"tip": "Grape for the _Swivel Gun_."}),
+    # War Ruins V chat 3
+    ("flight_map_scrap", ("sheet", (132, 160, 176)), [], {"name": "Flight Map Scrap", "tip": "Torn from a Legion flight plan. Four make a _Flight Map_.", "stack": 16}),
+    ("flight_map", ("sheet", (168, 196, 208)), ("shapeless", ["flight_map_scrap"] * 4, 1),
+     {"tip": "_Right-click_ to mark the flagship's airfield.", "stack": 1}),
 ]

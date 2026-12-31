@@ -271,7 +271,8 @@ public final class Ruins {
     private static final Map<String, String[]> MAP_READERS = Map.of(
         "war_dossier", new String[] {"ruins/stronghold_map", "createevenmorerecipes.ruins.no_stronghold"},
         "court_ledger", new String[] {"ruins/court_map", "createevenmorerecipes.ruins.no_court"},
-        "command_map", new String[] {"ruins/command_map", "createevenmorerecipes.ruins.no_command"});
+        "command_map", new String[] {"ruins/command_map", "createevenmorerecipes.ruins.no_command"},
+        "flight_map", new String[] {"ruins/flight_map", "createevenmorerecipes.ruins.no_flight"});
 
     private static void readDossier(PlayerInteractEvent.RightClickItem event) {
         ItemStack dossier = event.getItemStack();

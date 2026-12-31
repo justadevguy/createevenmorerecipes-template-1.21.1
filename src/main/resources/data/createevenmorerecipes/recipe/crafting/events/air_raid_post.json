@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "PFP",
+    "SSS"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bell"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "F": {
+      "item": "createevenmorerecipes:combustion_mechanism"
+    },
+    "S": {
+      "item": "createevenmorerecipes:sandbags"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:air_raid_post"
+  }
+}

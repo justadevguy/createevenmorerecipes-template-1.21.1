@@ -181,6 +181,8 @@ public final class GeneratedItems {
         add("flak_round", new Item.Properties());
         add("net_round", new Item.Properties());
         add("swivel_shot", new Item.Properties());
+        add("flight_map_scrap", new Item.Properties().stacksTo(16));
+        add("flight_map", new Item.Properties().stacksTo(1));
     }
 
     private GeneratedItems() {}

@@ -13,6 +13,8 @@ loadouts, chest / vault / arena loot, worldgen and the advancement are all writt
              "gatehouse"  two towers and an arch around the event block (21 x 17, open air)
              "crater" a scorched ring with spikes around the event block (21 x 21)
              "wreck"  a downed airship: broken gondola, envelope ribs and torn cloth (29 x 29, open air)
+             "airfield" runway, two hangars, control tower, sandbag rim (45 x 31, open air)
+             "mast"   a mooring mast with a crew hut and room for an "event" at its foot (25 x 25, open air)
   mobs       [(mob, weight)]: the spawners (bare id: vanilla, or an enemies_table.py id). elites: added when ominous
   loot       [(item, min, max, weight)]: chests, vault and boss all draw from it
   prize      item the vault always gives (the trophy)
@@ -35,9 +37,9 @@ SURFACE = ["#minecraft:is_forest", "#minecraft:is_taiga", "#minecraft:is_savanna
            "minecraft:meadow", "minecraft:snowy_plains", "#minecraft:is_badlands", "minecraft:desert"]
 M = "createevenmorerecipes:"
 ICONS = {"hamlet": "hay_block", "camp": "campfire", "gatehouse": "crying_obsidian", "crater": "amethyst_block", "tower": "stone_bricks",
-         "tunnel": "lantern", "arena": "iron_sword", "wreck": "campfire"}
+         "tunnel": "lantern", "arena": "iron_sword", "wreck": "campfire", "airfield": "gray_concrete", "mast": "lightning_rod"}
 SIZES = {"hamlet": (29, 14, 29), "camp": (29, 14, 29), "gatehouse": (21, 14, 17), "crater": (21, 10, 21), "tower": (15, 26, 15),
-         "tunnel": (45, 10, 21), "arena": (27, 10, 27), "hall": (17, 8, 17), "wreck": (29, 14, 29)}
+         "tunnel": (45, 10, 21), "arena": (27, 10, 27), "hall": (17, 8, 17), "wreck": (29, 14, 29), "airfield": (45, 18, 31), "mast": (25, 26, 25)}
 KEYS = {"id", "name", "piece", "mobs", "elites", "loot", "prize", "boss", "event", "theme", "total", "at_once", "about", "icon",
         "biomes", "spacing", "separation", "weight", "heights", "own_map", "group", "tree", "traps"}
 
@@ -224,13 +226,80 @@ def wreck(b, p, t):
     heart(b, p, 14, 2, 23)
 
 
+def airfield(b, p, t):
+    """A runway between two open hangars and a control tower, sandbags round the edge."""
+    n = p["id"]
+    bags = M + "sandbags"
+    b.yard(0, 0, 45, 31, air=12)
+    b.fill((1, 1, 17), (43, 1, 23), "gray_concrete|gray_concrete|light_gray_concrete")
+    for x in range(3, 43, 6):
+        b.fill((x, 1, 20), (x + 2, 1, 20), "white_concrete")
+    for x0 in (3, 18):  # the hangars, open to the runway
+        b.fill((x0, 2, 3), (x0 + 11, 6, 3), t["wall"])
+        for x in (x0, x0 + 11):
+            b.fill((x, 2, 3), (x, 6, 11), t["wall"])
+        b.fill((x0, 7, 3), (x0 + 11, 7, 11), "spruce_planks|dark_oak_planks")
+        b.fill((x0 + 2, 8, 3), (x0 + 9, 8, 11), "spruce_planks|dark_oak_planks")
+        for x in (x0 + 2, x0 + 9):
+            b.put(x, 6, 7, "lantern[hanging=true]")
+        b.chest(x0 + 1, 2, 4, "south", n)
+        b.put(x0 + 9, 2, 4, "barrel[facing=up,open=false]")
+        b.put(x0 + 10, 2, 4, "barrel[facing=up,open=false]")
+        b.spawner(x0 + 5, 2, 6, n)
+    for x in (34, 40):  # the control tower: four legs, a glass room on top
+        for z in (3, 9):
+            b.column(x, z, 2, 8, t["pillar"])
+    b.fill((34, 9, 3), (40, 9, 9), t["floor"])
+    b.walls((34, 10, 3), (40, 11, 9), "glass")
+    b.fill((34, 12, 3), (40, 12, 9), t["floor"])
+    b.column(37, 6, 13, 15, "lightning_rod[facing=up,powered=false,waterlogged=false]")
+    b.put(37, 8, 6, "lantern[hanging=true]")
+    b.vault(37, 2, 4, "south", n)
+    b.chest(38, 2, 4, "south", n)
+    for x in range(1, 44):
+        for z in (1, 29):
+            if x % 7 > 1:
+                b.put(x, 2, z, bags)
+    for x, z in ((5, 26), (39, 26)):
+        b.put(x, 2, z, "campfire[facing=north,lit=true,signal_fire=true,waterlogged=false]")
+    b.spawner(8, 2, 26, n)
+    b.spawner(36, 2, 14, n)
+    heart(b, p, 22, 2, 20)
+
+
+def mast(b, p, t):
+    """A tall mooring mast with a gantry, a crew hut and sandbagged ground for the event at its foot."""
+    n = p["id"]
+    bags = M + "sandbags"
+    b.yard(0, 0, 25, 25, air=22)
+    for x, z in ((11, 11), (13, 11), (11, 13), (13, 13)):
+        b.column(x, z, 2, 15, "iron_bars[east=false,north=false,south=false,waterlogged=false,west=false]")
+    b.column(12, 12, 2, 19, "iron_block")
+    for y in (8, 15):
+        b.fill((9, y, 9), (15, y, 15), "spruce_slab[type=bottom,waterlogged=false]")
+        b.put(12, y, 12, "iron_block")
+    b.column(12, 12, 20, 22, "lightning_rod[facing=up,powered=false,waterlogged=false]")
+    b.put(12, 16, 9, "lantern[hanging=false]")
+    r = b.room(1, 1, 8, 8, theme=t, doors="s")
+    r.lights().chest(n, "nw").vault(n, "n")
+    for x in range(3, 22):
+        if x % 6 > 1:
+            b.put(x, 2, 22, bags)
+            b.put(22, 2, x, bags)
+    b.chest(21, 2, 3, "south", n)
+    b.spawner(4, 2, 18, n)
+    b.spawner(20, 2, 8, n)
+    heart(b, p, 12, 2, 18)
+
+
 # where "traps" go, per piece (block on the floor)
 TRAP_SPOTS = {"camp": ((9, 9), (19, 9), (9, 19), (19, 19), (14, 25), (14, 11)), "tower": ((5, 8), (9, 6), (7, 10)),
               "gatehouse": ((9, 4), (11, 5), (10, 2)), "crater": ((8, 6), (13, 13), (7, 13)), "arena": ((10, 10), (16, 16))}
 
 
 PIECES = {"hamlet": hamlet, "gatehouse": gatehouse, "crater": crater, "camp": camp, "tower": tower, "tunnel": tunnel, "arena": arena,
-          "hall": hall, "wreck": wreck}
+          "hall": hall, "wreck": wreck,
+          "airfield": airfield, "mast": mast}
 
 
 def expand(prefabs, tables):

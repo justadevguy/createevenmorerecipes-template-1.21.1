@@ -387,4 +387,12 @@ ADVANCEMENTS = [
     ("village_siege/liberator_kit", "liberator_chestplate", "village_siege/militia", "Wearing the Colours", "Make the whole Liberator set",
      {"get": ["createevenmorerecipes:liberator_helmet", "createevenmorerecipes:liberator_chestplate",
               "createevenmorerecipes:liberator_leggings", "createevenmorerecipes:liberator_boots"], "frame": "goal"}),
+    ("war_ruins/raid_held", "air_raid_post", "war_ruins/air_salvage", "Raid Weathered", "Hold an Air Raid Post through every wave",
+     {"code": True}),
+    ("war_ruins/signal_held", "salvaged_altimeter", "war_ruins/raid_held", "Signal Held", "Hold a Radio Mast Post to the end", {"code": True}),
+    ("war_ruins/flight_map", "flight_map", "war_ruins/signal_held", "Flight Plan", "Piece four scraps into a Flight Map", {"get": ["flight_map"]}),
+    ("war_ruins/aviator", "aviator_helmet", "war_ruins/air_salvage", "Up to Meet Them", "Put together a full set of Aviator gear",
+     {"get": ["aviator_helmet", "aviator_chestplate", "aviator_leggings", "aviator_boots"], "every": True}),
+    ("war_ruins/pikes", "sky_lance", "war_ruins/air_salvage", "Pike and Axe", "Make a Sky Lance and a Boarding Axe",
+     {"get": ["sky_lance", "boarding_axe"], "every": True}),
 ]

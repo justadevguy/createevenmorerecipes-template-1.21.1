@@ -3323,13 +3323,32 @@ STRUCTURES.append(
 
 # Ready-made structures (tools/tables/prefabs.py): one line each, no layout code. Keep this block last.
 PREFABS = [
+    # War Ruins V chat 3: the Legion's airfields
+    {"id": "legion_airfield", "name": "Legion Airfield", "piece": "airfield", "theme": "stone", "boss": [[("rocket_trooper", 2),
+     ("paratrooper", 3)], [("gunship_drone", 3), ("legion_bomber", 1)], [("air_marshal", 1)]], "spacing": 56,
+     "mobs": [("paratrooper", 3), ("rocket_trooper", 2), ("legion_marksman", 1)], "elites": [("gunship_drone", 1)],
+     "total": 8, "at_once": 3, "prize": "createevenmorerecipes:war_gyro", "about": "Find a Legion Airfield",
+     "loot": [("createevenmorerecipes:salvaged_rotor", 1, 3, 4), ("createevenmorerecipes:salvaged_wingcloth", 1, 3, 4),
+              ("createevenmorerecipes:salvaged_altimeter", 1, 2, 2), ("minecraft:emerald", 2, 8, 4), ("minecraft:gunpowder", 2, 6, 3),
+              ("createevenmorerecipes:flak_round", 4, 8, 3), ("createevenmorerecipes:flight_map_scrap", 1, 1, 3), ("minecraft:golden_apple", 1, 1, 1)]},
+    {"id": "flak_tower", "name": "Flak Tower", "piece": "tower", "theme": "stone", "boss": [[("rocket_trooper", 2), ("legion_marksman", 2)],
+     [("paratrooper", 4), ("rocket_trooper", 2)]], "spacing": 52, "about": "Find a Legion Flak Tower",
+     "mobs": [("legion_marksman", 3), ("paratrooper", 2)], "elites": [("rocket_trooper", 1)], "prize": "createevenmorerecipes:war_rotor",
+     "loot": [("createevenmorerecipes:salvaged_rotor", 1, 3, 4), ("createevenmorerecipes:salvaged_wingcloth", 1, 3, 4),
+              ("createevenmorerecipes:salvaged_altimeter", 1, 2, 2), ("minecraft:emerald", 2, 8, 4), ("minecraft:gunpowder", 2, 6, 3),
+              ("createevenmorerecipes:flak_round", 4, 8, 3), ("createevenmorerecipes:flight_map_scrap", 1, 1, 2), ("createevenmorerecipes:net_round", 4, 8, 2)]},
+    {"id": "mooring_mast", "name": "Mooring Mast", "piece": "mast", "theme": "stone", "event": "radio_mast", "spacing": 52,
+     "about": "Find a Legion Mooring Mast", "mobs": [("paratrooper", 3), ("rocket_trooper", 1)], "elites": [("balloon_spotter", 1)],
+     "prize": "createevenmorerecipes:war_gyro", "loot": [("createevenmorerecipes:salvaged_rotor", 1, 3, 4), ("createevenmorerecipes:salvaged_wingcloth", 1, 3, 4),
+              ("createevenmorerecipes:salvaged_altimeter", 1, 2, 2), ("minecraft:emerald", 2, 8, 4), ("minecraft:gunpowder", 2, 6, 3),
+              ("createevenmorerecipes:flak_round", 4, 8, 3), ("createevenmorerecipes:flight_map_scrap", 1, 1, 3), ("minecraft:golden_apple", 1, 1, 1)]},
     # War Ruins V chat 2: where one of the Legion's airships came down
     {"id": "downed_zeppelin", "name": "Downed Zeppelin", "piece": "wreck", "boss": [[("rocket_trooper", 2), ("paratrooper", 2)],
      [("air_marshal", 1), ("scout_kite", 1)]], "mobs": [("paratrooper", 3), ("rocket_trooper", 2), ("legion_marksman", 1)],
      "elites": [("gunship_drone", 1)], "prize": "createevenmorerecipes:war_gyro", "spacing": 48,
      "loot": [("createevenmorerecipes:salvaged_rotor", 1, 3, 4), ("createevenmorerecipes:salvaged_wingcloth", 1, 3, 4),
               ("createevenmorerecipes:salvaged_altimeter", 1, 2, 2), ("minecraft:emerald", 2, 8, 4), ("minecraft:gunpowder", 2, 6, 3),
-              ("minecraft:golden_apple", 1, 1, 1)],
+              ("createevenmorerecipes:flight_map_scrap", 1, 1, 2), ("minecraft:golden_apple", 1, 1, 1)],
      "about": "Find the Downed Zeppelin"},
     # Dread Trials III chat 1: the incursion on the surface
     {"id": "dread_gatehouse", "name": "Dread Gatehouse", "piece": "gatehouse", "theme": "blackstone", "event": "dread_waygate",

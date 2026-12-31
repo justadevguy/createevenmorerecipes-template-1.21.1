@@ -16,6 +16,8 @@ Optional:
   blocks     ["minecraft:poison"]             all four on: these effects cannot take hold
   does       [("effect", "minecraft:fire_resistance", 15, 1)]   all four on: once a second on the wearer, as in gear_table.py
   name       shown name of the set (default: the id in words)
+  names      {piece: shown name} for a piece where "<name> <Piece>" reads wrong
+  hooks      {"worn" | "hurt": actions} on the helmet (item_hooks.py): what a set does beyond effects on the wearer
 
 Example (Gas Suit):
   {"id": "gas_suit", "points": (1, 3, 2, 1), "durability": 12, "look": ("2A2A20", "6E6A30", "C8B848", "F0E8A0"),
@@ -112,4 +114,11 @@ ARMOR_SETS = [
      "resists": [("#minecraft:is_fall", 0.7), ("#minecraft:is_projectile", 0.3)], "blocks": ["minecraft:slowness"],
      "does": [("effect", "minecraft:speed", 15, 1), ("effect", "minecraft:night_vision", 16, 1)],
      "info": "Stalker's weave of the Dread: fleet, quiet-footed, and it sees in the dark."},
+    # War Ruins V chat 3
+    {"id": "aviator", "names": {"helmet": "Flight Goggles"}, "points": (2, 6, 5, 3), "durability": 28,
+     "look": ("181C24", "3A4458", "76869E", "E8C060"), "tough": 1.0, "enchant": 14, "repair": "salvaged_wingcloth",
+     "craft": {"P": "salvaged_wingcloth", "C": "combustion_mechanism"},
+     "resists": [("#minecraft:is_fall", 0.8), ("#minecraft:is_explosion", 0.6)],
+     "hooks": {"worn": [("flyers", 48, [("effect", "minecraft:glowing", 3, 0)])]},
+     "info": "Flight leathers. The Flight Goggles make every flyer within 48 blocks glow; falls and blasts hurt far less."},
 ]
