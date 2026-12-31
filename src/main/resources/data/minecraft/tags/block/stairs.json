@@ -284,6 +284,9 @@
     "createevenmorerecipes:gun_pit_boards_stairs",
     "createevenmorerecipes:hollow_stone_stairs",
     "createevenmorerecipes:hollow_bricks_stairs",
-    "createevenmorerecipes:dark_scorchia_stairs"
+    "createevenmorerecipes:polished_cut_dark_scorchia_stairs",
+    "createevenmorerecipes:cut_dark_scorchia_stairs",
+    "createevenmorerecipes:cut_dark_scorchia_brick_stairs",
+    "createevenmorerecipes:small_dark_scorchia_brick_stairs"
   ]
 }

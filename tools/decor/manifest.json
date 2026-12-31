@@ -4395,44 +4395,240 @@
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/dark_scorchia.json"
     ]
   },
-  "dark_scorchia_slab": {
+  "polished_cut_dark_scorchia": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/polished_cut_dark_scorchia.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_dark_scorchia.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/polished_cut_dark_scorchia.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/polished_cut_dark_scorchia.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/polished_cut_dark_scorchia.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/polished_cut_dark_scorchia.json"
+    ]
+  },
+  "polished_cut_dark_scorchia_slab": {
     "shape": "slab",
     "tool": "pickaxe",
     "files": [
-      "src/main/resources/assets/createevenmorerecipes/models/block/dark_scorchia_slab.json",
-      "src/main/resources/assets/createevenmorerecipes/models/block/dark_scorchia_slab_top.json",
-      "src/main/resources/assets/createevenmorerecipes/models/block/dark_scorchia_slab_double.json",
-      "src/main/resources/assets/createevenmorerecipes/blockstates/dark_scorchia_slab.json",
-      "src/main/resources/assets/createevenmorerecipes/models/item/dark_scorchia_slab.json",
-      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dark_scorchia_slab.json",
-      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/dark_scorchia_slab.json"
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/polished_cut_dark_scorchia_slab_side.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_dark_scorchia_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_dark_scorchia_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_dark_scorchia_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/polished_cut_dark_scorchia_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/polished_cut_dark_scorchia_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/polished_cut_dark_scorchia_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/polished_cut_dark_scorchia_slab.json"
     ]
   },
-  "dark_scorchia_stairs": {
+  "polished_cut_dark_scorchia_stairs": {
     "shape": "stairs",
     "tool": "pickaxe",
     "files": [
-      "src/main/resources/assets/createevenmorerecipes/models/block/dark_scorchia_stairs.json",
-      "src/main/resources/assets/createevenmorerecipes/models/block/dark_scorchia_stairs_inner.json",
-      "src/main/resources/assets/createevenmorerecipes/models/block/dark_scorchia_stairs_outer.json",
-      "src/main/resources/assets/createevenmorerecipes/blockstates/dark_scorchia_stairs.json",
-      "src/main/resources/assets/createevenmorerecipes/models/item/dark_scorchia_stairs.json",
-      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dark_scorchia_stairs.json",
-      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/dark_scorchia_stairs.json"
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_dark_scorchia_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_dark_scorchia_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_dark_scorchia_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/polished_cut_dark_scorchia_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/polished_cut_dark_scorchia_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/polished_cut_dark_scorchia_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/polished_cut_dark_scorchia_stairs.json"
     ]
   },
-  "dark_scorchia_wall": {
+  "polished_cut_dark_scorchia_wall": {
     "shape": "wall",
     "tool": "pickaxe",
     "files": [
-      "src/main/resources/assets/createevenmorerecipes/models/block/dark_scorchia_wall_post.json",
-      "src/main/resources/assets/createevenmorerecipes/models/block/dark_scorchia_wall_side.json",
-      "src/main/resources/assets/createevenmorerecipes/models/block/dark_scorchia_wall_side_tall.json",
-      "src/main/resources/assets/createevenmorerecipes/models/block/dark_scorchia_wall_inventory.json",
-      "src/main/resources/assets/createevenmorerecipes/blockstates/dark_scorchia_wall.json",
-      "src/main/resources/assets/createevenmorerecipes/models/item/dark_scorchia_wall.json",
-      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dark_scorchia_wall.json",
-      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/dark_scorchia_wall.json"
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_dark_scorchia_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_dark_scorchia_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_dark_scorchia_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_dark_scorchia_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/polished_cut_dark_scorchia_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/polished_cut_dark_scorchia_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/polished_cut_dark_scorchia_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/polished_cut_dark_scorchia_wall.json"
+    ]
+  },
+  "cut_dark_scorchia": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/cut_dark_scorchia.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scorchia.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_dark_scorchia.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_dark_scorchia.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_dark_scorchia.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_dark_scorchia.json"
+    ]
+  },
+  "cut_dark_scorchia_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scorchia_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scorchia_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scorchia_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_dark_scorchia_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_dark_scorchia_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_dark_scorchia_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_dark_scorchia_slab.json"
+    ]
+  },
+  "cut_dark_scorchia_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scorchia_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scorchia_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scorchia_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_dark_scorchia_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_dark_scorchia_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_dark_scorchia_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_dark_scorchia_stairs.json"
+    ]
+  },
+  "cut_dark_scorchia_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scorchia_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scorchia_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scorchia_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scorchia_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_dark_scorchia_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_dark_scorchia_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_dark_scorchia_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_dark_scorchia_wall.json"
+    ]
+  },
+  "cut_dark_scorchia_bricks": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/cut_dark_scorchia_bricks.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scorchia_bricks.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_dark_scorchia_bricks.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_dark_scorchia_bricks.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_dark_scorchia_bricks.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_dark_scorchia_bricks.json"
+    ]
+  },
+  "cut_dark_scorchia_brick_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scorchia_brick_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scorchia_brick_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scorchia_brick_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_dark_scorchia_brick_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_dark_scorchia_brick_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_dark_scorchia_brick_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_dark_scorchia_brick_slab.json"
+    ]
+  },
+  "cut_dark_scorchia_brick_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scorchia_brick_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scorchia_brick_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scorchia_brick_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_dark_scorchia_brick_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_dark_scorchia_brick_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_dark_scorchia_brick_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_dark_scorchia_brick_stairs.json"
+    ]
+  },
+  "cut_dark_scorchia_brick_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scorchia_brick_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scorchia_brick_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scorchia_brick_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scorchia_brick_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_dark_scorchia_brick_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_dark_scorchia_brick_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_dark_scorchia_brick_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_dark_scorchia_brick_wall.json"
+    ]
+  },
+  "small_dark_scorchia_bricks": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/small_dark_scorchia_bricks.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_dark_scorchia_bricks.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/small_dark_scorchia_bricks.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/small_dark_scorchia_bricks.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/small_dark_scorchia_bricks.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/small_dark_scorchia_bricks.json"
+    ]
+  },
+  "small_dark_scorchia_brick_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_dark_scorchia_brick_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_dark_scorchia_brick_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_dark_scorchia_brick_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/small_dark_scorchia_brick_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/small_dark_scorchia_brick_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/small_dark_scorchia_brick_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/small_dark_scorchia_brick_slab.json"
+    ]
+  },
+  "small_dark_scorchia_brick_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_dark_scorchia_brick_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_dark_scorchia_brick_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_dark_scorchia_brick_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/small_dark_scorchia_brick_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/small_dark_scorchia_brick_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/small_dark_scorchia_brick_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/small_dark_scorchia_brick_stairs.json"
+    ]
+  },
+  "small_dark_scorchia_brick_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_dark_scorchia_brick_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_dark_scorchia_brick_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_dark_scorchia_brick_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_dark_scorchia_brick_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/small_dark_scorchia_brick_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/small_dark_scorchia_brick_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/small_dark_scorchia_brick_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/small_dark_scorchia_brick_wall.json"
+    ]
+  },
+  "layered_dark_scorchia": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/layered_dark_scorchia_side.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/layered_dark_scorchia_end.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/layered_dark_scorchia.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/layered_dark_scorchia.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/layered_dark_scorchia.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/layered_dark_scorchia.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/layered_dark_scorchia.json"
+    ]
+  },
+  "dark_scorchia_pillar": {
+    "shape": "pillar",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/dark_scorchia_pillar_side.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/dark_scorchia_pillar_end.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dark_scorchia_pillar.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dark_scorchia_pillar_horizontal.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/dark_scorchia_pillar.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/dark_scorchia_pillar.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dark_scorchia_pillar.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/dark_scorchia_pillar.json"
     ]
   }
 }

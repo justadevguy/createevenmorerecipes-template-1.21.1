@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "createevenmorerecipes:block/decor/dark_scorchia",
-    "side": "createevenmorerecipes:block/decor/dark_scorchia",
-    "top": "createevenmorerecipes:block/decor/dark_scorchia"
-  }
-}
