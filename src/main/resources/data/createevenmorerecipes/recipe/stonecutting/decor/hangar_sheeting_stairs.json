@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:hangar_sheeting"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:hangar_sheeting_stairs"
+  }
+}

@@ -3431,6 +3431,14 @@ STRUCTURES.append(
 
 
 PREFABS = [
+    # War Ruins V chat 4: where the flagship moors
+    {"id": "leviathan_airfield", "name": "Leviathan Airfield", "piece": "flagship", "theme": "stone", "boss": [[("rocket_trooper", 3),
+     ("paratrooper", 4)], [("gunship_drone", 2), ("legion_bomber", 2)], [("sky_leviathan", 1)]], "spacing": 72,
+     "mobs": [("paratrooper", 3), ("rocket_trooper", 3), ("legion_marksman", 2)], "elites": [("gunship_drone", 1)],
+     "total": 10, "at_once": 3, "prize": "createevenmorerecipes:war_gyro", "about": "Find the Leviathan Airfield",
+     "loot": [("createevenmorerecipes:salvaged_rotor", 2, 4, 4), ("createevenmorerecipes:salvaged_wingcloth", 2, 4, 4),
+              ("createevenmorerecipes:salvaged_altimeter", 1, 3, 3), ("minecraft:emerald", 4, 12, 4), ("minecraft:gunpowder", 3, 8, 3),
+              ("createevenmorerecipes:flak_round", 8, 16, 3), ("createevenmorerecipes:net_round", 4, 8, 2), ("minecraft:golden_apple", 1, 2, 1)]},
     # War Ruins V chat 3: the Legion's airfields
     {"id": "legion_airfield", "name": "Legion Airfield", "piece": "airfield", "theme": "stone", "boss": [[("rocket_trooper", 2),
      ("paratrooper", 3)], [("gunship_drone", 3), ("legion_bomber", 1)], [("air_marshal", 1)]], "spacing": 56,

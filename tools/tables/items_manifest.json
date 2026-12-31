@@ -2323,5 +2323,17 @@
    "item.createevenmorerecipes.flight_map",
    "item.createevenmorerecipes.flight_map.tooltip.summary"
   ]
+ },
+ "flagship_plating": {
+  "hash": "d3e352327158",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/flagship_plating.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/flagship_plating.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.flagship_plating",
+   "item.createevenmorerecipes.flagship_plating.tooltip.summary"
+  ]
  }
 }

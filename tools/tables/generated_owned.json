@@ -234,5 +234,37 @@
    "createevenmorerecipes.info.item.warded_hound",
    "entity.createevenmorerecipes.warded_hound"
   ]
+ },
+ "skyguard_turret": {
+  "hash": "f98e7712b3b1",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/skyguard_turret.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/skyguard_turret.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/skyguard_turret.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/owned/skyguard_turret.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.skyguard_turret",
+   "item.createevenmorerecipes.skyguard_turret.tooltip.summary",
+   "createevenmorerecipes.info.item.skyguard_turret",
+   "entity.createevenmorerecipes.skyguard_turret"
+  ]
+ },
+ "escort_drone": {
+  "hash": "815c307308d6",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/escort_drone.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/escort_drone.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/escort_drone.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/owned/escort_drone.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.escort_drone",
+   "item.createevenmorerecipes.escort_drone.tooltip.summary",
+   "createevenmorerecipes.info.item.escort_drone",
+   "entity.createevenmorerecipes.escort_drone"
+  ]
  }
 }

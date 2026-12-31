@@ -187,6 +187,7 @@ public final class GeneratedItems {
         add("hollow_crown", new Item.Properties().stacksTo(16));
         add("flight_map_scrap", new Item.Properties().stacksTo(16));
         add("flight_map", new Item.Properties().stacksTo(1));
+        add("flagship_plating", new Item.Properties().stacksTo(16));
     }
 
     private GeneratedItems() {}
