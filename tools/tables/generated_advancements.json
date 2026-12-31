@@ -2210,6 +2210,28 @@
    "advancements.createevenmorerecipes.war_ruins.early_warning.description"
   ]
  },
+ "war_ruins_air_force": {
+  "hash": "cb25d8071523",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/air_force.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.air_force.title",
+   "advancements.createevenmorerecipes.war_ruins.air_force.description"
+  ]
+ },
+ "war_ruins_air_marshal": {
+  "hash": "64de07042972",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/air_marshal.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.air_marshal.title",
+   "advancements.createevenmorerecipes.war_ruins.air_marshal.description"
+  ]
+ },
  "village_siege_militia": {
   "hash": "9470de7050d5",
   "files": [
