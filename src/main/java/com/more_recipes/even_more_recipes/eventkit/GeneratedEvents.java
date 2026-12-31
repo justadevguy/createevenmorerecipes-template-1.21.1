@@ -72,6 +72,20 @@ final class GeneratedEvents {
             "createevenmorerecipes:event/usurpers_banner", List.of(new EventSpec.Pact("createevenmorerecipes:toll_coin", 1, 0.5D, 0.0D, List.of(Act.a("effect", "minecraft:slowness", 4, 0))), new EventSpec.Pact("createevenmorerecipes:pit_token", 1, 0.0D, 0.3D, List.of(Act.a("damage", 3.0D, "magic")))),
             List.of(Act.a("say", "createevenmorerecipes.event.usurpers_banner.start.say0"), Act.a("sound", "minecraft:item.goat_horn.sound.2", 3.0D, 0.7D)), List.of(),
             List.of(Act.a("say", "createevenmorerecipes.event.usurpers_banner.win.say0"), Act.a("sound", "minecraft:block.bell.use", 3.0D, 1.0D), Act.a("advancement", "village_siege/peace")), List.of(), EventSpec.Wards.NONE),
+            false, new double[] {3, 0, 5, 13, 16, 11}),
+        new Entry(new EventSpec("air_raid_post", BossEvent.BossBarColor.YELLOW, 40, 12, 18, 54000L, 60, "", false,
+            List.of(List.of(new EventSpec.Squad("createevenmorerecipes:paratrooper", 3)), List.of(new EventSpec.Squad("createevenmorerecipes:scout_kite", 1), new EventSpec.Squad("createevenmorerecipes:gunship_drone", 2), new EventSpec.Squad("createevenmorerecipes:paratrooper", 2)), List.of(new EventSpec.Squad("createevenmorerecipes:legion_bomber", 2), new EventSpec.Squad("createevenmorerecipes:rocket_trooper", 2)), List.of(new EventSpec.Squad("createevenmorerecipes:balloon_spotter", 1), new EventSpec.Squad("createevenmorerecipes:gunship_drone", 2), new EventSpec.Squad("createevenmorerecipes:rocket_trooper", 2))), 0.0D, 0, 80, false,
+            List.of(), 0, new EventSpec.Champion(0, 1.0D, 1.0D), 0, "",
+            "createevenmorerecipes:event/air_raid_post", List.of(),
+            List.of(Act.a("say", "createevenmorerecipes.event.air_raid_post.start.say0"), Act.a("sound", "minecraft:block.bell.use", 3.0D, 0.6D)), List.of(),
+            List.of(Act.a("advancement", "war_ruins/raid_held")), List.of(), EventSpec.Wards.NONE),
+            true, new double[] {3, 0, 3, 13, 15, 13}),
+        new Entry(new EventSpec("radio_mast", BossEvent.BossBarColor.RED, 40, 9, 16, 72000L, 60, "", true,
+            List.of(List.of(new EventSpec.Squad("createevenmorerecipes:paratrooper", 3)), List.of(new EventSpec.Squad("createevenmorerecipes:gunship_drone", 2), new EventSpec.Squad("createevenmorerecipes:rocket_trooper", 1)), List.of(new EventSpec.Squad("createevenmorerecipes:legion_bomber", 1), new EventSpec.Squad("createevenmorerecipes:paratrooper", 2)), List.of(new EventSpec.Squad("createevenmorerecipes:balloon_spotter", 1), new EventSpec.Squad("createevenmorerecipes:rocket_trooper", 2))), 0.0D, 3000, 0, false,
+            List.of("minecraft:speed", "minecraft:resistance", "minecraft:fire_resistance"), 2, new EventSpec.Champion(3, 2.5D, 1.3D), 0, "",
+            "createevenmorerecipes:event/radio_mast", List.of(new EventSpec.Pact("minecraft:redstone_block", 1, 0.4D, 0.0D, List.of(Act.a("say", "createevenmorerecipes.event.radio_mast.pact0.say0"))), new EventSpec.Pact("minecraft:gold_block", 2, 0.0D, 0.35D, List.of(Act.a("say", "createevenmorerecipes.event.radio_mast.pact1.say0")))),
+            List.of(Act.a("say", "createevenmorerecipes.event.radio_mast.start.say0"), Act.a("sound", "minecraft:block.beacon.activate", 2.0D, 0.7D)), List.of(),
+            List.of(Act.a("advancement", "war_ruins/signal_held")), List.of(), EventSpec.Wards.NONE),
             false, new double[] {3, 0, 5, 13, 16, 11}));
 
     private GeneratedEvents() {
