@@ -277,6 +277,14 @@
     "createevenmorerecipes:polished_cut_dark_scorchia_slab",
     "createevenmorerecipes:cut_dark_scorchia_slab",
     "createevenmorerecipes:cut_dark_scorchia_brick_slab",
-    "createevenmorerecipes:small_dark_scorchia_brick_slab"
+    "createevenmorerecipes:small_dark_scorchia_brick_slab",
+    "createevenmorerecipes:polished_cut_gray_scorchia_slab",
+    "createevenmorerecipes:cut_gray_scorchia_slab",
+    "createevenmorerecipes:cut_gray_scorchia_brick_slab",
+    "createevenmorerecipes:small_gray_scorchia_brick_slab",
+    "createevenmorerecipes:polished_cut_light_scorchia_slab",
+    "createevenmorerecipes:cut_light_scorchia_slab",
+    "createevenmorerecipes:cut_light_scorchia_brick_slab",
+    "createevenmorerecipes:small_light_scorchia_brick_slab"
   ]
 }

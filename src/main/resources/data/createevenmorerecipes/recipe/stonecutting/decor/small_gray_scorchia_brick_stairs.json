@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:small_gray_scorchia_bricks"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:small_gray_scorchia_brick_stairs"
+  }
+}
