@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "CNC",
+    "BBB"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:dread_splinter"
+    },
+    "C": {
+      "item": "minecraft:crying_obsidian"
+    },
+    "N": {
+      "item": "minecraft:note_block"
+    },
+    "B": {
+      "item": "minecraft:polished_blackstone"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:dread_beacon"
+  }
+}

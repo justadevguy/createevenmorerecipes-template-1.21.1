@@ -1,0 +1,50 @@
+{
+ "rift_tear": {
+  "hash": "d3ad19fed375",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/rift_tear.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/rift_tear.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rift_tear.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/rift_tear.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/event/rift_tear.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:rift_tear"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.rift_tear",
+   "createevenmorerecipes.event.rift_tear.start.say0",
+   "createevenmorerecipes.event.rift_tear.win.say0",
+   "block.createevenmorerecipes.rift_tear.tooltip.summary",
+   "createevenmorerecipes.info.item.rift_tear"
+  ]
+ },
+ "dread_beacon": {
+  "hash": "47511273b040",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/dread_beacon.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/dread_beacon.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_beacon.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/events/dread_beacon.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dread_beacon.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/event/dread_beacon.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:dread_beacon"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.dread_beacon",
+   "createevenmorerecipes.event.dread_beacon.start.say0",
+   "createevenmorerecipes.event.dread_beacon.win.say0",
+   "createevenmorerecipes.event.dread_beacon.lose.say0",
+   "block.createevenmorerecipes.dread_beacon.tooltip.summary",
+   "createevenmorerecipes.info.item.dread_beacon"
+  ]
+ }
+}

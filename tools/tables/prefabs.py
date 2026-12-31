@@ -9,13 +9,15 @@ loadouts, chest / vault / arena loot, worldgen and the advancement are all writt
              "tunnel" a buried gallery with two side chambers and an end hall (45 x 21, underground)
              "arena"  a walled round floor with pillars (27 x 27)
              "hall"   a room added to the vanilla trial chambers (17 x 17)
+             "gatehouse"  two towers and an arch around the event block (21 x 17, open air)
+             "crater" a scorched ring with spikes around the event block (21 x 21)
   mobs       [(mob, weight)]: the spawners (bare id: vanilla, or an enemies_table.py id). elites: added when ominous
   loot       [(item, min, max, weight)]: chests, vault and boss all draw from it
   prize      item the vault always gives (the trophy)
   boss       a mob id, or waves [[(mob, count)], ...]: a war drum in the middle fights it ("hall": not used)
   event      instead of boss: the id of an events_table.py block
   theme      a rooms.THEMES name (default "stone"; "hall" is always "trial")
-  optional   total 6 / at_once 2 (spawner waves), about, icon, biomes, spacing 40, separation, weight ("hall", 20),
+  optional   traps [trigger ids] set on the floor (not "tunnel" or "hall"), total 6 / at_once 2 (spawner waves), about, icon, biomes, spacing 40, separation, weight ("hall", 20),
              heights (tunnel, (-30, 20)), own_map (default True: off the Field Maps), group, tree
 Example:
   {"id": "ash_camp", "name": "Ash Camp", "piece": "camp", "theme": "blackstone", "boss": "husk",
@@ -29,10 +31,10 @@ from rooms import theme_of
 SURFACE = ["#minecraft:is_forest", "#minecraft:is_taiga", "#minecraft:is_savanna", "#minecraft:is_hill", "minecraft:plains",
            "minecraft:meadow", "minecraft:snowy_plains", "#minecraft:is_badlands", "minecraft:desert"]
 M = "createevenmorerecipes:"
-ICONS = {"camp": "campfire", "tower": "stone_bricks", "tunnel": "lantern", "arena": "iron_sword"}
-SIZES = {"camp": (29, 14, 29), "tower": (15, 26, 15), "tunnel": (45, 10, 21), "arena": (27, 10, 27), "hall": (17, 8, 17)}
+ICONS = {"camp": "campfire", "gatehouse": "crying_obsidian", "crater": "amethyst_block", "tower": "stone_bricks", "tunnel": "lantern", "arena": "iron_sword"}
+SIZES = {"camp": (29, 14, 29), "gatehouse": (21, 14, 17), "crater": (21, 10, 21), "tower": (15, 26, 15), "tunnel": (45, 10, 21), "arena": (27, 10, 27), "hall": (17, 8, 17)}
 KEYS = {"id", "name", "piece", "mobs", "elites", "loot", "prize", "boss", "event", "theme", "total", "at_once", "about", "icon",
-        "biomes", "spacing", "separation", "weight", "heights", "own_map", "group", "tree"}
+        "biomes", "spacing", "separation", "weight", "heights", "own_map", "group", "tree", "traps"}
 
 
 def heart(b, p, x, y, z):
@@ -118,7 +120,56 @@ def hall(b, p, t):
     heart(b, p, r.cx, r.feet, r.cz)
 
 
-PIECES = {"camp": camp, "tower": tower, "tunnel": tunnel, "arena": arena, "hall": hall}
+def gatehouse(b, p, t):
+    """A walled gate court: two towers, an arch over the middle where the event block stands."""
+    n = p["id"]
+    b.yard(0, 0, 21, 17, air=12)
+    b.fill((1, 1, 1), (19, 1, 15), t["floor"])
+    for x in (1, 15):
+        b.tower(x, 6, 5, 8, t)
+        for y in (2, 3, 4):
+            b.put(x + 2, y, 10, "air")
+    b.wall_run((6, 9), (8, 9), 6, t)
+    b.wall_run((12, 9), (14, 9), 6, t)
+    b.fill((9, 6, 9), (11, 7, 9), t["wall"])
+    for x in (8, 12):
+        b.put(x, 8, 9, "lantern[hanging=false]")
+        b.column(x, 10, 2, 4, t["pillar"])
+    b.spawner(4, 2, 3, n)
+    b.spawner(16, 2, 3, n)
+    b.chest(3, 2, 8, "south", n)
+    b.vault(17, 2, 8, "south", n)
+    heart(b, p, 10, 2, 9)
+
+
+def crater(b, p, t):
+    """A scorched ring around the event block, with crystal spikes."""
+    n = p["id"]
+    _scorch(b, 10, 10, 10)
+    for x, z, h in ((5, 5, 4), (15, 4, 3), (16, 15, 5), (4, 14, 3), (10, 3, 2), (10, 17, 3)):
+        b.column(x, z, 2, 1 + h, "crying_obsidian")
+        b.put(x, 2 + h, z, "amethyst_cluster[facing=up,waterlogged=false]")
+    b.spawner(4, 2, 10, n)
+    b.chest(16, 2, 10, "west", n)
+    heart(b, p, 10, 2, 10)
+
+
+def _scorch(b, cx, cz, radius):
+    for x in range(cx - radius, cx + radius + 1):
+        for z in range(cz - radius, cz + radius + 1):
+            d = ((x - cx) ** 2 + (z - cz) ** 2) ** 0.5
+            if d <= radius + 0.5:
+                b.put(x, 0, z, "blackstone|soul_soil|coarse_dirt")
+                b.put(x, 1, z, "soul_soil|blackstone|gravel|coarse_dirt" if d > 3 else "crying_obsidian|blackstone")
+                b.column(x, z, 2, 9, "air")
+
+
+# where "traps" go, per piece (block on the floor)
+TRAP_SPOTS = {"camp": ((9, 9), (19, 9), (9, 19), (19, 19), (14, 25), (14, 11)), "tower": ((5, 8), (9, 6), (7, 10)),
+              "gatehouse": ((9, 4), (11, 5), (10, 2)), "crater": ((8, 6), (13, 13), (7, 13)), "arena": ((10, 10), (16, 16))}
+
+
+PIECES = {"gatehouse": gatehouse, "crater": crater, "camp": camp, "tower": tower, "tunnel": tunnel, "arena": arena, "hall": hall}
 
 
 def expand(prefabs, tables):
@@ -143,6 +194,9 @@ def expand(prefabs, tables):
 
         def build(b, p=p, t=t, piece=piece):
             PIECES[piece](b, p, t)
+            traps = p.get("traps", [])
+            for i, (x, z) in enumerate(TRAP_SPOTS.get(piece, ()) if traps else ()):
+                b.trigger(x, 2, z, traps[i % len(traps)])
 
         if piece == "hall":
             tables["TRIAL_ROOMS"].append({"id": uid, "size": SIZES[piece], "weight": p.get("weight", 20), "build": build, "prefab": p})

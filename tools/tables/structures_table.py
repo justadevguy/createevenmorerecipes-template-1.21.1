@@ -3322,6 +3322,27 @@ STRUCTURES.append(
 
 # Ready-made structures (tools/tables/prefabs.py): one line each, no layout code. Keep this block last.
 PREFABS = [
+    # Dread Trials III chat 1: the incursion on the surface
+    {"id": "dread_gatehouse", "name": "Dread Gatehouse", "piece": "gatehouse", "theme": "blackstone", "event": "dread_waygate",
+     "mobs": [("dread_hound", 3), ("dread_priest", 1), ("dread_sapper", 2)], "elites": [("dread_howler", 1)], "traps": ["dread_snare"],
+     "loot": [("createevenmorerecipes:dread_splinter", 1, 3, 6), ("minecraft:emerald", 2, 8, 5), ("minecraft:golden_apple", 1, 1, 1),
+              ("minecraft:ominous_trial_key", 1, 1, 1)],
+     "prize": "createevenmorerecipes:hollow_idol", "tree": "dread", "group": "dread", "spacing": 48, "about": "Find a Dread Gatehouse"},
+    {"id": "rift_tear_site", "name": "Rift Tear Site", "piece": "crater", "event": "rift_tear",
+     "mobs": [("dread_hound", 2), ("dread_howler", 1)], "traps": ["dread_pyre"],
+     "loot": [("createevenmorerecipes:dread_splinter", 1, 4, 6), ("minecraft:amethyst_shard", 2, 6, 3), ("minecraft:ender_pearl", 1, 2, 2)],
+     "tree": "dread", "group": "dread", "spacing": 40, "about": "Find a Rift Tear"},
+    {"id": "dread_camp", "name": "Dread Incursion Camp", "piece": "camp", "theme": "blackstone", "boss": "dread_rift_marshal",
+     "mobs": [("dread_hound", 3), ("dread_sapper", 2), ("dread_howler", 1)], "elites": [("dread_priest", 1)],
+     "traps": ["dread_snare", "dread_pyre"],
+     "loot": [("createevenmorerecipes:dread_splinter", 1, 4, 6), ("minecraft:emerald", 2, 8, 5), ("minecraft:golden_carrot", 2, 5, 3),
+              ("minecraft:arrow", 8, 16, 3), ("createevenmorerecipes:howler_horn", 1, 1, 1)],
+     "prize": "createevenmorerecipes:hollow_idol", "tree": "dread", "group": "dread", "spacing": 44, "about": "Find a Dread Incursion Camp"},
+    {"id": "dread_watch", "name": "Dread Watch Tower", "piece": "tower", "theme": "blackstone", "boss": "dread_tear_caller",
+     "mobs": [("dread_priest", 2), ("dread_sapper", 2), ("skeleton", 1)], "elites": [("dread_howler", 1)], "traps": ["dread_snare"],
+     "loot": [("createevenmorerecipes:dread_splinter", 1, 3, 6), ("minecraft:experience_bottle", 2, 6, 4), ("minecraft:ominous_bottle", 1, 1, 1),
+              ("minecraft:diamond", 1, 2, 2)],
+     "prize": "createevenmorerecipes:hollow_idol", "tree": "dread", "group": "dread", "spacing": 56, "about": "Find a Dread Watch Tower"},
 ]
 from prefabs import expand  # noqa: E402
 

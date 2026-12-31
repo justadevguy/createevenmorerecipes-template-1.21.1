@@ -138,6 +138,18 @@ final class GeneratedTriggers {
         new TriggerSpec("village_ward_banner", TriggerSpec.When.NEAR, "", 10.0, 12.0, 0, 80, false, 60, 0, false, 0,
             List.of(), List.of(Act.a("allies", "#createevenmorerecipes:town_folk", "minecraft:resistance", 6, 0, 12)), List.of(), List.of(),
             null, 0.0D, 0.0D, false, SoundType.WOOD, 1.0F, 3.0F, true, new double[][] {{6, 0, 6, 10, 2, 10}, {7, 2, 7, 9, 16, 9}, {3, 7, 7, 13, 15, 9}},
+            "player", "solid", 0.0D, false, 0),
+        new TriggerSpec("dread_snare", TriggerSpec.When.TOUCH, "", 0.0, 1.5, 0, 120, false, 0, 0, false, 0,
+            List.of(), List.of(Act.a("damage", 3.0D, "magic"), Act.a("effect", "minecraft:slowness", 4, 2)), List.of(), List.of(),
+            null, 0.0D, 0.0D, false, SoundType.METAL, 0.8F, 1.0F, true, new double[][] {{0, 0, 0, 16, 12, 16}},
+            "player", "none", 0.35D, false, 0),
+        new TriggerSpec("dread_pyre", TriggerSpec.When.NEAR, "", 3.0, 3.0, 24, 140, false, 0, 0, false, 10,
+            List.of(Act.a("sound", "minecraft:block.fire.ambient", 2.0D, 0.6D), Act.a("particles", "minecraft:soul_fire_flame", 30)), List.of(Act.a("fire", 3), Act.a("damage", 5.0D, "magic"), Act.a("particles", "minecraft:soul_fire_flame", 60)), List.of(), List.of(),
+            null, 0.0D, 0.0D, false, SoundType.STONE, 1.5F, 3.0F, true, new double[][] {{2, 0, 2, 14, 3, 14}, {4, 3, 4, 12, 6, 12}, {6, 6, 6, 10, 12, 10}},
+            "player", "solid", 0.0D, false, 0),
+        new TriggerSpec("ward_brazier", TriggerSpec.When.USE, "createevenmorerecipes:dread_splinter", 0.0, 10.0, 0, 600, false, 0, 0, false, 12,
+            List.of(), List.of(Act.a("cure", "minecraft:wither"), Act.a("cure", "minecraft:weakness"), Act.a("cure", "minecraft:slowness"), Act.a("effect", "minecraft:resistance", 30, 1), Act.a("effect", "minecraft:regeneration", 8, 0), Act.a("particles", "minecraft:end_rod", 60), Act.a("sound", "minecraft:block.beacon.activate", 1.5D, 1.4D)), List.of(), List.of(),
+            null, 0.0D, 0.0D, true, SoundType.STONE, 2.0F, 6.0F, true, new double[][] {{3, 0, 3, 13, 2, 13}, {6, 2, 6, 10, 8, 10}, {3, 8, 3, 13, 11, 13}, {5, 11, 5, 11, 13, 11}},
             "player", "solid", 0.0D, false, 0));
 
     private GeneratedTriggers() {

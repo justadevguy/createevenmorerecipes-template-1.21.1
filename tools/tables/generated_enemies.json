@@ -1385,5 +1385,139 @@
    "createevenmorerecipes.body.warband_warlord.0",
    "createevenmorerecipes.body.warband_warlord.1"
   ]
+ },
+ "dread_sapper": {
+  "hash": "0efc650ae147",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_sapper.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_sapper.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_sapper_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/zombies",
+    "createevenmorerecipes:dread_sapper"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.dread_sapper",
+   "item.createevenmorerecipes.dread_sapper_spawn_egg",
+   "createevenmorerecipes.info.item.dread_sapper_spawn_egg"
+  ]
+ },
+ "dread_howler": {
+  "hash": "94278ebbd351",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_howler.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_howler.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_howler_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/zombies",
+    "createevenmorerecipes:dread_howler"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.dread_howler",
+   "item.createevenmorerecipes.dread_howler_spawn_egg",
+   "createevenmorerecipes.info.item.dread_howler_spawn_egg"
+  ]
+ },
+ "dread_priest": {
+  "hash": "cb4b841c88cd",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_priest.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_priest.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_priest_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:dread_priest"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.dread_priest",
+   "item.createevenmorerecipes.dread_priest_spawn_egg",
+   "createevenmorerecipes.info.item.dread_priest_spawn_egg"
+  ]
+ },
+ "dread_hound": {
+  "hash": "501e7e517ed6",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_hound.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_hound.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_hound_spawn_egg.json"
+  ],
+  "tags": [],
+  "lang": [
+   "entity.createevenmorerecipes.dread_hound",
+   "item.createevenmorerecipes.dread_hound_spawn_egg",
+   "createevenmorerecipes.info.item.dread_hound_spawn_egg"
+  ]
+ },
+ "dread_rift_marshal": {
+  "hash": "09c192016c57",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_rift_marshal.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_rift_marshal.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_rift_marshal_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:dread_rift_marshal"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.dread_rift_marshal",
+   "item.createevenmorerecipes.dread_rift_marshal_spawn_egg",
+   "createevenmorerecipes.info.item.dread_rift_marshal_spawn_egg",
+   "createevenmorerecipes.phase.dread_rift_marshal.0",
+   "createevenmorerecipes.phase.dread_rift_marshal.1"
+  ]
+ },
+ "dread_tear_caller": {
+  "hash": "f4dfbca9dd02",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_tear_caller.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_tear_caller.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_tear_caller_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:dread_tear_caller"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.dread_tear_caller",
+   "item.createevenmorerecipes.dread_tear_caller_spawn_egg",
+   "createevenmorerecipes.info.item.dread_tear_caller_spawn_egg",
+   "createevenmorerecipes.phase.dread_tear_caller.0",
+   "createevenmorerecipes.phase.dread_tear_caller.1"
+  ]
+ },
+ "dread_siege_brute": {
+  "hash": "ffa37f9a28fd",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_siege_brute.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_siege_brute.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_siege_brute_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/raiders",
+    "createevenmorerecipes:dread_siege_brute"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.dread_siege_brute",
+   "item.createevenmorerecipes.dread_siege_brute_spawn_egg",
+   "createevenmorerecipes.info.item.dread_siege_brute_spawn_egg",
+   "createevenmorerecipes.phase.dread_siege_brute.0",
+   "createevenmorerecipes.phase.dread_siege_brute.1"
+  ]
  }
 }
