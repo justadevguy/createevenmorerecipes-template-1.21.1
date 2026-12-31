@@ -1,0 +1,16 @@
+{
+  "type": "createevenmorerecipes:find",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:chests/trial_chambers/reward"
+    },
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.05
+    }
+  ],
+  "item": "createevenmorerecipes:forge_ember",
+  "max": 1,
+  "replace": false
+}

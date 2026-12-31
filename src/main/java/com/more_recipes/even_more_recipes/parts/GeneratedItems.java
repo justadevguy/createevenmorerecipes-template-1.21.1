@@ -173,6 +173,8 @@ public final class GeneratedItems {
         add("beast_seal", new Item.Properties().stacksTo(16));
         add("pit_seal", new Item.Properties().stacksTo(16));
         add("usurpers_writ", new Item.Properties().stacksTo(16));
+        add("crucible_key", new Item.Properties().stacksTo(16).fireResistant());
+        add("crucible_heart", new Item.Properties().fireResistant());
         add("war_rotor", new Item.Properties());
         add("war_canvas", new Item.Properties());
         add("war_gyro", new Item.Properties());

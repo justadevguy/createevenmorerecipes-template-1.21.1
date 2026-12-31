@@ -102,8 +102,16 @@ TREASURE = [
      "info": "A crowned figure the Dread's priests carry. Found in the vaults of their camps and watch towers."},
     # Trial Chambers IV chat 3
     {"id": "forge_ember", "name": "Forge Ember", "rarity": "uncommon", "look": ("lump", (170, 60, 24), (255, 190, 80)),
-     "found": [("chest", "nether_bridge", 0.25, 2), ("chest", "bastion_other", 0.2, 2), ("chest", "ruined_portal", 0.15, 1)],
+     "found": [("chest", "nether_bridge", 0.25, 2), ("chest", "bastion_other", 0.2, 2), ("chest", "ruined_portal", 0.15, 1),
+               ("chest", "trial_chambers/reward", 0.05), ("chest", "trial_chambers/reward_ominous", 0.12, 2)],
      "info": "A coal that never burns out, from the Ember Foundry and the Nether's old halls. The Slag Maul, Foundry armour and Forge Tongs use it."},
+    # Trial Chambers IV chat 4: finds in the vanilla chambers
+    {"id": "ember_idol", "rarity": "rare", "look": ("vase", (150, 64, 30), (255, 180, 70)),
+     "found": [("chest", "trial_chambers/reward", 0.04), ("chest", "trial_chambers/reward_ominous", 0.15)],
+     "trades": [("librarian", 4, "buys", 1, 18)], "info": "A little smith of burnt clay. Somebody in the Foundry prayed to it."},
+    {"id": "stoker_medal", "rarity": "uncommon", "look": ("coin", (196, 118, 50), (120, 66, 30)),
+     "found": [("chest", "trial_chambers/supply", 0.08), ("chest", "trial_chambers/intersection", 0.05)],
+     "trades": [("cartographer", 3, "buys", 1, 7)], "info": "A copper medal for a long shift at the furnaces."},
   # War Ruins V chat 1: air salvage (from flyers), worked on the War Salvage Bench
   {"id": "salvaged_rotor", "rarity": "common", "look": ("gear", (122, 128, 140), (176, 132, 60)),
    "found": [("mob", "phantom", 0.3, 2), ("mob", "blaze", 0.1)], "info": "A bent rotor torn from something that flew. Work it on a War Salvage Bench."},
@@ -157,4 +165,7 @@ SPARES = [
      "trades": [("cartographer", 4, "sells", 1, 16)]},
     {"item": "createevenmorerecipes:hamlet_bunting", "info": "Freed villagers sell bunting for the feast.", "found": [],
      "trades": [("mason", 2, "sells", 4, 3)]},
+    # Trial Chambers IV chat 4
+    {"item": "createevenmorerecipes:furnace_key_shard", "info": "A shard of the Forgemaster's key, from the Ember Foundry and, rarely, any trial chamber.",
+     "found": [("chest", "trial_chambers/supply", 0.1, 2), ("chest", "trial_chambers/reward", 0.04)]},
 ]

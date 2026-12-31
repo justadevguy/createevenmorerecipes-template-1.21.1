@@ -1715,6 +1715,33 @@
    "createevenmorerecipes.phase.warband_beastmaster.0"
   ]
  },
+ "crucible_engine": {
+  "hash": "a631a7ce47fa",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/crucible_engine.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/crucible_engine.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/crucible_engine_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:crucible_engine"
+   ],
+   [
+    "createevenmorerecipes:entity_type/war_machines",
+    "createevenmorerecipes:crucible_engine"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.crucible_engine",
+   "item.createevenmorerecipes.crucible_engine_spawn_egg",
+   "createevenmorerecipes.info.item.crucible_engine_spawn_egg",
+   "createevenmorerecipes.phase.crucible_engine.0",
+   "createevenmorerecipes.phase.crucible_engine.1",
+   "createevenmorerecipes.body.crucible_engine.0",
+   "createevenmorerecipes.body.crucible_engine.1"
+  ]
+ },
  "war_wagon": {
   "hash": "0a9cc0377796",
   "files": [

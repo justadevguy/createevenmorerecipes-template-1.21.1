@@ -1004,6 +1004,7 @@ ENEMIES = [
      "phases": [(0.5, "The Beast Master loosens the pack!", [("summon", "createevenmorerecipes:warband_hound", 3, 400), ("leap", 90)])],
      "loot": [("createevenmorerecipes:beast_seal", 1, 1), ("minecraft:emerald", 8, 16), ("minecraft:lead", 1, 2)],
      "about": "Hides in the smugglers' tunnel with a pack. While a hound is near, they take half damage: kill the hounds first."},
+<<<<<<< HEAD
     # Village Siege II chat 4: the road to the keep and its master
     {"id": "war_wagon", "name": "War Wagon", "base": "body", "health": 320, "armor": 12, "damage": 10, "speed": 0.2,
      "knockback": 1, "boss": "yellow", "xp": 120, "egg": (0x4a3420, 0xc0402c),
@@ -1073,4 +1074,38 @@ ENEMIES = [
               ("minecraft:enchanted_golden_apple", 1, 1)],
      "about": "The one who took the Warlord's seat. A sweeping blade first; then the warband is called in and charges are cut "
               "across the court; last, fire and rings. Break the standard to stop the calls and the blade to stop the slams."},
+=======
+    # Trial Chambers IV chat 4: the deep works' boss
+    {"id": "crucible_engine", "name": "The Crucible Engine", "base": "body", "health": 520, "armor": 14, "damage": 12,
+     "speed": 0.19, "knockback": 1.0, "boss": "yellow", "xp": 120, "machine": True, "egg": (0x35282a, 0xffb040),
+     "body": {"size": (2.2, 3.2), "shadow": 1.4, "guarded": 0.25,
+              "colors": {"iron": (86, 80, 82), "plate": (52, 46, 50), "trim": (188, 108, 46), "brick": (108, 52, 34),
+                         "soot": (30, 26, 28), "glow_eye": (255, 200, 80), "glow_melt": (255, 120, 24)},
+              "cubes": [("leg_l", (5, 0, -5), (9, 16, 10), "plate", "leg_l"), ("leg_r", (-14, 0, -5), (9, 16, 10), "plate", "leg_r"),
+                        ("hips", (-13, 14, -8), (26, 6, 16), "iron"), ("bowl", (-18, 20, -14), (36, 18, 28), "iron"),
+                        ("rim", (-20, 36, -16), (40, 4, 32), "trim"), ("melt", (-16, 37, -12), (32, 4, 24), "glow_melt"),
+                        ("eye_l", (4, 28, 14), (5, 4, 1), "glow_eye"), ("eye_r", (-9, 28, 14), (5, 4, 1), "glow_eye"),
+                        ("spout", (-5, 32, 16), (10, 6, 9), "trim"), ("pour", (-3, 24, 23), (6, 9, 2), "glow_melt"),
+                        ("furnace", (-12, 20, -23), (24, 16, 9), "brick"), ("fire", (-7, 23, -24), (14, 8, 2), "glow_melt"),
+                        ("stack_l", (8, 40, -14), (7, 14, 7), "soot"), ("stack_r", (-15, 40, -14), (7, 14, 7), "soot"),
+                        ("ladle_arm", (19, 24, -3), (6, 16, 6), "iron", "arm_l"), ("ladle", (17, 16, -6), (11, 9, 12), "trim", "arm_l"),
+                        ("ram_arm", (-25, 24, -3), (6, 16, 6), "iron", "arm_r"), ("ram", (-28, 12, -6), (12, 13, 12), "plate", "arm_r")],
+              "parts": [{"at": (0.0, 0.9, -1.5), "size": (1.2, 1.0), "health": 90, "cubes": ["furnace", "fire"], "stops": "summon",
+                         "say": "The furnace is out: the Engine calls no more help"},
+                        {"at": (0.0, 1.4, 1.5), "size": (0.9, 0.9), "health": 80, "cubes": ["spout", "pour"], "stops": "mortar",
+                         "say": "The spout is bent shut: no more molten pours"}]},
+     "does": [("resist", "fire", 0.0), ("slam", 6, 11, 160), ("mortar", 3, 9, 110)],
+     "phases": [(0.66, "The Engine rings like a bell!",
+                 [("attack", {"shape": "ring", "size": 9, "inner": 3, "warn": 2, "every": 8, "range": 9,
+                              "hit": [("damage", 9), ("fire", 4), ("knock", "away", 1.0)], "warn_sound": "minecraft:block.bell.use",
+                              "particle": "minecraft:flame"}),
+                  ("summon", "createevenmorerecipes:cinder_husk", 3, 360)]),
+                (0.33, "The crucible boils over!",
+                 [("attack", {"shape": "rain", "size": 2, "count": 7, "spread": 8, "warn": 1.5, "every": 6, "hit": [("damage", 10), ("fire", 5)],
+                              "particle": "minecraft:lava"}),
+                  ("summon", "createevenmorerecipes:ember_breeze", 2, 500), ("enrage", 0.25)])],
+     "loot": [("createevenmorerecipes:crucible_heart", 1, 1), ("minecraft:emerald", 16, 32), ("minecraft:diamond", 1, 3),
+              ("minecraft:totem_of_undying", 1, 1, 0.35)],
+     "about": "The heart of the Ember Foundry, woken with a Crucible Key. Break its furnace to stop the help and its spout to stop the pours."},
+>>>>>>> origin/main
 ]

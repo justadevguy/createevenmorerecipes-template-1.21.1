@@ -15,7 +15,7 @@ sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 import genlib as g
 from gen_ponder_structures import Byte, Double, Float, Int, Structure
-from structures_table import (ADVANCEMENT_ROOT, ARENAS, CHART, CHESTS, DROWNED_CHART, FROST_CHART, KEY, LOADOUTS, MAP, MODS, POOL_FALLBACKS, REWARDS, STRUCTURES, TRIAL_ROOMS,
+from structures_table import (ADVANCEMENT_ROOT, ARENAS, CHART, CHESTS, DROWNED_CHART, EMBER_CHART, FROST_CHART, KEY, LOADOUTS, MAP, MODS, POOL_FALLBACKS, REWARDS, STRUCTURES, TRIAL_ROOMS,
                               VAULTS)
 from enemies_table import ENEMIES
 from rooms import RoomKit
@@ -170,7 +170,7 @@ def ejects(reward, tier):
 
 def loot_entry(item, low, high, weight):
     functions = []
-    if item in (MAP, CHART, FROST_CHART, DROWNED_CHART):
+    if item in (MAP, CHART, FROST_CHART, DROWNED_CHART, EMBER_CHART):
         return {"type": "minecraft:loot_table", "value": item, "weight": weight}
     if item.startswith("table:"):
         return {"type": "minecraft:loot_table", "value": item[6:], "weight": weight}
@@ -194,6 +194,8 @@ _SIGHT, _MUZZLE = ("tacz:attachment@%s:%s" % (M, n) for n in ("overseers_optic",
 CHAMBER_FINDS = [("chamber_chart/" + t.rsplit("/", 1)[-1], t, chance, CHART) for t, chance in (
     ("chests/village/village_cartographer", 0.35), ("chests/stronghold_library", 0.25), ("chests/abandoned_mineshaft", 0.12),
     ("chests/simple_dungeon", 0.1))] + [
+    ("ember_chart/reward", "chests/trial_chambers/reward", 0.03, EMBER_CHART),
+    ("ember_bonus/reward_ominous", "chests/trial_chambers/reward_ominous", 0.15, "%s:ruins/ember_ominous_bonus" % M),
     ("chamber_attachments", "chests/trial_chambers/reward_ominous", 0.1, "%s:ruins/chamber_attachments" % M),
     ("ruin_map/camp_outpost", "chests/pillager_outpost", 0.6, "%s:ruins/camp_map" % M),
     ("ruin_map/camp_cartographer", "chests/village/village_cartographer", 0.25, "%s:ruins/camp_map" % M),
@@ -340,6 +342,16 @@ def shared(owned):
             {"function": "minecraft:set_name", "name": {"translate": "%s.ruins.drowned_chart" % M}, "target": "item_name"},
             {"function": "minecraft:set_lore", "mode": "replace_all", "lore": [
                 {"translate": "%s.ruins.drowned_chart.lore" % M}]}]}]}]})
+    write(owned, loot / "ember_chart.json", {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [{
+        "type": "minecraft:item", "name": "minecraft:map", "functions": [
+            {"function": "minecraft:exploration_map", "destination": "minecraft:on_trial_chambers_maps",
+             "decoration": "minecraft:red_marker", "zoom": 2, "skip_existing_chunks": True, "search_radius": 80},
+            {"function": "minecraft:set_name", "name": {"translate": "%s.ruins.ember_chart" % M}, "target": "item_name"},
+            {"function": "minecraft:set_lore", "mode": "replace_all", "lore": [
+                {"translate": "%s.ruins.ember_chart.lore" % M}]}]}]}]})
+    write(owned, loot / "ember_ominous_bonus.json", chest_table(1, [("golden_apple", 2, 3, 3), ("createevenmorerecipes:forge_ember", 2, 4, 4),
+                                                                    ("createevenmorerecipes:quench_bomb", 2, 4, 3),
+                                                                    ("createevenmorerecipes:furnace_key_shard", 1, 2, 3)]))
     write(owned, loot / "chamber_attachments.json", {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [
         loot_entry(_SIGHT, 1, 1, 1), loot_entry(_MUZZLE, 1, 1, 1)]}]})
     for name, table, chance, gives in CHAMBER_FINDS:
@@ -396,6 +408,8 @@ def shared(owned):
                 "%s.ruins.frost_chart.lore" % M: "Some chambers out there have iced over.",
                 "%s.ruins.drowned_chart" % M: "Chart to the Drowned Vaults",
                 "%s.ruins.drowned_chart.lore" % M: "Some chambers out there have flooded.",
+                "%s.ruins.ember_chart" % M: "Chart to the Ember Foundry",
+                "%s.ruins.ember_chart.lore" % M: "Some chambers out there run hot.",
                 **g.info("war_chest_key", "Opens a War Chest, the vault at the heart of a ruin. Beaten trial spawners in ruins "
                          "throw one out sometimes, always when ominous. Field Maps in ruin chests, pillager outposts and "
                          "cartographer houses lead to the ruins.")})

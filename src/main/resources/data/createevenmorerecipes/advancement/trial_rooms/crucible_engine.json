@@ -1,0 +1,42 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:crucible_heart"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trial_rooms.crucible_engine.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trial_rooms.crucible_engine.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:trial_rooms/crucible_key",
+  "criteria": {
+    "crucible_engine": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:crucible_engine"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "crucible_engine"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

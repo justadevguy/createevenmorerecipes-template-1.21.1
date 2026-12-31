@@ -161,7 +161,12 @@
    "src/main/resources/data/createevenmorerecipes/advancement/court/dread_raid.json",
    "src/main/resources/data/createevenmorerecipes/advancement/court/dread_raid_won.json",
    "src/main/resources/data/createevenmorerecipes/advancement/court/liberator.json",
-   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/liberator.json"
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/liberator.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/arena/crucible_engine.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/ember_chart.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/ember_ominous_bonus.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/ember_chart/reward.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/ember_bonus/reward_ominous.json"
   ],
   "tags": [],
   "lang": [
@@ -210,7 +215,9 @@
    "createevenmorerecipes.ruins.frost_chart.lore",
    "createevenmorerecipes.ruins.drowned_chart",
    "createevenmorerecipes.ruins.drowned_chart.lore",
-   "createevenmorerecipes.info.item.war_chest_key"
+   "createevenmorerecipes.info.item.war_chest_key",
+   "createevenmorerecipes.ruins.ember_chart",
+   "createevenmorerecipes.ruins.ember_chart.lore"
   ],
   "json": [
    [
@@ -267,6 +274,16 @@
     "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
     "entries",
     "createevenmorerecipes:ruin_map/outpost_spoils"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:ember_chart/reward"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:ember_bonus/reward_ominous"
    ]
   ]
  },
@@ -1364,6 +1381,67 @@
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/ember_foundry/end.json",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/ember_foundry/gauntlet.json",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/ember_foundry/puzzle.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_ore_hoist": {
+  "hash": "d1650965c772",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/ore_hoist.nbt"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_pattern_loft": {
+  "hash": "d2b6df63f65a",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/pattern_loft.nbt"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_stokers_barracks": {
+  "hash": "2f5c3fe5e33e",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/stokers_barracks.nbt"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_crucible_antechamber": {
+  "hash": "74b1d44e220a",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/crucible_antechamber.nbt"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_crucible_hall": {
+  "hash": "dd51c249cc5c",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/crucible_hall.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/galleries.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/cistern.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/reliquary.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/gauntlet.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/puzzle.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/end.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/galleries.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/tide.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/strongroom.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/end.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/gauntlet.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/puzzle.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/ember_foundry/galleries.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/ember_foundry/dampers.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/ember_foundry/store.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/ember_foundry/end.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/ember_foundry/gauntlet.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/ember_foundry/puzzle.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/ember_foundry/hoist.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/ember_foundry/loft.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/ember_foundry/crucible.json"
   ],
   "tags": [],
   "lang": []

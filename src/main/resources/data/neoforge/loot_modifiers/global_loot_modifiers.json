@@ -75,6 +75,16 @@
     "createevenmorerecipes:find/salvaged_altimeter_0",
     "createevenmorerecipes:find/salvaged_altimeter_1",
     "createevenmorerecipes:find/salvaged_altimeter_2",
+    "createevenmorerecipes:ember_chart/reward",
+    "createevenmorerecipes:ember_bonus/reward_ominous",
+    "createevenmorerecipes:find/forge_ember_3",
+    "createevenmorerecipes:find/forge_ember_4",
+    "createevenmorerecipes:find/ember_idol_0",
+    "createevenmorerecipes:find/ember_idol_1",
+    "createevenmorerecipes:find/stoker_medal_0",
+    "createevenmorerecipes:find/stoker_medal_1",
+    "createevenmorerecipes:find/createevenmorerecipes_furnace_key_shard_0",
+    "createevenmorerecipes:find/createevenmorerecipes_furnace_key_shard_1",
     "createevenmorerecipes:find/usurpers_sigil_0"
   ]
 }
