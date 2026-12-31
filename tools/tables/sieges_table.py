@@ -65,4 +65,19 @@ SIEGES = [
      "reward": [("minecraft:emerald", 32, 48), ("minecraft:experience_bottle", 12, 24), ("minecraft:golden_apple", 3, 5),
                 ("warband_siege_trophy", 1, 1), ("village_deed", 2, 4), ("village_ward_banner", 1, 1),
                 ("minecraft:enchanted_golden_apple", 1, 1, 0.3)]},
+    # Dread Trials III chat 3: the Dread comes for the village
+    {"id": "dread_siege_horn", "name": "Dread Siege Horn", "siege": "Dread Siege", "bar": "purple", "rest": 90, "break_": 25,
+     "about": "Blow it inside a village and the Dread comes for it: five waves out of the dark.",
+     "horn": ((34, 14, 52), (168, 96, 232)),
+     "craft": ([" S ", "SHS", " S "], {"S": "dread_splinter", "H": "minecraft:goat_horn"}),
+     "waves": [
+         [(M + "dread_hound", 4), (M + "dread_stalker", 3)],
+         [(M + "dread_sapper", 3), (M + "dread_arbalist", 3), (M + "dread_stalker", 2)],
+         [(M + "dread_howler", 2), (M + "dread_hound", 5), (M + "dread_brute", 1)],
+         [(M + "dread_priest", 2), (M + "dread_brute", 2), (M + "dread_sapper", 3), (M + "dread_arbalist", 2)],
+         [(M + "dread_siege_brute", 1), (M + "dread_priest", 2), (M + "dread_howler", 2), (M + "dread_hound", 4)],
+     ],
+     "reward": [("minecraft:emerald", 16, 28), ("minecraft:experience_bottle", 8, 16), ("minecraft:golden_apple", 1, 3),
+                ("warding_bread", 4, 8), ("hallow_biscuit", 4, 8), ("warding_herb_cuttings", 2, 4), ("dread_splinter", 4, 8),
+                ("minecraft:enchanted_golden_apple", 1, 1, 0.1)]},
 ]

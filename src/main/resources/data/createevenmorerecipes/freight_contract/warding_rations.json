@@ -1,0 +1,15 @@
+{
+  "level": 3,
+  "vouchers": 24,
+  "reputation": 36,
+  "items": [
+    {
+      "item": "createevenmorerecipes:warding_bread",
+      "count": 8
+    },
+    {
+      "item": "createevenmorerecipes:warding_broth",
+      "count": 4
+    }
+  ]
+}

@@ -45,5 +45,21 @@
    "item.createevenmorerecipes.warband_great_horn.tooltip.summary",
    "createevenmorerecipes.info.item.warband_great_horn"
   ]
+ },
+ "dread_siege_horn": {
+  "hash": "2b51d74601a6",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/dread_siege_horn.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_siege_horn.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/siege/dread_siege_horn.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/sieges/dread_siege_horn.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.dread_siege_horn",
+   "createevenmorerecipes.siege.dread_siege_horn",
+   "item.createevenmorerecipes.dread_siege_horn.tooltip.summary",
+   "createevenmorerecipes.info.item.dread_siege_horn"
+  ]
  }
 }

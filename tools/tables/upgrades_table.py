@@ -58,4 +58,9 @@ UPGRADES = [
      "info": "Gears of an unknown purple alloy that run fast and nearly without drag."},
     {"id": "dread_lens", "slot": "lens", "yield": 1.25, "look": ("disc", (168, 112, 216), (232, 190, 255)),
      "info": "A purple lens that picks out what a machine would otherwise throw away."},
+    # Dread Trials III chat 3: loot only (Dread rooms in the trial chambers)
+    {"id": "dread_flywheel", "slot": "flywheel", "stress": 0.85, "look": ("disc", (96, 56, 140), (232, 190, 255)),
+     "info": "A heavy purple wheel that carries a machine through a power cut and eases its load."},
+    {"id": "dread_bearing", "slot": "bearing", "speed": 1.35, "stress": 0.8, "look": ("gear", (84, 48, 122), (150, 232, 200)),
+     "info": "A bearing that turns on nothing anyone can see."},
 ]

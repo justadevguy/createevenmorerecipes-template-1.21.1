@@ -175,4 +175,19 @@ OWNED = [
                ("eye", (-3, 28, 4), (2, 1, 1), "eye", "head"), ("eye", (1, 28, 4), (2, 1, 1), "eye", "head")],
      "craft": ([" K ", "ISI", " W "], {"K": "dread_key", "I": "#createevenmorerecipes:gated/ingots/dreadite", "S": "minecraft:skeleton_skull",
                                        "W": "minecraft:iron_sword"})},
+    # Dread Trials III chat 3: the hound companion
+    {"id": "warded_hound", "name": "Warded Hound", "kind": "walker", "size": (0.8, 0.9), "health": 40, "armor": 6, "damage": 6,
+     "speed": 0.36, "range": 14, "repair": "createevenmorerecipes:warded_jerky",
+     "about": "A Dread Hound's collar, bound over with warding herb. Use it on the ground to call the hound: it follows you and bites what is hostile. "
+              "Right-click to have it stay or follow. Sneak and right-click to fold it away. Warded Jerky mends it.",
+     "colors": {"hide": (58, 38, 78), "mane": (30, 18, 44), "collar": (120, 172, 140), "tooth": (224, 214, 196), "eye": (190, 100, 255)},
+     "cubes": [("leg_fl", (2, 0, 3), (3, 7, 3), "mane", "leg_l"), ("leg_fr", (-5, 0, 3), (3, 7, 3), "mane", "leg_r"),
+               ("leg_bl", (2, 0, -8), (3, 7, 3), "mane", "leg_r"), ("leg_br", (-5, 0, -8), (3, 7, 3), "mane", "leg_l"),
+               ("body", (-5, 7, -9), (10, 7, 13), "hide"), ("ruff", (-6, 7, 1), (12, 9, 5), "mane"),
+               ("tail", (-1, 11, -14), (2, 2, 5), "mane"), ("collar", (-4, 10, 6), (8, 6, 1), "collar"),
+               ("head", (-4, 9, 6), (8, 7, 6), "hide", "head"), ("muzzle", (-2, 9, 12), (4, 3, 4), "hide", "head"),
+               ("fang", (-2, 8, 15), (1, 1, 1), "tooth", "head"), ("fang", (1, 8, 15), (1, 1, 1), "tooth", "head"),
+               ("ear", (-4, 16, 7), (2, 3, 1), "mane", "head"), ("ear", (2, 16, 7), (2, 3, 1), "mane", "head"),
+               ("eye", (-3, 13, 12), (2, 1, 1), "eye", "head"), ("eye", (1, 13, 12), (2, 1, 1), "eye", "head")],
+     "craft": ([" J ", "SHS", " B "], {"J": "warded_jerky", "S": "dread_splinter", "H": "warding_herb", "B": "minecraft:bone_block"})},
 ]

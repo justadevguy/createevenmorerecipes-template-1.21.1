@@ -289,6 +289,12 @@ ADVANCEMENTS = [
     # Dread Trials II chat 3
     ("dread/rift_chart", "rift_chart", "dread/dread_shrine", "Down Below", "Get a Rift Chart",
      {"get": ["createevenmorerecipes:rift_chart"]}),
+    ("dread/gatehouse_chart", "gatehouse_chart", "dread/dread_shrine", "The Way In", "Get a Gatehouse Chart",
+     {"get": ["createevenmorerecipes:gatehouse_chart"]}),
+    ("dread/dread_siege_horn", "dread_siege_horn", "dread/dread_shrine", "Sound the Alarm", "Get a Dread Siege Horn",
+     {"get": ["createevenmorerecipes:dread_siege_horn"]}),
+    ("dread/warded_hound", "warded_hound", "dread/dread_shrine", "Good Dog", "Make a Warded Hound",
+     {"get": ["createevenmorerecipes:warded_hound"]}),
     ("dread/rift_heart", "rift_heart", "dread/dread_rift", "A Beating Stone", "Get a Rift Heart",
      {"get": ["createevenmorerecipes:rift_heart"]}),
     ("dread/ascended", "guardian_skull", "dread/rift_heart", "Ascended No More", "Beat the Ascended Guardian",

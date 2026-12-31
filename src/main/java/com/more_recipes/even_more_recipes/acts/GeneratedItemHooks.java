@@ -46,6 +46,10 @@ final class GeneratedItemHooks {
         map.put("createevenmorerecipes:forge_flatbread|eat", List.of(Act.a("effect", "minecraft:fire_resistance", 20, 0)));
         map.put("createevenmorerecipes:cinder_skewer|eat", List.of(Act.a("effect", "minecraft:strength", 20, 0)));
         map.put("createevenmorerecipes:furnace_toffee|eat", List.of(Act.a("effect", "minecraft:haste", 20, 0)));
+        map.put("createevenmorerecipes:warding_bread|eat", List.of(Act.a("effect", "minecraft:resistance", 30, 0)));
+        map.put("createevenmorerecipes:warding_broth|eat", List.of(Act.a("effect", "minecraft:regeneration", 8, 0), Act.a("cure", "minecraft:darkness")));
+        map.put("createevenmorerecipes:hallow_biscuit|eat", List.of(Act.a("effect", "minecraft:night_vision", 45, 0), Act.a("cure", "minecraft:blindness")));
+        map.put("createevenmorerecipes:warded_jerky|eat", List.of(Act.a("effect", "minecraft:strength", 15, 0), Act.a("cure", "minecraft:wither")));
     }
 
     private GeneratedItemHooks() {
