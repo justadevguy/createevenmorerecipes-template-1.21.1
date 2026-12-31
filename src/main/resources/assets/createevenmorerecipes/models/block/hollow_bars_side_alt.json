@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/iron_bars_side_alt",
+  "textures": {
+    "particle": "createevenmorerecipes:block/decor/hollow_bars",
+    "bars": "createevenmorerecipes:block/decor/hollow_bars",
+    "edge": "createevenmorerecipes:block/decor/hollow_bars"
+  },
+  "render_type": "minecraft:cutout"
+}

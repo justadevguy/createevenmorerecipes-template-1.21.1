@@ -316,4 +316,10 @@ ITEMS = [
     # Village Siege II chat 3
     ("swivel_shot", ("can", (70, 74, 82), (196, 140, 70)), ("shapeless", ["#c:nuggets/iron", "#c:nuggets/iron", "#c:nuggets/iron", "minecraft:gunpowder", "minecraft:paper"], 4),
      {"tip": "Grape for the _Swivel Gun_."}),
+    # Dread Trials III chat 4: the Hollow Bastion
+    ("steward_seal", ("disc", (60, 52, 88), (184, 160, 96)), [], {"tip": "Half of the way to the _Hollow King_. From the _Hollow Steward_.", "stack": 16}),
+    ("executioner_edge", ("plate", (84, 78, 104), (190, 90, 110)), [], {"tip": "Half of the way to the _Hollow King_. From the _Hollow Executioner_.", "stack": 16}),
+    ("hollow_key", "minecraft:item/trial_key@#6a5aa0", ("shapeless", ["steward_seal", "executioner_edge", "dread_key"], 1),
+     {"tip": "Wakes the _Hollow King_ at the throne of a _Dread Bastion_.", "stack": 16}),
+    ("hollow_crown", ("gear", (70, 60, 100), (184, 160, 96)), [], {"tip": "A trophy of the _Hollow King_.", "stack": 16, "tags": ["createevenmorerecipes:dread_trophies"]}),
 ]

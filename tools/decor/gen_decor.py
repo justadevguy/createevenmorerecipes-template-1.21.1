@@ -226,6 +226,15 @@ BLOCKS = [
     ("sovereign_lamp", "lamp", "createevenmorerecipes:dreadstone", "minecraft:block/shroomlight@#f0a0ff|minecraft:block/gold_block@#dcb45a", "Sovereign Lamp",
      {"light": 15}),
     ("sovereign_railing", "railing", "createevenmorerecipes:dreadstone", "minecraft:block/gold_block@#dcb45a|minecraft:block/polished_tuff@#4a2866", "Sovereign Railing"),
+    # Dread Trials III chat 4: the Hollow Bastion's black stone
+    ("hollow_stone", "set", "createevenmorerecipes:dreadstone", "minecraft:block/polished_blackstone@#3c3458", "Hollow Stone"),
+    ("hollow_bricks", "set", "createevenmorerecipes:dreadstone", "minecraft:block/polished_blackstone_bricks@#3c3458", "Hollow Bricks"),
+    ("chiseled_hollow_stone", "cube", "createevenmorerecipes:dreadstone", "minecraft:block/chiseled_polished_blackstone@#5a4a80+frame:#b8a060", "Chiseled Hollow Stone"),
+    ("hollow_pillar", "pillar", "createevenmorerecipes:dreadstone",
+     "minecraft:block/quartz_pillar@#3c3458+bands:#b8a060|minecraft:block/quartz_pillar_top@#3c3458", "Hollow Pillar"),
+    ("hollow_lamp", "lamp", "createevenmorerecipes:dreadstone", "minecraft:block/shroomlight@#8090ff|minecraft:block/polished_blackstone@#3c3458", "Hollow Lamp",
+     {"light": 14}),
+    ("hollow_bars", "bars", "createevenmorerecipes:dreadstone", "minecraft:block/iron_bars@#52486e", "Hollow Bars"),
     # War Ruins chat 3: ruin decor, and one trophy per ruin (found, never crafted)
     ("scorched_brick", "set", "minecraft:stone_bricks", "minecraft:block/bricks@#3e342e", "Scorched Brick"),
     ("rusted_plating", "set", "minecraft:smooth_stone", "minecraft:block/iron_block@#8c4e2c+rivets:#5a3020", "Rusted Plating"),

@@ -167,4 +167,8 @@ SPARES = [
     {"item": "createevenmorerecipes:incursion_chart", "info": "Use it for a map to the nearest Dread Incursion Camp or Watch Tower. Cartographers sell it, and pillager outposts hold them.",
      "found": [("chest", "pillager_outpost", 0.2, 1), ("chest", "village/village_cartographer", 0.15, 1)],
      "trades": [("cartographer", 2, "sells", 1, 6)]},
+    # Dread Trials III chat 4
+    {"item": "createevenmorerecipes:bastion_chart", "info": "Use it for a map to the nearest Dread Bastion. Cartographers sell it, and Dread camps and watch towers sometimes keep one.",
+     "found": [("chest", "village/village_cartographer", 0.08, 1), ("chest", "stronghold_library", 0.15, 1)],
+     "trades": [("cartographer", 4, "sells", 1, 14), ("wanderer", 2, "sells", 1, 18)]},
 ]

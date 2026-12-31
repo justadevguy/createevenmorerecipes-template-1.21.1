@@ -393,4 +393,11 @@ ADVANCEMENTS = [
     ("village_siege/liberator_kit", "liberator_chestplate", "village_siege/militia", "Wearing the Colours", "Make the whole Liberator set",
      {"get": ["createevenmorerecipes:liberator_helmet", "createevenmorerecipes:liberator_chestplate",
               "createevenmorerecipes:liberator_leggings", "createevenmorerecipes:liberator_boots"], "frame": "goal"}),
+    # Dread Trials III chat 4
+    ("dread/bastion_chart", "bastion_chart", "dread/dread_shrine", "Where the King Waits", "Get a Bastion Chart",
+     {"get": ["createevenmorerecipes:bastion_chart"]}),
+    ("dread/steward", "steward_seal", "dread/dread_bastion", "Sealed Orders", "Beat the Hollow Steward", {"kill": "createevenmorerecipes:hollow_steward", "frame": "goal"}),
+    ("dread/executioner", "executioner_edge", "dread/dread_bastion", "Off With Their Head", "Beat the Hollow Executioner", {"kill": "createevenmorerecipes:hollow_executioner", "frame": "goal"}),
+    ("dread/hollow_key", "hollow_key", "dread/steward", "Both Halves", "Make a Hollow Key", {"get": ["createevenmorerecipes:hollow_key"]}),
+    ("dread/hollow_king", "hollow_crown", "dread/hollow_key", "The Hollow Crown", "Beat the Hollow King", {"kill": "createevenmorerecipes:hollow_king", "frame": "challenge", "xp": 500}),
 ]

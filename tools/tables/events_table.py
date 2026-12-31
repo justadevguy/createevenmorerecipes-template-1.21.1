@@ -14,6 +14,7 @@ b.put(x, y, z, "createevenmorerecipes:<id>") (or "event" of prefabs.py), or craf
                     "endless"             waves loop, +25% each turn; ends when nobody is left (see "milestones")
   per_player        True: the reward goes to every player near, not onto the floor
   milestones        (every N rounds, reward list): paid to each player near ("endless")
+  once              True: each milestone round pays each player only the first time they ever reach it; pacts add rolls
   champion          (every Nth wave, health x, damage x): the wave's first mob, glowing, with all the affixes
   affixes           ([effect ids], every N rounds one more, at most 3): permanent effects on the mobs
   pacts             [(item, {"rolls": 1, "health": 0.5, "damage": 0.25, "do": [actions]})]: used on the block before the
@@ -123,4 +124,18 @@ EVENTS = [
      "look": {"boxes": [((6, 0, 6), (10, 14, 10), "minecraft:block/stripped_oak_log"), ((2, 9, 7), (14, 13, 9), "minecraft:block/red_wool"),
                         ((3, 0, 3), (13, 3, 13), "minecraft:block/cobblestone")]},
      "craft": ([" R ", "PFP", "CCC"], {"R": "minecraft:red_wool", "P": "#minecraft:planks", "F": "fire_mechanism", "C": "minecraft:cobblestone"})},
+    # Dread Trials III chat 4: the endless Bastion siege
+    {"id": "bastion_siege", "name": "Bastion Siege Stone", "goal": "endless", "rest": 30, "bar": "purple", "spawn": (10, 18), "reach": 40,
+     "about": "Right-click in a Bastion's yard: the court comes, wave after wave. Every fifth round pays each defender once. Swear pacts on it first for extra rolls.",
+     "waves": [[(M + "dread_hound", 3), (M + "dread_stalker", 2)], [(M + "dread_sapper", 2), (M + "dread_arbalist", 2), (M + "dread_howler", 1)],
+               [(M + "dread_priest", 2), (M + "dread_brute", 2)], [(M + "dread_siege_brute", 1), (M + "dread_howler", 1), (M + "dread_stalker", 2)]],
+     "reward": [], "once": True,
+     "milestones": (5, [("minecraft:emerald", 8, 16), ("minecraft:experience_bottle", 6, 12), ("minecraft:golden_apple", 1, 2),
+                        ("minecraft:diamond", 1, 2, 0.5)]),
+     "pacts": [(M + "howler_horn", {"rolls": 1, "damage": 0.3, "do": [("effect", "minecraft:weakness", 6, 0)]}),
+               (M + "hollow_idol", {"rolls": 1, "health": 0.5}),
+               (M + "dread_splinter", {"rolls": 1, "do": [("summon", M + "dread_sapper", 1)]})],
+     "affixes": (["minecraft:speed", "minecraft:resistance", "minecraft:strength"], 4),
+     "look": {"boxes": [((2, 0, 2), (14, 3, 14), "minecraft:block/polished_blackstone"), ((4, 3, 4), (12, 9, 12), "minecraft:block/crying_obsidian"),
+                        ((6, 9, 6), (10, 16, 10), "minecraft:block/gold_block")]}},
 ]

@@ -11,6 +11,11 @@
         },
         {
           "type": "minecraft:item",
+          "name": "createevenmorerecipes:bastion_chart",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
           "name": "createevenmorerecipes:dread_splinter",
           "weight": 6,
           "functions": [

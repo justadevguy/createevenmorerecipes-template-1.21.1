@@ -1,6 +1,6 @@
 {
  "shared": {
-  "hash": "26930121bb68",
+  "hash": "122f0537c84f",
   "files": [
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/camp.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/trench.json",
@@ -44,6 +44,7 @@
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/spire.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/spire_shrine.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/rift.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/bastion.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/downed_zeppelin.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/dread_gatehouse.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/rift_tear_site.json",
@@ -109,6 +110,9 @@
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/arena/chain_warden.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/arena/dread_sovereign.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/arena/ascended_guardian.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/arena/hollow_steward.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/arena/hollow_executioner.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/arena/hollow_king.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/arena/downed_zeppelin.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/arena/dread_camp.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/arena/dread_watch.json",
@@ -289,7 +293,7 @@
   ]
  },
  "watchtower_camp": {
-  "hash": "36f62e511a02",
+  "hash": "e70dc39509eb",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/watchtower_camp/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/watchtower_camp/start.json",
@@ -305,7 +309,7 @@
   ]
  },
  "trench_bunker": {
-  "hash": "8be826554257",
+  "hash": "eac70ddedd69",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trench_bunker/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/trench_bunker/start.json",
@@ -321,7 +325,7 @@
   ]
  },
  "ruined_foundry": {
-  "hash": "5bc309df9146",
+  "hash": "a49e4c216c98",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/ruined_foundry/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/ruined_foundry/start.json",
@@ -337,7 +341,7 @@
   ]
  },
  "proving_grounds": {
-  "hash": "f8983413aa25",
+  "hash": "ccdebc173090",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/proving_grounds/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/proving_grounds/start.json",
@@ -353,7 +357,7 @@
   ]
  },
  "siege_citadel": {
-  "hash": "d0603645da59",
+  "hash": "4836f427a298",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/siege_citadel/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/siege_citadel/start.json",
@@ -369,7 +373,7 @@
   ]
  },
  "crashed_dreadnought": {
-  "hash": "de95eadba2a7",
+  "hash": "c27e2f5d3405",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/crashed_dreadnought/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/crashed_dreadnought/start.json",
@@ -385,7 +389,7 @@
   ]
  },
  "drowned_dock": {
-  "hash": "bee8b591f033",
+  "hash": "71406c6ddedb",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/drowned_dock/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_dock/start.json",
@@ -401,7 +405,7 @@
   ]
  },
  "artillery_fort": {
-  "hash": "ea7dc332b1cf",
+  "hash": "86bb8b1a720d",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/artillery_fort/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/artillery_fort/start.json",
@@ -417,7 +421,7 @@
   ]
  },
  "rail_depot": {
-  "hash": "0b0e918af6ad",
+  "hash": "de0be9e775b2",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/rail_depot/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/rail_depot/start.json",
@@ -433,7 +437,7 @@
   ]
  },
  "nether_siege_camp": {
-  "hash": "28f405e2c81f",
+  "hash": "a1b196854ba0",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/nether_siege_camp/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/nether_siege_camp/start.json",
@@ -449,7 +453,7 @@
   ]
  },
  "warlord_stronghold": {
-  "hash": "4d2e9e3ea24a",
+  "hash": "b735c71da099",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/warlord_stronghold/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/warlord_stronghold/start.json",
@@ -465,7 +469,7 @@
   ]
  },
  "walker_graveyard": {
-  "hash": "95938b3b17e3",
+  "hash": "64f777a75da4",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/walker_graveyard/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/walker_graveyard/start.json",
@@ -481,7 +485,7 @@
   ]
  },
  "munitions_factory": {
-  "hash": "29fd0630d79f",
+  "hash": "e2c457662b20",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/munitions_factory/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/munitions_factory/start.json",
@@ -497,7 +501,7 @@
   ]
  },
  "crashed_airfield": {
-  "hash": "b48598f1b160",
+  "hash": "0f09d539feef",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/crashed_airfield/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/crashed_airfield/start.json",
@@ -513,7 +517,7 @@
   ]
  },
  "sapper_tunnels": {
-  "hash": "e08c4019783b",
+  "hash": "6ec025444368",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/sapper_tunnels/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/sapper_tunnels/start.json",
@@ -529,7 +533,7 @@
   ]
  },
  "collapsed_mine": {
-  "hash": "cfea3e9b0c09",
+  "hash": "4ed77e3aa904",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/collapsed_mine/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/collapsed_mine/start.json",
@@ -545,7 +549,7 @@
   ]
  },
  "deep_foundry": {
-  "hash": "bcb3770fd1d1",
+  "hash": "163867982d51",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/deep_foundry/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/deep_foundry/start.json",
@@ -561,7 +565,7 @@
   ]
  },
  "buried_command": {
-  "hash": "02771ab17fe9",
+  "hash": "d34b241c84b0",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/buried_command/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/buried_command/start.json",
@@ -577,7 +581,7 @@
   ]
  },
  "court_dig_camp": {
-  "hash": "faf84dc4b07b",
+  "hash": "ca98860ac32f",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/court_dig_camp/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/court_dig_camp/start.json",
@@ -593,7 +597,7 @@
   ]
  },
  "relic_excavation": {
-  "hash": "de4b75b0e62d",
+  "hash": "3f4c71226f3d",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/relic_excavation/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/relic_excavation/start.json",
@@ -609,7 +613,7 @@
   ]
  },
  "arch_manor": {
-  "hash": "c70836a16692",
+  "hash": "e631bc287eba",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/arch_manor/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/arch_manor/start.json",
@@ -625,7 +629,7 @@
   ]
  },
  "forward_camp": {
-  "hash": "389e1cdd4431",
+  "hash": "d0047c61efa7",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/forward_camp/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/forward_camp/start.json",
@@ -641,7 +645,7 @@
   ]
  },
  "supply_depot": {
-  "hash": "781294c25d14",
+  "hash": "4f11c4f66a66",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/supply_depot/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/supply_depot/start.json",
@@ -657,7 +661,7 @@
   ]
  },
  "siege_yard": {
-  "hash": "9906ba1fbbfd",
+  "hash": "efdd2ed4c240",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/siege_yard/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/siege_yard/start.json",
@@ -673,7 +677,7 @@
   ]
  },
  "warband_stronghold": {
-  "hash": "a6f2087f565e",
+  "hash": "7c051971f8f8",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/warband_stronghold/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/warband_stronghold/start.json",
@@ -689,7 +693,7 @@
   ]
  },
  "dread_spire": {
-  "hash": "8c79ad80f4c5",
+  "hash": "68b4bb0dcbbe",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/dread_spire/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/dread_spire/start.json",
@@ -705,7 +709,7 @@
   ]
  },
  "dread_shrine": {
-  "hash": "4f90c4ff8475",
+  "hash": "22a1e2efe318",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/dread_shrine/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/dread_shrine/start.json",
@@ -721,7 +725,7 @@
   ]
  },
  "dread_rift": {
-  "hash": "eb47b00515b8",
+  "hash": "25d43200e249",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/dread_rift/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/dread_rift/start.json",
@@ -736,8 +740,24 @@
    "advancements.createevenmorerecipes.dread.dread_rift.description"
   ]
  },
+ "dread_bastion": {
+  "hash": "4666bb618177",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/dread_bastion/main.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/dread_bastion/start.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure/dread_bastion.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure_set/dread_bastion.json",
+   "src/main/resources/data/createevenmorerecipes/tags/worldgen/biome/has_structure/dread_bastion.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/dread_bastion.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.dread_bastion.title",
+   "advancements.createevenmorerecipes.dread.dread_bastion.description"
+  ]
+ },
  "downed_zeppelin": {
-  "hash": "4db1a028f8c8",
+  "hash": "9eb84a478e96",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/downed_zeppelin/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/downed_zeppelin/start.json",
@@ -753,7 +773,7 @@
   ]
  },
  "dread_gatehouse": {
-  "hash": "6e93395dc44a",
+  "hash": "47dc0cdbcc27",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/dread_gatehouse/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/dread_gatehouse/start.json",
@@ -769,7 +789,7 @@
   ]
  },
  "rift_tear_site": {
-  "hash": "07c7b2d823d5",
+  "hash": "1475714494d8",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/rift_tear_site/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/rift_tear_site/start.json",
@@ -785,7 +805,7 @@
   ]
  },
  "dread_camp": {
-  "hash": "0eb8ef8d8f2f",
+  "hash": "55848fc7f415",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/dread_camp/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/dread_camp/start.json",
@@ -801,7 +821,7 @@
   ]
  },
  "dread_watch": {
-  "hash": "d83f1cb2badb",
+  "hash": "aebf7ccd136d",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/dread_watch/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/dread_watch/start.json",
@@ -817,7 +837,7 @@
   ]
  },
  "occupied_hamlet": {
-  "hash": "29b9863b2135",
+  "hash": "af0545acc9b0",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/occupied_hamlet/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/occupied_hamlet/start.json",
@@ -833,7 +853,7 @@
   ]
  },
  "captains_toll_tower": {
-  "hash": "49a0a11e4b62",
+  "hash": "078931052adf",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/captains_toll_tower/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/captains_toll_tower/start.json",
@@ -849,7 +869,7 @@
   ]
  },
  "smugglers_tunnel": {
-  "hash": "5dab568254d4",
+  "hash": "87752f7a6a8a",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/smugglers_tunnel/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/smugglers_tunnel/start.json",
@@ -865,7 +885,7 @@
   ]
  },
  "gladiator_pit": {
-  "hash": "4686c01e56b9",
+  "hash": "e0009a80019a",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/gladiator_pit/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/gladiator_pit/start.json",
@@ -881,7 +901,7 @@
   ]
  },
  "trial_frost_gate": {
-  "hash": "bea3a0ea0ad9",
+  "hash": "17f539fc4719",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/frost_gate.nbt"
   ],
@@ -889,7 +909,7 @@
   "lang": []
  },
  "trial_glacier_galleries": {
-  "hash": "ad8c41f1406e",
+  "hash": "467cff5abe40",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/glacier_galleries.nbt"
   ],
@@ -897,7 +917,7 @@
   "lang": []
  },
  "trial_frozen_cistern": {
-  "hash": "1228ba358393",
+  "hash": "cbdfe85a462a",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/frozen_cistern.nbt"
   ],
@@ -905,7 +925,7 @@
   "lang": []
  },
  "trial_icebound_reliquary": {
-  "hash": "a88f93dd00c3",
+  "hash": "7b9b8123ff60",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/icebound_reliquary.nbt"
   ],
@@ -913,7 +933,7 @@
   "lang": []
  },
  "trial_frozen_gauntlet": {
-  "hash": "de6648f740f1",
+  "hash": "5a3ff4d59518",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/frozen_gauntlet.nbt"
   ],
@@ -921,7 +941,7 @@
   "lang": []
  },
  "trial_thaw_puzzle": {
-  "hash": "0b20f6db7d72",
+  "hash": "becae6005811",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/thaw_puzzle.nbt"
   ],
@@ -929,7 +949,7 @@
   "lang": []
  },
  "trial_rimewarden_hall": {
-  "hash": "753d6bdd33bb",
+  "hash": "4537a81f0688",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/rimewarden_hall.nbt"
   ],
@@ -937,7 +957,7 @@
   "lang": []
  },
  "trial_buried_engine": {
-  "hash": "2f42c9fb74c1",
+  "hash": "74c33b516ff6",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/buried_engine.nbt"
   ],
@@ -945,7 +965,7 @@
   "lang": []
  },
  "trial_frozen_archive": {
-  "hash": "8edf1b01d02c",
+  "hash": "54de70c4d326",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/frozen_archive.nbt"
   ],
@@ -953,7 +973,7 @@
   "lang": []
  },
  "trial_hoarfrost_barracks": {
-  "hash": "ad5e468fa334",
+  "hash": "c56cf6bbe6ad",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/hoarfrost_barracks.nbt"
   ],
@@ -961,7 +981,7 @@
   "lang": []
  },
  "trial_deep_vault": {
-  "hash": "84c691642259",
+  "hash": "4231ca1d5968",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/deep_vault.nbt"
   ],
@@ -969,7 +989,7 @@
   "lang": []
  },
  "trial_frost_alcove": {
-  "hash": "2435885eda82",
+  "hash": "770599411dbb",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/frost_alcove.nbt"
   ],
@@ -977,7 +997,7 @@
   "lang": []
  },
  "trial_snowdrift_passage": {
-  "hash": "4db5e3b134d6",
+  "hash": "42c52c6e3a18",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/snowdrift_passage.nbt"
   ],
@@ -985,7 +1005,7 @@
   "lang": []
  },
  "trial_ice_bridge": {
-  "hash": "6205f75d878a",
+  "hash": "22f47e69e079",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/ice_bridge.nbt"
   ],
@@ -993,7 +1013,7 @@
   "lang": []
  },
  "trial_copper_gearworks": {
-  "hash": "1d5ad902f5c6",
+  "hash": "0bd53b2982f2",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/copper_gearworks.nbt"
   ],
@@ -1001,7 +1021,7 @@
   "lang": []
  },
  "trial_flooded_cistern": {
-  "hash": "8019c0488cca",
+  "hash": "6ccb91ccb0d4",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/flooded_cistern.nbt"
   ],
@@ -1009,7 +1029,7 @@
   "lang": []
  },
  "trial_wind_shaft": {
-  "hash": "94e90dfd400a",
+  "hash": "017e89849b63",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/wind_shaft.nbt"
   ],
@@ -1017,7 +1037,7 @@
   "lang": []
  },
  "trial_gauntlet_arena": {
-  "hash": "cf9166d288fa",
+  "hash": "d6d1d582736e",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/gauntlet_arena.nbt"
   ],
@@ -1025,7 +1045,7 @@
   "lang": []
  },
  "trial_hidden_treasury": {
-  "hash": "63e88e74264a",
+  "hash": "0c2e019b41a1",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/hidden_treasury.nbt"
   ],
@@ -1033,7 +1053,7 @@
   "lang": []
  },
  "trial_trapped_crossing": {
-  "hash": "46ff438dfcc9",
+  "hash": "bbf2858a481c",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/trapped_crossing.nbt"
   ],
@@ -1041,7 +1061,7 @@
   "lang": []
  },
  "trial_parkour_hallway": {
-  "hash": "803795562546",
+  "hash": "c6e677b70b9f",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/parkour_hallway.nbt"
   ],
@@ -1049,7 +1069,7 @@
   "lang": []
  },
  "trial_bulb_vault": {
-  "hash": "492b9e462c84",
+  "hash": "615e6a2977d7",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/bulb_vault.nbt"
   ],
@@ -1057,7 +1077,7 @@
   "lang": []
  },
  "trial_overseer_wing": {
-  "hash": "f06146c4da8f",
+  "hash": "250764fc3c35",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/overseer_wing.nbt"
   ],
@@ -1065,7 +1085,7 @@
   "lang": []
  },
  "trial_archive": {
-  "hash": "81897553fcfd",
+  "hash": "9158a7f93109",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/archive.nbt"
   ],
@@ -1073,7 +1093,7 @@
   "lang": []
  },
  "trial_menagerie": {
-  "hash": "fe229ffa3c16",
+  "hash": "df32e21ac6c3",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/menagerie.nbt"
   ],
@@ -1081,7 +1101,7 @@
   "lang": []
  },
  "trial_forge": {
-  "hash": "2b01816579f1",
+  "hash": "1a49a8fd5d85",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/forge.nbt"
   ],
@@ -1089,7 +1109,7 @@
   "lang": []
  },
  "trial_flame_gallery": {
-  "hash": "bfbaded0dc65",
+  "hash": "fc9847e192e7",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/flame_gallery.nbt"
   ],
@@ -1097,7 +1117,7 @@
   "lang": []
  },
  "trial_gas_cellar": {
-  "hash": "0b06c4da6ed1",
+  "hash": "d726fd1939dd",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/gas_cellar.nbt"
   ],
@@ -1105,7 +1125,7 @@
   "lang": []
  },
  "trial_web_tunnel": {
-  "hash": "8cebf9e3da43",
+  "hash": "9006b82d4450",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/web_tunnel.nbt"
   ],
@@ -1113,7 +1133,7 @@
   "lang": []
  },
  "trial_chart_room": {
-  "hash": "838e858ead7b",
+  "hash": "6d16dbd52ba8",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/chart_room.nbt"
   ],
@@ -1121,7 +1141,7 @@
   "lang": []
  },
  "trial_copper_atrium": {
-  "hash": "2e39909af5b1",
+  "hash": "f0ebed9bd62b",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/copper_atrium.nbt"
   ],
@@ -1129,7 +1149,7 @@
   "lang": []
  },
  "trial_summoning_circle": {
-  "hash": "ee8da0909ae3",
+  "hash": "35038e4d13ad",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/summoning_circle.nbt"
   ],
@@ -1137,7 +1157,7 @@
   "lang": []
  },
  "trial_hex_library": {
-  "hash": "e27a216599bd",
+  "hash": "f8d3a6e8f383",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/hex_library.nbt"
   ],
@@ -1145,7 +1165,7 @@
   "lang": []
  },
  "trial_vex_cages": {
-  "hash": "11e245e80dd3",
+  "hash": "f8440cf66249",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/vex_cages.nbt"
   ],
@@ -1153,7 +1173,7 @@
   "lang": []
  },
  "trial_ossuary_passage": {
-  "hash": "6191600dbd1a",
+  "hash": "db24907fac1a",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/ossuary_passage.nbt"
   ],
@@ -1161,7 +1181,7 @@
   "lang": []
  },
  "trial_sluice_gate": {
-  "hash": "b409106dc3b0",
+  "hash": "13383a0bd5af",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/sluice_gate.nbt"
   ],
@@ -1169,7 +1189,7 @@
   "lang": []
  },
  "trial_flooded_galleries": {
-  "hash": "62c69683b822",
+  "hash": "bc50ad0333e1",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/flooded_galleries.nbt"
   ],
@@ -1177,7 +1197,7 @@
   "lang": []
  },
  "trial_tide_chamber": {
-  "hash": "2dbca818e56f",
+  "hash": "7a6c4a0fda4a",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/tide_chamber.nbt"
   ],
@@ -1185,7 +1205,7 @@
   "lang": []
  },
  "trial_sunken_strongroom": {
-  "hash": "aaa6bf57f2f2",
+  "hash": "ac6070bb8167",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/sunken_strongroom.nbt"
   ],
@@ -1193,7 +1213,7 @@
   "lang": []
  },
  "trial_drowned_alcove": {
-  "hash": "0c0b6befa757",
+  "hash": "f7f054a578d7",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/drowned_alcove.nbt"
   ],
@@ -1201,7 +1221,7 @@
   "lang": []
  },
  "trial_leaking_passage": {
-  "hash": "a6b77d469950",
+  "hash": "c1cce0e4fa0c",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/leaking_passage.nbt"
   ],
@@ -1209,7 +1229,7 @@
   "lang": []
  },
  "trial_grate_bridge": {
-  "hash": "273e0642b312",
+  "hash": "764878024ebf",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/grate_bridge.nbt"
   ],
@@ -1217,7 +1237,7 @@
   "lang": []
  },
  "trial_flooding_gauntlet": {
-  "hash": "5b12bbdaf6e5",
+  "hash": "4e3c8d707b2e",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/flooding_gauntlet.nbt"
   ],
@@ -1225,7 +1245,7 @@
   "lang": []
  },
  "trial_valve_puzzle": {
-  "hash": "ba457dbc5cff",
+  "hash": "c5dab92cf7a5",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/valve_puzzle.nbt"
   ],
@@ -1233,7 +1253,7 @@
   "lang": []
  },
  "trial_harbourmaster_hall": {
-  "hash": "72e947adac42",
+  "hash": "b98d423b379b",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/harbourmaster_hall.nbt"
   ],
@@ -1241,7 +1261,7 @@
   "lang": []
  },
  "trial_pump_works": {
-  "hash": "7eff625545de",
+  "hash": "f9a11204c04c",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/pump_works.nbt"
   ],
@@ -1249,7 +1269,7 @@
   "lang": []
  },
  "trial_sunken_archive": {
-  "hash": "53a11118fca5",
+  "hash": "a5912717518f",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/sunken_archive.nbt"
   ],
@@ -1257,7 +1277,7 @@
   "lang": []
  },
  "trial_divers_barracks": {
-  "hash": "a3489c127b3c",
+  "hash": "a2944b4811f6",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/divers_barracks.nbt"
   ],
@@ -1265,7 +1285,7 @@
   "lang": []
  },
  "trial_abyssal_lock": {
-  "hash": "9df2a9775fec",
+  "hash": "2c6c822f5a42",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/abyssal_lock.nbt"
   ],
@@ -1273,7 +1293,7 @@
   "lang": []
  },
  "trial_furnace_gate": {
-  "hash": "90001e9de3f9",
+  "hash": "2bf0d7fd323f",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/furnace_gate.nbt"
   ],
@@ -1281,7 +1301,7 @@
   "lang": []
  },
  "trial_slag_galleries": {
-  "hash": "8a8f9c254a46",
+  "hash": "213f923bce1a",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/slag_galleries.nbt"
   ],
@@ -1289,7 +1309,7 @@
   "lang": []
  },
  "trial_damper_hall": {
-  "hash": "3cb275b525ef",
+  "hash": "cc65d3e65331",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/damper_hall.nbt"
   ],
@@ -1297,7 +1317,7 @@
   "lang": []
  },
  "trial_sealed_melt_store": {
-  "hash": "99c3414a8cd8",
+  "hash": "9eeed5f2a285",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/sealed_melt_store.nbt"
   ],
@@ -1305,7 +1325,7 @@
   "lang": []
  },
  "trial_ember_alcove": {
-  "hash": "8bda089e78c4",
+  "hash": "2e5cee030574",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/ember_alcove.nbt"
   ],
@@ -1313,7 +1333,7 @@
   "lang": []
  },
  "trial_overflow_passage": {
-  "hash": "2f4c5485c353",
+  "hash": "0e13fab15a88",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/overflow_passage.nbt"
   ],
@@ -1321,7 +1341,7 @@
   "lang": []
  },
  "trial_chain_bridge": {
-  "hash": "b73b1b20ddbd",
+  "hash": "87e8920bc818",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/chain_bridge.nbt"
   ],
@@ -1329,7 +1349,7 @@
   "lang": []
  },
  "trial_overheat_yard": {
-  "hash": "e83f21aeac05",
+  "hash": "d35e423e7c46",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/overheat_yard.nbt"
   ],
@@ -1337,7 +1357,7 @@
   "lang": []
  },
  "trial_mould_floor": {
-  "hash": "0635f8b62853",
+  "hash": "0d855b292977",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/mould_floor.nbt"
   ],
@@ -1345,7 +1365,7 @@
   "lang": []
  },
  "trial_forgemaster_hall": {
-  "hash": "58ef1eceabf8",
+  "hash": "a6e99104329f",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/forgemaster_hall.nbt"
   ],
@@ -1353,7 +1373,7 @@
   "lang": []
  },
  "trial_ore_hoist": {
-  "hash": "d15df3d99c13",
+  "hash": "d1ee76204df6",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/ore_hoist.nbt"
   ],
@@ -1361,7 +1381,7 @@
   "lang": []
  },
  "trial_pattern_loft": {
-  "hash": "3d809440f731",
+  "hash": "39d8fad158d0",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/pattern_loft.nbt"
   ],
@@ -1369,7 +1389,7 @@
   "lang": []
  },
  "trial_stokers_barracks": {
-  "hash": "382f06efc613",
+  "hash": "460d723e41c8",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/stokers_barracks.nbt"
   ],
@@ -1377,7 +1397,7 @@
   "lang": []
  },
  "trial_crucible_antechamber": {
-  "hash": "fce77ab438c1",
+  "hash": "6eb11ad0e140",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/crucible_antechamber.nbt"
   ],
@@ -1385,7 +1405,7 @@
   "lang": []
  },
  "trial_crucible_hall": {
-  "hash": "c6f7611ee84a",
+  "hash": "cd05e09a374c",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/crucible_hall.nbt"
   ],
@@ -1393,7 +1413,7 @@
   "lang": []
  },
  "trial_dread_breach": {
-  "hash": "dcd84fc177fb",
+  "hash": "89db2d74d801",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/dread_breach.nbt"
   ],
@@ -1401,7 +1421,7 @@
   "lang": []
  },
  "trial_dread_reliquary": {
-  "hash": "8db70b8ca482",
+  "hash": "c524a2a2d22e",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/dread_reliquary.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/galleries.json",

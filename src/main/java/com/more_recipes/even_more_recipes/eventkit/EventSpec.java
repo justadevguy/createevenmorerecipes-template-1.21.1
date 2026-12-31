@@ -8,7 +8,7 @@ import net.minecraft.world.BossEvent;
 public record EventSpec(String id, BossEvent.BossBarColor bar, int reach, int spawnMin, int spawnMax, long rest, int pause,
                         String key, boolean perPlayer, List<List<Squad>> waves, double scale, int hold, int defend,
                         boolean endless, List<String> affixes, int affixEvery, Champion champion, int every, String milestone,
-                        String reward, List<Pact> pacts, List<Act> start, List<Act> wave, List<Act> win, List<Act> lose, Wards wards) {
+                        String reward, List<Pact> pacts, List<Act> start, List<Act> wave, List<Act> win, List<Act> lose, Wards wards, boolean once) {
 
     public record Squad(String entity, int count) {
     }

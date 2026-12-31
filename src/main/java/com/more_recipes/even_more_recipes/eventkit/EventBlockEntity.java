@@ -169,7 +169,10 @@ public class EventBlockEntity extends WarDrumBlockEntity {
             int done = round - 1;
             if (spec.every() > 0 && done > 0 && done % spec.every() == 0)
                 for (ServerPlayer player : nearby(server))
-                    give(server, player, spec.milestone(), 1);
+                    if (!spec.once())
+                        give(server, player, spec.milestone(), 1);
+                    else if (firstTime(player, done))
+                        give(server, player, spec.milestone(), 1 + pactRolls());
         }
         for (int i = 0; i < spec.pacts().size(); i++)
             if ((pacts & 1 << i) != 0)
@@ -315,6 +318,18 @@ public class EventBlockEntity extends WarDrumBlockEntity {
             }
         }
         return middle.above();
+    }
+
+    /** True once per player, block and milestone round: kept in the data that survives death. */
+    private boolean firstTime(ServerPlayer player, int done) {
+        CompoundTag data = player.getPersistentData();
+        CompoundTag saved = data.getCompound(Player.PERSISTED_NBT_TAG);
+        String claim = "cemr_milestone/" + spec().id() + "/" + done;
+        if (saved.getBoolean(claim))
+            return false;
+        saved.putBoolean(claim, true);
+        data.put(Player.PERSISTED_NBT_TAG, saved);
+        return true;
     }
 
     private void give(ServerLevel server, ServerPlayer player, String table, int rolls) {
@@ -475,13 +490,19 @@ public class EventBlockEntity extends WarDrumBlockEntity {
         wards.clear();
     }
 
+    /** The extra reward rolls of the pacts sworn. */
+    private int pactRolls() {
+        int extra = 0;
+        for (int i = 0; i < spec().pacts().size(); i++)
+            if ((pacts & 1 << i) != 0)
+                extra += spec().pacts().get(i).rolls();
+        return extra;
+    }
+
     @Override
     protected void win(ServerLevel server, List<ServerPlayer> near) {
         EventSpec spec = spec();
-        int extra = 0;
-        for (int i = 0; i < spec.pacts().size(); i++)
-            if ((pacts & 1 << i) != 0)
-                extra += spec.pacts().get(i).rolls();
+        int extra = pactRolls();
         run(server, spec.win());
         super.win(server, near); // one roll of the reward
         if (spec.perPlayer())
