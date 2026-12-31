@@ -56,6 +56,8 @@ public final class GeneratedArmorSets {
             .blocks("minecraft:poison")
             .blocks("minecraft:nausea")
             .blocks("minecraft:wither"));
+        ArmorSetKit.set("foundry", ArmorSetSpec.of(3, 8, 5, 3, 30, "createevenmorerecipes:forge_ember").tough(1.0f, 0.05f).enchant(10)
+            .resists("#minecraft:is_fire", 0.8f));
         ArmorSetKit.set("liberator", ArmorSetSpec.of(2, 6, 5, 2, 28, "create:brass_sheet").tough(1.0f, 0f)
             .resists("#minecraft:is_projectile", 0.35f)
                 .does(GearAction.effect("minecraft:hero_of_the_village", 15, 0)));

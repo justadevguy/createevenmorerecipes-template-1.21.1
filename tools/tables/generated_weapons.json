@@ -274,6 +274,25 @@
    "createevenmorerecipes.info.item.warchief_hammer"
   ]
  },
+ "slag_hammer": {
+  "hash": "66688aec5816",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/slag_hammer.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/slag_hammer.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/slag_hammer.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:slag_hammer"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.slag_hammer",
+   "item.createevenmorerecipes.slag_hammer.tooltip.summary",
+   "createevenmorerecipes.info.item.slag_hammer"
+  ]
+ },
  "militia_halberd": {
   "hash": "6db50990db81",
   "files": [

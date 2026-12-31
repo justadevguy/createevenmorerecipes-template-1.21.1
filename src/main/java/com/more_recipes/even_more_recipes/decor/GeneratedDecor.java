@@ -742,6 +742,20 @@ public final class GeneratedDecor {
             new double[] {3, 0, 3, 13, 2, 13},
             new double[] {3, 10, 3, 13, 12, 13},
             new double[] {4, 12, 4, 12, 15, 12});
+        add("ember_brick", Block::new, Blocks.ANDESITE);
+        add("ember_brick_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("ember_brick_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("ember_brick_wall", WallBlock::new, Blocks.ANDESITE);
+        add("foundry_plating", Block::new, Blocks.ANDESITE);
+        add("foundry_plating_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("foundry_plating_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("foundry_plating_wall", WallBlock::new, Blocks.ANDESITE);
+        add("foundry_grate", IronBarsBlock::new, Blocks.ANDESITE);
+        shaped("furnace_lamp", BoxDecorBlock::new, Blocks.ANDESITE, 15, false,
+            new double[] {5, 1, 5, 11, 9, 11},
+            new double[] {4, 9, 4, 12, 11, 12},
+            new double[] {4, 0, 4, 12, 1, 12},
+            new double[] {7, 11, 7, 9, 16, 9});
         shaped("hamlet_bunting", BoxDecorBlock.Facing::new, Blocks.WHITE_WOOL, 0, false,
             new double[] {0, 14, 7, 16, 15, 9},
             new double[] {1, 10, 7.5, 5, 14, 8.5},

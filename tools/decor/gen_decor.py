@@ -350,6 +350,12 @@ BLOCKS = [
                + [((x, 14, 4), (x + 2, 16, 6), 1) for x in (1, 7, 13)] + [((x, 14, 10), (x + 2, 16, 12), 1) for x in (4, 10)]}),
     ("watch_brazier", "boxes", "minecraft:spruce_log", "minecraft:block/iron_block@#50545c|minecraft:block/shroomlight", "Watch Brazier",
      {"light": 14, "turns": "none", "boxes": [((7, 0, 7), (9, 10, 9), 0), ((3, 0, 3), (13, 2, 13), 0), ((3, 10, 3), (13, 12, 13), 0), ((4, 12, 4), (12, 15, 12), 1)]}),
+    # Trial Chambers IV chat 3: foundry decor
+    ("ember_brick", "set", "minecraft:blackstone", "minecraft:block/polished_blackstone_bricks@#8a4c38", "Ember Brick"),
+    ("foundry_plating", "set", "minecraft:iron_block", "minecraft:block/iron_block@#5a4a46+rivets:#c8884c", "Foundry Plating"),
+    ("foundry_grate", "bars", "minecraft:iron_block", "minecraft:block/iron_bars@#c87848", "Foundry Grate"),
+    ("furnace_lamp", "lamp", "minecraft:blackstone", "minecraft:block/shroomlight@#ffa050|minecraft:block/polished_blackstone+rivets:#c8884c",
+     "Furnace Lamp", {"light": 15}),
     # Village Siege II chat 3: a freed hamlet
     ("hamlet_bunting", "boxes", "minecraft:white_wool", "minecraft:block/green_wool|minecraft:block/yellow_wool", "Hamlet Bunting",
      {"render": "cutout", "turns": "facing", "like": "WHITE_WOOL", "boxes": [((0, 14, 7), (16, 15, 9), 1), ((1, 10, 7.5), (5, 14, 8.5), 0),

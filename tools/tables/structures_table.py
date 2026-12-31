@@ -3397,15 +3397,19 @@ LOADOUTS.update({
 CHESTS.update({
     "trial_ember": (4, [("cooked_beef", 2, 5, 6), ("arrow", 6, 14, 4), ("emerald", 2, 5, 4), ("magma_cream", 1, 3, 3),
                         ("fire_charge", 2, 5, 2), ("experience_bottle", 1, 3, 2), ("golden_carrot", 2, 4, 2), ("book+enchant", 1, 1, 1),
-                        (_EMBER_SHARD, 1, 2, 3)]),
+                        (_EMBER_SHARD, 1, 2, 3),
+                        ("createevenmorerecipes:forge_ember", 1, 2, 3), ("createevenmorerecipes:quench_bomb", 1, 3, 3)]),
     "trial_ember_barrel": (4, [("bread", 2, 5, 5), ("charcoal", 3, 8, 4), ("baked_potato", 2, 4, 3), ("glass_bottle", 1, 4, 2),
-                               ("magma_cream", 1, 2, 2)]),
+                               ("magma_cream", 1, 2, 2),
+                        ("createevenmorerecipes:forge_flatbread", 1, 3, 4), ("createevenmorerecipes:cinder_skewer", 1, 2, 3), ("createevenmorerecipes:furnace_toffee", 2, 4, 3), ("createevenmorerecipes:coal_tonic", 1, 2, 2)]),
 })
 VAULTS.update({
     "trial_ember": (3, [("emerald", 4, 12, 6), ("experience_bottle", 3, 6, 4), ("golden_apple", 1, 2, 3), ("book+enchant", 1, 1, 4),
-                        ("magma_cream", 2, 4, 3), (_EMBER_SHARD, 1, 2, 4)]),
+                        ("magma_cream", 2, 4, 3), (_EMBER_SHARD, 1, 2, 4),
+                        ("createevenmorerecipes:forge_ember", 1, 3, 4), ("createevenmorerecipes:ember_tongs", 1, 1, 1), ("createevenmorerecipes:quench_flask", 1, 1, 2)]),
     "trial_ember_ominous": (4, [("emerald", 8, 18, 5), ("experience_bottle", 6, 12, 4), ("diamond", 1, 3, 3),
-                                ("enchanted_golden_apple", 1, 1, 1), ("book+enchant", 1, 2, 5), ("golden_apple", 1, 3, 4)]),
+                                ("enchanted_golden_apple", 1, 1, 1), ("book+enchant", 1, 2, 5), ("golden_apple", 1, 3, 4),
+                        ("createevenmorerecipes:forge_ember", 2, 4, 4), ("createevenmorerecipes:slag_hammer", 1, 1, 2), ("createevenmorerecipes:foundry_chestplate", 1, 1, 1), ("createevenmorerecipes:foundry_boots", 1, 1, 1)]),
 })
 
 
