@@ -756,5 +756,110 @@
    "block.createevenmorerecipes.ward_brazier.tooltip.summary",
    "createevenmorerecipes.info.item.ward_brazier"
   ]
+ },
+ "damper_lever": {
+  "hash": "0c92f2fd928c",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/damper_lever.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/damper_lever.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/damper_lever.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/damper_lever.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:damper_lever"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.damper_lever",
+   "createevenmorerecipes.trigger.damper_lever.say0",
+   "createevenmorerecipes.trigger.damper_lever.say1",
+   "block.createevenmorerecipes.damper_lever.tooltip.summary",
+   "createevenmorerecipes.info.item.damper_lever"
+  ]
+ },
+ "cooling_valve": {
+  "hash": "3e0c95db14b4",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/cooling_valve.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/cooling_valve.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/cooling_valve.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cooling_valve.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:cooling_valve"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.cooling_valve",
+   "createevenmorerecipes.trigger.cooling_valve.say0",
+   "createevenmorerecipes.trigger.cooling_valve.say1",
+   "block.createevenmorerecipes.cooling_valve.tooltip.summary",
+   "createevenmorerecipes.info.item.cooling_valve"
+  ]
+ },
+ "cinder_seal": {
+  "hash": "9e2b4f2c2139",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/cinder_seal.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/cinder_seal.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/cinder_seal.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cinder_seal.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:cinder_seal"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.cinder_seal",
+   "block.createevenmorerecipes.cinder_seal.tooltip.summary",
+   "createevenmorerecipes.info.item.cinder_seal"
+  ]
+ },
+ "foundry_bellows": {
+  "hash": "add2b7a1a455",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/foundry_bellows.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/foundry_bellows.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/foundry_bellows.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/foundry_bellows.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:foundry_bellows"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.foundry_bellows",
+   "createevenmorerecipes.trigger.foundry_bellows.say0",
+   "block.createevenmorerecipes.foundry_bellows.tooltip.summary",
+   "createevenmorerecipes.info.item.foundry_bellows"
+  ]
+ },
+ "cracking_crust": {
+  "hash": "f8f8973b5dc6",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/cracking_crust.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/cracking_crust.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/cracking_crust.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cracking_crust.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:cracking_crust"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.cracking_crust",
+   "block.createevenmorerecipes.cracking_crust.tooltip.summary",
+   "createevenmorerecipes.info.item.cracking_crust"
+  ]
  }
 }

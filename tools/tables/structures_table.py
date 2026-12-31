@@ -3347,3 +3347,177 @@ PREFABS = [
 from prefabs import expand  # noqa: E402
 
 expand(PREFABS, globals())
+
+
+# ---- the Ember Foundry (Trial Chambers IV chat 1): the Furnace Gate (a hallway room) and the molten wing behind it ----
+# Lava is sealed inside its piece like water (gen_structures.py check_sealed). A drained channel is left as light[level=0].
+
+_EMBER_POOL = "createevenmorerecipes:ember_foundry/"
+_CINDER = "createevenmorerecipes:cinder_seal[on=false,order=1,waterlogged=false]"
+_FURNACE = "blast_furnace[facing=south,lit=true]"
+
+LOADOUTS.update({
+    "trial_furnace_gate": {"normal": [("husk", 3), ("skeleton", 2)], "ominous": [("husk", 3), ("blaze", 2), ("wither_skeleton", 1)],
+                           "total": 4, "at_once": 2, "reward": "trial"},
+    "trial_slag": {"normal": [("magma_cube", 2), ("husk", 2)], "ominous": [("blaze", 2), ("magma_cube", 2)],
+                   "total": 4, "at_once": 2, "reward": "trial"},
+    "trial_dampers": {"normal": [("husk", 3), ("skeleton", 2), ("blaze", 1)], "ominous": [("husk", 2), ("blaze", 3), ("wither_skeleton", 2)],
+                      "total": 5, "at_once": 2, "reward": "trial"},
+    "trial_melt": {"normal": [("skeleton", 3), ("blaze", 1)], "ominous": [("wither_skeleton", 3), ("blaze", 2)],
+                   "total": 4, "at_once": 2, "reward": "trial"},
+})
+CHESTS.update({
+    "trial_ember": (4, [("cooked_beef", 2, 5, 6), ("arrow", 6, 14, 4), ("emerald", 2, 5, 4), ("magma_cream", 1, 3, 3),
+                        ("fire_charge", 2, 5, 2), ("experience_bottle", 1, 3, 2), ("golden_carrot", 2, 4, 2), ("book+enchant", 1, 1, 1)]),
+    "trial_ember_barrel": (4, [("bread", 2, 5, 5), ("charcoal", 3, 8, 4), ("baked_potato", 2, 4, 3), ("glass_bottle", 1, 4, 2),
+                               ("magma_cream", 1, 2, 2)]),
+})
+VAULTS.update({
+    "trial_ember": (3, [("emerald", 4, 12, 6), ("experience_bottle", 3, 6, 4), ("golden_apple", 1, 2, 3), ("book+enchant", 1, 1, 4),
+                        ("magma_cream", 2, 4, 3)]),
+    "trial_ember_ominous": (4, [("emerald", 8, 18, 5), ("experience_bottle", 6, 12, 4), ("diamond", 1, 3, 3),
+                                ("enchanted_golden_apple", 1, 1, 1), ("book+enchant", 1, 2, 5), ("golden_apple", 1, 3, 4)]),
+})
+
+
+def furnace_gate(b):
+    r = b.room(0, 0, 21, 21, h=9, theme="ember")
+    b.entrance(r)
+    b.way_on(r, "s", _EMBER_POOL + "galleries")
+    b.way_on(r, "e", _EMBER_POOL + "dampers")
+    b.way_on(r, "w", _EMBER_POOL + "store")
+    y = r.feet
+    for x in (3, 16):  # casting troughs in the floor
+        b.fill((x, r.y + 1, 14), (x + 1, r.y + 1, 17), "lava")
+    for x in (4, 16):  # the furnace stacks
+        b.column(x, 5, y, y + 1, _FURNACE)
+        b.column(x, 5, y + 2, y + 5, "polished_basalt[axis=y]")
+    b.fill((6, y + 4, 7), (14, y + 4, 7), "waxed_oxidized_cut_copper")
+    for x in (6, 14):  # the gate across the hall
+        b.column(x, 7, y, y + 3, "polished_blackstone_bricks")
+    r.lights()
+    r.spawner("trial_furnace_gate", -5, 2).spawner("trial_furnace_gate", 5, 2)
+    r.chest("trial_ember", "nw")
+    b.vault(19, y, 2, "west", "trial_ember")
+
+
+def slag_galleries(b):
+    """A lava lake crossed on a zigzag of solid slag; the short cuts are crust that gives way."""
+    r = b.room(0, 0, 21, 21, h=13, theme="ember", deck=3)
+    y, deck = r.y, r.y + 4
+    for z1, z2 in ((1, 4), (16, 19)):
+        b.fill((1, y + 2, z1), (19, deck, z2), "polished_blackstone_bricks")
+    b.fill((1, y + 2, 5), (19, y + 2, 15), "lava")
+    b.entrance(r)
+    for a, c in (((7, 5), (7, 8)), ((8, 8), (13, 8)), ((13, 9), (13, 12)), ((7, 12), (12, 12)), ((7, 13), (7, 15))):
+        b.fill((a[0], deck, a[1]), (c[0], deck, c[1]), "polished_blackstone")
+    for x, z in ((9, 5), (9, 10), (15, 9), (4, 9), (10, 14)):  # crust, in separate pieces
+        b.fill((x, deck, z), (x + 1, deck, z + 1), "createevenmorerecipes:cracking_crust[on=false,order=1,waterlogged=false]")
+    for yy in range(y + 2, deck + 1):  # out of the lake, on the near side
+        b.put(2, yy, 5, "ladder[facing=south]")
+    b.trap(1, r.feet, 10, "ruin_flame_jet", "east")
+    b.trap(10, r.y + r.h - 2, 8, "ruin_slag_drop", "down")
+    b.trigger(4, r.feet, 3, "foundry_bellows")
+    r.lights()
+    b.spawner(10, r.feet, 17, "trial_slag")
+    b.vault(10, r.feet, 19, "north", "trial_ember")
+    b.chest(1, r.feet, 19, "north", "trial_ember")
+
+
+def damper_hall(b):
+    """Two dampers on the near side drain the channel, choke the jets and open the far store."""
+    r = b.room(0, 0, 21, 21, h=12, theme="ember")
+    y = r.feet
+    b.fill((1, r.y + 1, 8), (19, r.y + 1, 12), "lava")
+    b.entrance(r)
+    b.trap(1, y, 10, "ruin_flame_jet", "east")
+    b.trap(19, y, 9, "ruin_flame_jet", "west")
+    b.trap(10, y, 15, "ruin_flame_jet", "north")
+    b.fill((1, y, 16), (19, r.y + r.h - 2, 16), "polished_blackstone_bricks|deepslate_tiles")
+    b.fill((8, y, 16), (12, y + 2, 16), _CINDER)
+    for x in (3, 17):
+        b.column(x, 14, y, y + 1, _FURNACE)
+        b.trigger(x, y, 4, "damper_lever")
+    b.trigger(14, y, 2, "foundry_bellows")
+    r.lights()
+    b.spawner(10, y, 5, "trial_dampers")
+    b.vault(10, y, 19, "north", "trial_ember")
+    b.chest(1, y, 19, "north", "trial_ember")
+    b.barrel(19, y, 19, "trial_ember_barrel")
+
+
+def sealed_melt_store(b):
+    """Vaults behind seals, past a melt pit: both cooling valves have to be opened."""
+    r = b.room(0, 0, 17, 19, h=11, theme="ember")
+    y = r.feet
+    b.fill((1, r.y + 1, 6), (15, r.y + 1, 9), "lava")
+    b.fill((7, r.y + 1, 6), (9, r.y + 1, 9), "polished_blackstone")
+    b.fill((5, r.y + 1, 11), (11, r.y + 1, 12), "magma_block")
+    b.entrance(r)
+    b.fill((1, y, 13), (15, r.y + r.h - 2, 13), "polished_blackstone_bricks|deepslate_tiles")
+    b.fill((6, y, 13), (10, y + 2, 13), _CINDER)
+    b.trap(1, y, 8, "ruin_flame_jet", "east")
+    b.trap(15, y, 7, "ruin_flame_jet", "west")
+    b.trigger(2, y, 3, "cooling_valve")
+    b.trigger(14, y, 11, "cooling_valve")
+    b.trigger(13, y, 2, "foundry_bellows")
+    r.lights()
+    b.spawner(4, y, 11, "trial_melt")
+    b.vault(5, y, 16, "north", "trial_ember")
+    b.vault(11, y, 16, "north", "trial_ember_ominous")
+    b.chest(8, y, 17, "north", "trial_ember")
+
+
+def ember_alcove(b):
+    """The end of a branch with no room for more."""
+    r = b.room(0, 0, 7, 5, theme="ember")
+    b.entrance(r)
+    b.fill((1, r.y + 1, 2), (1, r.y + 1, 3), "lava")
+    b.barrel(5, r.feet, 3, "trial_ember_barrel")
+    b.put(3, r.y + r.h - 1, 2, "shroomlight")
+
+
+def overflow_passage(b):
+    r = b.room(0, 0, 11, 17, theme="ember")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    for x1, z1, x2, z2 in ((2, 2, 4, 4), (6, 7, 8, 9), (2, 11, 4, 13)):
+        b.fill((x1, r.y + 1, z1), (x2, r.y + 1, z2), "lava")
+    for z, x, facing in ((5, 1, "east"), (10, 9, "west")):
+        b.trap(x, y, z, "ruin_flame_jet", facing)
+    r.lights()
+    b.chest(1, y, 15, "north", "trial_ember")
+
+
+def chain_bridge(b):
+    r = b.room(0, 0, 11, 21, h=11, theme="ember", deck=3)
+    b.entrance(r)
+    b.way_on(r)
+    y, deck = r.y, r.y + 4
+    for z1, z2 in ((1, 3), (17, 19)):
+        b.fill((1, y + 2, z1), (9, deck, z2), "polished_blackstone_bricks")
+    b.fill((1, y + 2, 4), (9, y + 2, 16), "lava")
+    b.fill((4, deck, 4), (6, deck, 16), "polished_blackstone")
+    for x1, z1, x2 in ((4, 7, 6), (5, 12, 5)):
+        b.fill((x1, deck, z1), (x2, deck, z1 + 1), "createevenmorerecipes:cracking_crust[on=false,order=1,waterlogged=false]")
+    for z in (6, 10, 14):
+        for x in (3, 7):
+            b.column(x, z, deck, r.y + r.h - 2, "chain[axis=y]")
+    for yy in range(y + 2, deck + 1):
+        b.put(1, yy, 4, "ladder[facing=south]")
+    b.trap(5, r.y + r.h - 2, 10, "ruin_slag_drop", "down")
+    r.lights()
+    b.chest(8, r.feet, 19, "north", "trial_ember")
+
+
+POOL_FALLBACKS.update({_EMBER_POOL + n: _EMBER_POOL + "end" for n in ("galleries", "dampers", "store")})
+TRIAL_ROOMS.extend([
+    {"id": "furnace_gate", "size": (21, 9, 21), "weight": 70, "build": furnace_gate},
+    {"id": "slag_galleries", "size": (21, 13, 21), "weight": 1, "pool": _EMBER_POOL + "galleries", "build": slag_galleries},
+    {"id": "damper_hall", "size": (21, 12, 21), "weight": 1, "pool": _EMBER_POOL + "dampers", "build": damper_hall},
+    {"id": "sealed_melt_store", "size": (17, 11, 19), "weight": 1, "pool": _EMBER_POOL + "store", "build": sealed_melt_store},
+    {"id": "ember_alcove", "size": (7, 7, 5), "weight": 1, "pool": _EMBER_POOL + "end", "build": ember_alcove},
+    {"id": "overflow_passage", "size": (11, 7, 17), "weight": 6, "build": overflow_passage},
+    {"id": "chain_bridge", "size": (11, 11, 21), "weight": 6, "build": chain_bridge},
+])
