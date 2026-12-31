@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "on=false": {
+      "model": "createevenmorerecipes:block/trip_wire_snare"
+    },
+    "on=true": {
+      "model": "createevenmorerecipes:block/trip_wire_snare"
+    }
+  }
+}

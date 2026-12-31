@@ -103,4 +103,14 @@ EVENTS = [
      "look": {"boxes": [((2, 0, 2), (14, 4, 14), "minecraft:block/polished_blackstone_bricks"),
                         ((4, 4, 4), (12, 12, 12), "minecraft:block/copper_block"),
                         ((6, 12, 6), (10, 16, 10), "minecraft:block/magma")]}},
+    # Village Siege II chat 2: the gladiator pit
+    {"id": "pit_gate", "name": "Gladiator Pit Gate", "about": "Right-click to open the pit. Keep a prisoner alive through the fights.",
+     "goal": ("protect", "minecraft:villager", 3, 3), "rest": 60, "bar": "red", "spawn": (7, 11), "champion": (3, 3.0, 1.4),
+     "waves": [[(M + "warband_hound", 3), ("minecraft:vindicator", 1)], [(M + "warband_shield_bearer", 2), (M + "warband_skirmisher", 3)],
+               [("minecraft:vindicator", 1), (M + "warband_torchbearer", 2), (M + "warband_sergeant", 1)]],
+     "reward": [(M + "pit_seal", 1, 1), ("minecraft:emerald", 8, 16), (M + "rally_flask", 1, 2), ("minecraft:golden_apple", 1, 2, 0.6)],
+     "win": [("advancement", "village_siege/pit_cleared"), ("sound", "minecraft:block.bell.use", 3.0, 0.8)],
+     "look": {"boxes": [((1, 0, 7), (3, 16, 9), "minecraft:block/iron_block"), ((13, 0, 7), (15, 16, 9), "minecraft:block/iron_block"),
+                        ((3, 13, 7), (13, 16, 9), "minecraft:block/polished_blackstone"), ((5, 0, 7), (6, 13, 9), "minecraft:block/netherite_block"),
+                        ((10, 0, 7), (11, 13, 9), "minecraft:block/netherite_block")]}},
 ]

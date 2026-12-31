@@ -62,6 +62,11 @@
     "createevenmorerecipes:find/hollow_idol_0",
     "createevenmorerecipes:find/forge_ember_0",
     "createevenmorerecipes:find/forge_ember_1",
-    "createevenmorerecipes:find/forge_ember_2"
+    "createevenmorerecipes:find/forge_ember_2",
+    "createevenmorerecipes:find/toll_coin_0",
+    "createevenmorerecipes:find/toll_coin_1",
+    "createevenmorerecipes:find/smugglers_ledger_0",
+    "createevenmorerecipes:find/smugglers_ledger_1",
+    "createevenmorerecipes:find/pit_token_0"
   ]
 }

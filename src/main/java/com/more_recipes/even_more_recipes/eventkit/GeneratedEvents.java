@@ -51,7 +51,14 @@ final class GeneratedEvents {
             "createevenmorerecipes:event/overheat_boiler", List.of(),
             List.of(Act.a("say", "createevenmorerecipes.event.overheat_boiler.start.say0"), Act.a("sound", "minecraft:block.blastfurnace.fire_crackle", 2.0D, 0.6D), Act.a("blocks", "minecraft:gilded_blackstone", "minecraft:magma_block", 9)), List.of(Act.a("damage", 2.0D), Act.a("say", "createevenmorerecipes.event.overheat_boiler.wave.say0"), Act.a("sound", "minecraft:item.firecharge.use", 1.5D, 0.6D), Act.a("particles", "minecraft:flame", 20)),
             List.of(Act.a("say", "createevenmorerecipes.event.overheat_boiler.win.say0"), Act.a("sound", "minecraft:block.fire.extinguish", 2.0D, 0.8D), Act.a("blocks", "minecraft:magma_block", "minecraft:gilded_blackstone", 9)), List.of(Act.a("blocks", "minecraft:magma_block", "minecraft:gilded_blackstone", 9)), EventSpec.Wards.NONE),
-            false, new double[] {2, 0, 2, 14, 16, 14}));
+            false, new double[] {2, 0, 2, 14, 16, 14}),
+        new Entry(new EventSpec("pit_gate", BossEvent.BossBarColor.RED, 32, 7, 11, 72000L, 60, "", false,
+            List.of(List.of(new EventSpec.Squad("createevenmorerecipes:warband_hound", 3), new EventSpec.Squad("minecraft:vindicator", 1)), List.of(new EventSpec.Squad("createevenmorerecipes:warband_shield_bearer", 2), new EventSpec.Squad("createevenmorerecipes:warband_skirmisher", 3)), List.of(new EventSpec.Squad("minecraft:vindicator", 1), new EventSpec.Squad("createevenmorerecipes:warband_torchbearer", 2), new EventSpec.Squad("createevenmorerecipes:warband_sergeant", 1))), 0.0D, 0, 0, false,
+            List.of(), 0, new EventSpec.Champion(3, 3.0D, 1.4D), 0, "",
+            "createevenmorerecipes:event/pit_gate", List.of(),
+            List.of(), List.of(),
+            List.of(Act.a("advancement", "village_siege/pit_cleared"), Act.a("sound", "minecraft:block.bell.use", 3.0D, 0.8D)), List.of(), new EventSpec.Wards("minecraft:villager", 3, 0, 3.0D)),
+            false, new double[] {1, 0, 7, 15, 16, 9}));
 
     private GeneratedEvents() {
     }
