@@ -365,6 +365,12 @@ ADVANCEMENTS = [
      {"kill": "createevenmorerecipes:warband_beastmaster", "frame": "goal"}),
     ("village_siege/pit_cleared", "pit_seal", "village_siege/hamlet_freed", "Nobody's Sport", "Win the prisoners free in the Gladiator Pit", {"frame": "goal"}),
     ("village_siege/writ", "usurpers_writ", "village_siege/hamlet_freed", "Three Seals", "Bind the captains' seals into the Usurper's Writ", {"frame": "challenge"}),
+    ("trial_rooms/ember_idol", "ember_idol", "trial_rooms/root", "Old Faith", "Find an Ember Idol in a chamber"),
+    ("trial_rooms/stoker_medal", "stoker_medal", "trial_rooms/root", "Long Shift", "Find a Stoker Medal"),
+    ("trial_rooms/crucible_key", "crucible_key", "trial_rooms/forgemaster", "Deeper Down", "Make a Crucible Key", {"frame": "goal"}),
+    ("trial_rooms/crucible_engine", "crucible_heart", "trial_rooms/crucible_key", "Out of Heat", "Defeat the Crucible Engine",
+     {"kill": "createevenmorerecipes:crucible_engine", "frame": "challenge", "xp": 150}),
+    ("trial_rooms/slag_launcher", "slag_launcher", "trial_rooms/crucible_engine", "Return to Sender", "Build a Slag Launcher", {"frame": "goal"}),
     # War Ruins V chat 1: anti-air
     ("war_ruins/air_salvage", "salvaged_wingcloth", "war_ruins/borer", "Fallen From Above", "Take salvage from something that flew",
      {"get": ["salvaged_rotor", "salvaged_wingcloth", "salvaged_altimeter"]}),

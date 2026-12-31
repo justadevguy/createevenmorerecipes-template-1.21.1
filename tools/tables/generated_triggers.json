@@ -945,6 +945,48 @@
    "createevenmorerecipes.info.item.barred_gate"
   ]
  },
+ "hoist_crank": {
+  "hash": "0c2ee8017637",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/hoist_crank.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/hoist_crank.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/hoist_crank.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hoist_crank.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:hoist_crank"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.hoist_crank",
+   "createevenmorerecipes.trigger.hoist_crank.say0",
+   "createevenmorerecipes.trigger.hoist_crank.say1",
+   "block.createevenmorerecipes.hoist_crank.tooltip.summary",
+   "createevenmorerecipes.info.item.hoist_crank"
+  ]
+ },
+ "hoist_cage": {
+  "hash": "223a7ddac495",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/hoist_cage.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/hoist_cage.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/hoist_cage.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hoist_cage.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:hoist_cage"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.hoist_cage",
+   "block.createevenmorerecipes.hoist_cage.tooltip.summary",
+   "createevenmorerecipes.info.item.hoist_cage"
+  ]
+ },
  "barrage_balloon": {
   "hash": "1cfba6956916",
   "files": [
