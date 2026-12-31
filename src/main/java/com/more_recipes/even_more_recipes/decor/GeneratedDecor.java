@@ -837,6 +837,44 @@ public final class GeneratedDecor {
         add("small_dark_scorchia_brick_wall", WallBlock::new, Blocks.ANDESITE);
         add("layered_dark_scorchia", Block::new, Blocks.ANDESITE);
         add("dark_scorchia_pillar", RotatedPillarBlock::new, Blocks.ANDESITE);
+        add("gray_scorchia", Block::new, Blocks.ANDESITE);
+        add("polished_cut_gray_scorchia", Block::new, Blocks.ANDESITE);
+        add("polished_cut_gray_scorchia_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("polished_cut_gray_scorchia_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("polished_cut_gray_scorchia_wall", WallBlock::new, Blocks.ANDESITE);
+        add("cut_gray_scorchia", Block::new, Blocks.ANDESITE);
+        add("cut_gray_scorchia_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("cut_gray_scorchia_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("cut_gray_scorchia_wall", WallBlock::new, Blocks.ANDESITE);
+        add("cut_gray_scorchia_bricks", Block::new, Blocks.ANDESITE);
+        add("cut_gray_scorchia_brick_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("cut_gray_scorchia_brick_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("cut_gray_scorchia_brick_wall", WallBlock::new, Blocks.ANDESITE);
+        add("small_gray_scorchia_bricks", Block::new, Blocks.ANDESITE);
+        add("small_gray_scorchia_brick_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("small_gray_scorchia_brick_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("small_gray_scorchia_brick_wall", WallBlock::new, Blocks.ANDESITE);
+        add("layered_gray_scorchia", Block::new, Blocks.ANDESITE);
+        add("gray_scorchia_pillar", RotatedPillarBlock::new, Blocks.ANDESITE);
+        add("light_scorchia", Block::new, Blocks.ANDESITE);
+        add("polished_cut_light_scorchia", Block::new, Blocks.ANDESITE);
+        add("polished_cut_light_scorchia_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("polished_cut_light_scorchia_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("polished_cut_light_scorchia_wall", WallBlock::new, Blocks.ANDESITE);
+        add("cut_light_scorchia", Block::new, Blocks.ANDESITE);
+        add("cut_light_scorchia_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("cut_light_scorchia_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("cut_light_scorchia_wall", WallBlock::new, Blocks.ANDESITE);
+        add("cut_light_scorchia_bricks", Block::new, Blocks.ANDESITE);
+        add("cut_light_scorchia_brick_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("cut_light_scorchia_brick_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("cut_light_scorchia_brick_wall", WallBlock::new, Blocks.ANDESITE);
+        add("small_light_scorchia_bricks", Block::new, Blocks.ANDESITE);
+        add("small_light_scorchia_brick_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("small_light_scorchia_brick_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("small_light_scorchia_brick_wall", WallBlock::new, Blocks.ANDESITE);
+        add("layered_light_scorchia", Block::new, Blocks.ANDESITE);
+        add("light_scorchia_pillar", RotatedPillarBlock::new, Blocks.ANDESITE);
     }
 
     private GeneratedDecor() {}
