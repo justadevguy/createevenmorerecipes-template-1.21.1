@@ -71,7 +71,7 @@ def check(e):
         sys.exit('%s: kinds are "tool", ("spray", blocks), ("throw", blocks), ("wear" or "tank", "%s")' % (uid, '" | "'.join(SLOTS)))
     if kind == "tank" and ("does" in e or "changes" in e or e.get("runs", ("",))[0] != "fluid"):
         sys.exit('%s: a tank only has "runs": ("fluid", id, tank, mB a second)' % uid)
-    if kind == "tool" and (not e.get("changes") or "does" in e) or kind not in ("tool", "tank") and (not e.get("does") or "changes" in e):
+    if kind == "tool" and (not e.get("changes") or "does" in e) or kind not in ("tool", "tank") and (not (e.get("does") or kind == "cast" and e.get("hooks")) or "changes" in e):
         sys.exit('%s: a tool has "changes", the other kinds have "does"' % uid)
     if "runs" in e and (kind == "throw" or kind == "drink" and e["runs"][0] != "fluid"):
         sys.exit("%s: a thrown item is used up, and a drink only runs on a fluid (a flask)" % uid)
@@ -145,6 +145,7 @@ def words(e, kind, arg, does, runs, known):
     else:
         when, what = "Worn (%s)" % arg, "once a second " + what
     each = "a second" if kind == "wear" else "a use"
+    what = what or "fires its line"  # a cast whose work is all in its "use" hook
     power = "" if not runs else "It lasts %d %s." % (runs[1], "seconds" if kind == "wear" else "uses") if runs[0] == "uses" else \
         "It uses %d mB of %s %s and holds %d mB; fill it with a Spout or by clicking a tank." % (runs[3], said(runs[1], known), each, runs[2])
     return when, what[0].upper() + what[1:] + ".", power

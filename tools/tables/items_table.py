@@ -301,4 +301,12 @@ ITEMS = [
     ("crucible_key", "minecraft:item/trial_key@#ffb428", ("shaped", ["SS", "SC"], {"S": "furnace_key_shard", "C": "forgemaster_core"}, 1),
      {"tip": "Wakes _the Crucible Engine_ at the lever of its hall.", "stack": 16, "fireproof": True}),
     ("crucible_heart", ("gear", (255, 150, 30), (255, 230, 150)), [], {"tip": "The core of _the Crucible Engine_. It still hums with heat.", "fireproof": True}),
+    # War Ruins V chat 1: air parts (Salvage Bench) and flak rounds
+    ("war_rotor", ("gear", (110, 118, 128), (220, 180, 70)), [], {"tip": "A rebuilt rotor for anti-air machines."}),
+    ("war_canvas", ("plate", (112, 118, 84), (210, 190, 130)), [], {"tip": "Doped canvas for balloons and nets."}),
+    ("war_gyro", ("coil", (206, 166, 82), (90, 100, 120)), [], {"tip": "Keeps a gun or a lamp on a flyer."}),
+    ("flak_round", ("can", (70, 76, 70), (230, 120, 50)), ("shapeless", ["#c:nuggets/iron", "minecraft:gunpowder", "minecraft:gunpowder", "minecraft:paper"], 4),
+     {"tip": "Bursts in the air. For the _Flak Cannon_."}),
+    ("net_round", ("can", (120, 108, 80), (220, 220, 200)), ("shapeless", ["war_canvas", "minecraft:string", "minecraft:string", "minecraft:gunpowder"], 4),
+     {"tip": "Wraps flyers and drags them down. For the _Flak Cannon_."}),
 ]

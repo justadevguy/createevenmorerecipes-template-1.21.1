@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:gun_pit_boards"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:gun_pit_boards_wall"
+  }
+}

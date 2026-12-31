@@ -10,10 +10,13 @@ Ids are full ("minecraft:poison"); level counts from 0 (0 is I); times in second
     ("fire", seconds)  ("chill", seconds: frozen solid)  ("douse",)
     ("knock", "away" | "toward" | "up", strength)
     ("bonus", "#entity type tag", extra damage)
+    ("ground", seconds: a flyer is dragged out of the sky)
     ("say", "Text over the hotbar")   ("advancement", "tree/id" of ours)
   ON THE ONE WHO DID IT (the mob, the wielder)
     ("self_effect", effect id, seconds, level)  ("heal", hp)  ("feed", food points)
   AT THE SPOT
+    ("flyers", radius, [actions])   the list on every hostile flyer that near the spot (tag createevenmorerecipes:flyers)
+    ("burst", radius, [actions])   the list on every hostile mob round the first one hit
     ("siege_warning",)   a village siege near: tells the players which side the wave comes from, with a bell and a trail
     ("sound", sound id)  ("sound", id, volume, pitch)   ("particles", particle id, count)   (a particle without data)
     ("allies", "#entity type tag", effect id, seconds, level, reach)   the effect to every such mob that near
@@ -38,7 +41,7 @@ import json
 SIGS = {"arc": "nni", "damage": "n?s", "effect": "sii", "cure": "s", "fire": "i", "chill": "i", "douse": "", "knock": "sn", "bonus": "sn",
         "say": "s", "advancement": "s", "self_effect": "sii", "heal": "n", "feed": "i", "sound": "s?nn", "particles": "si",
         "summon": "si", "guard": "sii", "fangs": "i", "ward": "i", "dash": "n", "blink": "i", "near": "na", "aim": "na",
-        "cooldown": "n", "siege_warning": "", "allies": "ssiii", "explode": "n", "cloud": "sni", "blocks": "ssi", "drop": "si?n", "loot": "s", "chance": "na"}
+        "cooldown": "n", "flyers": "na", "burst": "na", "ground": "i", "siege_warning": "", "allies": "ssiii", "explode": "n", "cloud": "sni", "blocks": "ssi", "drop": "si?n", "loot": "s", "chance": "na"}
 NEEDS_ID = {"allies", "guard", "effect", "cure", "self_effect", "sound", "particles", "summon", "cloud", "blocks", "drop", "loot"}
 _TYPES = {"s": str, "n": (int, float), "i": int, "a": list}
 

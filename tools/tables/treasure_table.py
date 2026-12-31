@@ -112,6 +112,13 @@ TREASURE = [
     {"id": "stoker_medal", "rarity": "uncommon", "look": ("coin", (196, 118, 50), (120, 66, 30)),
      "found": [("chest", "trial_chambers/supply", 0.08), ("chest", "trial_chambers/intersection", 0.05)],
      "trades": [("cartographer", 3, "buys", 1, 7)], "info": "A copper medal for a long shift at the furnaces."},
+  # War Ruins V chat 1: air salvage (from flyers), worked on the War Salvage Bench
+  {"id": "salvaged_rotor", "rarity": "common", "look": ("gear", (122, 128, 140), (176, 132, 60)),
+   "found": [("mob", "phantom", 0.3, 2), ("mob", "blaze", 0.1)], "info": "A bent rotor torn from something that flew. Work it on a War Salvage Bench."},
+  {"id": "salvaged_wingcloth", "rarity": "common", "look": ("plate", (170, 156, 128), (96, 80, 60)),
+   "found": [("mob", "phantom", 0.5, 2), ("mob", "ghast", 0.5)], "info": "Tough cloth from a flyer's wing. Work it on a War Salvage Bench."},
+  {"id": "salvaged_altimeter", "rarity": "uncommon", "look": ("coin", (196, 164, 80), (60, 70, 90)),
+   "found": [("mob", "phantom", 0.15), ("mob", "ghast", 0.3), ("mob", "vex", 0.2)], "info": "A cracked height gauge from a flyer. Work it on a War Salvage Bench."},
 ]
 
 SPARES = [

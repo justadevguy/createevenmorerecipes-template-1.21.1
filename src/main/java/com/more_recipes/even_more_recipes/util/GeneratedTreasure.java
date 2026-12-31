@@ -59,6 +59,9 @@ public final class GeneratedTreasure {
         TradeKit.buys("minecraft:librarian", 4, "createevenmorerecipes:ember_idol", 1, 18);
         find("stoker_medal", Rarity.UNCOMMON, 64);
         TradeKit.buys("minecraft:cartographer", 3, "createevenmorerecipes:stoker_medal", 1, 7);
+        find("salvaged_rotor", Rarity.COMMON, 64);
+        find("salvaged_wingcloth", Rarity.COMMON, 64);
+        find("salvaged_altimeter", Rarity.UNCOMMON, 64);
         TradeKit.sells("minecraft:toolsmith", 1, "create:shaft", 8, 1);
         TradeKit.sells("wanderer", 1, "create:shaft", 6, 1);
         TradeKit.sells("minecraft:toolsmith", 2, "create:cogwheel", 6, 1);

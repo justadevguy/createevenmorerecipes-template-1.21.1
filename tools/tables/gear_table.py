@@ -263,4 +263,11 @@ GEAR = [
      "info": "Flings a gob of slag down a line of fourteen blocks. It runs on lava from a Spout or tank.",
      "craft": (["PPC", " FH", "  S"], {"P": "#gated/plates/steel", "C": "create:copper_casing", "F": "fire_mechanism",
                                       "H": "crucible_heart", "S": "minecraft:stick"}, 1)},
+    # War Ruins V chat 1
+    {"id": "harpoon_winch", "kind": "cast", "runs": ("uses", 100), "cooldown": 100, "look": ("pistol", (86, 92, 70), (190, 190, 200)),
+     "hooks": {"use": [("aim", 40, [("damage", 4, "owner"), ("ground", 8), ("particles", "minecraft:crit", 12)]),
+                       ("sound", "minecraft:item.trident.throw", 1.0, 0.6)]},
+     "info": "Fires a barbed line at the flyer you look at (40 blocks) and winches it to the ground for 8 seconds.",
+     "craft": ([" R ", "WCH", " P "], {"R": "war_rotor", "W": "minecraft:chain", "C": "combustion_mechanism", "H": "minecraft:tripwire_hook",
+                                       "P": "#createevenmorerecipes:gated/plates/steel"}, 1)},
 ]

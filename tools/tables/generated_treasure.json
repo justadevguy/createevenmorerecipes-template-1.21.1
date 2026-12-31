@@ -630,6 +630,99 @@
    ]
   ]
  },
+ "salvaged_rotor": {
+  "hash": "94ae9e1cf4a6",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/salvaged_rotor.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/salvaged_rotor.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/salvaged_rotor_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/salvaged_rotor_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.salvaged_rotor",
+   "item.createevenmorerecipes.salvaged_rotor.tooltip.summary",
+   "item.createevenmorerecipes.salvaged_rotor.tooltip.condition1",
+   "item.createevenmorerecipes.salvaged_rotor.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.salvaged_rotor"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/salvaged_rotor_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/salvaged_rotor_1"
+   ]
+  ]
+ },
+ "salvaged_wingcloth": {
+  "hash": "a61f806c8592",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/salvaged_wingcloth.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/salvaged_wingcloth.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/salvaged_wingcloth_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/salvaged_wingcloth_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.salvaged_wingcloth",
+   "item.createevenmorerecipes.salvaged_wingcloth.tooltip.summary",
+   "item.createevenmorerecipes.salvaged_wingcloth.tooltip.condition1",
+   "item.createevenmorerecipes.salvaged_wingcloth.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.salvaged_wingcloth"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/salvaged_wingcloth_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/salvaged_wingcloth_1"
+   ]
+  ]
+ },
+ "salvaged_altimeter": {
+  "hash": "f192a9b04935",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/salvaged_altimeter.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/salvaged_altimeter.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/salvaged_altimeter_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/salvaged_altimeter_1.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/salvaged_altimeter_2.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.salvaged_altimeter",
+   "item.createevenmorerecipes.salvaged_altimeter.tooltip.summary",
+   "item.createevenmorerecipes.salvaged_altimeter.tooltip.condition1",
+   "item.createevenmorerecipes.salvaged_altimeter.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.salvaged_altimeter"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/salvaged_altimeter_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/salvaged_altimeter_1"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/salvaged_altimeter_2"
+   ]
+  ]
+ },
  "create_shaft": {
   "hash": "2249d77e6083",
   "files": [

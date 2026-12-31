@@ -172,6 +172,11 @@ public final class GeneratedItems {
         add("usurpers_writ", new Item.Properties().stacksTo(16));
         add("crucible_key", new Item.Properties().stacksTo(16).fireResistant());
         add("crucible_heart", new Item.Properties().fireResistant());
+        add("war_rotor", new Item.Properties());
+        add("war_canvas", new Item.Properties());
+        add("war_gyro", new Item.Properties());
+        add("flak_round", new Item.Properties());
+        add("net_round", new Item.Properties());
     }
 
     private GeneratedItems() {}

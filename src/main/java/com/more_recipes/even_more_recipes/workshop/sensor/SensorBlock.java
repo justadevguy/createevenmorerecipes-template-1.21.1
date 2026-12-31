@@ -31,6 +31,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.createmod.catnip.math.VoxelShaper;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import com.more_recipes.even_more_recipes.skywar.SkyWar;
 
 /**
  * A sensor of {@code tools/tables/sensors_table.py}: looks at the block in front ({@link #FACING}) on scheduled ticks and gives a
@@ -134,6 +135,8 @@ public class SensorBlock extends DirectionalBlock implements IWrenchable {
         }
         if (spec.sound() != null && on && !was)
             level.playSound(null, pos, spec.sound().get(), SoundSource.BLOCKS, 4, 1); // heard 64 blocks away
+        if (spec.reading() == SensorReading.FLYERS && on && !was)
+            SkyWar.warn(level, pos, spec.range());
         BlockState wanted = state.setValue(POWER, power).setValue(ACTIVE, on);
         if (wanted != state)
             level.setBlock(pos, wanted, power != state.getValue(POWER) ? Block.UPDATE_ALL : Block.UPDATE_CLIENTS);

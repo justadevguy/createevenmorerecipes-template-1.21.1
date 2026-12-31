@@ -1,6 +1,6 @@
 {
  "magisters_lectern": {
-  "hash": "c20f654e2ab1",
+  "hash": "14b801945070",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/magisters_lectern.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/magisters_lectern.json",
@@ -22,7 +22,7 @@
   ]
  },
  "legion_mine": {
-  "hash": "3f3ec4702207",
+  "hash": "ad6339db7d94",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/legion_mine.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/legion_mine.json",
@@ -42,7 +42,7 @@
   ]
  },
  "rite_altar": {
-  "hash": "8344806c1a51",
+  "hash": "9f676c84551d",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/rite_altar.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/rite_altar.json",
@@ -62,7 +62,7 @@
   ]
  },
  "hex_rune": {
-  "hash": "dafc0a11ac5f",
+  "hash": "02c6b2bbb76a",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/hex_rune_on.json",
    "src/main/resources/assets/createevenmorerecipes/models/block/hex_rune.json",
@@ -85,7 +85,7 @@
   ]
  },
  "vex_latch": {
-  "hash": "6847089bb0b6",
+  "hash": "51a8742aa974",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/vex_latch.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/vex_latch.json",
@@ -105,7 +105,7 @@
   ]
  },
  "bone_pile": {
-  "hash": "ace68a76b7d4",
+  "hash": "fd1f6b51eb82",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/bone_pile.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/bone_pile.json",
@@ -125,7 +125,7 @@
   ]
  },
  "captive_latch": {
-  "hash": "49fc75b47428",
+  "hash": "0cc3a736495a",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/captive_latch_on.json",
    "src/main/resources/assets/createevenmorerecipes/models/block/captive_latch.json",
@@ -147,7 +147,7 @@
   ]
  },
  "allay_latch": {
-  "hash": "330edf007522",
+  "hash": "8050f0eb841b",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/allay_latch_on.json",
    "src/main/resources/assets/createevenmorerecipes/models/block/allay_latch.json",
@@ -169,7 +169,7 @@
   ]
  },
  "placed_breaching_charge": {
-  "hash": "120e53b3bd59",
+  "hash": "fbd80f998b82",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/placed_breaching_charge.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/placed_breaching_charge.json",
@@ -190,7 +190,7 @@
   ]
  },
  "village_alarm_bell": {
-  "hash": "3613489ba923",
+  "hash": "b1378992f8cd",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/village_alarm_bell.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/village_alarm_bell.json",
@@ -211,7 +211,7 @@
   ]
  },
  "captain_standard": {
-  "hash": "86262ee955ee",
+  "hash": "13c249e5eb41",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/captain_standard_on.json",
    "src/main/resources/assets/createevenmorerecipes/models/block/captain_standard.json",
@@ -233,7 +233,7 @@
   ]
  },
  "war_table": {
-  "hash": "e0773bd166eb",
+  "hash": "07626676adb2",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/war_table.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/war_table.json",
@@ -254,7 +254,7 @@
   ]
  },
  "prisoner_latch": {
-  "hash": "20fe03c99e27",
+  "hash": "857dc86bcd07",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/prisoner_latch_on.json",
    "src/main/resources/assets/createevenmorerecipes/models/block/prisoner_latch.json",
@@ -276,7 +276,7 @@
   ]
  },
  "tide_flood_lever": {
-  "hash": "ef863744416b",
+  "hash": "d9cd0fef8e50",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/tide_flood_lever.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/tide_flood_lever.json",
@@ -297,7 +297,7 @@
   ]
  },
  "tide_drain_lever": {
-  "hash": "c5edb14105fd",
+  "hash": "143632461bce",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/tide_drain_lever.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/tide_drain_lever.json",
@@ -318,7 +318,7 @@
   ]
  },
  "strongroom_lever": {
-  "hash": "f5a09e1bc7f2",
+  "hash": "5bddf3bd45bc",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/strongroom_lever.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/strongroom_lever.json",
@@ -339,7 +339,7 @@
   ]
  },
  "pump_crank": {
-  "hash": "6a8918eb7bd8",
+  "hash": "bfb1b806ff53",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/pump_crank.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/pump_crank.json",
@@ -361,7 +361,7 @@
   ]
  },
  "sluice_latch": {
-  "hash": "8ffc413c5296",
+  "hash": "e3b80a7ce30b",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/sluice_latch.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/sluice_latch.json",
@@ -382,7 +382,7 @@
   ]
  },
  "tide_valve": {
-  "hash": "d962e2b47977",
+  "hash": "7fe57fd34c71",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/tide_valve.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/tide_valve.json",
@@ -404,7 +404,7 @@
   ]
  },
  "vent_lever": {
-  "hash": "2741db54d923",
+  "hash": "bf5802a6e087",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/vent_lever.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/vent_lever.json",
@@ -425,7 +425,7 @@
   ]
  },
  "sluice_seal": {
-  "hash": "203459dc30b8",
+  "hash": "e51565621a88",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/sluice_seal.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/sluice_seal.json",
@@ -445,7 +445,7 @@
   ]
  },
  "snapping_clam": {
-  "hash": "c7de90baf24d",
+  "hash": "fe143686ad2b",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/snapping_clam.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/snapping_clam.json",
@@ -465,7 +465,7 @@
   ]
  },
  "depth_charge": {
-  "hash": "0fbc42923a1e",
+  "hash": "c1e54d8f1a1c",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/depth_charge.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/depth_charge.json",
@@ -485,7 +485,7 @@
   ]
  },
  "dread_rune": {
-  "hash": "1ad23129c004",
+  "hash": "3e9af7a7d287",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/dread_rune_on.json",
    "src/main/resources/assets/createevenmorerecipes/models/block/dread_rune.json",
@@ -508,7 +508,7 @@
   ]
  },
  "cracked_prop": {
-  "hash": "d356a90079bf",
+  "hash": "f4d08454f5da",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/cracked_prop.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/cracked_prop.json",
@@ -528,7 +528,7 @@
   ]
  },
  "caltrop_strip": {
-  "hash": "7409e20b372d",
+  "hash": "f94d0da808d9",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/caltrop_strip.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/caltrop_strip.json",
@@ -549,7 +549,7 @@
   ]
  },
  "warlord_echo": {
-  "hash": "d4d823c7d3ce",
+  "hash": "6247683a4775",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/warlord_echo.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/warlord_echo.json",
@@ -571,7 +571,7 @@
   ]
  },
  "rimewarden_echo": {
-  "hash": "891cfc234765",
+  "hash": "72cbcacb5f46",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/rimewarden_echo.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/rimewarden_echo.json",
@@ -593,7 +593,7 @@
   ]
  },
  "arch_echo": {
-  "hash": "84d5c70a7aaf",
+  "hash": "b3362f63f40f",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/arch_echo.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/arch_echo.json",
@@ -615,7 +615,7 @@
   ]
  },
  "rift_vent": {
-  "hash": "cf6fa061fcec",
+  "hash": "a68827226ee4",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/rift_vent.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/rift_vent.json",
@@ -635,7 +635,7 @@
   ]
  },
  "rift_crust": {
-  "hash": "baafac8868dc",
+  "hash": "59bc03dab300",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/rift_crust.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/rift_crust.json",
@@ -655,7 +655,7 @@
   ]
  },
  "warlord_gong": {
-  "hash": "1bce798c3ae2",
+  "hash": "e8b749640a98",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/warlord_gong.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/warlord_gong.json",
@@ -676,7 +676,7 @@
   ]
  },
  "village_ward_banner": {
-  "hash": "508ea8d0377f",
+  "hash": "c774d07f93a2",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/village_ward_banner.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/village_ward_banner.json",
@@ -696,7 +696,7 @@
   ]
  },
  "dread_snare": {
-  "hash": "f2cfa5b5934c",
+  "hash": "b27082b194de",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/dread_snare_barbs.png",
    "src/main/resources/assets/createevenmorerecipes/models/block/dread_snare.json",
@@ -717,7 +717,7 @@
   ]
  },
  "dread_pyre": {
-  "hash": "87266948c3f2",
+  "hash": "953cd4bd807c",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/dread_pyre.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/dread_pyre.json",
@@ -737,7 +737,7 @@
   ]
  },
  "ward_brazier": {
-  "hash": "db89b2ac936e",
+  "hash": "99c6ad3ee6d5",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/ward_brazier.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/ward_brazier.json",
@@ -758,7 +758,7 @@
   ]
  },
  "damper_lever": {
-  "hash": "0c92f2fd928c",
+  "hash": "b72cf13581fd",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/damper_lever.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/damper_lever.json",
@@ -780,7 +780,7 @@
   ]
  },
  "cooling_valve": {
-  "hash": "3e0c95db14b4",
+  "hash": "3e42767099e8",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/cooling_valve.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/cooling_valve.json",
@@ -802,7 +802,7 @@
   ]
  },
  "cinder_seal": {
-  "hash": "9e2b4f2c2139",
+  "hash": "25ddbeea9efa",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/cinder_seal.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/cinder_seal.json",
@@ -822,7 +822,7 @@
   ]
  },
  "foundry_bellows": {
-  "hash": "add2b7a1a455",
+  "hash": "e58d61dfecc2",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/foundry_bellows.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/foundry_bellows.json",
@@ -843,7 +843,7 @@
   ]
  },
  "cracking_crust": {
-  "hash": "f8f8973b5dc6",
+  "hash": "0f1b9704af3f",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/cracking_crust.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/cracking_crust.json",
@@ -863,7 +863,7 @@
   ]
  },
  "casting_ladle": {
-  "hash": "9835c69553c3",
+  "hash": "ffc561724e10",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/casting_ladle.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/casting_ladle.json",
@@ -885,7 +885,7 @@
   ]
  },
  "alarm_gong": {
-  "hash": "9b11c0113be9",
+  "hash": "303934d6a55c",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/alarm_gong.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/alarm_gong.json",
@@ -906,7 +906,7 @@
   ]
  },
  "trip_wire_snare": {
-  "hash": "c248274cb709",
+  "hash": "02864586b8bd",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/trip_wire_snare.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/trip_wire_snare.json",
@@ -926,7 +926,7 @@
   ]
  },
  "barred_gate": {
-  "hash": "a325fdde5f2e",
+  "hash": "041bfce6767b",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/barred_gate.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/barred_gate.json",
@@ -946,7 +946,7 @@
   ]
  },
  "hoist_crank": {
-  "hash": "f97adc556047",
+  "hash": "0c2ee8017637",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/hoist_crank.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/hoist_crank.json",
@@ -968,7 +968,7 @@
   ]
  },
  "hoist_cage": {
-  "hash": "a04f3c56e362",
+  "hash": "223a7ddac495",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/hoist_cage.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/hoist_cage.json",
@@ -985,6 +985,29 @@
    "block.createevenmorerecipes.hoist_cage",
    "block.createevenmorerecipes.hoist_cage.tooltip.summary",
    "createevenmorerecipes.info.item.hoist_cage"
+  ]
+ },
+ "barrage_balloon": {
+  "hash": "1cfba6956916",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/barrage_balloon_cloth.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/barrage_balloon_cable.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/barrage_balloon.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/barrage_balloon.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/barrage_balloon.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/barrage_balloon.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/triggers/barrage_balloon.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:barrage_balloon"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.barrage_balloon",
+   "block.createevenmorerecipes.barrage_balloon.tooltip.summary",
+   "createevenmorerecipes.info.item.barrage_balloon"
   ]
  }
 }

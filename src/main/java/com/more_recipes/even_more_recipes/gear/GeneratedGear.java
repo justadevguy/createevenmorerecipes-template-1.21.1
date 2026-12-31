@@ -167,5 +167,6 @@ public final class GeneratedGear {
                 .does(GearAction.damage(8f))
                 .does(GearAction.burn(5))
                 .does(GearAction.push(1.2)));
+        GearKit.gear("harpoon_winch", GearSpec.cast().uses(100).cooldown(100));
     }
 }

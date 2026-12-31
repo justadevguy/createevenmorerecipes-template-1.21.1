@@ -194,7 +194,11 @@ final class GeneratedTriggers {
         new TriggerSpec("hoist_cage", TriggerSpec.When.REDSTONE, "", 0.0, 6.0, 0, 20, false, 0, 0, false, 0,
             List.of(), List.of(Act.a("sound", "minecraft:block.iron_door.close", 1.0D, 0.5D)), List.of(), List.of(),
             null, 0.0D, 0.0D, false, SoundType.METAL, 50.0F, 1200.0F, false, new double[][] {{0, 0, 0, 2, 16, 2}, {14, 0, 0, 16, 16, 2}, {0, 0, 14, 2, 16, 16}, {14, 0, 14, 16, 16, 16}, {7, 0, 7, 9, 16, 9}, {0, 2, 7, 16, 3, 9}, {0, 8, 7, 16, 9, 9}, {0, 14, 7, 16, 15, 9}},
-            "player", "solid", 0.0D, false, 0));
+            "player", "solid", 0.0D, false, 0),
+        new TriggerSpec("barrage_balloon", TriggerSpec.When.NEAR, "", 10.0, 10.0, 0, 10, false, 0, 0, false, 0,
+            List.of(), List.of(Act.a("flyers", 10.0D, List.of(Act.a("effect", "minecraft:slowness", 3, 2), Act.a("knock", "away", 0.8D)))), List.of(), List.of(),
+            null, 0.0D, 0.0D, false, SoundType.STONE, 50.0F, 1200.0F, false, new double[][] {{2, 6, 2, 14, 16, 14}, {4, 4, 4, 12, 6, 12}, {7, 0, 7, 9, 4, 9}},
+            "enemy", "solid", 0.0D, false, 0));
 
     private GeneratedTriggers() {
     }
